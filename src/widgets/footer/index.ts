@@ -1,1 +1,1 @@
-export { Footer } from './view/Footer'
+export { Footer } from './view/Footer';
