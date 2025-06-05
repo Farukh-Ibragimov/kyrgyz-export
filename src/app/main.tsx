@@ -7,14 +7,15 @@ import { router } from './router/router';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
+      
       retry: 1,
       refetchOnWindowFocus: false,
     },
   },
 });
+
 createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
-    
     <RouterProvider router={router} />
   </QueryClientProvider>,
 );
