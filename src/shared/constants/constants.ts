@@ -1,3 +1,3 @@
 export const appRouters ={
-  main: '/'
+  main: '/',
 }
