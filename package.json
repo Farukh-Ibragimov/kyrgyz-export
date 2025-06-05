@@ -9,17 +9,16 @@
     "lint": "eslint . --fix --report-unused-disable-directives --max-warnings 0 && npx lint-staged",
     "preview": "vite preview",
     "prepare": "husky install",
-    "lint-staged": "lint-staged",
-    "format": "prettier . --write",
-    "test": "jest"
+    "format": "prettier . --write"
   },
   "lint-staged": {
     "**/*": [
-      "npx eslint --fix"
+      "eslint --fix"
     ]
   },
   "dependencies": {
     "@tanstack/react-query": "^5.80.6",
+    "eslint-plugin-import": "^2.31.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.2",
