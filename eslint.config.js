@@ -35,7 +35,7 @@ export default tseslint.config(
       quotes: ["error", "single"],
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": ["error"],
-      semi: ["error", "always"],
+      semi: ["error", "never"],
       "no-var": ["error"],
       "no-restricted-syntax": [
         "warn",
