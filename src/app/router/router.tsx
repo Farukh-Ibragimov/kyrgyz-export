@@ -1,7 +1,7 @@
-import { createBrowserRouter } from 'react-router-dom';
-import { Layout } from '@app/layout/Layout';
-import { appRouters } from '@shared/constants/constants';
-import * as Pages from '@pages/index';
+import { createBrowserRouter } from 'react-router-dom'
+import { Layout } from '@app/layout/Layout'
+import { appRouters } from '@shared/constants/constants'
+import * as Pages from '@pages/index'
 
 export const router = createBrowserRouter([
   {
@@ -13,4 +13,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+])
