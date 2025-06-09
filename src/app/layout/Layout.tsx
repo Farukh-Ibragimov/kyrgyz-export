@@ -1,13 +1,14 @@
-import { Footer } from '@widgets/footer'
-import { Header } from '@widgets/header'
+import { Header } from '@modules/header/components'
+import { useScrollTop } from '@utils/hooks/useScrollToTop'
 import { Outlet } from 'react-router-dom'
 
 export const Layout = () => {
+  useScrollTop()
+  
   return (
     <>
-      <Header />
+      <Header/>
       <Outlet />
-      <Footer />
     </>
   )
 }

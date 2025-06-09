@@ -10,7 +10,7 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
@@ -25,13 +25,14 @@
 
     "baseUrl": "src",
 		"paths": {
-			"@widgets/*": ["widgets/*"],
-			"@shared/*": ["shared/*"],
-			"@pages/*": ["pages/*"],
-			"@app/*": ["app/*"],
-			"@features/*": ["features/*"],
-			"@entities/*": ["entities/*"]
-		}
+      "@app/*": ["app/*"],
+      "@assets/*": ["assets/*"],
+      "@modules/*": ["modules/*"],
+      "@pages/*": ["pages/*"],
+      "@types/*": ["types/*"],
+      "@ui/*": ["ui/*"],
+      "@utils/*": ["utils/*"]
+    }
   },
   "include": ["src"]
 }
