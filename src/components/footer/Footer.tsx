@@ -1,9 +1,5 @@
-const Footer = () => {
+export const Footer = () => {
   return (
-    <footer>
-      <p>2025 Kyrgyz Export</p>
-    </footer>
+    <div>Footer</div>
   )
 }
-
-export default Footer

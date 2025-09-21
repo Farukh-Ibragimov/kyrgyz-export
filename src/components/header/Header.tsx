@@ -1,9 +1,5 @@
-const Header = () => {
+export const Header = () => {
   return (
-    <header>
-      <h2>Kyrgyz Export</h2>
-    </header>
+    <div>Header</div>
   )
 }
-
-export default Header

@@ -18,9 +18,9 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        // additionalData: `
-        //   @use "@app/styles/forward.scss" as *;
-        // `,
+        additionalData: `
+          @use "@src/styles/forward.scss" as *;
+        `,
       },
     },
   },
