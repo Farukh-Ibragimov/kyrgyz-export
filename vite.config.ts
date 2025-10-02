@@ -13,13 +13,15 @@ export default defineConfig({
       '@types': '/src/types',
       '@ui': '/src/ui',
       '@utils': '/src/utils',
+      '@styles': '/src/app/styles',
     },
   },
   css: {
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @use "@src/styles/forward.scss" as *;
+          // @use "@src/styles/forward.scss" as *;
+          @use "@styles/forward.scss" as *;
         `,
       },
     },
