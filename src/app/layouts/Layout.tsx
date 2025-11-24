@@ -1,12 +1,12 @@
-import { Outlet, Link } from 'react-router-dom'
-import { paths } from 'shared/constants/consts'
+import { paths } from '@shared/constants/consts'
+import { Link, Outlet } from 'react-router-dom'
 
 export const Layout = () => {
   return (
     <div className='app'>
       <header>
         <nav>
-          <Link to={paths.home}>Home</Link> | <Link to={paths.about}>About</Link>
+          <Link to={paths.main}>Main </Link> | <Link to={paths.about}>About</Link> | <Link to={paths.home}>UI KITS</Link>
         </nav>
       </header>
 

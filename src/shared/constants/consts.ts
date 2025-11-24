@@ -1,4 +1,5 @@
 export const paths = {
-    home: '/',
+    main: '/',
     about: '/about',
+    home: '/home'
 }
