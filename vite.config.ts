@@ -14,6 +14,7 @@ export default defineConfig({
       '@ui': '/src/ui',
       '@utils': '/src/utils',
       '@styles': '/src/app/styles',
+      '@shared': '/src/shared',
     },
   },
   css: {

@@ -1,5 +1,5 @@
 import { Outlet, Link } from 'react-router-dom'
-import { paths } from 'shared/constants/consts'
+import { paths } from '@shared/constants/consts'
 
 export const Layout = () => {
   return (
