@@ -1,0 +1,112 @@
+.card {
+    width: 296px;
+    min-height: 400px;
+    opacity: 1;
+    border-radius: 10px;
+    padding: 18px 12px;
+    background: rgba(253, 253, 253, 1);
+    box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
+    transition: all 0.1s ease-out;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    &:hover {
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    opacity: 1;
+    border-radius: 50%;
+    background: rgba(217, 217, 217, 1);
+    object-fit: cover;
+    object-position: center;
+    color: transparent;
+    flex-shrink: 0;
+    margin-top: 18px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 18px;
+    flex: 1;
+}
+
+.title {
+    margin-top: 12px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 140%;
+    letter-spacing: 0%;
+    color: rgba(6, 6, 6, 1);
+    margin: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.description {
+    margin-top: 10px !important;
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0%;
+    color: rgba(95, 95, 95, 1);
+    margin: 10px 0 0 0 !important;
+    text-align: left;
+    width: 260px;
+    word-break: break-word;
+    padding: 0;
+    flex: none !important;
+}
+
+.footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.emptyContainer {
+    min-width: 1px;
+    height: 1px;
+    visibility: hidden;
+}
+
+.buttonContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 12px;
+}
+
+.detailsButton {
+    margin-left: 110px;
+    margin-top: 12px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 8px 0 !important;
+    justify-content: flex-start !important;
+}
+
+.arrowIcon {
+    width: 24px;
+    height: 24px;
+}

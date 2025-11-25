@@ -1,0 +1,315 @@
+.button {
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    width: 250px;
+    height: 54px;
+    padding: 12px;
+    font-size: 18px;
+
+    // &:focus {
+    //     outline: 2px solid #3b82f6;
+    //     outline-offset: 2px;
+    // }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 140%;
+    letter-spacing: 0%;
+    color: rgba(255, 255, 255, 1);
+    white-space: nowrap;
+}
+
+.blue {
+    &.primary {
+        &.default {
+            color: white;
+            border: none;
+            background-color: rgba(0, 102, 179, 1);
+
+            &:hover:not(:disabled) {
+                background-color: rgba(0, 118, 203, 1);
+            }
+
+            &:active:not(:disabled) {
+                background-color: rgba(5, 80, 135, 1);
+            }
+        }
+
+        &.hover {
+            background-color: rgba(0, 118, 203, 1);
+            color: white;
+            border: none;
+        }
+
+        &.active {
+            background-color: rgba(5, 80, 135, 1);
+            color: white;
+            border: none;
+            transform: translateY(1px);
+        }
+
+        &.disabled {
+            background-color: rgba(130, 130, 130, 1);
+            color: white;
+            border: none;
+            cursor: not-allowed;
+        }
+    }
+    &.secondary {
+        &.default {
+            background-color: transparent;
+            color: rgba(0, 102, 179, 1);
+            border: 2px solid rgba(0, 102, 179, 1);
+
+            &:hover:not(:disabled) {
+                color: rgba(0, 118, 203, 1);
+                border: 2px solid rgba(0, 118, 203, 1);
+            }
+
+            &:active:not(:disabled) {
+                color: rgba(5, 80, 135, 1);
+                border: 2px solid rgba(5, 80, 135, 1);
+            }
+        }
+
+        &.disabled {
+            color: rgba(130, 130, 130, 1);
+            border: 2px solid rgba(130, 130, 130, 1);
+            cursor: not-allowed;
+        }
+    }
+    &.text {
+        &.default {
+            color: rgba(0, 102, 179, 1);
+            border: none;
+
+            &:hover:not(:disabled) {
+                color: rgba(0, 118, 203, 1);
+            }
+
+            &:active:not(:disabled) {
+                color: rgba(5, 80, 135, 1);
+            }
+        }
+
+        &.hover {
+            color: rgba(0, 118, 203, 1);
+            border: none;
+        }
+
+        &.active {
+            color: rgba(5, 80, 135, 1);
+            border: none;
+            transform: translateY(1px);
+        }
+
+        &.disabled {
+            color: rgba(130, 130, 130, 1);
+            border: none;
+            cursor: not-allowed;
+        }
+    }
+    &.circle {
+        &.default {
+            background-color: rgba(0, 102, 179, 1);
+            color: white;
+            border: none;
+            border-radius: 40px; 
+            width: 54px; 
+            height: 54px;
+            padding: 12px;
+
+            &:hover:not(:disabled) {
+                background-color: rgba(0, 118, 203, 1);
+            }
+
+            &:active:not(:disabled) {
+                background-color: rgba(5, 80, 135, 1);
+                transform: translateY(1px);
+            }
+        }
+
+        &.hover {
+            background-color: rgba(0, 118, 203, 1);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+        }
+
+        &.active {
+            background-color: rgba(5, 80, 135, 1);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+            transform: translateY(1px);
+        }
+
+        &.disabled {
+            background-color: rgba(130, 130, 130, 1);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+            cursor: not-allowed;
+        }
+    }
+}
+// ДОБАВЛЯЕМ ОРАНЖЕВЫЕ КНОПКИ
+.orange {
+    &.primary {
+        &.default {
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            background-color: rgba(245, 130, 32, 1);
+
+            &:hover:not(:disabled) {
+                background-color: rgba(247, 155, 64, 1);
+                color: rgba(255, 255, 255, 1);
+            }
+            &:active:not(:disabled) {
+                background-color: rgba(230, 100, 16, 1);
+                color: rgba(255, 255, 255, 1);
+            }
+        }
+
+        &.hover {
+            background-color: rgba(247, 155, 64, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+        }
+
+        &.active {
+            background-color: rgba(230, 100, 16, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+        }
+
+        &.disabled {
+            background-color: rgba(130, 130, 130, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            cursor: not-allowed;
+        }
+    }
+    &.secondary {
+        &.default {
+            background-color: transparent;
+            color: rgba(255, 255, 255, 1);
+            border: 2px solid rgba(245, 130, 32, 1); 
+
+            &:hover:not(:disabled) {
+                color: rgba(255, 255, 255, 1);
+                border: 2px solid rgba(247, 155, 64, 1);
+            }
+
+            &:active:not(:disabled) {
+                color: rgba(255, 255, 255, 1);
+                border: 2px solid rgba(230, 100, 16, 1);
+            }
+        }
+
+        &.disabled {
+            color: rgba(130, 130, 130, 1);
+            border: 2px solid rgba(130, 130, 130, 1);
+            cursor: not-allowed;
+        }
+    }
+    &.text {
+        &.default {
+            color: rgba(245, 130, 32, 1); 
+            border: none;
+
+            &:hover:not(:disabled) {
+                color: rgba(247, 155, 64, 1);; 
+            }
+
+            &:active:not(:disabled) {
+                color: rgba(230, 100, 16, 1); 
+            }
+        }
+
+        &.hover {
+            color: rgba(247, 155, 64, 1);
+            border: none;
+        }
+
+        &.active {
+            color: rgba(230, 100, 16, 1);
+            border: none;
+        }
+
+        &.disabled {
+            color: rgba(130, 130, 130, 1);
+            border: none;
+            cursor: not-allowed;
+        }
+    }
+    &.circle {
+        &.default {
+            background-color: rgba(245, 130, 32, 1); 
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+            padding: 12px;
+
+            &:hover:not(:disabled) {
+                background-color: rgba(247, 155, 64, 1); 
+                color: rgba(255, 255, 255, 1);
+            }
+
+            &:active:not(:disabled) {
+                background-color: rgba(230, 100, 16, 1); 
+                color: rgba(255, 255, 255, 1);
+            }
+        }
+
+        &.hover {
+            background-color: rgba(247, 155, 64, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+        }
+
+        &.active {
+            background-color: rgba(230, 100, 16, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+            transform: translateY(1px);
+        }
+
+        &.disabled {
+            background-color: rgba(130, 130, 130, 1);
+            color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 40px;
+            width: 54px;
+            height: 54px;
+            cursor: not-allowed;
+        }
+    }
+}
