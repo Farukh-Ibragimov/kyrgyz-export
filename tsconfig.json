@@ -9,6 +9,18 @@
 //     "tsBuildInfoFile": "./.build-cache/.tsbuildinfo"
 //   }
 // }
+// {
+// {
+//   "files": [],
+//   "references": [
+//     { "path": "./tsconfig.app.json" },
+//     { "path": "./tsconfig.node.json" }
+//   ],
+//   "compilerOptions": {
+//     "incremental": true,
+//     "tsBuildInfoFile": "./.build-cache/.tsbuildinfo"
+//   }
+// }
 {
   "compilerOptions": {
     "target": "ES2020",

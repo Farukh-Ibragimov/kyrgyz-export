@@ -19,6 +19,10 @@ export const router = () =>
       {
         path: paths.home,
         element: <HomePage />
+      },
+      {
+        path: paths.home,
+        element: <HomePage />
       }
     ] },
   ])
