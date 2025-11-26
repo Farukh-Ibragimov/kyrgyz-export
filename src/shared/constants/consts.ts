@@ -1,3 +1,5 @@
+import { IconCall, IconInstagram, IconLocation, IconMail, IconTelegram, IconYoutube } from '@shared/assets/icons'
+
 export const paths = {
     main: '/',
     about: '/about',
@@ -14,6 +16,48 @@ export const headerNav = [
   {label: 'Аналитика', path: paths.about},
   {label: 'Ближайшие выставки и мероприятия', path: paths.about},
   {label: 'Академия экспорта', path: paths.about},
+]
+
+export const footerNav = [
+  {
+    links:[
+      {label: 'О центре', path: paths.about},
+      {label: 'Услуги', path: paths.about},
+      {label: 'Полезные материалы', path: paths.about}
+    ]
+  },
+  {
+    links:[
+      {label: 'Шаги к экспорту', path: paths.about},
+      {label: 'Финансовые инструменты экспортерам', path: paths.about},
+      {label: 'Экспортный акселератор', path: paths.about},
+    ]
+  },
+  {
+    links:[
+      {label: 'Торговые дома и представительства', path: paths.about},
+      {label: 'Ближайшие выставки и мероприятия', path: paths.about},
+      {label: 'Новости и события', path: paths.about},
+    ]
+  },
+  {
+    links:[
+      {label: 'Академия экспорта', path: paths.about},
+      {label: 'Партнеры', path: paths.about},
+    ]
+  },
+]
+
+export const footerInfoIcons = [
+  {Icon: IconCall, text: '+996 550 718 123'},
+  {Icon: IconMail, text: 'kyrgyzexport@gmail.com'},
+  {Icon: IconLocation, text: 'Открыть карту в 2ГИС'}
+]
+
+export const socialLinks = [
+  {href: 'https://www.instagram.com/cristiano/', Icon: IconInstagram},
+  {href: 'https://www.instagram.com/cristiano/', Icon: IconTelegram},
+  {href: 'https://www.instagram.com/cristiano/', Icon: IconYoutube},
 ]
 
 export const headerMenu =[

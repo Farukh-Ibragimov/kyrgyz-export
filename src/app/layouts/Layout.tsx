@@ -1,7 +1,8 @@
-import { Header } from '@modules/header/components/header/view/Header'
+import { Header } from '@modules/header'
 import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import '@shared/i18n/18n'
+import { Footer } from '@modules/footer/view/Footer'
 
 export const Layout = () => {
   return (
@@ -13,9 +14,7 @@ export const Layout = () => {
         </main>
       </Suspense>
 
-      <footer>
-        <p>2025 Kyrgyz Export</p>
-      </footer>
+      <Footer/>
     </div>
   )
 }

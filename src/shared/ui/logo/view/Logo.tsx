@@ -5,9 +5,11 @@ import { ILogoProps } from '../types/types'
 import styles from './Logo.module.scss'
 
 export const Logo: FC<ILogoProps> = ({type}) => {
-
   return (
-    <Link to='/'>
+    <Link
+      to='/'
+      className={styles.a}
+    >
       <img 
         src={LogoHeader}
         alt='Almaz Sports Club Logo'
