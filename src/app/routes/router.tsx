@@ -4,6 +4,7 @@ import { HomePage } from '@pages/homePage/HomePage'
 import { About } from '@pages/about/About'
 import { paths } from '@shared/constants/consts'
 import { MainPage } from '@pages/mainPage/MainPage'
+import { ListExhibitions } from '@pages/list-exhibitions/ListExhibitions'
 
 export const router = () =>
   createBrowserRouter([
@@ -23,6 +24,10 @@ export const router = () =>
       {
         path: paths.home,
         element: <HomePage />
+      },
+      {
+        path: paths.listExhibitions,
+        element: <ListExhibitions/>
       }
     ] },
   ])

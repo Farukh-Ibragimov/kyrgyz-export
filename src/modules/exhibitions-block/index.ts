@@ -1,0 +1,1 @@
+export {HeroBlock} from './components/hero-block/view/HeroBlock'

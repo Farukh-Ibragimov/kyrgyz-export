@@ -3,13 +3,15 @@ import { IconCall, IconInstagram, IconLocation, IconMail, IconTelegram, IconYout
 export const paths = {
     main: '/',
     about: '/about',
-    home: '/home'
+    home: '/home',
+    listExhibitions: '/exhibitions'
 }
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
   about: 'О нас',
-  home: 'Домой'
+  home: 'Домой',
+  exhibitions: 'Список выставок и торговых миссий'
 }
 
 export const languages = [
