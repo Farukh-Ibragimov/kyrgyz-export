@@ -1,0 +1,26 @@
+.breadcrumbs {
+  display: flex;
+  margin: 12px 0;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  margin: 0 4px;
+}
+
+.current {
+  font-weight: 400;
+}
