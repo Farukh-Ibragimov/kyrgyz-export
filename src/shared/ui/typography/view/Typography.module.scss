@@ -58,7 +58,7 @@
   font-weight: 400;
   line-height: 160%;
 }
-.microBody {
+.microBody2 {
   font-size: 14px;
   font-weight: 400;
   line-height: 140%;
@@ -85,7 +85,7 @@
 }
 
 .black {
-  color: black;
+  color: $black;
 }
 .white {
   color: white;
@@ -95,4 +95,7 @@
 }
 .dark {
   color: #2B2A29;
+}
+.primary {
+  color: $primary;
 }

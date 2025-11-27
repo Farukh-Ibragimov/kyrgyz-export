@@ -19,6 +19,7 @@ export type TColors =
   | 'white'
   | 'gray'
   | 'dark'
+  | 'primary'
 export type TWeights = 'regular' | 'medium' | 'semiBold' | 'bold';
 
 export type TTypography = {

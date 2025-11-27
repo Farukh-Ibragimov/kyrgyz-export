@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 27px 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+.filterBtn {
+  padding: 8px 16px;
+  border: 1px solid $primary;
+  background: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+
+  &.active {
+    background: $primary;
+    color: white;
+  }
+}
+
+.cardsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}

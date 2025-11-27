@@ -1,4 +1,6 @@
+import { IEventItem } from '@modules/exhibitions-block/components/exhibitions-list/types/types'
 import { IconCall, IconInstagram, IconLocation, IconMail, IconTelegram, IconYoutube } from '@shared/assets/icons'
+import { FilterConfig } from '@shared/ui/filter-bar/types/types'
 
 export const paths = {
     main: '/',
@@ -30,8 +32,8 @@ export const footerNav = [
   {
     links:[
       {label: 'О центре', path: paths.about},
-      {label: 'Услуги', path: paths.about},
-      {label: 'Полезные материалы', path: paths.about}
+      {label: 'Услуги', path: paths.listExhibitions},
+      {label: 'Полезные материалы', path: paths.listExhibitions}
     ]
   },
   {
@@ -74,6 +76,182 @@ export const headerMenu =[
     element: 'Сертификация',
     path: '/home'
   }
+]
+
+export const ExhibitionsFilters = [
+  { key: 'exhibition', label: 'Выставки' },
+  { key: 'trade-mission', label: 'Торговые миссии' },
+] as const
+
+export const events: IEventItem[] = [
+  {
+    id: 1,
+    imageUrl: '',
+    date: '09.09.25',
+    title: 'Заголовок мероприятия и выставки (до 120 символов)',
+    duration: '07.07.2025 - 09.07.2025',
+    location: 'Город 7, Страна 0 Город 7, Страна 0',
+    organizer: 'Организатор мероприятия 7 (до 150 символов)',
+    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    sector: 'Сектор',
+    category: 'exhibition',
+  },
+  {
+    id: 2,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 3,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 4,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 5,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 6,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 7,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 8,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 9,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+  {
+    id: 10,
+    imageUrl: '',
+    date: '22.04.2025',
+    title: 'Торговая миссия в ОАЭ',
+    duration: '5 дней',
+    location: 'Дубай',
+    organizer: 'Минпромторг',
+    description: 'Бизнес-встречи и визиты на предприятия.',
+    sector: 'Экспорт',
+    category: 'trade-mission',
+  },
+]
+
+export const FILTERS: FilterConfig[] = [
+  {
+    label: 'Сектор',
+    key: 'sector',
+    options: [
+      { label: 'Сектор 1', value: '1' },
+      { label: 'Сектор 2', value: '2' },
+      { label: 'Сектор 3', value: '3' },
+    ],
+  },
+  {
+    label: 'Страна',
+    key: 'country',
+    options: [
+      { label: 'Кыргызстан', value: '1' },
+      { label: 'Россия', value: '2' },
+      { label: 'Таджикистан', value: '3' },
+    ],
+  },
+  {
+    label: 'Статус',
+    key: 'status',
+    options: [
+      { label: 'Сбор заявок', value: 'collect' },
+      { label: 'Прошедшее', value: 'past' },
+      { label: 'Запланированное', value: 'planned' },
+    ],
+  },
+  {
+    label: 'Месяц',
+    key: 'month',
+    options: [
+      { label: 'Январь', value: 'jan' },
+      { label: 'Февраль', value: 'feb' },
+      { label: 'Март', value: 'mar' },
+      { label: 'Апрель', value: 'apr' },
+      { label: 'Май', value: 'may' },
+      { label: 'Инюнь', value: 'jun' },
+      { label: 'Июль', value: 'jul' },
+      { label: 'Август', value: 'aug' },
+      { label: 'Сентябрь', value: 'sep' },
+      { label: 'Октябрь', value: 'oct' },
+      { label: 'Ноябрь', value: 'nov' },
+      { label: 'Декабрь', value: 'dec' },
+    ],
+  },
 ]
 
 export const secondHeaderMenu = [
