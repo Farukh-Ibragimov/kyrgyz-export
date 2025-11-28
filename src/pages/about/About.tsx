@@ -1,5 +1,15 @@
-export const About = () => {
+import { FC } from 'react'
+import { Typography } from '@shared/ui/typography/view/Typography'
+
+export const About: FC = () => {
   return (
-    <h2>About</h2>
+    <>
+      <Typography
+        variant={'h2'}
+        color={'black'}
+      >
+        About
+      </Typography>
+    </>
   )
 }

@@ -13,7 +13,7 @@ import { StatisticsCard } from '@shared/ui/cards/statisticsCard/view/StatisticsC
 import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport'
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard'
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCardd/view/TradeHouseCard'
-import { ContactFormData } from '@shared/ui/contactForm/types/types'
+// import { ContactFormData } from '@shared/ui/contactForm/types/types'
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm'
 import { Dropdown } from '@shared/ui/dropdown/view/Dropdown'
 import { Field } from '@shared/ui/field/view/Field'
@@ -24,14 +24,14 @@ import { TextareaInput } from '@shared/ui/textareaInput/view/TextareaInput'
 
 export const HomePage = () => {
   const handleClick = () => {
-    console.log('Button clicked!')
+    // console.log('Button clicked!')
   }
   const { isOpen, open, close } = useContactForm()
 
-  const handleSubmit = (data: ContactFormData) => {
-    console.log('Form data submitted:', data)
-    close()
-  }
+  // const handleSubmit = (data: ContactFormData) => {
+  //   console.log('Form data submitted:', data)
+  //   close()
+  // }
   const options = [
     { value: '1', label: 'Опция 1' },
     { value: '2', label: 'Опция 2' },
@@ -174,7 +174,7 @@ export const HomePage = () => {
         />
         <Dropdown
           options={options}
-          onChange={(value) => console.log('Выбрано:', value)}
+          // onChange={(value) => console.log('Выбрано:', value)}
         />
         <h2>Search</h2>
         <Search
@@ -198,7 +198,7 @@ export const HomePage = () => {
         <Accordion
           title='Заголовок 3'
           content='Третье содержимое аккордеона.'
-          onChange={(opened) => console.log('Accordion opened:', opened)}
+          // onChange={(opened) => console.log('Accordion opened:', opened)}
         />
         <h2>Input</h2>
         <Input
@@ -283,7 +283,7 @@ export const HomePage = () => {
         <ContactForm
           isOpen={isOpen}
           onClose={close}
-          onSubmit={handleSubmit}
+          // onSubmit={handleSubmit}
         />
         <EventCard
           imageUrl=''
@@ -301,7 +301,7 @@ export const HomePage = () => {
           imageAlt='Торговый дом экспорта'
           title='Заголовок новости 1 — короткий и ёмкий (до 120 символов)'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки. Здесь можно добавить немного деталей, чтобы описание стало полным и ровно 200.'
-          onLearnMoreClick={() => console.log('Learn more clicked')}
+          // onLearnMoreClick={() => console.log('Learn more clicked')}
         />
         <AnalyticsCard
           imageUrl='/path/to/analytics-image.jpg'
@@ -309,7 +309,7 @@ export const HomePage = () => {
           date='09.09.25'
           title='Заголовок новости 1 — короткий и ёмкий (до 120 символов)'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки. Здесь можно добавить немного деталей, чтобы описание стало полным и ровно 200.'
-          onDetailsClick={() => console.log('Details clicked')}
+          // onDetailsClick={() => console.log('Details clicked')}
         />
         <StatisticsCard
           number='150+'
@@ -326,18 +326,18 @@ export const HomePage = () => {
           name='Абдраев Нурбек Тилекович'
           position='Должность: Генеральный директор, отвечающий за общее стратегическое руководство Центром и международное сотрудничество.'
           email='N.abdraev@export.gov.kg'
-          onEmailClick={(email) => console.log(`Email clicked: ${email}`)}
+          // onEmailClick={(email) => console.log(`Email clicked: ${email}`)}
         />
         <ServiceCard
           title='Заголовок'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
-          onButtonClick={() => console.log('Button clicked')}
+          // onButtonClick={() => console.log('Button clicked')}
         />
         <ServiceCard
           title='Заголовок'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
           variant='variant2'
-          onButtonClick={() => console.log('Button clicked')}
+          // onButtonClick={() => console.log('Button clicked')}
         />
 
         <CaravanCard
@@ -346,7 +346,7 @@ export const HomePage = () => {
           title='Караван Экспорта №1'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.'
           date='07.07.2025 – 09.07.2025'
-          onDetailsClick={() => console.log('Details clicked')}
+          // onDetailsClick={() => console.log('Details clicked')}
         />
 
         <NewsEventCard
@@ -356,7 +356,7 @@ export const HomePage = () => {
           title='Заголовок новости 1 — короткий и ёмкий (до 120 символов)'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки. Здесь можно добавить немного деталей, чтобы описание стало полным и ровно 200.'
           sector='Сектор'
-          onDetailsClick={() => console.log('Details clicked')}
+          // onDetailsClick={() => console.log('Details clicked')}
         />
 
         <CustomCard
@@ -364,7 +364,7 @@ export const HomePage = () => {
           avatarAlt='Аватар'
           title='Заголовок новости 1 — короткий и ёмкий (до 120 символов)'
           description='Краткое описание новости (до 250 символов). Пример текста, дающий пользователю понимание содержания карточки.'
-          onDetailsClick={() => console.log('Details clicked')}
+          // onDetailsClick={() => console.log('Details clicked')}
         />
 
         <NewsCard
@@ -378,7 +378,7 @@ export const HomePage = () => {
         <StepsToExport
           stepNumber={1}
           title='Заголовок'
-          onClick={(isClicked) => console.log('Step clicked:', isClicked)}
+          // onClick={(isClicked) => console.log('Step clicked:', isClicked)}
         />
       </div>
     </div>

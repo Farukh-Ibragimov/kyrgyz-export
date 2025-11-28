@@ -1,22 +1,20 @@
-import { paths } from '@shared/constants/consts'
-import { Link, Outlet } from 'react-router-dom'
+import { Header } from '@modules/header'
+import { Suspense } from 'react'
+import { Outlet } from 'react-router-dom'
+import '@shared/i18n/18n'
+import { Footer } from '@modules/footer/view/Footer'
 
 export const Layout = () => {
   return (
     <div className='app'>
-      <header>
-        <nav>
-          <Link to={paths.main}>Main </Link> | <Link to={paths.about}>About</Link> | <Link to={paths.home}>UI KITS</Link>
-        </nav>
-      </header>
+      <Header/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <main>
+          <Outlet />
+        </main>
+      </Suspense>
 
-      <main>
-        <Outlet />
-      </main>
-
-      <footer>
-        <p>2025 Kyrgyz Export</p>
-      </footer>
+      <Footer/>
     </div>
   )
 }

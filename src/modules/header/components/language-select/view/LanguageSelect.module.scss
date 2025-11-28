@@ -1,0 +1,68 @@
+.languageDropdown {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  gap: 5px;
+  width: 77px;
+  height: 40px;
+  z-index: 200;
+  background-color: white;
+
+  .dropdownMenu {
+    background-color: white;
+    position: absolute;
+    top: 40px;
+    border-radius: 5px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+    width: 100%;
+
+    li {
+      cursor: pointer;
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      &:hover {
+        background: gray;
+      }
+    }
+  }
+
+  &.open .dropdownMenu {
+    max-height: 300px;
+  }
+}
+
+.dropdownTitle {
+  cursor: pointer;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: center;
+
+  .dropdownButton {
+    cursor: pointer;
+  }
+}
+
+.open .arrowIcon {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.close .arrowIcon {
+  transition: transform 0.3s ease;
+}
+
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+  
+  &.rotated {
+    transform: rotate(180deg);
+  }
+}

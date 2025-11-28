@@ -9,6 +9,18 @@
 //     "tsBuildInfoFile": "./.build-cache/.tsbuildinfo"
 //   }
 // }
+// {
+// {
+//   "files": [],
+//   "references": [
+//     { "path": "./tsconfig.app.json" },
+//     { "path": "./tsconfig.node.json" }
+//   ],
+//   "compilerOptions": {
+//     "incremental": true,
+//     "tsBuildInfoFile": "./.build-cache/.tsbuildinfo"
+//   }
+// }
 {
   "compilerOptions": {
     "target": "ES2020",
@@ -32,7 +44,7 @@
     "noFallthroughCasesInSwitch": true,
 
     /* Path mapping */
-    "ignoreDeprecations": "6.0", 
+    // "ignoreDeprecations": "6.0", 
     "baseUrl": ".",
     "paths": {
       "@app/*": ["./src/app/*"],

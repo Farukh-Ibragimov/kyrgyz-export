@@ -1,12 +1,12 @@
 import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React from 'react'
-import ArrowIcon from '../../../../assets/icons/arrow-right.svg'
-import LocationIcon from '../../../../assets/icons/location-card.svg'
-import OrganizerIcon from '../../../../assets/icons/person-card.svg'
+import { FC, SyntheticEvent } from 'react'
+import OrganizerIcon from '@shared/assets/icons/person-card.svg'
+import ArrowIcon from '@shared/assets/icons/arrow-right.svg'
+import LocationIcon from '@shared/assets/icons/location-card.svg'
 import { EventCardProps } from '../types/types'
 import styles from './EventCard.module.scss'
 
-export const EventCard: React.FC<EventCardProps> = ({
+export const EventCard: FC<EventCardProps> = ({
   imageUrl,
   imageAlt,
   date,
@@ -19,7 +19,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+  const handleImageError = (e: SyntheticEvent<HTMLImageElement, Event>) => {
     e.currentTarget.src = '/default-event-image.jpg'
   }
 
