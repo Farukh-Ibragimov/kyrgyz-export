@@ -6,4 +6,5 @@ export interface ServiceCardProps {
   variant?: ServiceCardVariant
   onButtonClick?: () => void
   className?: string
+  icon?: string
 }

@@ -1,0 +1,1 @@
+export { Exhibitions } from './components/exhibitions/Exhibitions'

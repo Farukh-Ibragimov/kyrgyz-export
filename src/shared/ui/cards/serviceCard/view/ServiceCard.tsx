@@ -11,8 +11,9 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   variant = 'default',
   onButtonClick,
   className = '',
+  icon
 }) => {
-  const medalIcon = variant === 'variant2' ? MedalWhiteIcon : MedalOrangeIcon
+  const medalIcon = icon || (variant === 'variant2' ? MedalWhiteIcon : MedalOrangeIcon)
 
   return (
     <div className={`${styles.card} ${styles[variant]} ${className}`}>

@@ -6,14 +6,16 @@ export const paths = {
     main: '/',
     about: '/about',
     home: '/home',
-    listExhibitions: '/exhibitions'
+    listExhibitions: '/exhibitions',
+    statistics: '/statistics'
 }
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
   about: 'О нас',
   home: 'Домой',
-  exhibitions: 'Список выставок и торговых миссий'
+  exhibitions: 'Список выставок и торговых миссий',
+  statistics: 'Статистика'
 }
 
 export const languages = [
