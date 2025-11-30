@@ -9,9 +9,21 @@ export const Benefits: React.FC = () => {
     <section className={styles.benefits}>
       <div className={styles.container}>
         <div className={styles.images}>
-          <img src={Image1} alt="Экспорт преимущество 1" className={styles.image1} />
-          <img src={Image2} alt="Экспорт преимущество 2" className={styles.image2} />
-          <img src={Image3} alt="Экспорт преимущество 3" className={styles.image3} />
+          <img
+            src={Image1}
+            alt='Экспорт преимущество 1'
+            className={styles.image1}
+          />
+          <img
+            src={Image2}
+            alt='Экспорт преимущество 2'
+            className={styles.image2}
+          />
+          <img
+            src={Image3}
+            alt='Экспорт преимущество 3'
+            className={styles.image3}
+          />
         </div>
 
         <div className={styles.content}>

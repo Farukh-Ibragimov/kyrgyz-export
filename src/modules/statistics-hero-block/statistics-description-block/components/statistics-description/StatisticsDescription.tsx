@@ -26,14 +26,17 @@ export const StatisticsDescription: React.FC = () => {
           <video
             className={styles.video}
             controls
-            controlsList="nodownload"
+            controlsList='nodownload'
             autoPlay
             muted
             loop
             playsInline
-            poster="/images/statistics-video-poster.jpg"
+            poster='/images/statistics-video-poster.jpg'
           >
-            <source src={DemoVideo} type="video/mp4" />
+            <source
+              src={DemoVideo}
+              type='video/mp4'
+            />
             Ваш браузер не поддерживает видео
           </video>
         </div>

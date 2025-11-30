@@ -3,7 +3,7 @@ import { StatisticsDescription } from '@modules/statistics-hero-block/statistics
 
 export const StatisticsPage = () => {
   return (
-    <div className="statistics-page">
+    <div className='statistics-page'>
       <StatisticsHero />
       <StatisticsDescription />
     </div>

@@ -5,7 +5,10 @@ import styles from './StatisticsHero.module.scss'
 
 export const StatisticsHero: React.FC = () => {
   return (
-    <section className={styles.hero} style={{ backgroundImage: `url(${StatisticsBackground})` }}>
+    <section
+      className={styles.hero}
+      style={{ backgroundImage: `url(${StatisticsBackground})` }}
+    >
       <div className={styles.container}>
         <BreadCrumbs />
 

@@ -8,7 +8,7 @@ import { Statistics } from '../../modules/main-hero-block/statistics-block/compo
 
 export const MainPage = () => {
   return (
-    <div className="main-page">
+    <div className='main-page'>
       <MainHero />
       <ServicesCards />
       <Statistics />

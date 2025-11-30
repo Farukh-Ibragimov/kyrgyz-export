@@ -20,34 +20,34 @@ export const Statistics: React.FC = () => {
 
       <div className={styles.cards}>
         <StatisticsCard
-          number="150+"
-          title="Партнёрских компаний"
-          description="Сформировали сеть проверенных компаний в ключевых отраслях и регионах. Это ускоряет поиск покупателей."
+          number='150+'
+          title='Партнёрских компаний'
+          description='Сформировали сеть проверенных компаний в ключевых отраслях и регионах. Это ускоряет поиск покупателей.'
         />
         <StatisticsCard
-          number="$1.2 млрд"
-          title="Объём экспортных сделок"
-          description="Комплексно наращиваем экспорт: помогаем находить спрос, оптимизировать логистику 
-и финансирование, готовим до..."
+          number='$1.2 млрд'
+          title='Объём экспортных сделок'
+          description='Комплексно наращиваем экспорт: помогаем находить спрос, оптимизировать логистику 
+и финансирование, готовим до...'
         />
         <StatisticsCard
-          number="25 лет"
-          title="Опыт работы"
-          description="Опираемся на реальный опыт проектов 
-и отраслевую экспертизу: делимся лучшими практиками, помогаем..."
+          number='25 лет'
+          title='Опыт работы'
+          description='Опираемся на реальный опыт проектов 
+и отраслевую экспертизу: делимся лучшими практиками, помогаем...'
         />
       </div>
 
       <CustomButton
         onClick={handleDetailsClick}
         className={styles.detailsButton}
-        variant="secondary"
+        variant='secondary'
       >
         Подробнее
       </CustomButton>
       <img
         src={MessageIcon}
-        alt="Перейти на сайт"
+        alt='Перейти на сайт'
         className={styles.messageIcon}
         onClick={handleMessageClick}
       />
