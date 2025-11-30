@@ -45,7 +45,7 @@
 
     /* Path mapping */
     // "ignoreDeprecations": "6.0", 
-    "baseUrl": ".",
+    // "baseUrl": ".",
     "paths": {
       "@app/*": ["./src/app/*"],
       "@assets/*": ["./src/assets/*"],

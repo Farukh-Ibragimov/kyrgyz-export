@@ -1,0 +1,1 @@
+export { HowToStart } from './components/how-to-start/HowToStart'
