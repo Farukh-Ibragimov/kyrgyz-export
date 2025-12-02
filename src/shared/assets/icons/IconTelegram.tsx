@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import type { TIconProps } from 'src/typings/types'
+import type { TIconProps } from '../types/types'
 
 export const IconTelegram: FC<TIconProps> = ({
   width = 30,
