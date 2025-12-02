@@ -437,6 +437,21 @@ export const events: IEventItem[] = [
   },
 ]
 
+//Fix me удалить когда бэк подтянется
+export const images = [
+  'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
+  'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
+  'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
+  'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
+  'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
+]
+
+export const linksBlockLinks = [
+  { label: 'Гиперссылка', url: 'https://www.instagram.com/cristiano/' },
+  { label: 'Гиперссылка', url: 'https://x.com/Cristiano' },
+  { label: 'Гиперссылка', url: 'https://www.youtube.com/@cristiano' },
+]
+
 export const FILTERS: FilterConfig[] = [
   {
     label: 'Сектор',
