@@ -16,7 +16,6 @@
     width: 610px;
     height: 300px;
     opacity: 1;
-    padding: 120px 170px;
     gap: 10px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
@@ -28,6 +27,7 @@
 }
 
 .content {
+    margin-top: 10px;
     padding: 0 12px;
     flex: 1;
     display: flex;
@@ -47,6 +47,7 @@
 }
 
 .position {
+    max-width: 546px;
     margin-top: 4px;
     font-family: "Inter", sans-serif;
     font-weight: 400;

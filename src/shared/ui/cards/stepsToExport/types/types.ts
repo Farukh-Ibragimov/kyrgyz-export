@@ -1,6 +1,7 @@
 export interface StepsToExportProps {
   stepNumber: number
   title: string
-  onClick?: (isClicked: boolean) => void
+  isActive?: boolean
+  onClick?: (stepNumber: number) => void
   className?: string
 }
