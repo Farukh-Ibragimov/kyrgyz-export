@@ -1,18 +1,32 @@
 import { MultiContainer, Typography } from '@shared/ui'
 import { FC } from 'react'
 import { Logo } from '@shared/ui/logo/view/Logo'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { IconGeeksPro } from '@shared/assets/icons'
 import { footerInfoIcons, footerNav, socialLinks } from '@shared/constants/consts'
 import styles from './Footer.module.scss'
 
 export const Footer: FC = () => {
+  // плавная навигация
+  const navigate = useNavigate()
+
+  const handleLinkClick = (to: string) => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    })
+    
+    navigate(to)
+  }
+  
   return (
     <footer>
       <MultiContainer className={styles.footer}>
         <Link
           to='/'
           className={styles.logoBlock}
+          onClick={() => handleLinkClick('/')}
         >
           <Logo type={'footer'} />
         </Link>
@@ -49,6 +63,7 @@ export const Footer: FC = () => {
                     key={linkIndex}
                     to={link.path}
                     className={styles.navLink}
+                    onClick={() => handleLinkClick(link.path)}
                   >
                     <Typography
                       variant='microBody'
@@ -89,6 +104,7 @@ export const Footer: FC = () => {
               target='_blank'
               rel='noreferrer'
               className={styles.socialIconWrapper}
+              onClick={() => window.scrollTo(0, 0)}
             >
               <Icon className={styles.icon} />
             </a>
@@ -115,6 +131,7 @@ export const Footer: FC = () => {
         className={styles.basement}
         href='https://geeks.kg/geeks-pro'
         target='_blank'
+        onClick={() => window.scrollTo(0, 0)}
       >
         <Typography
           variant='microBody'

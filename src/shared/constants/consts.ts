@@ -7,15 +7,19 @@ export const paths = {
     about: '/about',
     home: '/home',
     listExhibitions: '/exhibitions',
-    statistics: '/statistics'
+    statistics: '/statistics',
+    tradeHouses: '/tradeHouses',
+    stepsToExport: '/stepsToExport'
 }
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
-  about: 'О нас',
+  about: 'О центре',
   home: 'Домой',
   exhibitions: 'Список выставок и торговых миссий',
-  statistics: 'Статистика'
+  statistics: 'Статистика',
+  tradeHouses: 'Торговые дома и представительства',
+  stepsToExport: 'Шаги к экспорту'
 }
 
 export const languages = [
@@ -40,14 +44,14 @@ export const footerNav = [
   },
   {
     links:[
-      {label: 'Шаги к экспорту', path: paths.about},
+      {label: 'Шаги к экспорту', path: paths.stepsToExport},
       {label: 'Финансовые инструменты экспортерам', path: paths.about},
       {label: 'Экспортный акселератор', path: paths.about},
     ]
   },
   {
     links:[
-      {label: 'Торговые дома и представительства', path: paths.about},
+      {label: 'Торговые дома и представительства', path: paths.tradeHouses},
       {label: 'Ближайшие выставки и мероприятия', path: paths.about},
       {label: 'Новости и события', path: paths.about},
     ]
@@ -504,7 +508,7 @@ export const secondHeaderMenu = [
     {
       id: 1,
       element: 'О центре',
-      path: '/home'
+      path: '/about'
     },
     {
       id: 2,
@@ -524,7 +528,7 @@ export const secondHeaderMenu = [
     {
       id: 5,
       element: 'Торговые дома и представительства',
-      path: '/home'
+      path: '/tradeHouses'
     },
     {
       id: 6,
