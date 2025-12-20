@@ -1,0 +1,5 @@
+export { AcademyHero } from './components/academy-hero/AcademyHero'
+export { ExportStepsPromo } from './components/export-steps-promo/ExportStepsPromo'
+export { AcademyFiltersBlock } from './components/academy-filters-block/AcademyFiltersBlock'
+export { AcademyTabsBlock } from './components/academy-tabs-block/AcademyTabsBlock'
+export { AcademyCoursesBlock } from './components/academy-courses-block/AcademyCoursesBlock'
