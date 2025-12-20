@@ -9,7 +9,8 @@ export const paths = {
     listExhibitions: '/exhibitions',
     statistics: '/statistics',
     tradeHouses: '/tradeHouses',
-    stepsToExport: '/stepsToExport'
+    stepsToExport: '/stepsToExport',
+    services: '/services'
 }
 
 export const namesMap: Record<string, string> = {
@@ -19,7 +20,8 @@ export const namesMap: Record<string, string> = {
   exhibitions: 'Список выставок и торговых миссий',
   statistics: 'Статистика',
   tradeHouses: 'Торговые дома и представительства',
-  stepsToExport: 'Шаги к экспорту'
+  stepsToExport: 'Шаги к экспорту',
+  services: 'Услуги'
 }
 
 export const languages = [
@@ -38,7 +40,7 @@ export const footerNav = [
   {
     links:[
       {label: 'О центре', path: paths.about},
-      {label: 'Услуги', path: paths.listExhibitions},
+      {label: 'Услуги', path: paths.services},
       {label: 'Полезные материалы', path: paths.listExhibitions}
     ]
   },

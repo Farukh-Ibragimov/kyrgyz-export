@@ -24,7 +24,10 @@ export const HowToStart: React.FC = () => {
 
   return (
     <>
-      <section className={styles.howToStart} style={{ backgroundImage: `url(${BackgroundImage})` }}>
+      <section
+        className={styles.howToStart}
+        style={{ backgroundImage: `url(${BackgroundImage})` }}
+      >
         <div className={styles.container}>
           <h2 className={styles.title}>Как начать экспорт</h2>
 
@@ -39,8 +42,8 @@ export const HowToStart: React.FC = () => {
           <CustomButton
             onClick={handleStartClick}
             className={styles.startButton}
-            variant="primary"
-            color="orange"
+            variant='primary'
+            color='orange'
           >
             Начать
           </CustomButton>

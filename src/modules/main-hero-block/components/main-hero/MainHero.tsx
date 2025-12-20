@@ -35,8 +35,8 @@ export const MainHero: React.FC = () => {
 для развития`}
             </p>
             <CustomButton
-              color="orange"
-              variant="primary"
+              color='orange'
+              variant='primary'
               className={styles.get_consultation_btn}
               onClick={handleConsultationClick}
             >
@@ -48,14 +48,17 @@ export const MainHero: React.FC = () => {
             <video
               className={styles.video}
               controls
-              controlsList="nodownload"
+              controlsList='nodownload'
               autoPlay
               muted
               loop
               playsInline
-              poster="/images/video-poster.jpg"
+              poster='/images/video-poster.jpg'
             >
-              <source src={MainVideoDemo} type="video/mp4" />
+              <source
+                src={MainVideoDemo}
+                type='video/mp4'
+              />
               Ваш браузер не поддерживает видео
             </video>
           </div>

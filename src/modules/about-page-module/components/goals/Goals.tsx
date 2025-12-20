@@ -19,7 +19,10 @@ export const Goals: React.FC = () => {
           <h2 className={styles.title}>Цели центра</h2>
           <ul className={styles.list}>
             {goalsList.map((goal, index) => (
-              <li key={index} className={styles.listItem}>
+              <li
+                key={index}
+                className={styles.listItem}
+              >
                 {goal}
               </li>
             ))}
@@ -27,7 +30,11 @@ export const Goals: React.FC = () => {
         </div>
 
         <div className={styles.rightBlock}>
-          <img src={GoalImage} alt="Цели центра" className={styles.image} />
+          <img
+            src={GoalImage}
+            alt='Цели центра'
+            className={styles.image}
+          />
         </div>
       </div>
     </section>
