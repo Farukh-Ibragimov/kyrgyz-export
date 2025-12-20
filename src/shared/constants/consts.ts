@@ -10,7 +10,8 @@ export const paths = {
     statistics: '/statistics',
     tradeHouses: '/tradeHouses',
     stepsToExport: '/stepsToExport',
-    services: '/services'
+    services: '/services',
+    academy: '/academy'
 }
 
 export const namesMap: Record<string, string> = {
@@ -21,7 +22,8 @@ export const namesMap: Record<string, string> = {
   statistics: 'Статистика',
   tradeHouses: 'Торговые дома и представительства',
   stepsToExport: 'Шаги к экспорту',
-  services: 'Услуги'
+  services: 'Услуги',
+  academy: 'Академия экспорта'
 }
 
 export const languages = [
@@ -33,7 +35,7 @@ export const languages = [
 export const headerNav = [
   {label: 'Аналитика', path: paths.about},
   {label: 'Ближайшие выставки и мероприятия', path: paths.about},
-  {label: 'Академия экспорта', path: paths.about},
+  {label: 'Академия экспорта', path: paths.academy},
 ]
 
 export const footerNav = [
@@ -60,7 +62,7 @@ export const footerNav = [
   },
   {
     links:[
-      {label: 'Академия экспорта', path: paths.about},
+      {label: 'Академия экспорта', path: paths.academy},
       {label: 'Партнеры', path: paths.about},
     ]
   },
@@ -502,6 +504,50 @@ export const FILTERS: FilterConfig[] = [
       { label: 'Октябрь', value: 'oct' },
       { label: 'Ноябрь', value: 'nov' },
       { label: 'Декабрь', value: 'dec' },
+    ],
+  },
+]
+
+// Фильтры для страницы Академия Экспорта
+export const ACADEMY_FILTERS: FilterConfig[] = [
+  {
+    label: 'Страна',
+    key: 'academyCountry', 
+    options: [
+      { label: 'Кыргызстан', value: 'kyrgyzstan' },
+      { label: 'Россия', value: 'russia' },
+      { label: 'Казахстан', value: 'kazakhstan' },
+      { label: 'Узбекистан', value: 'uzbekistan' },
+      { label: 'Китай', value: 'china' },
+      { label: 'Турция', value: 'turkey' },
+      { label: 'ОАЭ', value: 'uae' },
+      { label: 'Европа', value: 'europe' },
+    ],
+  },
+  {
+    label: 'Продукт',
+    key: 'product',
+    options: [
+      { label: 'Сельхозпродукция', value: 'agriculture' },
+      { label: 'Текстиль и одежда', value: 'textile' },
+      { label: 'Продукция питания', value: 'food' },
+      { label: 'Ремесленные изделия', value: 'handicraft' },
+      { label: 'Минералы и сырье', value: 'minerals' },
+      { label: 'Электроника', value: 'electronics' },
+      { label: 'Мебель', value: 'furniture' },
+      { label: 'Косметика', value: 'cosmetics' },
+    ],
+  },
+  {
+    label: 'Год',
+    key: 'year',
+    options: [
+      { label: '2024', value: '2024' },
+      { label: '2023', value: '2023' },
+      { label: '2022', value: '2022' },
+      { label: '2021', value: '2021' },
+      { label: '2020', value: '2020' },
+      { label: '2019', value: '2019' },
     ],
   },
 ]

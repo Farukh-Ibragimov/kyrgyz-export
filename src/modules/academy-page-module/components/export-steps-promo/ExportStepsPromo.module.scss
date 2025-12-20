@@ -1,0 +1,43 @@
+.exportStepsPromo {
+    margin-top: 100px;
+    padding-inline: 230px;
+    background: #ffffff;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.content {
+    max-width: 1238px;
+}
+
+.title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: rgba(0, 0, 0, 1);
+    margin: 0 0 24px 0;
+}
+
+.description {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 160%;
+    letter-spacing: -0.04em;
+    color: rgba(0, 0, 0, 1);
+    margin: 0;
+    max-width: 940px;
+}
+
+.buttonContainer {
+    margin-top: 40px;
+}
+.button {
+    width: 250px;
+    height: 54px;
+}
