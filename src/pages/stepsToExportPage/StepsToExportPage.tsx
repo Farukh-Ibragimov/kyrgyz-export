@@ -3,7 +3,7 @@ import { FC } from 'react'
 
 export const StepsToExportPage: FC = () => {
   return (
-    <div className="steps-to-export-page">
+    <div className='steps-to-export-page'>
       <StepsHero />
       <ExportStepsBlock />
       <ReviewsBlock />

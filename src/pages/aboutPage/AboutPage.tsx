@@ -3,7 +3,7 @@ import { FC } from 'react'
 
 export const AboutPage: FC = () => {
   return (
-    <div className="about-page">
+    <div className='about-page'>
       <AboutHero />
       <History />
       <Goals />

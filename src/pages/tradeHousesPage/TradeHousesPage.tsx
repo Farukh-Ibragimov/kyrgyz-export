@@ -3,7 +3,7 @@ import { FC } from 'react'
 
 export const TradeHousesPage: FC = () => {
   return (
-    <div className="trade-houses-page">
+    <div className='trade-houses-page'>
       <TradeHousesHero />
       <TradeHousesBlock />
       <RepresentativeOffices />

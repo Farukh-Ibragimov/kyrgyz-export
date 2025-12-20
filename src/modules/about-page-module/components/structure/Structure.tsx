@@ -38,8 +38,8 @@ export const Structure: React.FC = () => {
 
           <div className={styles.navigation}>
             <CustomButton
-              color="blue"
-              variant="circle"
+              color='blue'
+              variant='circle'
               onClick={handlePrevClick}
               disabled={currentPage === 0}
               className={styles.navButton}
@@ -54,8 +54,8 @@ export const Structure: React.FC = () => {
             </div>
 
             <CustomButton
-              color="blue"
-              variant="circle"
+              color='blue'
+              variant='circle'
               onClick={handleNextClick}
               disabled={currentPage === totalPages - 1}
               className={styles.navButton}

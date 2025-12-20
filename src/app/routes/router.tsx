@@ -3,6 +3,7 @@ import { AboutPage } from '@pages/aboutPage/AboutPage'
 import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
 import { MainPage } from '@pages/mainPage/MainPage'
+import { ServicesPage } from '@pages/servicesPage/ServicesPage'
 import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage'
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage'
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage'
@@ -46,6 +47,10 @@ export const router = () =>
         {
           path: paths.stepsToExport,
           element: <StepsToExportPage />
+        },
+        {
+          path: paths.services,
+          element: <ServicesPage />
         }
       ],
     },

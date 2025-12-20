@@ -55,12 +55,15 @@ export const ExportStepsBlock: React.FC = () => {
               <div className={styles.links}>
                 <ul className={styles.linksList}>
                   {linksBlockLinks.map((link) => (
-                    <li key={link.url} className={styles.linkItem}>
+                    <li
+                      key={link.url}
+                      className={styles.linkItem}
+                    >
                       <a
                         href={link.url}
                         className={styles.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target='_blank'
+                        rel='noopener noreferrer'
                       >
                         {link.label}
                       </a>

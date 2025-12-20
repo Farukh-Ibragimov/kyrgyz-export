@@ -16,7 +16,10 @@ export const AboutHero: React.FC = () => {
   }
 
   return (
-    <section className={styles.hero} style={backgroundStyle}>
+    <section
+      className={styles.hero}
+      style={backgroundStyle}
+    >
       <div className={styles.container}>
         <BreadCrumbs />
 

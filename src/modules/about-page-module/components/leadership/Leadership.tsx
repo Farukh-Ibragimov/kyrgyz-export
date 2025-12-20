@@ -13,17 +13,17 @@ export const Leadership: React.FC = () => {
         <div className={styles.cards}>
           <PersonCard
             imageUrl={Person1Image}
-            imageAlt="Таалайбек Айбек уулу Асанов"
-            name="Таалайбек Айбек уулу Асанов"
-            position="Генеральный директор. Руководство центром и стратегическое развитие."
+            imageAlt='Таалайбек Айбек уулу Асанов'
+            name='Таалайбек Айбек уулу Асанов'
+            position='Генеральный директор. Руководство центром и стратегическое развитие.'
             className={styles.personCard}
           />
 
           <PersonCard
             imageUrl={Person2Image}
-            imageAlt="Жанара Тургунбаевна Токтосунова"
-            name="Жанара Тургунбаевна Токтосунова"
-            position="Зам. директора. Внешнеэкономическая деятельность и экспортные связи."
+            imageAlt='Жанара Тургунбаевна Токтосунова'
+            name='Жанара Тургунбаевна Токтосунова'
+            position='Зам. директора. Внешнеэкономическая деятельность и экспортные связи.'
             className={styles.personCard}
           />
         </div>
