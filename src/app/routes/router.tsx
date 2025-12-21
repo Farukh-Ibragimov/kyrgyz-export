@@ -1,6 +1,7 @@
 import { Layout } from '@app/layouts/Layout'
 import { AboutPage } from '@pages/aboutPage/AboutPage'
 import { AcademyPage } from '@pages/academyPage/AcademyPage'
+import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
 import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
 import { MainPage } from '@pages/mainPage/MainPage'
@@ -56,6 +57,10 @@ export const router = () =>
         {
           path: paths.academy,
           element: <AcademyPage />
+        },
+        {
+          path: paths.financialTools,
+          element: <FinancialToolsPage />
         }
       ],
     },
