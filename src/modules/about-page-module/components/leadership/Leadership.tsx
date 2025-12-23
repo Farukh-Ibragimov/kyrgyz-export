@@ -21,8 +21,8 @@ export const Leadership: React.FC = () => {
 
           <PersonCard
             imageUrl={Person2Image}
-            imageAlt='Жанара Тургунбаевна Токтосунова'
-            name='Жанара Тургунбаевна Токтосунова'
+            imageAlt='Такиров Урмат Канатбекович'
+            name='Такиров Урмат Канатбекович'
             position='Зам. директора. Внешнеэкономическая деятельность и экспортные связи.'
             className={styles.personCard}
           />
