@@ -1,0 +1,67 @@
+import { Layout } from '@app/layouts/Layout'
+import { AboutPage } from '@pages/aboutPage/AboutPage'
+import { AcademyPage } from '@pages/academyPage/AcademyPage'
+import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
+import { HomePage } from '@pages/homePage/HomePage'
+import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
+import { MainPage } from '@pages/mainPage/MainPage'
+import { ServicesPage } from '@pages/servicesPage/ServicesPage'
+import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage'
+import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage'
+import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage'
+import { paths } from '@shared/constants/consts'
+import { createBrowserRouter } from 'react-router-dom'
+
+export const router = () =>
+  createBrowserRouter([
+    {
+      path: '/',
+      element: <Layout />,
+      children: [
+        {
+          path: paths.main,
+          element: <MainPage />,
+        },
+        {
+          path: paths.about,
+          element: <AboutPage />,
+        },
+        {
+          path: paths.home,
+          element: <HomePage />,
+        },
+        // {
+        //   path: paths.home,
+        //   element: <HomePage />,
+        // },
+        {
+          path: paths.listExhibitions,
+          element: <ListExhibitionsPage />,
+        },
+        {
+          path: paths.statistics,
+          element: <StatisticsPage />,
+        },
+        {
+          path: paths.tradeHouses,
+          element: <TradeHousesPage />,
+        },
+        {
+          path: paths.stepsToExport,
+          element: <StepsToExportPage />
+        },
+        {
+          path: paths.services,
+          element: <ServicesPage />
+        },
+        {
+          path: paths.academy,
+          element: <AcademyPage />
+        },
+        {
+          path: paths.financialTools,
+          element: <FinancialToolsPage />
+        }
+      ],
+    },
+  ])

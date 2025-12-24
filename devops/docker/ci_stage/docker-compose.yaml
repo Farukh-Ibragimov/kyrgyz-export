@@ -1,0 +1,15 @@
+services: 
+  kyrgyz-expo_frontend:
+    container_name: kyrgyz-expo_frontend
+    build:
+      context: ../../
+      dockerfile: devops/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ../../dist:/opt/services/kyrgyz-expo/kyrgyz-expo_frontend/
+    env_file:
+      - ../../.env
+    command: >
+      sh -c "npm install && npm run lint"
+    ports:
+      - "3000:3000"

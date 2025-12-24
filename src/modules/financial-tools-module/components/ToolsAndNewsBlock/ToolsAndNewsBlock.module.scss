@@ -1,0 +1,95 @@
+.toolsAndNewsContainer {
+    max-width: 1440px;
+    margin: 70px auto 0;
+    padding: 0 100px;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.toolsBlock {
+    flex: 1;
+    border-radius: 10px;
+    background: #fdfdfd;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
+    padding: 24px;
+}
+
+.toolsTitle {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 120%;
+    color: #060606;
+    margin: 0 0 24px 0;
+}
+
+.toolsText {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 160%;
+    color: #060606;
+    letter-spacing: -0.04em;
+}
+
+.imagesRow {
+    display: flex;
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.imageLink {
+    display: block;
+    text-decoration: none;
+    flex: 1;
+}
+
+.imageContainer {
+    width: 100%;
+    height: 132px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #d9d9d9;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.newsBlock {
+    width: 505px;
+    border-radius: 10px;
+    background: #fdfdfd;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    align-self: flex-start;
+}
+
+.newsTitle {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 140%;
+    color: #060606;
+    margin: 0 0 24px 0;
+}
+
+.newsList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.newsButton {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.newButton {
+    width: 250px;
+    height: 54px;
+}

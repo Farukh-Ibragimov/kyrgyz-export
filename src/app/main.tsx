@@ -1,22 +1,20 @@
-import { createRoot } from 'react-dom/client'
-import './styles/reset.scss'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import ReactDOM from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
-import { router } from './router/router'
 import './styles/global.scss'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { router } from './routes/router'
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: {
-      
+    queries:  {
       retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
+      refetchOnWindowFocus: true,
+    }
+  }
 })
 
-createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
-    <RouterProvider router={router} />
-  </QueryClientProvider>,
+    <RouterProvider router={router()} />
+  </QueryClientProvider>
 )

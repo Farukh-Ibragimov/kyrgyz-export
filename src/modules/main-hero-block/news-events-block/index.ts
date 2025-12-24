@@ -1,0 +1,1 @@
+export { NewsEvents } from './components/news-events/NewsEvents'

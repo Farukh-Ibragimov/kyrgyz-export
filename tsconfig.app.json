@@ -23,6 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
+    // "ignoreDeprecations": "6.0",
     "baseUrl": "src",
 		"paths": {
       "@app/*": ["app/*"],
@@ -31,7 +32,8 @@
       "@pages/*": ["pages/*"],
       "@types/*": ["types/*"],
       "@ui/*": ["ui/*"],
-      "@utils/*": ["utils/*"]
+      "@utils/*": ["utils/*"],
+      "@shared/*": ["shared/*"]
     }
   },
   "include": ["src"]

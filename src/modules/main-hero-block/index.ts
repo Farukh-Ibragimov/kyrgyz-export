@@ -1,0 +1,1 @@
+export { MainHero } from './components/main-hero/MainHero'

@@ -1,0 +1,15 @@
+services: 
+  kyrgyz-expo_frontend:
+    container_name: kyrgyz-expo_frontend
+    build:
+      context: ../../../
+      dockerfile: devops/Dockerfile
+    volumes:
+      - ../../../logs:/root/.npm
+      - ../../../dist:/opt/services/kyrgyz-expo/kyrgyz-expo_frontend/dist
+    env_file:
+      - ../../../.env
+    command: >
+      sh -c "npm install --save-dev typescript && npm run build"
+    ports:
+      - "3000:3000"

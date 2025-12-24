@@ -1,0 +1,1 @@
+export { StatisticsHero } from './components/StatisticsHero'
