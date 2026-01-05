@@ -2,7 +2,7 @@ import { FinancialHeroBlock, ToolsAndNewsBlock } from '@modules/financial-tools-
 
 export const FinancialToolsPage = () => {
   return (
-    <div className="financial-tools-page">
+    <div className='financial-tools-page'>
       <FinancialHeroBlock />
       <ToolsAndNewsBlock />
     </div>

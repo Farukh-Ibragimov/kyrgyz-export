@@ -4,7 +4,7 @@ import { FC } from 'react'
 
 export const ServicesPage: FC = () => {
   return (
-    <div className="services-page">
+    <div className='services-page'>
       <ServicesHero />
       <ProfessionalServicesBlock />
       <ServicesAccordionsBlock />

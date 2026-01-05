@@ -22,9 +22,9 @@ export const AnalyticsTabsBlock: React.FC = () => {
           {tabs.map((tab) => (
             <CustomButton
               key={tab.id}
-              color="blue"
+              color='blue'
               variant={activeTab === tab.id ? 'primary' : 'secondary'}
-              size="md"
+              size='md'
               onClick={() => handleTabClick(tab.id)}
               className={styles.tabButton}
             >

@@ -68,7 +68,10 @@ export const AnalyticsCardsBlock: React.FC = () => {
             </button>
             {getPagination().map((p, index) =>
               p === 'dots' ? (
-                <span key={index} className={styles.dots}>
+                <span
+                  key={index}
+                  className={styles.dots}
+                >
                   …
                 </span>
               ) : (
@@ -77,7 +80,10 @@ export const AnalyticsCardsBlock: React.FC = () => {
                   className={`${styles.pageBtn} ${currentPage === p ? styles.activePage : ''}`}
                   onClick={() => setCurrentPage(p)}
                 >
-                  <Typography variant={'btn'} color={currentPage === p ? 'white' : 'black'}>
+                  <Typography
+                    variant={'btn'}
+                    color={currentPage === p ? 'white' : 'black'}
+                  >
                     {p}
                   </Typography>
                 </button>

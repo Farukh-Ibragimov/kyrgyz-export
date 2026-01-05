@@ -42,9 +42,17 @@ export const ToolsAndNewsBlock: React.FC = () => {
 
         <div className={styles.imagesRow}>
           {financialImages.map((image) => (
-            <Link key={image.id} to={image.link} className={styles.imageLink}>
+            <Link
+              key={image.id}
+              to={image.link}
+              className={styles.imageLink}
+            >
               <div className={styles.imageContainer}>
-                <img src={image.src} alt={image.alt} className={styles.image} />
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className={styles.image}
+                />
               </div>
             </Link>
           ))}
@@ -113,9 +121,9 @@ export const ToolsAndNewsBlock: React.FC = () => {
 
         <div className={styles.newsButton}>
           <CustomButton
-            color="blue"
-            variant="secondary"
-            size="md"
+            color='blue'
+            variant='secondary'
+            size='md'
             onClick={() => (window.location.href = '/news')}
             className={styles.newButton}
           >
