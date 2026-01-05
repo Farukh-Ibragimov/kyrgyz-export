@@ -1,0 +1,27 @@
+.analyticsTabsBlock {
+    background: #ffffff;
+    padding: 0 100px;
+    margin-top: 40px;
+}
+
+.container {
+    max-width: 1440px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tabs {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.tabButton {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 140px;
+    max-width: 275px;
+    white-space: nowrap;
+    text-align: center;
+}
