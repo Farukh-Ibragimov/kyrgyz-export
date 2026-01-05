@@ -12,7 +12,8 @@ export const paths = {
     stepsToExport: '/stepsToExport',
     services: '/services',
     academy: '/academy',
-    financialTools: '/financialTools'
+    financialTools: '/financialTools',
+    analytics: '/analytics'
 }
 
 export const namesMap: Record<string, string> = {
@@ -25,7 +26,8 @@ export const namesMap: Record<string, string> = {
   stepsToExport: 'Шаги к экспорту',
   services: 'Услуги',
   academy: 'Академия экспорта',
-  financialTools: 'Финансовые инструменты'
+  financialTools: 'Финансовые инструменты',
+  analytics: 'Аналитика'
 }
 
 export const languages = [
@@ -35,7 +37,7 @@ export const languages = [
 ]
 
 export const headerNav = [
-  {label: 'Аналитика', path: paths.about},
+  {label: 'Аналитика', path: paths.analytics},
   {label: 'Ближайшие выставки и мероприятия', path: paths.about},
   {label: 'Академия экспорта', path: paths.academy},
 ]

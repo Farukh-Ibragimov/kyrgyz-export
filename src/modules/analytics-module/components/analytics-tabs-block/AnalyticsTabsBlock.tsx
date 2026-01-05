@@ -1,0 +1,38 @@
+import { CustomButton } from '@shared/ui/button/view/CustomButton'
+import React, { useState } from 'react'
+import styles from './AnalyticsTabsBlock.module.scss'
+
+export const AnalyticsTabsBlock: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<string>('analytics')
+
+  const tabs = [
+    { id: 'analytics', label: 'Аналитика' },
+    { id: 'profiles', label: 'Профили рынков' },
+    { id: 'roadmap', label: 'Страновой путеводитель' },
+  ]
+
+  const handleTabClick = (tabId: string) => {
+    setActiveTab(tabId)
+  }
+
+  return (
+    <section className={styles.academyTabsBlock}>
+      <div className={styles.container}>
+        <div className={styles.tabs}>
+          {tabs.map((tab) => (
+            <CustomButton
+              key={tab.id}
+              color="blue"
+              variant={activeTab === tab.id ? 'primary' : 'secondary'}
+              size="md"
+              onClick={() => handleTabClick(tab.id)}
+              className={styles.tabButton}
+            >
+              {tab.label}
+            </CustomButton>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
