@@ -2,6 +2,7 @@ import { Layout } from '@app/layouts/Layout'
 import { AboutPage } from '@pages/aboutPage/AboutPage'
 import { AcademyPage } from '@pages/academyPage/AcademyPage'
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage'
+import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage'
 import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
 import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
@@ -31,10 +32,6 @@ export const router = () =>
           path: paths.home,
           element: <HomePage />,
         },
-        // {
-        //   path: paths.home,
-        //   element: <HomePage />,
-        // },
         {
           path: paths.listExhibitions,
           element: <ListExhibitionsPage />,
@@ -66,6 +63,10 @@ export const router = () =>
         {
           path: paths.analytics,
           element: <AnalyticsPage />
+        },
+        {
+          path: paths.exportCaravan,
+          element: <ExportCaravanPage />
         }
       ],
     },

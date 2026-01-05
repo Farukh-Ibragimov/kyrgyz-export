@@ -2,7 +2,7 @@ import { AcademyCoursesBlock, AcademyFiltersBlock, AcademyHero, AcademyTabsBlock
 
 export const AcademyPage = () => {
   return (
-    <div className="academy-page">
+    <div className='academy-page'>
       <AcademyHero />
       <ExportStepsPromo />
       <AcademyFiltersBlock />

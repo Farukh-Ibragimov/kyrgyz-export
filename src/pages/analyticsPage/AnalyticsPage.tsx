@@ -2,7 +2,7 @@ import { AnalyticsCardsBlock, AnalyticsFiltersBlock, AnalyticsHero, AnalyticsTab
 
 export const AnalyticsPage = () => {
   return (
-    <div className="analytics-page">
+    <div className='analytics-page'>
       <AnalyticsHero />
       <AnalyticsFiltersBlock />
       <AnalyticsTabsBlock />

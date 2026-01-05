@@ -34,23 +34,35 @@ export const AcademyFilterBar: FC = () => {
 
   return (
     <div className={styles.section}>
-      <div className={styles.box} ref={containerRef}>
+      <div
+        className={styles.box}
+        ref={containerRef}
+      >
         {ACADEMY_FILTERS.map((filter) => {
           const isOpen = open === filter.key
 
           return (
-            <div key={filter.key} className={styles.elementBlock}>
-              <button onClick={() => toggleFilter(filter.key)} className={styles.element}>
+            <div
+              key={filter.key}
+              className={styles.elementBlock}
+            >
+              <button
+                onClick={() => toggleFilter(filter.key)}
+                className={styles.element}
+              >
                 <span className={styles.filterLabel}>{filter.label}</span>
-                <IconArrowDown color="#060606" />
+                <IconArrowDown color='#060606' />
               </button>
 
               {isOpen && (
                 <div className={styles.opened}>
                   {filter.options.map((opt) => (
-                    <label key={opt.value} className={styles.optionItem}>
+                    <label
+                      key={opt.value}
+                      className={styles.optionItem}
+                    >
                       <input
-                        type="checkbox"
+                        type='checkbox'
                         checked={selected[filter.key]?.includes(opt.value) || false}
                         onChange={() => toggleOption(filter.key, opt.value)}
                       />
@@ -64,15 +76,18 @@ export const AcademyFilterBar: FC = () => {
         })}
 
         <div className={styles.btns}>
-          <button onClick={resetAll} className={styles.resetBtn}>
+          <button
+            onClick={resetAll}
+            className={styles.resetBtn}
+          >
             <IconReset />
             <span className={styles.resetText}>Сбросить</span>
           </button>
 
           <CustomButton
-            color="blue"
-            variant="primary"
-            size="md"
+            color='blue'
+            variant='primary'
+            size='md'
             onClick={applyFilters}
             className={styles.acceptButton}
           >
