@@ -1,6 +1,7 @@
 import { CustomButton } from '@shared/ui/button/view/CustomButton'
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard'
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { tradeHousesData } from './data/tradeHousesData'
 import styles from './Structure.module.scss'
 
@@ -8,6 +9,7 @@ export const Structure: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0)
   const totalPages = tradeHousesData.length
   const currentCards = tradeHousesData[currentPage] || []
+  const navigate = useNavigate()
 
   const handlePrevClick = () => {
     if (currentPage > 0) {
@@ -21,9 +23,12 @@ export const Structure: React.FC = () => {
     }
   }
 
-  const handleLearnMore = (id: number) => {
-    console.log('Learn more about trade house:', id)
-    // Здесь можно добавить переход на детальную страницу
+  const handleCardClick = () => {
+    navigate('/staff')
+  }
+
+  const handleLearnMore = () => {
+    navigate('/staff')
   }
 
   const formatPageNumber = (page: number) => {
@@ -38,8 +43,8 @@ export const Structure: React.FC = () => {
 
           <div className={styles.navigation}>
             <CustomButton
-              color='blue'
-              variant='circle'
+              color="blue"
+              variant="circle"
               onClick={handlePrevClick}
               disabled={currentPage === 0}
               className={styles.navButton}
@@ -54,8 +59,8 @@ export const Structure: React.FC = () => {
             </div>
 
             <CustomButton
-              color='blue'
-              variant='circle'
+              color="blue"
+              variant="circle"
               onClick={handleNextClick}
               disabled={currentPage === totalPages - 1}
               className={styles.navButton}
@@ -67,15 +72,21 @@ export const Structure: React.FC = () => {
 
         <div className={styles.cards}>
           {currentCards.map((card) => (
-            <TradeHouseCard
+            <div
               key={card.id}
-              imageUrl={card.imageUrl}
-              imageAlt={card.title}
-              title={card.title}
-              description={card.description}
-              onLearnMoreClick={() => handleLearnMore(card.id)}
-              className={styles.tradeHouseCard}
-            />
+              className={styles.cardWrapper}
+              onClick={handleCardClick}
+              style={{ cursor: 'pointer' }}
+            >
+              <TradeHouseCard
+                imageUrl={card.imageUrl}
+                imageAlt={card.title}
+                title={card.title}
+                description={card.description}
+                onLearnMoreClick={handleLearnMore}
+                className={styles.tradeHouseCard}
+              />
+            </div>
           ))}
         </div>
       </div>

@@ -8,6 +8,8 @@ import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
 import { MainPage } from '@pages/mainPage/MainPage'
 import { ServicesPage } from '@pages/servicesPage/ServicesPage'
+import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage'
+import { StaffPage } from '@pages/staffPage/StaffPage'
 import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage'
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage'
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage'
@@ -67,6 +69,14 @@ export const router = () =>
         {
           path: paths.exportCaravan,
           element: <ExportCaravanPage />
+        },
+        {
+          path: paths.staff,
+          element: <StaffPage />
+        },
+        {
+          path: paths.staffDetails,
+          element: <StaffDetailsPage />
         }
       ],
     },
