@@ -14,7 +14,9 @@ export const paths = {
     academy: '/academy',
     financialTools: '/financialTools',
     analytics: '/analytics',
-    exportCaravan: '/exportCaravan'
+    exportCaravan: '/exportCaravan',
+    staff: '/staff',
+    staffDetails: '/staffDetails'
 }
 
 export const namesMap: Record<string, string> = {
@@ -29,7 +31,9 @@ export const namesMap: Record<string, string> = {
   academy: 'Академия экспорта',
   financialTools: 'Финансовые инструменты',
   analytics: 'Аналитика',
-  exportCaravan: 'Export Caravan'
+  exportCaravan: 'Export Caravan',
+  staff: 'Структура центра',
+  staffDetails: 'Руководство и административный отдел'
 }
 
 export const languages = [
