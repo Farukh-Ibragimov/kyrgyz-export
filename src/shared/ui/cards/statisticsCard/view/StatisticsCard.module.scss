@@ -30,7 +30,7 @@
     font-size: 48px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 102, 179, 1);
+    color: $primary-blue;
     margin-top: 17px;
 }
 
@@ -42,7 +42,7 @@
     font-size: 22px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 0, 0, 1);
+    color: $departments-text;
 }
 
 .description {
@@ -53,5 +53,5 @@
     font-size: 16px;
     line-height: 160%;
     letter-spacing: 0%;
-    color: rgba(95, 95, 95, 1);
+    color: $description-grey;
 }

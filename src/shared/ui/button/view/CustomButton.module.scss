@@ -47,9 +47,9 @@
 .blue {
     &.primary {
         &.default {
-            color: white;
+            color: $white;
             border: none;
-            background-color: rgba(0, 102, 179, 1);
+            background-color: $primary-blue;
 
             &:hover:not(:disabled) {
                 background-color: rgba(0, 118, 203, 1);
@@ -62,20 +62,20 @@
 
         &.hover {
             background-color: rgba(0, 118, 203, 1);
-            color: white;
+            color: $white;
             border: none;
         }
 
         &.active {
             background-color: rgba(5, 80, 135, 1);
-            color: white;
+            color: $white;
             border: none;
             transform: translateY(1px);
         }
 
         &.disabled {
-            background-color: rgba(130, 130, 130, 1);
-            color: white;
+            background-color: $date-grey;
+            color: $white;
             border: none;
             cursor: not-allowed;
         }
@@ -84,8 +84,8 @@
     &.secondary {
         &.default {
             background-color: transparent;
-            color: rgba(0, 102, 179, 1);
-            border: 2px solid rgba(0, 102, 179, 1);
+            color: $primary-blue;
+            border: 2px solid $primary-blue;
 
             &:hover:not(:disabled) {
                 color: rgba(0, 118, 203, 1);
@@ -99,15 +99,15 @@
         }
 
         &.disabled {
-            color: rgba(130, 130, 130, 1);
-            border: 2px solid rgba(130, 130, 130, 1);
+            color: $date-grey;
+            border: 2px solid $date-grey;
             cursor: not-allowed;
         }
     }
 
     &.text {
         &.default {
-            color: rgba(0, 102, 179, 1);
+            color: $primary-blue;
             border: none;
 
             &:hover:not(:disabled) {
@@ -131,7 +131,7 @@
         }
 
         &.disabled {
-            color: rgba(130, 130, 130, 1);
+            color: $date-grey;
             border: none;
             cursor: not-allowed;
         }
@@ -142,8 +142,8 @@
         &.hover,
         &.active,
         &.disabled {
-            background-color: rgba(0, 102, 179, 1);
-            color: white;
+            background-color: $primary-blue;
+            color: $white;
             border: none;
             border-radius: 50%;
             padding: 12px;
@@ -177,7 +177,7 @@
         }
 
         &.disabled {
-            background-color: rgba(130, 130, 130, 1);
+            background-color: $date-grey;
             cursor: not-allowed;
         }
 
@@ -210,9 +210,9 @@
 .orange {
     &.primary {
         &.default {
-            color: rgba(255, 255, 255, 1);
+            color: $white;
             border: none;
-            background-color: rgba(245, 130, 32, 1);
+            background-color: $secondary-orange;
 
             &:hover:not(:disabled) {
                 background-color: rgba(247, 155, 64, 1);
@@ -238,8 +238,8 @@
         }
 
         &.disabled {
-            background-color: rgba(130, 130, 130, 1);
-            color: rgba(255, 255, 255, 1);
+            background-color: $date-grey;
+            color: $white;
             border: none;
             cursor: not-allowed;
         }
@@ -248,8 +248,8 @@
     &.secondary {
         &.default {
             background-color: transparent;
-            color: rgba(255, 255, 255, 1);
-            border: 2px solid rgba(245, 130, 32, 1);
+            color: $white;
+            border: 2px solid $secondary-orange;
 
             &:hover:not(:disabled) {
                 color: rgba(255, 255, 255, 1);
@@ -263,15 +263,15 @@
         }
 
         &.disabled {
-            color: rgba(130, 130, 130, 1);
-            border: 2px solid rgba(130, 130, 130, 1);
+            color: $date-grey;
+            border: 2px solid $date-grey;
             cursor: not-allowed;
         }
     }
 
     &.text {
         &.default {
-            color: rgba(245, 130, 32, 1);
+            color: $secondary-orange;
             border: none;
 
             &:hover:not(:disabled) {
@@ -294,7 +294,7 @@
         }
 
         &.disabled {
-            color: rgba(130, 130, 130, 1);
+            color: $date-grey;
             border: none;
             cursor: not-allowed;
         }
@@ -304,8 +304,8 @@
         &.hover,
         &.active,
         &.disabled {
-            background-color: rgba(245, 130, 32, 1);
-            color: rgba(255, 255, 255, 1);
+            background-color: $secondary-orange;
+            color: $white;
             border: none;
             border-radius: 50%;
             padding: 12px;
@@ -340,7 +340,7 @@
         }
 
         &.disabled {
-            background-color: rgba(130, 130, 130, 1);
+            background-color: $date-grey;
             cursor: not-allowed;
         }
         &.sm {

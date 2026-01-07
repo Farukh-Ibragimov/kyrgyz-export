@@ -10,25 +10,25 @@
     font-family: "Inter", sans-serif;
 
     &.default {
-        background: rgba(253, 253, 253, 1);
+        background: $white;
 
         .input {
-            color: rgba(6, 6, 6, 1);
+            color: $black;
 
             &::placeholder {
-                color: rgba(6, 6, 6, 1);
+                color: $black;
             }
         }
     }
 
     &.variant2 {
-        background: rgba(0, 102, 179, 1);
+        background: $primary-blue;
 
         .input {
-            color: rgba(253, 253, 253, 1);
+            color: $white;
 
             &::placeholder {
-                color: rgba(253, 253, 253, 1);
+                color: $white;
             }
         }
     }

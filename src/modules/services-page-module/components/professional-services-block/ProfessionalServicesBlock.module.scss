@@ -30,7 +30,7 @@
     font-size: 34px;
     line-height: 120%;
     letter-spacing: 0%;
-    color: rgba(6, 6, 6, 1);
+    color: $black;
     margin: 0;
 }
 
@@ -40,7 +40,7 @@
     font-size: 18px;
     line-height: 160%;
     letter-spacing: -0.04em;
-    color: rgba(6, 6, 6, 1);
+    color: $black;
     margin: 24px 0 0 0;
     max-width: 500px;
 }
@@ -50,7 +50,7 @@
     height: 420px;
     flex-shrink: 0;
     border-radius: 10px;
-    background: rgba(253, 253, 253, 1)
+    background: $white
         url("https://cdn.prod.website-files.com/6119a9516fe7354e7a20e99a/66562373c57041ba69e2eba3_5%20questions%20you%20need%20to%20ask.jpg")
         center center / cover no-repeat;
 }
