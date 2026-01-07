@@ -18,7 +18,7 @@
     font-size: 22px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 0, 0, 1);
+    color: $departments-text;
     margin: 0;
 }
 
@@ -30,7 +30,7 @@
     font-size: 16px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(95, 95, 95, 1);
+    color: $description-grey;
     margin: 0;
     flex: 1; 
 }
@@ -44,7 +44,7 @@
     flex-shrink: 0;
 
     &:hover .email {
-        color: rgba(0, 102, 179, 1);
+        color: $primary-blue;
     }
 
     &:hover .emailIcon {
@@ -65,11 +65,11 @@
     font-size: 18px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 0, 0, 1);
+    color: $departments-text;
     text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
-        color: rgba(0, 102, 179, 1);
+        color: $primary-blue;
     }
 }

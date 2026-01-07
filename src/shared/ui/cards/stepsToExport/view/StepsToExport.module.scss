@@ -15,7 +15,7 @@
         background: rgba(242, 242, 242, 1);
 
         .circle {
-            background: rgba(0, 102, 179, 1);
+            background: $primary-blue;
 
             .number {
                 color: rgba(253, 253, 253, 1);
@@ -46,7 +46,7 @@
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0%;
-    color: rgba(6, 6, 6, 1);
+    color: $black;
     transition: all 0.1s ease-out;
 }
 
@@ -58,5 +58,5 @@
     font-size: 16px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 0, 0, 1);
+    color: $departments-text;
 }

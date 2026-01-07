@@ -44,7 +44,7 @@
     font-size: 18px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(0, 0, 0, 1);
+    color: $departments-text;
 }
 
 .description {
@@ -55,7 +55,7 @@
     font-size: 14px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(95, 95, 95, 1);
+    color: $description-grey;
     flex: 1;
 }
 

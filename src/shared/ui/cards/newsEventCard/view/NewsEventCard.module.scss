@@ -46,7 +46,7 @@
     font-size: 16px;
     line-height: 160%;
     letter-spacing: 0%;
-    color: rgba(130, 130, 130, 1);
+    color: $date-grey;
 }
 
 .title {
@@ -57,7 +57,7 @@
     font-size: 18px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(6, 6, 6, 1);
+    color: $black;
 }
 
 .description {
@@ -68,7 +68,7 @@
     font-size: 14px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: rgba(95, 95, 95, 1);
+    color: $description-grey;
     flex: 1;
 }
 
