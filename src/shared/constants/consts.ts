@@ -16,7 +16,8 @@ export const paths = {
     analytics: '/analytics',
     exportCaravan: '/exportCaravan',
     staff: '/staff',
-    staffDetails: '/staffDetails'
+    staffDetails: '/staffDetails',
+    certification: '/certification'
 }
 
 export const namesMap: Record<string, string> = {
@@ -33,7 +34,8 @@ export const namesMap: Record<string, string> = {
   analytics: 'Аналитика',
   exportCaravan: 'Export Caravan',
   staff: 'Структура центра',
-  staffDetails: 'Руководство и административный отдел'
+  staffDetails: 'Руководство и административный отдел',
+  certification: 'Сертификация'
 }
 
 export const languages = [
@@ -94,7 +96,7 @@ export const headerMenu =[
   {
     id: 1,
     element: 'Сертификация',
-    path: '/home'
+    path: '/certification'
   }
 ]
 

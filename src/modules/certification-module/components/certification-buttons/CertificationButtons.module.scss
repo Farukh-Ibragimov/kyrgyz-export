@@ -1,0 +1,25 @@
+.social {
+    padding-inline: 230px;
+    background: #ffffff;
+    margin-bottom: 100px;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.download {
+    width: 200px;
+    height: 54px;
+}
+.icons {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+}
