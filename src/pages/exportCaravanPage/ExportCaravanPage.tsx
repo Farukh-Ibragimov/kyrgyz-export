@@ -2,7 +2,7 @@ import { ExportCaravanHero, YearEventsBlock } from '@modules/export-caravan-modu
 
 export const ExportCaravanPage = () => {
   return (
-    <div className="export-caravan-page">
+    <div className='export-caravan-page'>
       <ExportCaravanHero />
       <YearEventsBlock />
     </div>

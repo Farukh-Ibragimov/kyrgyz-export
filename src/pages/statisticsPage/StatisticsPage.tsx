@@ -22,7 +22,7 @@ export const StatisticsPage = () => {
     'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
   ]
   return (
-    <div className="statistics-page">
+    <div className='statistics-page'>
       <StatisticsHero />
       <StatisticsDescription />
       <ImageSlider images={sliderImg} />

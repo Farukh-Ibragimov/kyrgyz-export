@@ -14,7 +14,7 @@ export const DepartmentsBlock: React.FC = () => {
   return (
     <section className={styles.departmentsBlock}>
       <div className={styles.container}>
-        <SimpleBreadCrumbs color="rgba(0, 0, 0, 0.8)" />
+        <SimpleBreadCrumbs color='rgba(0, 0, 0, 0.8)' />
 
         <h1 className={styles.mainTitle}>
           Основные отделы и их роли в работе Центра «Кыргыз Экспорт»
@@ -36,7 +36,12 @@ export const DepartmentsBlock: React.FC = () => {
           </div>
 
           <div className={styles.viewAllButton}>
-            <CustomButton color="blue" variant="secondary" size="md" onClick={handleLearnMore}>
+            <CustomButton
+              color='blue'
+              variant='secondary'
+              size='md'
+              onClick={handleLearnMore}
+            >
               Подробнее
             </CustomButton>
           </div>

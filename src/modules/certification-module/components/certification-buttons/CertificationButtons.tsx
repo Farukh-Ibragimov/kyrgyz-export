@@ -10,7 +10,10 @@ export const CertificationButtons: React.FC = () => {
     <section className={styles.social}>
       <div className={styles.container}>
         <div className={styles.buttons}>
-          <CustomButton className={styles.download} variant="secondary">
+          <CustomButton
+            className={styles.download}
+            variant='secondary'
+          >
             Скачать
           </CustomButton>
           <div className={styles.icons}>

@@ -111,14 +111,17 @@ export const YearEventsBlock: React.FC = () => {
           const currentEvents = getCurrentEvents(yearBlock)
 
           return (
-            <div key={yearBlock.year} className={styles.yearBlock}>
+            <div
+              key={yearBlock.year}
+              className={styles.yearBlock}
+            >
               <div className={styles.yearHeader}>
                 <h2 className={styles.yearTitle}>{yearBlock.year}</h2>
 
                 <div className={styles.yearNavigation}>
                   <CustomButton
-                    color="blue"
-                    variant="circle"
+                    color='blue'
+                    variant='circle'
                     onClick={() => handleEventPrevClick(yearBlock.year)}
                     disabled={currentEventPage === 0}
                     className={styles.navButton}
@@ -135,8 +138,8 @@ export const YearEventsBlock: React.FC = () => {
                   </div>
 
                   <CustomButton
-                    color="blue"
-                    variant="circle"
+                    color='blue'
+                    variant='circle'
                     onClick={() => handleEventNextClick(yearBlock.year, totalEventPages)}
                     disabled={currentEventPage === totalEventPages - 1}
                     className={styles.navButton}
@@ -176,7 +179,10 @@ export const YearEventsBlock: React.FC = () => {
 
             {getYearPagination().map((p, index) =>
               p === 'dots' ? (
-                <span key={index} className={styles.dots}>
+                <span
+                  key={index}
+                  className={styles.dots}
+                >
                   …
                 </span>
               ) : (
@@ -185,7 +191,10 @@ export const YearEventsBlock: React.FC = () => {
                   className={`${styles.pageBtn} ${currentYearPage === p ? styles.activePage : ''}`}
                   onClick={() => setCurrentYearPage(p)}
                 >
-                  <Typography variant={'btn'} color={currentYearPage === p ? 'white' : 'black'}>
+                  <Typography
+                    variant={'btn'}
+                    color={currentYearPage === p ? 'white' : 'black'}
+                  >
                     {p}
                   </Typography>
                 </button>

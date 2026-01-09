@@ -31,7 +31,10 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
     <>
       <MultiContainer className={styles.box}>
         <button className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}>
-          <IconPaginationLeft width={11} height={21} />
+          <IconPaginationLeft
+            width={11}
+            height={21}
+          />
         </button>
         <Swiper
           modules={[Navigation]}
@@ -50,7 +53,11 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img src={src} alt={`slide-${i}`} className={styles.sliderImage} />
+                <img
+                  src={src}
+                  alt={`slide-${i}`}
+                  className={styles.sliderImage}
+                />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>
@@ -59,17 +66,29 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
           ))}
         </Swiper>
         <button className={clsx(styles.sliderNext, arrowBase, 'slide-next')}>
-          <IconPaginationRight width={11} height={21} />
+          <IconPaginationRight
+            width={11}
+            height={21}
+          />
         </button>
       </MultiContainer>
 
       {selectedImage && (
-        <div className={styles.fullscreenOverlay} onClick={handleBackdropClick}>
-          <button className={styles.closeButton} onClick={handleCloseFullscreen}>
+        <div
+          className={styles.fullscreenOverlay}
+          onClick={handleBackdropClick}
+        >
+          <button
+            className={styles.closeButton}
+            onClick={handleCloseFullscreen}
+          >
             ✕
           </button>
           <div className={styles.fullscreenContent}>
-            <img src={selectedImage} className={styles.fullscreenImage} />
+            <img
+              src={selectedImage}
+              className={styles.fullscreenImage}
+            />
           </div>
         </div>
       )}

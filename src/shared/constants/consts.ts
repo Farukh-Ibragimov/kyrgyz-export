@@ -4,6 +4,8 @@ import { FilterConfig } from '@shared/ui/filter-bar/types/types'
 
 export const paths = {
     main: '/',
+    error: '/error',
+    loading: '/loading',
     about: '/about',
     home: '/home',
     listExhibitions: '/exhibitions',
@@ -22,6 +24,8 @@ export const paths = {
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
+  error: 'Страница не найдена',
+  loading: 'Загрузка...',
   about: 'О центре',
   home: 'Домой',
   exhibitions: 'Список выставок и торговых миссий',
