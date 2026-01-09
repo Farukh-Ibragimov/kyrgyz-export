@@ -5,7 +5,7 @@ import { CertificationSlider } from '@modules/certification-module/components/ce
 
 export const CertificationPage = () => {
   return (
-    <div className="certification-page">
+    <div className='certification-page'>
       <CertificationHero />
       <CertificationText />
       <CertificationSlider />

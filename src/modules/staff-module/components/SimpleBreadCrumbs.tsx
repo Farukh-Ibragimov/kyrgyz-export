@@ -39,23 +39,37 @@ export const SimpleBreadCrumbs: React.FC<{ color?: string }> = ({
           }}
         >
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
-            <Link to="/" style={textStyle}>
+            <Link
+              to='/'
+              style={textStyle}
+            >
               Главная
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
-            <Link to="/about" style={textStyle}>
+            <Link
+              to='/about'
+              style={textStyle}
+            >
               О центре
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
             <span style={textStyle}>Структура центра</span>
           </li>
@@ -78,32 +92,53 @@ export const SimpleBreadCrumbs: React.FC<{ color?: string }> = ({
           }}
         >
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
-            <Link to="/" style={textStyle}>
+            <Link
+              to='/'
+              style={textStyle}
+            >
               Главная
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
-            <Link to="/about" style={textStyle}>
+            <Link
+              to='/about'
+              style={textStyle}
+            >
               О центре
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
-            <Link to="/staff" style={textStyle}>
+            <Link
+              to='/staff'
+              style={textStyle}
+            >
               Структура центра
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
             <span style={textStyle}>{departmentNames[department]}</span>
           </li>
@@ -126,32 +161,53 @@ export const SimpleBreadCrumbs: React.FC<{ color?: string }> = ({
           }}
         >
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
-            <Link to="/" style={textStyle}>
+            <Link
+              to='/'
+              style={textStyle}
+            >
               Главная
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
-            <Link to="/about" style={textStyle}>
+            <Link
+              to='/about'
+              style={textStyle}
+            >
               О центре
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
-            <Link to="/staff" style={textStyle}>
+            <Link
+              to='/staff'
+              style={textStyle}
+            >
               Структура центра
             </Link>
           </li>
 
           <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
             <span style={textStyle}>Руководство и административный отдел</span>
           </li>
@@ -183,7 +239,10 @@ export const SimpleBreadCrumbs: React.FC<{ color?: string }> = ({
         }}
       >
         <li style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}>
-          <Link to="/" style={textStyle}>
+          <Link
+            to='/'
+            style={textStyle}
+          >
             {namesMap['']}
           </Link>
         </li>
@@ -194,13 +253,20 @@ export const SimpleBreadCrumbs: React.FC<{ color?: string }> = ({
             style={{ display: 'flex', gap: '16px', alignItems: 'center', ...textStyle }}
           >
             <div style={{ margin: '0 4px' }}>
-              <IconArrowRight width={14} height={14} color={color} />
+              <IconArrowRight
+                width={14}
+                height={14}
+                color={color}
+              />
             </div>
 
             {index === crumbs.length - 1 ? (
               <span style={textStyle}>{crumb.name}</span>
             ) : (
-              <Link to={crumb.path} style={textStyle}>
+              <Link
+                to={crumb.path}
+                style={textStyle}
+              >
                 {crumb.name}
               </Link>
             )}

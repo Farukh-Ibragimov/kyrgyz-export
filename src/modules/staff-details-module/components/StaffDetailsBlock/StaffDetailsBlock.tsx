@@ -81,7 +81,10 @@ export const StaffDetailsBlock: React.FC<StaffDetailsBlockProps> = ({ department
       <div className={styles.container}>
         <SimpleBreadCrumbs />
         {visibleDepartments.map((dept) => (
-          <div key={dept} className={styles.departmentGroup}>
+          <div
+            key={dept}
+            className={styles.departmentGroup}
+          >
             <h2 className={styles.departmentTitle}>{dept}</h2>
 
             <div className={styles.cards}>
@@ -109,7 +112,10 @@ export const StaffDetailsBlock: React.FC<StaffDetailsBlockProps> = ({ department
             </button>
             {getPagination().map((p, index) =>
               p === 'dots' ? (
-                <span key={index} className={styles.dots}>
+                <span
+                  key={index}
+                  className={styles.dots}
+                >
                   …
                 </span>
               ) : (
@@ -118,7 +124,10 @@ export const StaffDetailsBlock: React.FC<StaffDetailsBlockProps> = ({ department
                   className={`${styles.pageBtn} ${currentPage === p ? styles.activePage : ''}`}
                   onClick={() => setCurrentPage(p)}
                 >
-                  <Typography variant={'btn'} color={currentPage === p ? 'white' : 'black'}>
+                  <Typography
+                    variant={'btn'}
+                    color={currentPage === p ? 'white' : 'black'}
+                  >
                     {p}
                   </Typography>
                 </button>

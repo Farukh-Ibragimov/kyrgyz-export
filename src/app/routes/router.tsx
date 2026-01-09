@@ -3,10 +3,12 @@ import { AboutPage } from '@pages/aboutPage/AboutPage'
 import { AcademyPage } from '@pages/academyPage/AcademyPage'
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage'
 import { CertificationPage } from '@pages/certificationPage/CertificationPage'
+import { ErrorPage } from '@pages/errorPage/ErrorPage'
 import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage'
 import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
 import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
+import { LoadingPage } from '@pages/loadingPage/LoadingPage'
 import { MainPage } from '@pages/mainPage/MainPage'
 import { ServicesPage } from '@pages/servicesPage/ServicesPage'
 import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage'
@@ -26,6 +28,14 @@ export const router = () =>
         {
           path: paths.main,
           element: <MainPage />,
+        },
+        {
+          path: paths.error,
+          element: <ErrorPage />,
+        },
+        {
+          path: paths.loading,
+          element: <LoadingPage />,
         },
         {
           path: paths.about,
@@ -49,40 +59,44 @@ export const router = () =>
         },
         {
           path: paths.stepsToExport,
-          element: <StepsToExportPage />
+          element: <StepsToExportPage />,
         },
         {
           path: paths.services,
-          element: <ServicesPage />
+          element: <ServicesPage />,
         },
         {
           path: paths.academy,
-          element: <AcademyPage />
+          element: <AcademyPage />,
         },
         {
           path: paths.financialTools,
-          element: <FinancialToolsPage />
+          element: <FinancialToolsPage />,
         },
         {
           path: paths.analytics,
-          element: <AnalyticsPage />
+          element: <AnalyticsPage />,
         },
         {
           path: paths.exportCaravan,
-          element: <ExportCaravanPage />
+          element: <ExportCaravanPage />,
         },
         {
           path: paths.staff,
-          element: <StaffPage />
+          element: <StaffPage />,
         },
         {
           path: paths.staffDetails,
-          element: <StaffDetailsPage />
+          element: <StaffDetailsPage />,
         },
         {
           path: paths.certification,
-          element: <CertificationPage />
-        }
+          element: <CertificationPage />,
+        },
+        {
+          path: '*',
+          element: <ErrorPage />,
+        },
       ],
     },
   ])

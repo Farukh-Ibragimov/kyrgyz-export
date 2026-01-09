@@ -7,7 +7,7 @@ import {
 
 export const StaffPage = () => {
   return (
-    <div className="staff-page">
+    <div className='staff-page'>
       <DepartmentsBlock />
       <ExportDevelopmentBlock />
       <FinancialEconomicBlock />
