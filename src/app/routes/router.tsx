@@ -2,6 +2,7 @@ import { Layout } from '@app/layouts/Layout'
 import { AboutPage } from '@pages/aboutPage/AboutPage'
 import { AcademyPage } from '@pages/academyPage/AcademyPage'
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage'
+import { CertificationPage } from '@pages/certificationPage/CertificationPage'
 import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage'
 import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
 import { HomePage } from '@pages/homePage/HomePage'
@@ -77,6 +78,10 @@ export const router = () =>
         {
           path: paths.staffDetails,
           element: <StaffDetailsPage />
+        },
+        {
+          path: paths.certification,
+          element: <CertificationPage />
         }
       ],
     },
