@@ -1,7 +1,7 @@
-import { Accordion } from '@shared/ui/accordion/view/Accordion'
-import React from 'react'
-import { servicesData } from './data/services-data'
-import styles from './ServicesAccordionsBlock.module.scss'
+import { servicesData } from './data/services-data';
+import styles from './ServicesAccordionsBlock.module.scss';
+import { Accordion } from '@shared/ui/accordion/view/Accordion';
+import React from 'react';
 
 export const ServicesAccordionsBlock: React.FC = () => {
   return (
@@ -20,5 +20,5 @@ export const ServicesAccordionsBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

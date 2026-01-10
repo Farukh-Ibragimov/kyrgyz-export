@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react' // ← добавил useEffect
-import { TextareaProps, TextareaState, TextareaVariant } from '../types/types'
-import styles from './TextareaInput.module.scss'
+import styles from './TextareaInput.module.scss';
+import { TextareaProps, TextareaState, TextareaVariant } from '../types/types';
+import React, { useEffect, useState } from 'react'; // ← добавил useEffect
 
 export const TextareaInput: React.FC<TextareaProps> = ({
   variant = 'default',
@@ -17,50 +17,50 @@ export const TextareaInput: React.FC<TextareaProps> = ({
   className = '',
   rows = 4,
 }) => {
-  const [isFocused, setIsFocused] = useState(false)
-  const [textareaValue, setTextareaValue] = useState(value)
+  const [isFocused, setIsFocused] = useState(false);
+  const [textareaValue, setTextareaValue] = useState(value);
 
   useEffect(() => {
-    setTextareaValue(value)
-  }, [value])
+    setTextareaValue(value);
+  }, [value]);
 
-  const actualVariant: TextareaVariant = error ? 'error' : variant
+  const actualVariant: TextareaVariant = error ? 'error' : variant;
 
   const getTextareaState = (): TextareaState => {
-    if (disabled) return 'disabled'
-    if (isFocused) return 'focused'
-    if (textareaValue) return 'filled'
-    return 'placeholder'
-  }
+    if (disabled) return 'disabled';
+    if (isFocused) return 'focused';
+    if (textareaValue) return 'filled';
+    return 'placeholder';
+  };
 
-  const textareaState = getTextareaState()
+  const textareaState = getTextareaState();
 
   const textareaClass = `
     ${styles.textarea}
     ${styles[actualVariant]}
     ${styles[textareaState]}
     ${className}
-  `.trim()
+  `.trim();
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (!disabled) {
-      const newValue = e.target.value
-      setTextareaValue(newValue)
-      onChange?.(newValue)
+      const newValue = e.target.value;
+      setTextareaValue(newValue);
+      onChange?.(newValue);
     }
-  }
+  };
 
   const handleFocus = () => {
     if (!disabled) {
-      setIsFocused(true)
-      onFocus?.()
+      setIsFocused(true);
+      onFocus?.();
     }
-  }
+  };
 
   const handleBlur = () => {
-    setIsFocused(false)
-    onBlur?.()
-  }
+    setIsFocused(false);
+    onBlur?.();
+  };
 
   return (
     <div className={styles.textareaWrapper}>
@@ -84,5 +84,5 @@ export const TextareaInput: React.FC<TextareaProps> = ({
         {error && errorText && !disabled && <span className={styles.errorText}>{errorText}</span>}
       </div>
     </div>
-  )
-}
+  );
+};

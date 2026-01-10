@@ -1,8 +1,9 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React from 'react'
-import ArrowIcon from '../../../../assets/icons/arrow-right.svg'
-import { TradeHouseCardProps } from '../types/types'
-import styles from './TradeHouseCard.module.scss'
+import styles from './TradeHouseCard.module.scss';
+import { TradeHouseCardProps } from '../types/types';
+import { IconArrowStick } from '@shared/assets/icons/Icons';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import React from 'react';
 
 export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   imageUrl,
@@ -13,8 +14,8 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-trade-house-image.jpg'
-  }
+    e.currentTarget.src = '/default-trade-house-image.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -26,8 +27,12 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
       />
 
       <div className={styles.content}>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.description}>{description}</div>
+        <Typography variant='body' weight='medium' className={styles.title}>
+          {title}
+        </Typography>
+        <Typography variant='microBody2' color='text' className={styles.description}>
+          {description}
+        </Typography>
 
         <div className={styles.footer}>
           <div className={styles.emptyContainer}></div>
@@ -39,15 +44,11 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
               className={styles.learnMoreButton}
             >
               Узнать больше
-              <img
-                src={ArrowIcon}
-                alt='Arrow'
-                className={styles.arrowIcon}
-              />
+              <IconArrowStick className={styles.arrowIcon} />
             </CustomButton>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

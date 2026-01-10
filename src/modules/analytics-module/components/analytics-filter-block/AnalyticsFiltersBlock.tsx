@@ -1,6 +1,6 @@
-import { AcademyFilterBar } from '@shared/ui/academy-filter-bar/view/AcademyFilterBar'
-import React from 'react'
-import styles from './AnalyticsFiltersBlock.module.scss'
+import styles from './AnalyticsFiltersBlock.module.scss';
+import { AcademyFilterBar } from '@shared/ui/academy-filter-bar/view/AcademyFilterBar';
+import React from 'react';
 
 export const AnalyticsFiltersBlock: React.FC = () => {
   return (
@@ -12,5 +12,5 @@ export const AnalyticsFiltersBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

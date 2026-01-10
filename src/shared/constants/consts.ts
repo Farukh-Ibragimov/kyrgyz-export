@@ -1,26 +1,28 @@
-import { IEventItem } from '@modules/exhibitions-block/components/exhibitions-list/types/types'
-import { IconCall, IconInstagram, IconLocation, IconMail, IconTelegram, IconYoutube } from '@shared/assets/icons'
-import { FilterConfig } from '@shared/ui/filter-bar/types/types'
+import { IEventItem } from '@modules/exhibitions-block/components/exhibitions-list/types/types';
+import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
+import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
+import { FilterConfig } from '@shared/ui/filter-bar/types/types';
 
 export const paths = {
-    main: '/',
-    error: '/error',
-    loading: '/loading',
-    about: '/about',
-    home: '/home',
-    listExhibitions: '/exhibitions',
-    statistics: '/statistics',
-    tradeHouses: '/tradeHouses',
-    stepsToExport: '/stepsToExport',
-    services: '/services',
-    academy: '/academy',
-    financialTools: '/financialTools',
-    analytics: '/analytics',
-    exportCaravan: '/exportCaravan',
-    staff: '/staff',
-    staffDetails: '/staffDetails',
-    certification: '/certification'
-}
+  main: '/',
+  error: '/error',
+  loading: '/loading',
+  about: '/about',
+  home: '/home',
+  news: '/news',
+  listExhibitions: '/exhibitions',
+  statistics: '/statistics',
+  tradeHouses: '/tradeHouses',
+  stepsToExport: '/stepsToExport',
+  services: '/services',
+  academy: '/academy',
+  financialTools: '/financialTools',
+  analytics: '/analytics',
+  exportCaravan: '/exportCaravan',
+  staff: '/staff',
+  staffDetails: '/staffDetails',
+  certification: '/certification',
+};
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
@@ -39,75 +41,75 @@ export const namesMap: Record<string, string> = {
   exportCaravan: 'Export Caravan',
   staff: 'Структура центра',
   staffDetails: 'Руководство и административный отдел',
-  certification: 'Сертификация'
-}
+  certification: 'Сертификация',
+};
 
 export const languages = [
   { id: 'ru', label: 'RUS' },
   { id: 'ky', label: 'KY' },
   { id: 'en', label: 'EN' },
-]
+];
 
 export const headerNav = [
-  {label: 'Аналитика', path: paths.analytics},
-  {label: 'Ближайшие выставки и мероприятия', path: paths.about},
-  {label: 'Академия экспорта', path: paths.academy},
-]
+  { label: 'Аналитика', path: paths.analytics },
+  { label: 'Ближайшие выставки и мероприятия', path: paths.about },
+  { label: 'Академия экспорта', path: paths.academy },
+];
 
 export const footerNav = [
   {
-    links:[
-      {label: 'О центре', path: paths.about},
-      {label: 'Услуги', path: paths.services},
-      {label: 'Полезные материалы', path: paths.listExhibitions}
-    ]
+    links: [
+      { label: 'О центре', path: paths.about },
+      { label: 'Услуги', path: paths.services },
+      { label: 'Полезные материалы', path: paths.listExhibitions },
+    ],
   },
   {
-    links:[
-      {label: 'Шаги к экспорту', path: paths.stepsToExport},
-      {label: 'Финансовые инструменты экспортерам', path: paths.financialTools},
-      {label: 'Экспортный акселератор', path: paths.about},
-    ]
+    links: [
+      { label: 'Шаги к экспорту', path: paths.stepsToExport },
+      { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
+      { label: 'Экспортный акселератор', path: paths.about },
+    ],
   },
   {
-    links:[
-      {label: 'Торговые дома и представительства', path: paths.tradeHouses},
-      {label: 'Ближайшие выставки и мероприятия', path: paths.about},
-      {label: 'Новости и события', path: paths.about},
-    ]
+    links: [
+      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
+      { label: 'Ближайшие выставки и мероприятия', path: paths.about },
+      { label: 'Новости и события', path: paths.about },
+    ],
   },
   {
-    links:[
-      {label: 'Академия экспорта', path: paths.academy},
-      {label: 'Партнеры', path: paths.about},
-    ]
+    links: [
+      { label: 'Академия экспорта', path: paths.academy },
+      { label: 'Партнеры', path: paths.about },
+    ],
   },
-]
+];
 
 export const footerInfoIcons = [
-  {Icon: IconCall, text: '+996 550 718 123'},
-  {Icon: IconMail, text: 'kyrgyzexport@gmail.com'},
-  {Icon: IconLocation, text: 'Открыть карту в 2ГИС'}
-]
+  { Icon: IconCall, text: '+996 550 718 123' },
+  { Icon: IconMail, text: 'kyrgyzexport@gmail.com' },
+  { Icon: IconLocation, text: 'Открыть карту в 2ГИС' },
+];
 
 export const socialLinks = [
-  {href: 'https://www.instagram.com/cristiano/', Icon: IconInstagram},
-  {href: 'https://www.instagram.com/cristiano/', Icon: IconTelegram},
-  {href: 'https://www.instagram.com/cristiano/', Icon: IconYoutube},
-]
+  { href: 'https://www.instagram.com/cristiano/', Icon: IconInstagram },
+  { href: 'https://www.instagram.com/cristiano/', Icon: IconTelegram },
+  { href: 'https://www.instagram.com/cristiano/', Icon: IconYoutube },
+];
 
-export const headerMenu =[
+export const headerMenu = [
   {
     id: 1,
     element: 'Сертификация',
-    path: '/certification'
-  }
-]
+    path: '/certification',
+  },
+];
 
 export const ExhibitionsFilters = [
   { key: 'exhibition', label: 'Выставки' },
   { key: 'trade-mission', label: 'Торговые миссии' },
-] as const
+] as const;
 
 //Fix me удалить когда бэк подтянется
 export const events: IEventItem[] = [
@@ -119,7 +121,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -359,7 +362,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -371,7 +375,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -383,7 +388,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -395,7 +401,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -407,7 +414,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -419,7 +427,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -431,7 +440,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -443,7 +453,8 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
@@ -455,11 +466,12 @@ export const events: IEventItem[] = [
     duration: '07.07.2025 - 09.07.2025',
     location: 'Город 7, Страна 0 Город 7, Страна 0',
     organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description: 'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     sector: 'Сектор',
     category: 'exhibition',
   },
-]
+];
 
 //Fix me удалить когда бэк подтянется
 export const images = [
@@ -468,13 +480,13 @@ export const images = [
   'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
   'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
   'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
-]
+];
 
 export const linksBlockLinks = [
   { label: 'Гиперссылка', url: 'https://www.instagram.com/cristiano/' },
   { label: 'Гиперссылка', url: 'https://x.com/Cristiano' },
   { label: 'Гиперссылка', url: 'https://www.youtube.com/@cristiano' },
-]
+];
 
 export const FILTERS: FilterConfig[] = [
   {
@@ -522,13 +534,13 @@ export const FILTERS: FilterConfig[] = [
       { label: 'Декабрь', value: 'dec' },
     ],
   },
-]
+];
 
 // Фильтры для страницы Академия Экспорта
 export const ACADEMY_FILTERS: FilterConfig[] = [
   {
     label: 'Страна',
-    key: 'academyCountry', 
+    key: 'academyCountry',
     options: [
       { label: 'Кыргызстан', value: 'kyrgyzstan' },
       { label: 'Россия', value: 'russia' },
@@ -566,47 +578,47 @@ export const ACADEMY_FILTERS: FilterConfig[] = [
       { label: '2019', value: '2019' },
     ],
   },
-]
+];
 
 export const secondHeaderMenu = [
-    {
-      id: 1,
-      element: 'О центре',
-      path: '/about'
-    },
-    {
-      id: 2,
-      element: 'Новости и события',
-      path: '/home'
-    },
-    {
-      id: 3,
-      element: 'REX',
-      path: '/home'
-    },
-    {
-      id: 4,
-      element: 'Export Caravan',
-      path: '/exportCaravan'
-    },
-    {
-      id: 5,
-      element: 'Торговые дома и представительства',
-      path: '/tradeHouses'
-    },
-    {
-      id: 6,
-      element: 'Поставщики услуг',
-      path: '/home'
-    },
-    {
-      id: 7,
-      element: 'Партнёры',
-      path: '/home'
-    },
-    {
-      id: 8,
-      element: 'Контакты',
-      path: '/home'
-    },
-  ]
+  {
+    id: 1,
+    element: 'О центре',
+    path: '/about',
+  },
+  {
+    id: 2,
+    element: 'Новости и события',
+    path: '/home',
+  },
+  {
+    id: 3,
+    element: 'REX',
+    path: '/home',
+  },
+  {
+    id: 4,
+    element: 'Export Caravan',
+    path: '/exportCaravan',
+  },
+  {
+    id: 5,
+    element: 'Торговые дома и представительства',
+    path: '/tradeHouses',
+  },
+  {
+    id: 6,
+    element: 'Поставщики услуг',
+    path: '/home',
+  },
+  {
+    id: 7,
+    element: 'Партнёры',
+    path: '/home',
+  },
+  {
+    id: 8,
+    element: 'Контакты',
+    path: '/home',
+  },
+];

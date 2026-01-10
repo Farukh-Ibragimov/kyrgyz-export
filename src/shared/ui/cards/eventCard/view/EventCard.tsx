@@ -1,10 +1,11 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { FC, SyntheticEvent } from 'react'
-import OrganizerIcon from '@shared/assets/icons/person-card.svg'
-import ArrowIcon from '@shared/assets/icons/arrow-right.svg'
-import LocationIcon from '@shared/assets/icons/location-card.svg'
-import { EventCardProps } from '../types/types'
-import styles from './EventCard.module.scss'
+import styles from './EventCard.module.scss';
+import { EventCardProps } from '../types/types';
+import { IconArrowStick } from '@shared/assets/icons/Icons';
+import LocationIcon from '@shared/assets/icons/location-card.svg';
+import OrganizerIcon from '@shared/assets/icons/person-card.svg';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import { FC, SyntheticEvent } from 'react';
 
 export const EventCard: FC<EventCardProps> = ({
   imageUrl,
@@ -20,8 +21,8 @@ export const EventCard: FC<EventCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-event-image.jpg'
-  }
+    e.currentTarget.src = '/default-event-image.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -33,33 +34,44 @@ export const EventCard: FC<EventCardProps> = ({
       />
 
       <div className={styles.content}>
-        <div className={styles.date}>{date}</div>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.duration}>{duration}</div>
+        <Typography variant='microBody' color='text2' className={styles.date}>
+          {date}
+        </Typography>
+        <Typography variant='body' truncate={120} className={styles.title}>
+          {title}
+        </Typography>
+        <Typography variant='microBody2' className={styles.duration}>
+          {duration}
+        </Typography>
 
         <div className={styles.infoRow}>
-          <img
-            src={LocationIcon}
-            alt='Location'
-            className={styles.icon}
-          />
-          <span className={styles.locationText}>{location}</span>
+          <img src={LocationIcon} alt='Location' className={styles.icon} />
+          <Typography variant='microBody2' color='text2' className={styles.locationText}>
+            {location}
+          </Typography>
         </div>
 
         <div className={styles.infoRow}>
-          <img
-            src={OrganizerIcon}
-            alt='Organizer'
-            className={styles.icon}
-          />
-          <span className={styles.organizerText}>{organizer}</span>
+          <img src={OrganizerIcon} alt='Organizer' className={styles.icon} />
+          <Typography variant='microBody2' color='text2' className={styles.organizerText}>
+            {organizer}
+          </Typography>
         </div>
 
-        <div className={styles.description}>{description}</div>
+        <Typography
+          truncate={200}
+          variant='microBody2'
+          color='text2'
+          className={styles.description}
+        >
+          {description}
+        </Typography>
 
         <div className={styles.footer}>
           <div className={styles.sectorContainer}>
-            <div className={styles.sector}>{sector}</div>
+            <CustomButton variant='text' color='grey' className={styles.sector}>
+              {sector}
+            </CustomButton>
           </div>
           <div className={styles.buttonContainer}>
             <CustomButton
@@ -69,15 +81,11 @@ export const EventCard: FC<EventCardProps> = ({
               className={styles.detailsButton}
             >
               Подробнее
-              <img
-                src={ArrowIcon}
-                alt='Arrow'
-                className={styles.arrowIcon}
-              />
+              <IconArrowStick />
             </CustomButton>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

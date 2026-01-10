@@ -1,7 +1,7 @@
-import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs'
-import React from 'react'
-import AnalyticsHeroBackground from '../../../../shared/assets/images/AnalyticsHeroBackground.jpg'
-import styles from './AnalyticsHero.module.scss'
+import styles from './AnalyticsHero.module.scss';
+import AnalyticsHeroBackground from '../../../../shared/assets/images/AnalyticsHeroBackground.jpg';
+import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
+import React from 'react';
 
 export const AnalyticsHero: React.FC = () => {
   return (
@@ -24,5 +24,5 @@ export const AnalyticsHero: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

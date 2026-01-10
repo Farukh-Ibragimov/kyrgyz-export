@@ -1,7 +1,7 @@
-import React from 'react'
-import EmailIcon from '../../../../assets/icons/mail-01.svg'
-import { StructureCardProps } from '../types/types'
-import styles from './StructureCard.module.scss'
+import styles from './StructureCard.module.scss';
+import EmailIcon from '../../../../assets/icons/mail-01.svg';
+import { StructureCardProps } from '../types/types';
+import React from 'react';
 
 export const StructureCard: React.FC<StructureCardProps> = ({
   name,
@@ -15,13 +15,9 @@ export const StructureCard: React.FC<StructureCardProps> = ({
       <div className={styles.position}>{position}</div>
 
       <div className={styles.emailContainer}>
-        <img
-          src={EmailIcon}
-          alt='Email'
-          className={styles.emailIcon}
-        />
+        <img src={EmailIcon} alt='Email' className={styles.emailIcon} />
         <a className={styles.email}>{email}</a>
       </div>
     </div>
-  )
-}
+  );
+};

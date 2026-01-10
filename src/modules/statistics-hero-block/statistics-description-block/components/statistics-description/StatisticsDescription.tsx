@@ -1,6 +1,6 @@
-import React from 'react'
-import styles from './StatisticsDescription.module.scss'
-import DemoVideo from '../../../../../shared/assets/videos/demo-video.mp4'
+import styles from './StatisticsDescription.module.scss';
+import DemoVideo from '../../../../../shared/assets/videos/demo-video.mp4';
+import React from 'react';
 
 export const StatisticsDescription: React.FC = () => {
   return (
@@ -33,14 +33,11 @@ export const StatisticsDescription: React.FC = () => {
             playsInline
             poster='/images/statistics-video-poster.jpg'
           >
-            <source
-              src={DemoVideo}
-              type='video/mp4'
-            />
+            <source src={DemoVideo} type='video/mp4' />
             Ваш браузер не поддерживает видео
           </video>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

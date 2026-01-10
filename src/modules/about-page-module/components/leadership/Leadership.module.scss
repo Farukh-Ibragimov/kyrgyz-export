@@ -1,32 +1,17 @@
 .leadership {
-    margin-top: 70px;
-    padding-inline: 230px;
-    background: #ffffff;
+  margin-top: 70px;
 }
-
-.container {
-    max-width: 1440px;
-    margin: 0 auto;
-}
-
 .title {
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 42px;
-    line-height: 120%;
-    letter-spacing: 0%;
-    color: $black;
-    margin: 0 0 50px 0;
-    text-align: left;
+  margin: 0 0 50px 0;
 }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
 .personCard {
-    width: 100%;
-    max-width: 610px;
+  width: 100%;
+  max-width: 610px;
 }

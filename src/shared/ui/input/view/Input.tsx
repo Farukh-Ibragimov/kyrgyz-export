@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react' 
-import ErrorIconInput from '../../../assets/icons/IconErrorInput.svg'
-import { InputProps, InputState, InputVariant } from '../types/types'
-import styles from './Input.module.scss'
+import styles from './Input.module.scss';
+import ErrorIconInput from '../../../assets/icons/IconErrorInput.svg';
+import { InputProps, InputState, InputVariant } from '../types/types';
+import React, { useEffect, useState } from 'react';
 
 export const Input: React.FC<InputProps> = ({
   variant = 'default',
   label,
   placeholder = '',
   defaultValue = '',
-  value, 
+  value,
   disabled = false,
   error = false,
   errorText,
@@ -18,52 +18,52 @@ export const Input: React.FC<InputProps> = ({
   onBlur,
   className = '',
 }) => {
-  const [isFocused, setIsFocused] = useState(false)
-  const [inputValue, setInputValue] = useState(value || defaultValue) 
+  const [isFocused, setIsFocused] = useState(false);
+  const [inputValue, setInputValue] = useState(value || defaultValue);
 
   useEffect(() => {
     if (value !== undefined) {
-      setInputValue(value)
+      setInputValue(value);
     }
-  }, [value])
+  }, [value]);
 
-  const actualVariant: InputVariant = error ? 'error' : variant
+  const actualVariant: InputVariant = error ? 'error' : variant;
 
   const getInputState = (): InputState => {
-    if (disabled) return 'disabled'
-    if (isFocused) return 'focused'
-    if (inputValue) return 'filled'
-    return 'placeholder'
-  }
+    if (disabled) return 'disabled';
+    if (isFocused) return 'focused';
+    if (inputValue) return 'filled';
+    return 'placeholder';
+  };
 
-  const inputState = getInputState()
+  const inputState = getInputState();
 
   const inputClass = `
     ${styles.input}
     ${styles[actualVariant]}
     ${styles[inputState]}
     ${className}
-  `.trim()
+  `.trim();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!disabled) {
-      const newValue = e.target.value
-      setInputValue(newValue)
-      onChange?.(newValue)
+      const newValue = e.target.value;
+      setInputValue(newValue);
+      onChange?.(newValue);
     }
-  }
+  };
 
   const handleFocus = () => {
     if (!disabled) {
-      setIsFocused(true)
-      onFocus?.()
+      setIsFocused(true);
+      onFocus?.();
     }
-  }
+  };
 
   const handleBlur = () => {
-    setIsFocused(false)
-    onBlur?.()
-  }
+    setIsFocused(false);
+    onBlur?.();
+  };
 
   return (
     <div className={styles.inputWrapper}>
@@ -74,18 +74,14 @@ export const Input: React.FC<InputProps> = ({
           type='text'
           className={inputClass}
           placeholder={placeholder}
-          value={inputValue} 
+          value={inputValue}
           disabled={disabled}
           onChange={handleChange}
           onFocus={handleFocus}
           onBlur={handleBlur}
         />
 
-        {error && <img
-          src={ErrorIconInput}
-          alt='Error'
-          className={styles.errorIcon}
-                  />}
+        {error && <img src={ErrorIconInput} alt='Error' className={styles.errorIcon} />}
       </div>
 
       <div className={styles.textWrapper}>
@@ -94,5 +90,5 @@ export const Input: React.FC<InputProps> = ({
         {error && errorText && <span className={styles.errorText}>{errorText}</span>}
       </div>
     </div>
-  )
-}
+  );
+};

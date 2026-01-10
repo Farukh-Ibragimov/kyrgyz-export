@@ -1,14 +1,11 @@
-import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs'
-import React from 'react'
-import StatisticsBackground from '../../../shared/assets/images/StatisticsHeroBlock.jpg'
-import styles from './StatisticsHero.module.scss'
+import styles from './StatisticsHero.module.scss';
+import StatisticsBackground from '../../../shared/assets/images/StatisticsHeroBlock.jpg';
+import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
+import React from 'react';
 
 export const StatisticsHero: React.FC = () => {
   return (
-    <section
-      className={styles.hero}
-      style={{ backgroundImage: `url(${StatisticsBackground})` }}
-    >
+    <section className={styles.hero} style={{ backgroundImage: `url(${StatisticsBackground})` }}>
       <div className={styles.container}>
         <BreadCrumbs />
 
@@ -23,5 +20,5 @@ export const StatisticsHero: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

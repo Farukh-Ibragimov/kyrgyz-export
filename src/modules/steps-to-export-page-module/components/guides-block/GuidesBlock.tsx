@@ -1,10 +1,9 @@
-import { GuideCard } from '@shared/ui/cards/guideCard/view/GuideCard'
-import React from 'react'
-import { guidesData } from './data/guides-data'
-import styles from './GuidesBlock.module.scss'
+import { guidesData } from './data/guides-data';
+import styles from './GuidesBlock.module.scss';
+import { GuideCard } from '@shared/ui/cards/guideCard/view/GuideCard';
+import React from 'react';
 
 export const GuidesBlock: React.FC = () => {
-
   return (
     <section className={styles.guidesBlock}>
       <div className={styles.container}>
@@ -23,5 +22,5 @@ export const GuidesBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

@@ -1,11 +1,11 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { Input } from '@shared/ui/input/view/Input'
-import { PhoneField } from '@shared/ui/phoneField/view/PhoneField'
-import { SuccessModal } from '@shared/ui/successModal/view/SuccessModal'
-import { TextareaInput } from '@shared/ui/textareaInput/view/TextareaInput'
-import React, { useEffect, useRef, useState } from 'react'
-import { ContactFormData, ContactFormErrors, ContactFormProps } from '../types/types'
-import styles from './ContactForm.module.scss'
+import styles from './ContactForm.module.scss';
+import { ContactFormData, ContactFormErrors, ContactFormProps } from '../types/types';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { Input } from '@shared/ui/input/view/Input';
+import { PhoneField } from '@shared/ui/phoneField/view/PhoneField';
+import { SuccessModal } from '@shared/ui/successModal/view/SuccessModal';
+import { TextareaInput } from '@shared/ui/textareaInput/view/TextareaInput';
+import React, { useEffect, useRef, useState } from 'react';
 
 export const ContactForm: React.FC<ContactFormProps> = ({
   isOpen,
@@ -21,107 +21,107 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     email: '',
     description: '',
     ...initialData,
-  })
+  });
 
-  const [errors, setErrors] = useState<ContactFormErrors>({})
-  const [touched, setTouched] = useState<{ [key in keyof ContactFormData]?: boolean }>({})
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [touched, setTouched] = useState<{ [key in keyof ContactFormData]?: boolean }>({});
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
-  const modalRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null);
 
-  const phoneRegex = /^\+?[\d\s\-()]+$/
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const phoneRegex = /^\+?[\d\s\-()]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const validateField = (field: keyof ContactFormData, value: string): string | undefined => {
     switch (field) {
       case 'name':
-        if (!value.trim()) return 'Имя обязательно для заполнения'
-        if (value.trim().length < 2) return 'Имя должно содержать минимум 2 символа'
-        return undefined
+        if (!value.trim()) return 'Имя обязательно для заполнения';
+        if (value.trim().length < 2) return 'Имя должно содержать минимум 2 символа';
+        return undefined;
 
       case 'phone':
-        if (!value.trim()) return 'Телефон обязателен для заполнения'
-        if (!phoneRegex.test(value)) return 'Неверный формат телефона'
-        if (value.replace(/\D/g, '').length < 10) return 'Телефон должен содержать минимум 10 цифр'
-        return undefined
+        if (!value.trim()) return 'Телефон обязателен для заполнения';
+        if (!phoneRegex.test(value)) return 'Неверный формат телефона';
+        if (value.replace(/\D/g, '').length < 10) return 'Телефон должен содержать минимум 10 цифр';
+        return undefined;
 
       case 'email':
-        if (!value.trim()) return 'Email обязателен для заполнения'
-        if (!emailRegex.test(value)) return 'Неверный формат email'
-        return undefined
+        if (!value.trim()) return 'Email обязателен для заполнения';
+        if (!emailRegex.test(value)) return 'Неверный формат email';
+        return undefined;
 
       case 'description':
-        if (!value.trim()) return 'Описание обязательно для заполнения'
-        if (value.trim().length < 10) return 'Описание должно содержать минимум 10 символов'
-        return undefined
+        if (!value.trim()) return 'Описание обязательно для заполнения';
+        if (value.trim().length < 10) return 'Описание должно содержать минимум 10 символов';
+        return undefined;
 
       default:
-        return undefined
+        return undefined;
     }
-  }
+  };
 
   const validateForm = (): boolean => {
-    const newErrors: ContactFormErrors = {}
+    const newErrors: ContactFormErrors = {};
 
     Object.keys(formData).forEach((field) => {
       const error = validateField(
         field as keyof ContactFormData,
         formData[field as keyof ContactFormData],
-      )
+      );
       if (error) {
-        newErrors[field as keyof ContactFormData] = error
+        newErrors[field as keyof ContactFormData] = error;
       }
-    })
+    });
 
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
-        onClose()
+        onClose();
       }
-    }
+    };
 
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [isOpen, onClose])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, onClose]);
 
-  const isFormEmpty = !formData.name && !formData.phone && !formData.email && !formData.description
+  const isFormEmpty = !formData.name && !formData.phone && !formData.email && !formData.description;
 
   const handleInputChange = (field: keyof ContactFormData) => (value: string) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
-    }))
+    }));
 
     if (touched[field]) {
-      const error = validateField(field, value)
+      const error = validateField(field, value);
       setErrors((prev) => ({
         ...prev,
         [field]: error,
-      }))
+      }));
     }
-  }
+  };
 
   const handleInputBlur = (field: keyof ContactFormData) => () => {
     setTouched((prev) => ({
       ...prev,
       [field]: true,
-    }))
+    }));
 
-    const error = validateField(field, formData[field])
+    const error = validateField(field, formData[field]);
     setErrors((prev) => ({
       ...prev,
       [field]: error,
-    }))
-  }
+    }));
+  };
 
   const handleSubmit = () => {
     const allTouched = {
@@ -129,15 +129,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       phone: true,
       email: true,
       description: true,
-    }
-    setTouched(allTouched)
+    };
+    setTouched(allTouched);
 
     if (validateForm()) {
-      onSubmit?.(formData)
-      onClose()
-      setIsSuccessModalOpen(true)
+      onSubmit?.(formData);
+      onClose();
+      setIsSuccessModalOpen(true);
     }
-  }
+  };
 
   const handleClear = () => {
     setFormData({
@@ -145,11 +145,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       phone: '',
       email: '',
       description: '',
-    })
-    setErrors({})
-    setTouched({})
-    onClear?.()
-  }
+    });
+    setErrors({});
+    setTouched({});
+    onClear?.();
+  };
 
   useEffect(() => {
     if (!isOpen) {
@@ -158,29 +158,23 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         phone: '',
         email: '',
         description: '',
-      })
-      setErrors({})
-      setTouched({})
+      });
+      setErrors({});
+      setTouched({});
     }
-  }, [isOpen])
+  }, [isOpen]);
 
-  if (!isOpen && !isSuccessModalOpen) return null
+  if (!isOpen && !isSuccessModalOpen) return null;
 
   return (
     <>
       {isOpen && (
         <div className={styles.overlay}>
-          <div
-            ref={modalRef}
-            className={`${styles.contactForm} ${className}`}
-          >
+          <div ref={modalRef} className={`${styles.contactForm} ${className}`}>
             {/* Заголовок и кнопка закрытия */}
             <div className={styles.header}>
               <h2 className={styles.title}>Контактная форма</h2>
-              <button
-                className={styles.closeButton}
-                onClick={onClose}
-              >
+              <button className={styles.closeButton} onClick={onClose}>
                 ✕
               </button>
             </div>
@@ -271,10 +265,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </div>
       )}
 
-      <SuccessModal
-        isOpen={isSuccessModalOpen}
-        onClose={() => setIsSuccessModalOpen(false)}
-      />
+      <SuccessModal isOpen={isSuccessModalOpen} onClose={() => setIsSuccessModalOpen(false)} />
     </>
-  )
-}
+  );
+};

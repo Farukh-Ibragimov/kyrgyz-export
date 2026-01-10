@@ -1,38 +1,38 @@
-import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons'
-import { Typography } from '@shared/ui'
-import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard'
-import React, { useMemo, useState } from 'react'
-import { representativeOfficesData } from './data/representative-offices.data'
-import styles from './RepresentativeOffices.module.scss'
+import { representativeOfficesData } from './data/representative-offices.data';
+import styles from './RepresentativeOffices.module.scss';
+import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons/Icons';
+import { Typography } from '@shared/ui';
+import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
+import React, { useMemo, useState } from 'react';
 
 export const RepresentativeOffices: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 9
-  const totalPages = Math.ceil(representativeOfficesData.length / itemsPerPage)
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 9;
+  const totalPages = Math.ceil(representativeOfficesData.length / itemsPerPage);
 
   const paginatedOffices = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage
-    return representativeOfficesData.slice(start, start + itemsPerPage)
-  }, [currentPage])
+    const start = (currentPage - 1) * itemsPerPage;
+    return representativeOfficesData.slice(start, start + itemsPerPage);
+  }, [currentPage]);
 
   const getPagination = () => {
-    const pages: (number | 'dots')[] = []
+    const pages: (number | 'dots')[] = [];
 
     if (totalPages <= 4) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i)
-      return pages
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+      return pages;
     }
 
     if (currentPage <= 3) {
-      pages.push(1, 2, 3, 4, 'dots', totalPages)
+      pages.push(1, 2, 3, 4, 'dots', totalPages);
     } else if (currentPage >= totalPages - 2) {
-      pages.push(1, 'dots', totalPages - 3, totalPages - 2, totalPages - 1, totalPages)
+      pages.push(1, 'dots', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
     } else {
-      pages.push(1, 'dots', currentPage - 1, currentPage, currentPage + 1, 'dots', totalPages)
+      pages.push(1, 'dots', currentPage - 1, currentPage, currentPage + 1, 'dots', totalPages);
     }
 
-    return pages
-  }
+    return pages;
+  };
 
   return (
     <section className={styles.representativeOffices}>
@@ -63,10 +63,7 @@ export const RepresentativeOffices: React.FC = () => {
             </button>
             {getPagination().map((p, index) =>
               p === 'dots' ? (
-                <span
-                  key={index}
-                  className={styles.dots}
-                >
+                <span key={index} className={styles.dots}>
                   …
                 </span>
               ) : (
@@ -75,10 +72,7 @@ export const RepresentativeOffices: React.FC = () => {
                   className={`${styles.pageBtn} ${currentPage === p ? styles.activePage : ''}`}
                   onClick={() => setCurrentPage(p)}
                 >
-                  <Typography
-                    variant={'btn'}
-                    color={currentPage === p ? 'white' : 'black'}
-                  >
+                  <Typography variant={'btn'} color={currentPage === p ? 'white' : 'black'}>
                     {p}
                   </Typography>
                 </button>
@@ -95,5 +89,5 @@ export const RepresentativeOffices: React.FC = () => {
         )}
       </div>
     </section>
-  )
-}
+  );
+};

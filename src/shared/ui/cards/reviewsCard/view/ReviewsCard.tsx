@@ -1,6 +1,6 @@
-import React from 'react'
-import { ReviewsCardProps } from '../types/types'
-import styles from './ReviewsCard.module.scss'
+import styles from './ReviewsCard.module.scss';
+import { ReviewsCardProps } from '../types/types';
+import React from 'react';
 
 export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   imageUrl,
@@ -12,8 +12,8 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-review-image.jpg'
-  }
+    e.currentTarget.src = '/default-review-image.jpg';
+  };
 
   return (
     <div
@@ -37,5 +37,5 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
         <p className={styles.description}>{description}</p>
       </div>
     </div>
-  )
-}
+  );
+};

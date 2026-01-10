@@ -1,14 +1,18 @@
-import { PersonCard } from '@shared/ui/cards/personCard/view/PersonCard'
-import React from 'react'
-import Person1Image from '../../../../shared/assets/images/Person1.jpg'
-import Person2Image from '../../../../shared/assets/images/Person2.jpg'
-import styles from './Leadership.module.scss'
+import styles from './Leadership.module.scss';
+import { PersonCard } from '@modules/about-page-module/components/leadership/components/PersonCard';
+import Person1Image from '@shared/assets/images/Person1.jpg';
+import Person2Image from '@shared/assets/images/Person2.jpg';
+import { Typography } from '@shared/ui';
+import { Container } from '@shared/ui/container/view/Container';
+import React from 'react';
 
 export const Leadership: React.FC = () => {
   return (
     <section className={styles.leadership}>
-      <div className={styles.container}>
-        <h2 className={styles.title}>Руководство</h2>
+      <Container className={styles.container}>
+        <Typography variant='h4' className={styles.title}>
+          Руководство
+        </Typography>
 
         <div className={styles.cards}>
           <PersonCard
@@ -27,7 +31,7 @@ export const Leadership: React.FC = () => {
             className={styles.personCard}
           />
         </div>
-      </div>
+      </Container>
     </section>
-  )
-}
+  );
+};

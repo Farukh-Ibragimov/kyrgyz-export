@@ -1,0 +1,23 @@
+.exhibitions {
+  padding: 80px 0 80px 0;
+  background: $white;
+}
+
+.title {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-items: center;
+}
+
+.detailsButton {
+  display: block;
+  margin: 42px auto 0 auto;
+  width: 250px;
+  height: 54px;
+}

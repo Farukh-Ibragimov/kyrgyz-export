@@ -1,5 +1,5 @@
-import React from 'react'
-import styles from './CertificationText.module.scss'
+import styles from './CertificationText.module.scss';
+import React from 'react';
 
 export const CertificationText: React.FC = () => {
   return (
@@ -48,5 +48,5 @@ export const CertificationText: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

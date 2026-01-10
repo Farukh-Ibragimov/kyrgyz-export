@@ -1,39 +1,48 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { ContactFormData } from '@shared/ui/contactForm/types/types' // ← ДОБАВИЛИ импорт типа
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm'
-import React, { useState } from 'react'
-import MainVideoDemo from '../../../../shared/assets/videos/demo-video.mp4'
-import styles from './MainHero.module.scss'
+import styles from './MainHero.module.scss';
+import MainVideoDemo from '../../../../shared/assets/videos/demo-video.mp4';
+import { Typography } from '@shared/ui';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { ContactFormData } from '@shared/ui/contactForm/types/types'; // ← ДОБАВИЛИ импорт типа
+import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { Container } from '@shared/ui/container/view/Container';
+import React, { useState } from 'react';
 
 export const MainHero: React.FC = () => {
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const handleConsultationClick = () => {
-    setIsContactModalOpen(true)
-  }
+    setIsContactModalOpen(true);
+  };
 
   const handleCloseModal = () => {
-    setIsContactModalOpen(false)
-  }
+    setIsContactModalOpen(false);
+  };
 
   const handleFormSubmit = (formData: ContactFormData) => {
-    console.log('Form submitted:', formData)
+    console.log('Form submitted:', formData);
     // Здесь можно отправить данные на бекенд
-  }
+  };
 
   return (
     <>
       <section className={styles.hero}>
-        <div className={styles.container}>
+        <Container className={styles.container}>
           <div className={styles.content}>
-            <h1 className={styles.title}>Экспорт. Рост. Будущее</h1>
-            <p className={styles.description}>
+            <Typography variant='h1' color='white' className={styles.title}>
+              Экспорт. Рост. Будущее
+            </Typography>
+            <Typography
+              color='white'
+              variant='body'
+              weight='regular'
+              className={styles.description}
+            >
               {`«КыргызЭкспорт» помогает компаниям выходить
 на международные рынки и укреплять позиции отечественного бизнеса
 за рубежом. Мы поддерживаем экспортёров, вдохновляем на
 масштабное мышление и создаём новые возможности
 для развития`}
-            </p>
+            </Typography>
             <CustomButton
               color='orange'
               variant='primary'
@@ -55,14 +64,11 @@ export const MainHero: React.FC = () => {
               playsInline
               poster='/images/video-poster.jpg'
             >
-              <source
-                src={MainVideoDemo}
-                type='video/mp4'
-              />
+              <source src={MainVideoDemo} type='video/mp4' />
               Ваш браузер не поддерживает видео
             </video>
           </div>
-        </div>
+        </Container>
       </section>
 
       <ContactForm
@@ -71,5 +77,5 @@ export const MainHero: React.FC = () => {
         onSubmit={handleFormSubmit}
       />
     </>
-  )
-}
+  );
+};

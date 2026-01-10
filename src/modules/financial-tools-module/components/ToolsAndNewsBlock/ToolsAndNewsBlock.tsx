@@ -1,9 +1,9 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard'
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { newsItems } from './data/newsData'
-import styles from './ToolsAndNewsBlock.module.scss'
+import { newsItems } from './data/newsData';
+import styles from './ToolsAndNewsBlock.module.scss';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard';
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 export const ToolsAndNewsBlock: React.FC = () => {
   const financialImages = [
@@ -25,7 +25,7 @@ export const ToolsAndNewsBlock: React.FC = () => {
       alt: 'Государственные гарантии',
       link: '/financing/guarantees',
     },
-  ]
+  ];
 
   return (
     <div className={styles.toolsAndNewsContainer}>
@@ -42,17 +42,9 @@ export const ToolsAndNewsBlock: React.FC = () => {
 
         <div className={styles.imagesRow}>
           {financialImages.map((image) => (
-            <Link
-              key={image.id}
-              to={image.link}
-              className={styles.imageLink}
-            >
+            <Link key={image.id} to={image.link} className={styles.imageLink}>
               <div className={styles.imageContainer}>
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className={styles.image}
-                />
+                <img src={image.src} alt={image.alt} className={styles.image} />
               </div>
             </Link>
           ))}
@@ -132,5 +124,5 @@ export const ToolsAndNewsBlock: React.FC = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,15 +1,15 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard'
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
-import { financialEconomicData } from '../../components/DepartmentsBlock/data/staff-data'
-import styles from './FinancialEconomicBlock.module.scss'
+import styles from './FinancialEconomicBlock.module.scss';
+import { financialEconomicData } from '../../components/DepartmentsBlock/data/staff-data';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const FinancialEconomicBlock: React.FC = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const handleLearnMore = () => {
-    navigate('/staffDetails')
-  }
+    navigate('/staffDetails');
+  };
   return (
     <section className={styles.financialEconomicBlock}>
       <div className={styles.container}>
@@ -29,17 +29,12 @@ export const FinancialEconomicBlock: React.FC = () => {
           </div>
 
           <div className={styles.viewAllButton}>
-            <CustomButton
-              color='blue'
-              variant='secondary'
-              size='md'
-              onClick={handleLearnMore}
-            >
+            <CustomButton color='blue' variant='secondary' size='md' onClick={handleLearnMore}>
               Подробнее
             </CustomButton>
           </div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

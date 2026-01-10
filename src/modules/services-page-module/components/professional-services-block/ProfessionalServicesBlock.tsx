@@ -1,5 +1,5 @@
-import React from 'react'
-import styles from './ProfessionalServicesBlock.module.scss'
+import styles from './ProfessionalServicesBlock.module.scss';
+import React from 'react';
 
 export const ProfessionalServicesBlock: React.FC = () => {
   return (
@@ -25,5 +25,5 @@ export const ProfessionalServicesBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

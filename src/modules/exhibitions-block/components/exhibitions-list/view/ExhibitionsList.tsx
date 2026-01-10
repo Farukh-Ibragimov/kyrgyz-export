@@ -1,126 +1,115 @@
-import { FC, useState, useMemo } from 'react'
-import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard'
-import { MultiContainer, Typography } from '@shared/ui'
-import { ExhibitionsFilters } from '@shared/constants/consts'
-import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons'
-import styles from './ExhibitionsList.module.scss'
-import { IExhibitionsListProps } from '../types/types'
+import styles from './ExhibitionsList.module.scss';
+import { IExhibitionsListProps } from '../types/types';
+import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons/Icons';
+import { ExhibitionsFilters } from '@shared/constants/consts';
+import { MultiContainer, Typography } from '@shared/ui';
+import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
+import { FC, useMemo, useState } from 'react';
 
 export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
-  const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('exhibition')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('exhibition');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleFilterChange = (nextFilter: 'exhibition' | 'trade-mission') => {
-    setFilter(nextFilter)
-    setCurrentPage(1)
-  }
+    setFilter(nextFilter);
+    setCurrentPage(1);
+  };
 
   const filteredEvents = useMemo(
     () => events.filter((event) => event.category === filter),
-    [events, filter]
-  )
+    [events, filter],
+  );
 
-  const itemsPerPage = 9
+  const itemsPerPage = 9;
 
-  const totalPages = Math.ceil(filteredEvents.length / itemsPerPage)
+  const totalPages = Math.ceil(filteredEvents.length / itemsPerPage);
 
   const paginatedEvents = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage
-    return filteredEvents.slice(start, start + itemsPerPage)
-  }, [filteredEvents, currentPage])
+    const start = (currentPage - 1) * itemsPerPage;
+    return filteredEvents.slice(start, start + itemsPerPage);
+  }, [filteredEvents, currentPage]);
 
   const getPagination = () => {
-    const pages: (number | 'dots')[] = []
+    const pages: (number | 'dots')[] = [];
 
     if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i)
-      return pages
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+      return pages;
     }
 
     if (currentPage <= 3) {
-      pages.push(1, 2, 3, 4, 'dots', totalPages)
+      pages.push(1, 2, 3, 4, 'dots', totalPages);
     } else if (currentPage >= totalPages - 2) {
-      pages.push(1, 'dots', totalPages - 3, totalPages - 2, totalPages - 1, totalPages)
+      pages.push(1, 'dots', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
     } else {
-      pages.push(1, 'dots', currentPage - 1, currentPage, currentPage + 1, 'dots', totalPages)
+      pages.push(1, 'dots', currentPage - 1, currentPage, currentPage + 1, 'dots', totalPages);
     }
 
-    return pages
-  }
+    return pages;
+  };
 
   return (
     <section>
       <MultiContainer className={styles.container}>
         <div className={styles.filters}>
           {ExhibitionsFilters.map(({ key, label }) => {
-            const isActive = filter === key
+            const isActive = filter === key;
             return (
               <button
                 key={key}
                 className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
                 onClick={() => handleFilterChange(key)}
               >
-                <Typography
-                  variant='btn'
-                  color={isActive ? 'white' : 'primary'}
-                >
+                <Typography variant='btn' color={isActive ? 'white' : 'primary'}>
                   {label}
                 </Typography>
               </button>
-            )
+            );
           })}
         </div>
 
         <div className={styles.cardsList}>
           {paginatedEvents.map((event) => (
-            <EventCard
-              key={event.id}
-              {...event}
-            />
+            <EventCard key={event.id} {...event} />
           ))}
         </div>
 
         {totalPages > 1 && (
           <div className={styles.pagination}>
-            
             <button
               className={`${styles.pageBtn} ${currentPage === 1 ? styles.disabled : ''}`}
               onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
             >
-              <IconPaginationLeft/>
+              <IconPaginationLeft />
             </button>
 
             {getPagination().map((p, index) =>
               p === 'dots' ? (
-                <span
-                  key={index}
-                  className={styles.dots}
-                >…</span>
+                <span key={index} className={styles.dots}>
+                  …
+                </span>
               ) : (
                 <button
                   key={p}
                   className={`${styles.pageBtn} ${currentPage === p ? styles.activePage : ''}`}
                   onClick={() => setCurrentPage(p)}
                 >
-                  <Typography
-                    variant={'btn'}
-                    color={currentPage == p ? 'white' : 'black'}
-                  >
+                  <Typography variant={'btn'} color={currentPage === p ? 'white' : 'black'}>
                     {p}
                   </Typography>
                 </button>
-              )
+              ),
             )}
 
             <button
               className={`${styles.pageBtn} ${currentPage === totalPages ? styles.disabled : ''}`}
               onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
             >
-              <IconPaginationRight/>
+              <IconPaginationRight />
             </button>
           </div>
         )}
       </MultiContainer>
     </section>
-  )
-}
+  );
+};

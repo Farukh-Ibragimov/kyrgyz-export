@@ -1,40 +1,37 @@
-import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons'
-import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer'
-import clsx from 'clsx'
-import { FC, useState } from 'react'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import { Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { TSliderProps } from '../types/types'
-import styles from './ImageSlider.module.scss'
+import styles from './ImageSlider.module.scss';
+import { TSliderProps } from '../types/types';
+import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons/Icons';
+import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
+import clsx from 'clsx';
+import { FC, useState } from 'react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import { Navigation } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 export const ImageSlider: FC<TSliderProps> = ({ images }) => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null)
-  const arrowBase = styles.sliderArrow
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const arrowBase = styles.sliderArrow;
 
   const handleImageClick = (src: string) => {
-    setSelectedImage(src)
-  }
+    setSelectedImage(src);
+  };
 
   const handleCloseFullscreen = () => {
-    setSelectedImage(null)
-  }
+    setSelectedImage(null);
+  };
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
-      handleCloseFullscreen()
+      handleCloseFullscreen();
     }
-  }
+  };
 
   return (
     <>
       <MultiContainer className={styles.box}>
         <button className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}>
-          <IconPaginationLeft
-            width={11}
-            height={21}
-          />
+          <IconPaginationLeft width={11} height={21} />
         </button>
         <Swiper
           modules={[Navigation]}
@@ -53,11 +50,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img
-                  src={src}
-                  alt={`slide-${i}`}
-                  className={styles.sliderImage}
-                />
+                <img src={src} alt={`slide-${i}`} className={styles.sliderImage} />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>
@@ -66,32 +59,20 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
           ))}
         </Swiper>
         <button className={clsx(styles.sliderNext, arrowBase, 'slide-next')}>
-          <IconPaginationRight
-            width={11}
-            height={21}
-          />
+          <IconPaginationRight width={11} height={21} />
         </button>
       </MultiContainer>
 
       {selectedImage && (
-        <div
-          className={styles.fullscreenOverlay}
-          onClick={handleBackdropClick}
-        >
-          <button
-            className={styles.closeButton}
-            onClick={handleCloseFullscreen}
-          >
+        <div className={styles.fullscreenOverlay} onClick={handleBackdropClick}>
+          <button className={styles.closeButton} onClick={handleCloseFullscreen}>
             ✕
           </button>
           <div className={styles.fullscreenContent}>
-            <img
-              src={selectedImage}
-              className={styles.fullscreenImage}
-            />
+            <img src={selectedImage} className={styles.fullscreenImage} />
           </div>
         </div>
       )}
     </>
-  )
-}
+  );
+};

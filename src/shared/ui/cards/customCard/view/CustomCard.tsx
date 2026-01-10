@@ -1,8 +1,8 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React from 'react'
-import ArrowIcon from '../../../../assets/icons/arrow-right.svg'
-import { CustomCardProps } from '../types/types'
-import styles from './CustomCard.module.scss'
+import styles from './CustomCard.module.scss';
+import ArrowIcon from '../../../../assets/icons/arrow-right.svg';
+import { CustomCardProps } from '../types/types';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import React from 'react';
 
 export const CustomCard: React.FC<CustomCardProps> = ({
   avatarUrl,
@@ -13,8 +13,8 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   className = '',
 }) => {
   const handleAvatarError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-avatar.jpg'
-  }
+    e.currentTarget.src = '/default-avatar.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -39,15 +39,11 @@ export const CustomCard: React.FC<CustomCardProps> = ({
               className={styles.detailsButton}
             >
               Подробнее
-              <img
-                src={ArrowIcon}
-                alt='Arrow'
-                className={styles.arrowIcon}
-              />
+              <img src={ArrowIcon} alt='Arrow' className={styles.arrowIcon} />
             </CustomButton>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,7 +1,7 @@
-import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs'
-import React from 'react'
-import StepsHeroBackground from '../../../../shared/assets/images/StepsToExportHeroBG.jpg'
-import styles from './StepsHero.module.scss'
+import styles from './StepsHero.module.scss';
+import StepsHeroBackground from '../../../../shared/assets/images/StepsToExportHeroBG.jpg';
+import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
+import React from 'react';
 
 export const StepsHero: React.FC = () => {
   return (
@@ -23,5 +23,5 @@ export const StepsHero: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

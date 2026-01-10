@@ -1,6 +1,6 @@
-import React from 'react'
-import { GuideCardProps } from '../types/types'
-import styles from './GuideCard.module.scss'
+import styles from './GuideCard.module.scss';
+import { GuideCardProps } from '../types/types';
+import React from 'react';
 
 export const GuideCard: React.FC<GuideCardProps> = ({
   title,
@@ -22,5 +22,5 @@ export const GuideCard: React.FC<GuideCardProps> = ({
         {additionalInfo && <p className={styles.additionalInfo}>{additionalInfo}</p>}
       </div>
     </div>
-  )
-}
+  );
+};

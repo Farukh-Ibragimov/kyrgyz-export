@@ -1,7 +1,7 @@
-import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs'
-import React from 'react'
-import ExportCaravanHeroBackground from '../../../../shared/assets/images/ExportCaravanHeroBackground.jpg'
-import styles from './ExportCaravanHero.module.scss'
+import styles from './ExportCaravanHero.module.scss';
+import ExportCaravanHeroBackground from '../../../../shared/assets/images/ExportCaravanHeroBackground.jpg';
+import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
+import React from 'react';
 
 export const ExportCaravanHero: React.FC = () => {
   return (
@@ -25,5 +25,5 @@ export const ExportCaravanHero: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

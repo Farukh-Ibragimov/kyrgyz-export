@@ -1,13 +1,17 @@
-import React from 'react'
-import styles from './History.module.scss'
+import styles from './History.module.scss';
+import { Typography } from '@shared/ui';
+import { Container } from '@shared/ui/container/view/Container';
+import React from 'react';
 
 export const History: React.FC = () => {
   return (
     <section className={styles.history}>
-      <div className={styles.container}>
+      <Container>
         <div className={styles.content}>
-          <h2 className={styles.title}>Наша история</h2>
-          <p className={styles.description}>
+          <Typography variant='h4' className={styles.title}>
+            Наша история
+          </Typography>
+          <Typography variant='largeBody' weight='regular' className={styles.description}>
             {`Кыргызстан обладает богатой историей торговли и экспортного потенциала, корни которой 
 уходят в эпоху Великого шелкового пути. Со временем страна активно развивала экспортные
 направления, расширяя географию поставок и укрепляя позиции на мировых рынках. Центр 
@@ -16,9 +20,9 @@ export const History: React.FC = () => {
 продукции. Мы гордимся вкладом в развитие внешнеэкономических связей и стремимся
 укреплять экспортный потенциал страны, открывая новые возможности для бизнеса
 и экономики Кыргызстана.`}
-          </p>
+          </Typography>
         </div>
-      </div>
+      </Container>
     </section>
-  )
-}
+  );
+};

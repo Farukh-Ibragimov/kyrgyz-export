@@ -1,19 +1,19 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React, { useState } from 'react'
-import styles from './AnalyticsTabsBlock.module.scss'
+import styles from './AnalyticsTabsBlock.module.scss';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import React, { useState } from 'react';
 
 export const AnalyticsTabsBlock: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('analytics')
+  const [activeTab, setActiveTab] = useState<string>('analytics');
 
   const tabs = [
     { id: 'analytics', label: 'Аналитика' },
     { id: 'profiles', label: 'Профили рынков' },
     { id: 'roadmap', label: 'Страновой путеводитель' },
-  ]
+  ];
 
   const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId)
-  }
+    setActiveTab(tabId);
+  };
 
   return (
     <section className={styles.academyTabsBlock}>
@@ -34,5 +34,5 @@ export const AnalyticsTabsBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

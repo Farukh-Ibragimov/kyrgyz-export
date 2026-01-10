@@ -1,14 +1,14 @@
-import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport'
-import React, { useState } from 'react'
-import { linksBlockLinks, stepsData } from './data/steps-data'
-import styles from './ExportStepsBlock.module.scss'
+import { linksBlockLinks, stepsData } from './data/steps-data';
+import styles from './ExportStepsBlock.module.scss';
+import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport';
+import React, { useState } from 'react';
 
 export const ExportStepsBlock: React.FC = () => {
-  const [activeStep, setActiveStep] = useState<number>(1)
+  const [activeStep, setActiveStep] = useState<number>(1);
 
   const handleStepClick = (stepNumber: number) => {
-    setActiveStep(stepNumber)
-  }
+    setActiveStep(stepNumber);
+  };
 
   return (
     <section className={styles.exportStepsBlock}>
@@ -55,10 +55,7 @@ export const ExportStepsBlock: React.FC = () => {
               <div className={styles.links}>
                 <ul className={styles.linksList}>
                   {linksBlockLinks.map((link) => (
-                    <li
-                      key={link.url}
-                      className={styles.linkItem}
-                    >
+                    <li key={link.url} className={styles.linkItem}>
                       <a
                         href={link.url}
                         className={styles.link}
@@ -76,5 +73,5 @@ export const ExportStepsBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

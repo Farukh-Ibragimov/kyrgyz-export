@@ -1,10 +1,9 @@
-import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard'
-import React from 'react'
-import { tradeHousesData } from './data/trade-houses.data'
-import styles from './TradeHousesBlock.module.scss'
+import { tradeHousesData } from './data/trade-houses.data';
+import styles from './TradeHousesBlock.module.scss';
+import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
+import React from 'react';
 
 export const TradeHousesBlock: React.FC = () => {
-
   return (
     <section className={styles.tradeHousesBlock}>
       <div className={styles.container}>
@@ -23,5 +22,5 @@ export const TradeHousesBlock: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

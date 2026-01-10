@@ -1,45 +1,49 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard'
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { tradeHousesData } from './data/tradeHousesData'
-import styles from './Structure.module.scss'
+import { tradeHousesData } from './data/tradeHousesData';
+import styles from './Structure.module.scss';
+import { IconArrowStick, IconArrowStickLeft } from '@shared/assets/icons/Icons';
+import { Typography } from '@shared/ui';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const Structure: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState(0)
-  const totalPages = tradeHousesData.length
-  const currentCards = tradeHousesData[currentPage] || []
-  const navigate = useNavigate()
+  const [currentPage, setCurrentPage] = useState(0);
+  const totalPages = tradeHousesData.length;
+  const currentCards = tradeHousesData[currentPage] || [];
+  const navigate = useNavigate();
 
   const handlePrevClick = () => {
     if (currentPage > 0) {
-      setCurrentPage(currentPage - 1)
+      setCurrentPage(currentPage - 1);
     }
-  }
+  };
 
   const handleNextClick = () => {
     if (currentPage < totalPages - 1) {
-      setCurrentPage(currentPage + 1)
+      setCurrentPage(currentPage + 1);
     }
-  }
+  };
 
   const handleCardClick = () => {
-    navigate('/staff')
-  }
+    navigate('/staff');
+  };
 
   const handleLearnMore = () => {
-    navigate('/staff')
-  }
+    navigate('/staff');
+  };
 
   const formatPageNumber = (page: number) => {
-    return (page + 1).toString().padStart(2, '0')
-  }
+    return (page + 1).toString().padStart(2, '0');
+  };
 
   return (
     <section className={styles.structure}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2 className={styles.title}>Структура центра</h2>
+          <Typography variant='h4' className={styles.title}>
+            Структура центра
+          </Typography>
 
           <div className={styles.navigation}>
             <CustomButton
@@ -49,7 +53,7 @@ export const Structure: React.FC = () => {
               disabled={currentPage === 0}
               className={styles.navButton}
             >
-              &larr;
+              <IconArrowStickLeft width={15} height={11} color='white' />
             </CustomButton>
 
             <div className={styles.pageInfo}>
@@ -65,7 +69,7 @@ export const Structure: React.FC = () => {
               disabled={currentPage === totalPages - 1}
               className={styles.navButton}
             >
-              &rarr;
+              <IconArrowStick color='white' />
             </CustomButton>
           </div>
         </div>
@@ -91,5 +95,5 @@ export const Structure: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

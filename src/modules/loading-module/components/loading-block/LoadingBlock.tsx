@@ -1,6 +1,6 @@
-import { LoadingImage } from '@shared/assets/images/LoadingImage'
-import React from 'react'
-import styles from './LoadingBlock.module.scss'
+import styles from './LoadingBlock.module.scss';
+import { LoadingImage } from '@shared/assets/images/LoadingImage';
+import React from 'react';
 
 export const LoadingBlock: React.FC = () => {
   return (
@@ -13,5 +13,5 @@ export const LoadingBlock: React.FC = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
