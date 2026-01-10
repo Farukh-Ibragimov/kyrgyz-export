@@ -7,9 +7,7 @@ import { footerInfoIcons, footerNav, socialLinks } from '@shared/constants/const
 import styles from './Footer.module.scss'
 
 export const Footer: FC = () => {
-  // плавная навигация
   const navigate = useNavigate()
-
   const handleLinkClick = (to: string) => {
     window.scrollTo({
       top: 0,
@@ -21,7 +19,7 @@ export const Footer: FC = () => {
   }
   
   return (
-    <footer>
+    <footer id='footer'>
       <MultiContainer className={styles.footer}>
         <Link
           to='/'
