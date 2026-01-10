@@ -10,6 +10,7 @@ import { HomePage } from '@pages/homePage/HomePage'
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
 import { LoadingPage } from '@pages/loadingPage/LoadingPage'
 import { MainPage } from '@pages/mainPage/MainPage'
+import { PartnersPage } from '@pages/partnersPage/PartnersPage'
 import { ServicesPage } from '@pages/servicesPage/ServicesPage'
 import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage'
 import { StaffPage } from '@pages/staffPage/StaffPage'
@@ -92,6 +93,10 @@ export const router = () =>
         {
           path: paths.certification,
           element: <CertificationPage />,
+        },
+        {
+          path: paths.partners,
+          element: <PartnersPage />
         },
         {
           path: '*',

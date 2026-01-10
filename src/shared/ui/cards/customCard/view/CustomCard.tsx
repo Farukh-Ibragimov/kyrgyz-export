@@ -29,23 +29,16 @@ export const CustomCard: React.FC<CustomCardProps> = ({
         <h3 className={styles.title}>{title}</h3>
         <div className={styles.description}>{description}</div>
 
-        <div className={styles.footer}>
-          <div className={styles.emptyContainer}></div>
-          <div className={styles.buttonContainer}>
-            <CustomButton
-              color='blue'
-              variant='text'
-              onClick={onDetailsClick}
-              className={styles.detailsButton}
-            >
-              Подробнее
-              <img
-                src={ArrowIcon}
-                alt='Arrow'
-                className={styles.arrowIcon}
-              />
-            </CustomButton>
-          </div>
+        <div className={styles.buttonWrapper}>
+          <CustomButton
+            color="blue"
+            variant="text"
+            onClick={onDetailsClick}
+            className={styles.detailsButton}
+          >
+            Подробнее
+            <img src={ArrowIcon} alt="Arrow" className={styles.arrowIcon} />
+          </CustomButton>
         </div>
       </div>
     </div>
