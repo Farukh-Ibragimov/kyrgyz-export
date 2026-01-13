@@ -1,32 +1,31 @@
-import { useContactForm } from '@hooks/useContactForm'
-import { Accordion } from '@shared/ui/accordion/view/Accordion'
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard'
-import { CaravanCard } from '@shared/ui/cards/caravanCard/view/CaravanCard'
-import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard'
-import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard'
-import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard'
-import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard'
-import { PersonCard } from '@shared/ui/cards/personCard/view/PersonCard'
-import { ServiceCard } from '@shared/ui/cards/serviceCard/view/ServiceCard'
-import { StatisticsCard } from '@shared/ui/cards/statisticsCard/view/StatisticsCard'
-import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport'
-import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard'
-import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard'
+import { useContactForm } from '@hooks/useContactForm';
+import { PersonCard } from '@modules/about-page-module/leadership/components/PersonCard';
+import { StatisticsCard } from '@modules/main-hero-block/statistics-block/components/StatisticsCard';
+import { Accordion } from '@shared/ui/accordion/view/Accordion';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard';
+import { CaravanCard } from '@shared/ui/cards/caravanCard/view/CaravanCard';
+import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
+import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
+import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard';
+import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
+import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport';
+import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
+import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 // import { ContactFormData } from '@shared/ui/contactForm/types/types'
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm'
-import { Dropdown } from '@shared/ui/dropdown/view/Dropdown'
-import { Field } from '@shared/ui/field/view/Field'
-import { Input } from '@shared/ui/input/view/Input'
-import { PhoneField } from '@shared/ui/phoneField/view/PhoneField'
-import { Search } from '@shared/ui/search/view/Search'
-import { TextareaInput } from '@shared/ui/textareaInput/view/TextareaInput'
+import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { Dropdown } from '@shared/ui/dropdown/view/Dropdown';
+import { Field } from '@shared/ui/field/view/Field';
+import { Input } from '@shared/ui/input/view/Input';
+import { PhoneField } from '@shared/ui/phoneField/view/PhoneField';
+import { Search } from '@shared/ui/search/view/Search';
+import { TextareaInput } from '@shared/ui/textareaInput/view/TextareaInput';
 
 export const HomePage = () => {
   const handleClick = () => {
     // console.log('Button clicked!')
-  }
-  const { isOpen, open, close } = useContactForm()
+  };
+  const { isOpen, open, close } = useContactForm();
 
   // const handleSubmit = (data: ContactFormData) => {
   //   console.log('Form data submitted:', data)
@@ -36,155 +35,75 @@ export const HomePage = () => {
     { value: '1', label: 'Опция 1' },
     { value: '2', label: 'Опция 2' },
     { value: '3', label: 'Опция 3' },
-  ]
+  ];
   return (
     <div>
       <h1>Тестирование UI Kit</h1>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', padding: '20px' }}>
         <h2>Синие кнопки</h2>
-        <CustomButton
-          color='blue'
-          variant='primary'
-          onClick={handleClick}
-        >
+        <CustomButton color='blue' variant='primary' onClick={handleClick}>
           Синяя Primary
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='secondary'
-          onClick={handleClick}
-        >
+        <CustomButton color='blue' variant='secondary' onClick={handleClick}>
           Синяя Secondary
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='text'
-          onClick={handleClick}
-        >
+        <CustomButton color='blue' variant='text' onClick={handleClick}>
           Синяя Text
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='circle'
-          onClick={handleClick}
-        >
+        <CustomButton color='blue' variant='circle' onClick={handleClick}>
           &gt;
         </CustomButton>
         <h2>Оранжевые кнопки</h2>
-        <CustomButton
-          color='orange'
-          variant='primary'
-          onClick={handleClick}
-        >
+        <CustomButton color='orange' variant='primary' onClick={handleClick}>
           Оранжевая Primary
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='secondary'
-          onClick={handleClick}
-        >
+        <CustomButton color='orange' variant='secondary' onClick={handleClick}>
           Оранжевая Secondary
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='text'
-          onClick={handleClick}
-        >
+        <CustomButton color='orange' variant='text' onClick={handleClick}>
           Оранжевая Text
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='circle'
-          onClick={handleClick}
-        >
+        <CustomButton color='orange' variant='circle' onClick={handleClick}>
           &gt;
         </CustomButton>
         <h2>Disabled кнопки</h2>
-        <CustomButton
-          color='blue'
-          variant='primary'
-          disabled
-        >
+        <CustomButton color='blue' variant='primary' disabled>
           Blue Primary Disabled
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='secondary'
-          disabled
-        >
+        <CustomButton color='blue' variant='secondary' disabled>
           Blue Secondary Disabled
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='text'
-          disabled
-        >
+        <CustomButton color='blue' variant='text' disabled>
           Blue Text Disabled
         </CustomButton>
-        <CustomButton
-          color='blue'
-          variant='circle'
-          disabled
-        >
+        <CustomButton color='blue' variant='circle' disabled>
           &gt;
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='primary'
-          disabled
-        >
+        <CustomButton color='orange' variant='primary' disabled>
           Orange Primary Disabled
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='secondary'
-          disabled
-        >
+        <CustomButton color='orange' variant='secondary' disabled>
           Orange Secondary Disabled
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='text'
-          disabled
-        >
+        <CustomButton color='orange' variant='text' disabled>
           Orange Text Disabled
         </CustomButton>
-        <CustomButton
-          color='orange'
-          variant='circle'
-          disabled
-        >
+        <CustomButton color='orange' variant='circle' disabled>
           &gt;
         </CustomButton>
         <Field label='Option 1' />
-        <Field
-          label='Option 2'
-          defaultChecked
-        />
+        <Field label='Option 2' defaultChecked />
         <h2>Dropdown</h2>
-        <Dropdown
-          options={options}
-          placeholder='Выберите опцию'
-        />
-        <Dropdown
-          options={options}
-          defaultValue='2'
-          placeholder='Выберите опцию'
-        />
+        <Dropdown options={options} placeholder='Выберите опцию' />
+        <Dropdown options={options} defaultValue='2' placeholder='Выберите опцию' />
         <Dropdown
           options={options}
           // onChange={(value) => console.log('Выбрано:', value)}
         />
         <h2>Search</h2>
-        <Search
-          variant='default'
-          placeholder='Поиск'
-        />
-        <Search
-          variant='variant2'
-          placeholder='Поиск'
-        />
+        <Search variant='default' placeholder='Поиск' />
+        <Search variant='variant2' placeholder='Поиск' />
         <h2>Accordion</h2>
         <Accordion
           title='Заголовок 1'
@@ -209,10 +128,7 @@ export const HomePage = () => {
           helperText='This is a hint text to help user'
           errorText='Неверный формат email'
         />
-        <Input
-          label='Обычное поле'
-          placeholder='Введите текст'
-        />
+        <Input label='Обычное поле' placeholder='Введите текст' />
         <Input
           variant='error'
           label='Поле с ошибкой'
@@ -221,11 +137,7 @@ export const HomePage = () => {
           errorText='Обязательное поле'
           helperText='This is a hint text to help user'
         />
-        <Input
-          label='Отключенное поле'
-          placeholder='Неактивно'
-          disabled={true}
-        />
+        <Input label='Отключенное поле' placeholder='Неактивно' disabled={true} />
         <h2>Phone Field</h2>
         <PhoneField
           variant='error'
@@ -234,25 +146,11 @@ export const HomePage = () => {
           errorText='Неверный формат номера'
           helperText='This is a hint text to help user'
         />
-        <PhoneField
-          label='Номер телефона'
-          placeholder='Введите номер'
-        />
-        <PhoneField
-          label='Отключенный номер'
-          placeholder='Неактивно'
-          disabled={true}
-        />
+        <PhoneField label='Номер телефона' placeholder='Введите номер' />
+        <PhoneField label='Отключенный номер' placeholder='Неактивно' disabled={true} />
         <h2>Textarea Input</h2>
-        <TextareaInput
-          label='Описание'
-          placeholder='Введите описание'
-        />
-        <TextareaInput
-          label='Описание'
-          placeholder='Неактивно'
-          disabled={true}
-        />
+        <TextareaInput label='Описание' placeholder='Введите описание' />
+        <TextareaInput label='Описание' placeholder='Неактивно' disabled={true} />
         <TextareaInput
           variant='error'
           label='Описание'
@@ -267,17 +165,9 @@ export const HomePage = () => {
           errorText='Слишком короткое описание'
           helperText='This is a hint text to help user'
         />
-        <TextareaInput
-          label='Описание'
-          placeholder='Введите подробное описание'
-          rows={6}
-        />
+        <TextareaInput label='Описание' placeholder='Введите подробное описание' rows={6} />
         <h2>Contact Form</h2>
-        <CustomButton
-          color='blue'
-          variant='primary'
-          onClick={open}
-        >
+        <CustomButton color='blue' variant='primary' onClick={open}>
           Открыть контактную форму
         </CustomButton>
         <ContactForm
@@ -328,7 +218,7 @@ export const HomePage = () => {
           email='N.abdraev@export.gov.kg'
           // onEmailClick={(email) => console.log(`Email clicked: ${email}`)}
         />
-        <ServiceCard
+        {/* <ServicesCard
           title='Заголовок'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
           // onButtonClick={() => console.log('Button clicked')}
@@ -338,7 +228,7 @@ export const HomePage = () => {
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
           variant='variant2'
           // onButtonClick={() => console.log('Button clicked')}
-        />
+        /> */}
 
         <CaravanCard
           imageUrl='/path/to/caravan-image.jpg'
@@ -382,5 +272,5 @@ export const HomePage = () => {
         />
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,6 +1,6 @@
-import React from 'react'
-import { NewsCardProps } from '../types/types'
-import styles from './NewsCard.module.scss'
+import styles from './NewsCard.module.scss';
+import { NewsCardProps } from '../types/types';
+import React from 'react';
 
 export const NewsCard: React.FC<NewsCardProps> = ({
   imageUrl,
@@ -12,8 +12,8 @@ export const NewsCard: React.FC<NewsCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-news-image.jpg'
-  }
+    e.currentTarget.src = '/default-news-image.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -33,5 +33,5 @@ export const NewsCard: React.FC<NewsCardProps> = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

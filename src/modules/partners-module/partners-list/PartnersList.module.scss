@@ -1,0 +1,90 @@
+.partnersSection {
+  padding: 80px 0;
+  background-color: $white;
+}
+.container {
+  max-width: 1440px;
+}
+.content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.filterColumn {
+  flex: 0 0 295px;
+  margin-top: 70px;
+}
+.filterBar {
+  width: 100%;
+}
+.cardsColumn {
+  flex: 1;
+  margin-top: 116px;
+  width: auto;
+  min-width: 0;
+  margin-bottom: 50px;
+}
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 296px);
+  gap: 20px;
+  width: auto;
+  justify-content: flex-start;
+}
+.partnerCard {
+  width: 296px;
+  height: 400px;
+  overflow: visible;
+}
+.pagination {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
+  width: 100%;
+}
+.pageBtn {
+  width: 48px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $background;
+  color: $primary-blue;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  &:hover:not(.disabled) {
+    background: rgba(0, 97, 255, 0.1);
+  }
+  &.activePage {
+    background: $primary-blue;
+    color: $white;
+  }
+  &.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: $primary-blue;
+  }
+  &.disabled svg {
+    opacity: 0.4;
+  }
+}
+.dots {
+  padding: 6px 12px;
+  color: $primary-blue;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

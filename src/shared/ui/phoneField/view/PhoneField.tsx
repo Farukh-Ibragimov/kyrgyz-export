@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
-import ErrorIcon from '../../../assets/icons/IconErrorInput.svg'
-import { Country, PhoneFieldProps, PhoneFieldState, PhoneFieldVariant } from '../types/types'
-import styles from './PhoneField.module.scss'
+import styles from './PhoneField.module.scss';
+import ErrorIcon from '../../../assets/icons/IconErrorInput.svg';
+import { Country, PhoneFieldProps, PhoneFieldState, PhoneFieldVariant } from '../types/types';
+import React, { useEffect, useRef, useState } from 'react';
 
 const defaultCountries: Country[] = [
   { code: 'KG', name: 'Kyrgyzstan', dialCode: '+996' },
@@ -16,7 +16,7 @@ const defaultCountries: Country[] = [
   { code: 'KR', name: 'South Korea', dialCode: '+82' },
   { code: 'TR', name: 'Turkey', dialCode: '+90' },
   { code: 'UZ', name: 'Uzbekistan', dialCode: '+998' },
-]
+];
 
 export const PhoneField: React.FC<PhoneFieldProps> = ({
   variant = 'default',
@@ -32,107 +32,107 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
   onBlur,
   className = '',
 }) => {
-  const [isFocused, setIsFocused] = useState(false)
-  const [phoneValue, setPhoneValue] = useState(value)
-  const [selectedCountry, setSelectedCountry] = useState<Country>(defaultCountries[0])
-  const [isCountryOpen, setIsCountryOpen] = useState(false)
-  const countryRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const [isFocused, setIsFocused] = useState(false);
+  const [phoneValue, setPhoneValue] = useState(value);
+  const [selectedCountry, setSelectedCountry] = useState<Country>(defaultCountries[0]);
+  const [isCountryOpen, setIsCountryOpen] = useState(false);
+  const countryRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setPhoneValue(value)
-  }, [value])
+    setPhoneValue(value);
+  }, [value]);
 
-  const actualVariant: PhoneFieldVariant = error ? 'error' : variant
+  const actualVariant: PhoneFieldVariant = error ? 'error' : variant;
 
   const getPhoneFieldState = (): PhoneFieldState => {
-    if (disabled) return 'disabled'
-    if (isFocused) return 'focused'
-    if (phoneValue) return 'filled'
-    return 'placeholder'
-  }
+    if (disabled) return 'disabled';
+    if (isFocused) return 'focused';
+    if (phoneValue) return 'filled';
+    return 'placeholder';
+  };
 
-  const phoneFieldState = getPhoneFieldState()
+  const phoneFieldState = getPhoneFieldState();
 
   const phoneFieldClass = `
     ${styles.phoneField}
     ${styles[actualVariant]}
     ${styles[phoneFieldState]}
     ${className}
-  `.trim()
+  `.trim();
 
   useEffect(() => {
     if (phoneValue.startsWith('+')) {
-      const dialCode = phoneValue.split(' ')[0]
-      const country = defaultCountries.find((c) => c.dialCode === dialCode)
+      const dialCode = phoneValue.split(' ')[0];
+      const country = defaultCountries.find((c) => c.dialCode === dialCode);
       if (country) {
-        setSelectedCountry(country)
+        setSelectedCountry(country);
       }
     }
-  }, [phoneValue])
+  }, [phoneValue]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (countryRef.current && !countryRef.current.contains(event.target as Node)) {
-        setIsCountryOpen(false)
+        setIsCountryOpen(false);
       }
-    }
+    };
 
     if (isCountryOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [isCountryOpen])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isCountryOpen]);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!disabled) {
-      const newValue = e.target.value
-      setPhoneValue(newValue)
-      onChange?.(newValue)
+      const newValue = e.target.value;
+      setPhoneValue(newValue);
+      onChange?.(newValue);
     }
-  }
+  };
 
   const handleCountrySelect = (country: Country) => {
-    if (disabled) return
+    if (disabled) return;
 
-    setSelectedCountry(country)
-    setIsCountryOpen(false)
+    setSelectedCountry(country);
+    setIsCountryOpen(false);
 
     if (phoneValue) {
-      const numberWithoutCode = phoneValue.replace(/^\+\d+\s?/, '')
-      const newValue = `${country.dialCode} ${numberWithoutCode}`
-      setPhoneValue(newValue)
-      onChange?.(newValue)
+      const numberWithoutCode = phoneValue.replace(/^\+\d+\s?/, '');
+      const newValue = `${country.dialCode} ${numberWithoutCode}`;
+      setPhoneValue(newValue);
+      onChange?.(newValue);
     } else {
-      setPhoneValue(country.dialCode + ' ')
-      onChange?.(country.dialCode + ' ')
+      setPhoneValue(country.dialCode + ' ');
+      onChange?.(country.dialCode + ' ');
     }
 
     setTimeout(() => {
-      inputRef.current?.focus()
-    }, 0)
-  }
+      inputRef.current?.focus();
+    }, 0);
+  };
 
   const handleFocus = () => {
     if (!disabled) {
-      setIsFocused(true)
-      onFocus?.()
+      setIsFocused(true);
+      onFocus?.();
     }
-  }
+  };
 
   const handleBlur = () => {
-    setIsFocused(false)
-    onBlur?.()
-  }
+    setIsFocused(false);
+    onBlur?.();
+  };
 
   const handleCountryToggle = () => {
     if (!disabled) {
-      setIsCountryOpen(!isCountryOpen)
+      setIsCountryOpen(!isCountryOpen);
     }
-  }
+  };
 
   return (
     <div className={styles.phoneFieldWrapper}>
@@ -140,11 +140,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
 
       <div className={styles.phoneFieldContainer}>
         <div className={phoneFieldClass}>
-          <div
-            className={styles.countrySelector}
-            ref={countryRef}
-            onClick={handleCountryToggle}
-          >
+          <div className={styles.countrySelector} ref={countryRef} onClick={handleCountryToggle}>
             <span className={styles.countryCode}>{selectedCountry.code}</span>
             <span className={styles.arrow}>▼</span>
 
@@ -179,11 +175,7 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
           />
         </div>
 
-        {error && !disabled && <img
-          src={ErrorIcon}
-          alt='Error'
-          className={styles.errorIcon}
-                               />}
+        {error && !disabled && <img src={ErrorIcon} alt='Error' className={styles.errorIcon} />}
       </div>
 
       <div className={styles.textWrapper}>
@@ -196,5 +188,5 @@ export const PhoneField: React.FC<PhoneFieldProps> = ({
         {error && errorText && !disabled && <span className={styles.errorText}>{errorText}</span>}
       </div>
     </div>
-  )
-}
+  );
+};

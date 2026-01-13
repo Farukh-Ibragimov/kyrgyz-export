@@ -1,5 +1,5 @@
-import { AboutHero, Goals, History, Leadership, Structure } from '@modules/about-page-module/components'
-import { FC } from 'react'
+import { AboutHero, Goals, History, Leadership, Structure } from '@modules/about-page-module';
+import { FC } from 'react';
 
 export const AboutPage: FC = () => {
   return (
@@ -10,5 +10,5 @@ export const AboutPage: FC = () => {
       <Leadership />
       <Structure />
     </div>
-  )
-}
+  );
+};

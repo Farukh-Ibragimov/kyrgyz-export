@@ -1,8 +1,9 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React from 'react'
-import ArrowIcon from '../../../../assets/icons/arrow-right.svg'
-import { CustomCardProps } from '../types/types'
-import styles from './CustomCard.module.scss'
+import styles from './CustomCard.module.scss';
+import { CustomCardProps } from '../types/types';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import React from 'react';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import { IconArrowStick } from '@shared/assets/icons/Icons';
 
 export const CustomCard: React.FC<CustomCardProps> = ({
   avatarUrl,
@@ -13,8 +14,8 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   className = '',
 }) => {
   const handleAvatarError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-avatar.jpg'
-  }
+    e.currentTarget.src = '/default-avatar.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -26,21 +27,25 @@ export const CustomCard: React.FC<CustomCardProps> = ({
       />
 
       <div className={styles.content}>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.description}>{description}</div>
+        <Typography variant='body' className={styles.title} truncate={100}>
+          {title}
+        </Typography>
+        <Typography variant='microBody2' color='text' className={styles.description} truncate={250}>
+          {description}
+        </Typography>
 
         <div className={styles.buttonWrapper}>
           <CustomButton
-            color="blue"
-            variant="text"
+            color='blue'
+            variant='text'
             onClick={onDetailsClick}
             className={styles.detailsButton}
           >
             Подробнее
-            <img src={ArrowIcon} alt="Arrow" className={styles.arrowIcon} />
+            <IconArrowStick />
           </CustomButton>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

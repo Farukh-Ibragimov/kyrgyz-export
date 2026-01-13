@@ -1,0 +1,47 @@
+.hero {
+  background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
+  margin: 0 auto;
+  padding-top: 60px;
+}
+
+.container {
+  display: grid;
+  gap: 125px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 600px;
+}
+
+.description {
+  margin: 14px 0 0 0;
+  letter-spacing: -4%;
+}
+
+.get_consultation_btn {
+  margin-top: 20px;
+  margin-bottom: 52px;
+  width: fit-content;
+}
+
+.media {
+  width: 505px;
+  height: 314px;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 1;
+  margin-bottom: 94px;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

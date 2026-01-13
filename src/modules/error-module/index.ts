@@ -1,1 +1,1 @@
-export { ErrorBlock } from './components/error-block/ErrorBlock'
+export { ErrorBlock } from './error-block/ErrorBlock';

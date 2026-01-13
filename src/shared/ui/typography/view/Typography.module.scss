@@ -88,14 +88,20 @@
   color: $black;
 }
 .white {
-  color: white;
+  color: $white;
 }
-.gray {
-  color: gray;
+.text {
+  color: $text;
+}
+.text2 {
+  color: $text2;
 }
 .dark {
-  color: #2B2A29;
+  color: #2b2a29;
 }
 .primary {
   color: $primary;
+}
+.secondary {
+  color: $secondary;
 }

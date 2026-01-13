@@ -1,1 +1,0 @@
-export { StatisticsDescription } from './components/statistics-description/StatisticsDescription' 

@@ -1,2 +1,2 @@
-export { PartnersHero } from './components/partners-hero/PartnersHero'
-export { PartnersList } from './components/partners-list/PartnersList'
+export { PartnersHero } from './partners-hero/PartnersHero';
+export { PartnersList } from './partners-list/PartnersList';

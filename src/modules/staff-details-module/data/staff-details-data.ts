@@ -1,10 +1,11 @@
 export interface StaffMember {
-  id: number
-  name: string
-  position: string
-  email: string
-  department: string
+  id: number;
+  name: string;
+  position: string;
+  email: string;
+  department: string;
 }
+
 const baseLeadershipData = [
   {
     id: 1,
@@ -30,7 +31,7 @@ const baseLeadershipData = [
     email: 'N.abdraev@export.gov.kg',
     department: 'Руководство и административный отдел',
   },
-]
+];
 
 const baseExportDevelopmentData = [
   {
@@ -57,7 +58,7 @@ const baseExportDevelopmentData = [
     email: 'N.abdraev@export.gov.kg',
     department: 'Отдел по развитию экспорта',
   },
-]
+];
 
 const baseFinancialEconomicData = [
   {
@@ -84,7 +85,7 @@ const baseFinancialEconomicData = [
     email: 'N.abdraev@export.gov.kg',
     department: 'Финансово-экономический отдел',
   },
-]
+];
 
 const baseMarketingInternationalData = [
   {
@@ -111,7 +112,7 @@ const baseMarketingInternationalData = [
     email: 'N.abdraev@export.gov.kg',
     department: 'Отдел маркетинга и международных связей',
   },
-]
+];
 
 export const leadershipData = [
   ...baseLeadershipData,
@@ -123,7 +124,7 @@ export const leadershipData = [
   ...baseLeadershipData.map((item, idx) => ({ ...item, id: idx + 19 })),
   ...baseLeadershipData.map((item, idx) => ({ ...item, id: idx + 22 })),
   ...baseLeadershipData.map((item, idx) => ({ ...item, id: idx + 25 })),
-]
+];
 
 export const exportDevelopmentData = [
   ...baseExportDevelopmentData,
@@ -135,7 +136,7 @@ export const exportDevelopmentData = [
   ...baseExportDevelopmentData.map((item, idx) => ({ ...item, id: idx + 19 })),
   ...baseExportDevelopmentData.map((item, idx) => ({ ...item, id: idx + 22 })),
   ...baseExportDevelopmentData.map((item, idx) => ({ ...item, id: idx + 25 })),
-]
+];
 
 export const financialEconomicData = [
   ...baseFinancialEconomicData,
@@ -147,7 +148,7 @@ export const financialEconomicData = [
   ...baseFinancialEconomicData.map((item, idx) => ({ ...item, id: idx + 19 })),
   ...baseFinancialEconomicData.map((item, idx) => ({ ...item, id: idx + 22 })),
   ...baseFinancialEconomicData.map((item, idx) => ({ ...item, id: idx + 25 })),
-]
+];
 
 export const marketingInternationalData = [
   ...baseMarketingInternationalData,
@@ -159,29 +160,22 @@ export const marketingInternationalData = [
   ...baseMarketingInternationalData.map((item, idx) => ({ ...item, id: idx + 19 })),
   ...baseMarketingInternationalData.map((item, idx) => ({ ...item, id: idx + 22 })),
   ...baseMarketingInternationalData.map((item, idx) => ({ ...item, id: idx + 25 })),
-]
-
-export const allStaffData = [
-  ...leadershipData,
-  ...exportDevelopmentData,
-  ...financialEconomicData,
-  ...marketingInternationalData,
-]
+];
 
 export const getStaffByDepartment = (department: string): StaffMember[] => {
   switch (department) {
     case 'Руководство и административный отдел':
-      return leadershipData
+      return leadershipData;
     case 'Отдел по развитию экспорта':
-      return exportDevelopmentData
+      return exportDevelopmentData;
     case 'Финансово-экономический отдел':
-      return financialEconomicData
+      return financialEconomicData;
     case 'Отдел маркетинга и международных связей':
-      return marketingInternationalData
+      return marketingInternationalData;
     default:
-      return []
+      return [];
   }
-}
+};
 
 export const getAllDepartments = (): string[] => {
   return [
@@ -189,5 +183,5 @@ export const getAllDepartments = (): string[] => {
     'Отдел по развитию экспорта',
     'Финансово-экономический отдел',
     'Отдел маркетинга и международных связей',
-  ]
-}
+  ];
+};

@@ -1,1 +1,1 @@
-export { ServicesCards } from './components/services-cards/ServicesCards'
+export { ServicesCards } from './view/ServicesCards';

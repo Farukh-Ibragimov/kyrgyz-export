@@ -1,24 +1,23 @@
-import { Layout } from '@app/layouts/Layout'
-import { AboutPage } from '@pages/aboutPage/AboutPage'
-import { AcademyPage } from '@pages/academyPage/AcademyPage'
-import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage'
-import { CertificationPage } from '@pages/certificationPage/CertificationPage'
-import { ErrorPage } from '@pages/errorPage/ErrorPage'
-import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage'
-import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage'
-import { HomePage } from '@pages/homePage/HomePage'
-import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage'
-import { LoadingPage } from '@pages/loadingPage/LoadingPage'
-import { MainPage } from '@pages/mainPage/MainPage'
-import { PartnersPage } from '@pages/partnersPage/PartnersPage'
-import { ServicesPage } from '@pages/servicesPage/ServicesPage'
-import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage'
-import { StaffPage } from '@pages/staffPage/StaffPage'
-import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage'
-import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage'
-import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage'
-import { paths } from '@shared/constants/consts'
-import { createBrowserRouter } from 'react-router-dom'
+import { Layout } from '@app/layouts/Layout';
+import { AboutPage } from '@pages/aboutPage/AboutPage';
+import { AcademyPage } from '@pages/academyPage/AcademyPage';
+import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage';
+import { CertificationPage } from '@pages/certificationPage/CertificationPage';
+import { ErrorPage } from '@pages/errorPage/ErrorPage';
+import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage';
+import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage';
+import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';
+import { LoadingPage } from '@pages/loadingPage/LoadingPage';
+import { MainPage } from '@pages/mainPage/MainPage';
+import { PartnersPage } from '@pages/partnersPage/PartnersPage';
+import { ServicesPage } from '@pages/servicesPage/ServicesPage';
+import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
+import { StaffPage } from '@pages/staffPage/StaffPage';
+import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
+import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
+import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
+import { paths } from '@shared/constants/consts';
+import { createBrowserRouter } from 'react-router-dom';
 
 export const router = () =>
   createBrowserRouter([
@@ -42,10 +41,10 @@ export const router = () =>
           path: paths.about,
           element: <AboutPage />,
         },
-        {
-          path: paths.home,
-          element: <HomePage />,
-        },
+        // {
+        //   path: paths.home,
+        //   element: <HomePage />,
+        // },
         {
           path: paths.listExhibitions,
           element: <ListExhibitionsPage />,
@@ -90,13 +89,14 @@ export const router = () =>
           path: paths.staffDetails,
           element: <StaffDetailsPage />,
         },
+
         {
           path: paths.certification,
           element: <CertificationPage />,
         },
         {
           path: paths.partners,
-          element: <PartnersPage />
+          element: <PartnersPage />,
         },
         {
           path: '*',
@@ -104,4 +104,4 @@ export const router = () =>
         },
       ],
     },
-  ])
+  ]);

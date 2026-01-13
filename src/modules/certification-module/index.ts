@@ -1,2 +1,2 @@
-export { CertificationHero } from './components/certification-hero/CertificationHero'
-export { CertificationText } from './components/certification-text/CertificationText'
+export { CertificationHero } from './certification-hero/CertificationHero';
+export { CertificationText } from './certification-text/CertificationText';

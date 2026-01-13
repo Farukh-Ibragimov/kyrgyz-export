@@ -1,9 +1,9 @@
-import SearchIcon from '@shared/assets/icons/search.svg'
-import { Field } from '@shared/ui/field/view/Field'
-import { Typography } from '@shared/ui/typography/view/Typography'
-import React, { useState } from 'react'
-import { CountryFilterBarProps } from '../types/types'
-import styles from './CountryFilterBar.module.scss'
+import styles from './CountryFilterBar.module.scss';
+import { CountryFilterBarProps } from '../types/types';
+import SearchIcon from '@shared/assets/icons/search.svg';
+import { Field } from '@shared/ui/field/view/Field';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import React, { useState } from 'react';
 
 export const CountryFilterBar: React.FC<CountryFilterBarProps> = ({
   countries = [],
@@ -11,31 +11,31 @@ export const CountryFilterBar: React.FC<CountryFilterBarProps> = ({
   onCountryChange,
   className = '',
 }) => {
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState('');
   const filteredCountries = countries.filter((country) =>
     country.name.toLowerCase().includes(searchQuery.toLowerCase()),
-  )
+  );
   const handleCountryToggle = (countryId: string, isChecked: boolean) => {
     const updatedSelected = isChecked
       ? [...selectedCountries, countryId]
-      : selectedCountries.filter((id) => id !== countryId)
-    onCountryChange(updatedSelected)
-  }
+      : selectedCountries.filter((id) => id !== countryId);
+    onCountryChange(updatedSelected);
+  };
 
   return (
     <div className={`${styles.countryFilterBar} ${className}`}>
-      <Typography variant="h1" color="black" weight="medium" className={styles.title}>
+      <Typography variant='h1' color='black' weight='medium' className={styles.title}>
         Фильтр
       </Typography>
 
       <div className={styles.searchBox}>
         <div className={styles.searchContainer}>
           <div className={styles.searchWrapper}>
-            <img src={SearchIcon} alt="Search" className={styles.searchIcon} />
+            <img src={SearchIcon} alt='Search' className={styles.searchIcon} />
             <input
-              type="text"
+              type='text'
               className={styles.input}
-              placeholder="Поиск"
+              placeholder='Поиск'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -59,5 +59,5 @@ export const CountryFilterBar: React.FC<CountryFilterBarProps> = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

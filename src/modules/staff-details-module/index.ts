@@ -1,1 +1,1 @@
-export { StaffDetailsBlock } from '../staff-details-module/components/StaffDetailsBlock/StaffDetailsBlock'
+export { StaffDetailsBlock } from './StaffDetailsBlock/StaffDetailsBlock';
