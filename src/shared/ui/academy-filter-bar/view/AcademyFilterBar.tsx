@@ -3,6 +3,7 @@ import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconArrowDown, IconReset } from '@shared/assets/icons/Icons';
 import { ACADEMY_FILTERS } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
 
 export const AcademyFilterBar: FC = () => {
@@ -41,7 +42,9 @@ export const AcademyFilterBar: FC = () => {
           return (
             <div key={filter.key} className={styles.elementBlock}>
               <button onClick={() => toggleFilter(filter.key)} className={styles.element}>
-                <span className={styles.filterLabel}>{filter.label}</span>
+                <Typography variant='btn' color='text2' className={styles.filterLabel}>
+                  {filter.label}
+                </Typography>
                 <IconArrowDown color='#060606' />
               </button>
 
@@ -54,7 +57,10 @@ export const AcademyFilterBar: FC = () => {
                         checked={selected[filter.key]?.includes(opt.value) || false}
                         onChange={() => toggleOption(filter.key, opt.value)}
                       />
-                      <span className={styles.optionLabel}>{opt.label}</span>
+
+                      <Typography variant='microBody' className={styles.optionLabel}>
+                        {opt.label}
+                      </Typography>
                     </label>
                   ))}
                 </div>
@@ -64,10 +70,10 @@ export const AcademyFilterBar: FC = () => {
         })}
 
         <div className={styles.btns}>
-          <button onClick={resetAll} className={styles.resetBtn}>
-            <IconReset />
+          <CustomButton variant='text' onClick={resetAll} className={styles.resetBtn}>
+            <IconReset color='currentColor' />
             <span className={styles.resetText}>Сбросить</span>
-          </button>
+          </CustomButton>
 
           <CustomButton
             color='blue'

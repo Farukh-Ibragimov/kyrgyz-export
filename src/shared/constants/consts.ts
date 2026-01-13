@@ -1,15 +1,14 @@
-import { IEventItem } from '@modules/exhibitions-block/components/exhibitions-list/types/types';
+import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/types';
 import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
 
 export const paths = {
   main: '/',
-  error: '/error',
+  error: '*',
   loading: '/loading',
   about: '/about',
   home: '/home',
-  news: '/news',
   listExhibitions: '/exhibitions',
   statistics: '/statistics',
   tradeHouses: '/tradeHouses',
@@ -20,8 +19,10 @@ export const paths = {
   analytics: '/analytics',
   exportCaravan: '/exportCaravan',
   staff: '/staff',
-  staffDetails: '/staffDetails',
+  staffDetails: '/staff/:id',
   certification: '/certification',
+  partners: '/partners',
+  news: '/news',
 };
 
 export const namesMap: Record<string, string> = {
@@ -42,6 +43,11 @@ export const namesMap: Record<string, string> = {
   staff: 'Структура центра',
   staffDetails: 'Руководство и административный отдел',
   certification: 'Сертификация',
+  partners: 'Партнеры',
+  leadership: 'Руководство и административный отдел',
+  exportDevelopment: 'Отдел по развитию экспорта',
+  financialEconomic: 'Финансово-экономический отдел',
+  marketingInternational: 'Отдел маркетинга и международных связей',
 };
 
 export const languages = [
@@ -614,11 +620,11 @@ export const secondHeaderMenu = [
   {
     id: 7,
     element: 'Партнёры',
-    path: '/home',
+    path: '/partners',
   },
   {
     id: 8,
     element: 'Контакты',
-    path: '/home',
+    path: '/#footer',
   },
 ];

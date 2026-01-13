@@ -1,0 +1,78 @@
+.representativeOffices {
+  margin-top: 100px;
+  padding-inline: 230px;
+  background: #ffffff;
+}
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  color: $black;
+  margin: 0 0 40px 0;
+}
+.cards {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.tradeHouseCard {
+  width: 100%;
+}
+.pagination {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 100px;
+}
+.pageBtn {
+  width: 48px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $background;
+  color: $primary-blue;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  &:hover {
+    background: rgba(0, 97, 255, 0.1);
+  }
+  &.activePage {
+    background: $primary-blue;
+    color: $white;
+  }
+  &.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: $primary-blue;
+  }
+  &.disabled svg {
+    opacity: 0.4;
+  }
+}
+.dots {
+  padding: 6px 12px;
+  color: $primary-blue;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

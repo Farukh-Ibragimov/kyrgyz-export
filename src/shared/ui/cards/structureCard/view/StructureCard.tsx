@@ -1,9 +1,10 @@
 import styles from './StructureCard.module.scss';
-import EmailIcon from '../../../../assets/icons/mail-01.svg';
 import { StructureCardProps } from '../types/types';
-import React from 'react';
+import { FC } from 'react';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import { IconEmail } from '@shared/assets/icons/Icons';
 
-export const StructureCard: React.FC<StructureCardProps> = ({
+export const StructureCard: FC<StructureCardProps> = ({
   name,
   position,
   email,
@@ -11,12 +12,20 @@ export const StructureCard: React.FC<StructureCardProps> = ({
 }) => {
   return (
     <div className={`${styles.card} ${className}`}>
-      <h3 className={styles.name}>{name}</h3>
-      <div className={styles.position}>{position}</div>
+      <Typography variant='textBlock' className={styles.name}>
+        {name}
+      </Typography>
+      <Typography variant='microBody' color='text' className={styles.position}>
+        {position}
+      </Typography>
 
       <div className={styles.emailContainer}>
-        <img src={EmailIcon} alt='Email' className={styles.emailIcon} />
-        <a className={styles.email}>{email}</a>
+        <IconEmail color='currentColor' className={styles.emailIcon} />
+        <a target='_blank' href='/email'>
+          <Typography variant='body' className={styles.email}>
+            {email}
+          </Typography>
+        </a>
       </div>
     </div>
   );

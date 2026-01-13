@@ -1,0 +1,21 @@
+.academyCourses {
+  margin-top: 30px;
+  padding-inline: 230px;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 20px;
+  justify-content: center;
+}
+
+.courseCard {
+  width: 100%;
+}

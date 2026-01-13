@@ -1,5 +1,5 @@
 import { useContactForm } from '@hooks/useContactForm';
-import { PersonCard } from '@modules/about-page-module/components/leadership/components/PersonCard';
+import { PersonCard } from '@modules/about-page-module/leadership/components/PersonCard';
 import { StatisticsCard } from '@modules/main-hero-block/statistics-block/components/StatisticsCard';
 import { Accordion } from '@shared/ui/accordion/view/Accordion';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
@@ -9,7 +9,6 @@ import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
-import { ServiceCard } from '@shared/ui/cards/serviceCard/view/ServiceCard';
 import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport';
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
@@ -219,7 +218,7 @@ export const HomePage = () => {
           email='N.abdraev@export.gov.kg'
           // onEmailClick={(email) => console.log(`Email clicked: ${email}`)}
         />
-        <ServiceCard
+        {/* <ServicesCard
           title='Заголовок'
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
           // onButtonClick={() => console.log('Button clicked')}
@@ -229,7 +228,7 @@ export const HomePage = () => {
           description='Краткое описание новости (до 200 символов). Пример текста, дающий пользователю поним...'
           variant='variant2'
           // onButtonClick={() => console.log('Button clicked')}
-        />
+        /> */}
 
         <CaravanCard
           imageUrl='/path/to/caravan-image.jpg'

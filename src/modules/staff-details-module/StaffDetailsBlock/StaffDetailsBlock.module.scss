@@ -1,0 +1,29 @@
+.departmentGroup {
+  margin-top: 60px;
+  margin-bottom: 40px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.departmentTitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: $departments-text;
+  margin: 0 0 40px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  row-gap: 40px;
+}
+
+.staffCard {
+  width: 100%;
+}

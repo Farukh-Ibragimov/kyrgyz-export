@@ -1,6 +1,7 @@
 import styles from './GuideCard.module.scss';
 import { GuideCardProps } from '../types/types';
 import React from 'react';
+import { Typography } from '@shared/ui/typography/view/Typography';
 
 export const GuideCard: React.FC<GuideCardProps> = ({
   title,
@@ -17,9 +18,17 @@ export const GuideCard: React.FC<GuideCardProps> = ({
       tabIndex={onClick ? 0 : undefined}
     >
       <div className={styles.content}>
-        <h3 className={styles.title}>{title}</h3>
-        <p className={styles.description}>{description}</p>
-        {additionalInfo && <p className={styles.additionalInfo}>{additionalInfo}</p>}
+        <Typography variant='body' className={styles.title}>
+          {title}
+        </Typography>
+        <Typography variant='microBody' color='text' className={styles.description}>
+          {description}
+        </Typography>
+        {additionalInfo && (
+          <Typography variant='microBody2' color='text' className={styles.additionalInfo}>
+            {additionalInfo}
+          </Typography>
+        )}
       </div>
     </div>
   );

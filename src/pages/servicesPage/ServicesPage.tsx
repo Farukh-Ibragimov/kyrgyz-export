@@ -1,6 +1,9 @@
-import { ProfessionalServicesBlock, ServicesHero } from '@modules/services-page-module'
-import { ServicesAccordionsBlock } from '@modules/services-page-module/components/services-accordions-block/ServicesAccordionsBlock'
-import { FC } from 'react'
+import {
+  ProfessionalServicesBlock,
+  ServicesAccordionsBlock,
+  ServicesHero,
+} from '@modules/services-page-module';
+import { FC } from 'react';
 
 export const ServicesPage: FC = () => {
   return (
@@ -9,5 +12,5 @@ export const ServicesPage: FC = () => {
       <ProfessionalServicesBlock />
       <ServicesAccordionsBlock />
     </div>
-  )
-}
+  );
+};

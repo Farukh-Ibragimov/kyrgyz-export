@@ -1,1 +1,1 @@
-export { LoadingBlock } from './components/loading-block/LoadingBlock'
+export { LoadingBlock } from './loading-block/LoadingBlock';

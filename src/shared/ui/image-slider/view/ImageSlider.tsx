@@ -8,6 +8,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { createPortal } from 'react-dom';
 
 export const ImageSlider: FC<TSliderProps> = ({ images }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -63,16 +64,18 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
         </button>
       </MultiContainer>
 
-      {selectedImage && (
-        <div className={styles.fullscreenOverlay} onClick={handleBackdropClick}>
-          <button className={styles.closeButton} onClick={handleCloseFullscreen}>
-            ✕
-          </button>
-          <div className={styles.fullscreenContent}>
-            <img src={selectedImage} className={styles.fullscreenImage} />
-          </div>
-        </div>
-      )}
+      {selectedImage &&
+        createPortal(
+          <div className={styles.fullscreenOverlay} onClick={handleBackdropClick}>
+            <button className={styles.closeButton} onClick={handleCloseFullscreen}>
+              ✕
+            </button>
+            <div className={styles.fullscreenContent}>
+              <img src={selectedImage} className={styles.fullscreenImage} />
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 };

@@ -21,7 +21,7 @@ export const Footer: FC = () => {
   };
 
   return (
-    <footer>
+    <footer id='footer'>
       <MultiContainer className={styles.footer}>
         <Link to='/' className={styles.logoBlock} onClick={() => handleLinkClick('/')}>
           <Logo type={'footer'} />

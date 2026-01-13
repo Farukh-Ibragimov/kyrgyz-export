@@ -1,2 +1,2 @@
-export { ExportCaravanHero } from './components/ExportCaravanHero/ExportCaravanHero'
-export { YearEventsBlock } from './components/YearEventsBlock/YearEventsBlock'
+export { ExportCaravanHero } from './ExportCaravanHero/ExportCaravanHero';
+export { YearEventsBlock } from './YearEventsBlock/YearEventsBlock';
