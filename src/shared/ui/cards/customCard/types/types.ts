@@ -1,8 +1,8 @@
 export interface CustomCardProps {
-  avatarUrl: string
-  avatarAlt?: string
-  title: string
-  description: string
-  onDetailsClick?: () => void
-  className?: string
+  avatarUrl: string;
+  avatarAlt?: string;
+  title: string;
+  description: string;
+  link?: string;
+  className?: string;
 }

@@ -1,5 +1,5 @@
 import styles from './CertificationButtons.module.scss';
-import { FacebookFilled, TelegramFilled, WhatsAppFilled } from '@shared/assets/icons/Logos';
+import { SocialLinks } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
@@ -12,11 +12,7 @@ export const CertificationButtons: React.FC = () => {
           <CustomButton className={styles.download} variant='secondary'>
             Скачать
           </CustomButton>
-          <div className={styles.icons}>
-            <WhatsAppFilled />
-            <TelegramFilled />
-            <FacebookFilled />
-          </div>
+          <SocialLinks />
         </div>
       </Container>
     </section>

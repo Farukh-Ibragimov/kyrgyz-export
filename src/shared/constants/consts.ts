@@ -2,6 +2,7 @@ import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/ty
 import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
+export const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const paths = {
   main: '/',
@@ -23,6 +24,9 @@ export const paths = {
   certification: '/certification',
   partners: '/partners',
   news: '/news',
+  rex: '/rex',
+  vendors: '/vendors',
+  vendor: '/vendors/:vendor',
 };
 
 export const namesMap: Record<string, string> = {
@@ -31,6 +35,8 @@ export const namesMap: Record<string, string> = {
   loading: 'Загрузка...',
   about: 'О центре',
   home: 'Домой',
+  rex: 'REX',
+  vendors: 'Поставщики услуг',
   exhibitions: 'Список выставок и торговых миссий',
   statistics: 'Статистика',
   tradeHouses: 'Торговые дома и представительства',

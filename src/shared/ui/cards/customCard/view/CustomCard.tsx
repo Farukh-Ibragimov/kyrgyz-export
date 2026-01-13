@@ -10,7 +10,7 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   avatarAlt,
   title,
   description,
-  onDetailsClick,
+  link,
   className = '',
 }) => {
   const handleAvatarError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
@@ -35,12 +35,7 @@ export const CustomCard: React.FC<CustomCardProps> = ({
         </Typography>
 
         <div className={styles.buttonWrapper}>
-          <CustomButton
-            color='blue'
-            variant='text'
-            onClick={onDetailsClick}
-            className={styles.detailsButton}
-          >
+          <CustomButton color='blue' variant='text' link={link} className={styles.detailsButton}>
             Подробнее
             <IconArrowStick />
           </CustomButton>

@@ -1,10 +1,10 @@
 import styles from './PartnersList.module.scss';
 import { PARTNERS_DATA } from '../data/partners-data';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
-import { CountryFilterBar } from '@shared/ui/country-filter-bar/view/CountryFilterBar';
 import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
 import { useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
+import { SearchFilterBar } from '@shared/ui';
 
 const TEST_COUNTRIES = [
   { id: '1', name: 'Кыргызстан', value: 'kg' },
@@ -19,21 +19,25 @@ export const PartnersList = () => {
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
+  const filteredPartners = useMemo(() => {
+    if (selectedCountries.length === 0) return PARTNERS_DATA;
+    return PARTNERS_DATA.filter((item) => selectedCountries.includes(item.country));
+  }, [selectedCountries]);
   const totalPages = Math.ceil(PARTNERS_DATA.length / itemsPerPage);
   const paginatedPartners = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
-    return PARTNERS_DATA.slice(start, start + itemsPerPage);
-  }, [currentPage]);
+    return filteredPartners.slice(start, start + itemsPerPage);
+  }, [currentPage, selectedCountries]);
 
   return (
     <section className={styles.partnersSection}>
       <MultiContainer className={styles.container}>
         <div className={styles.content}>
           <div className={styles.filterColumn}>
-            <CountryFilterBar
-              countries={TEST_COUNTRIES}
-              selectedCountries={selectedCountries}
-              onCountryChange={setSelectedCountries}
+            <SearchFilterBar
+              data={TEST_COUNTRIES}
+              selected={selectedCountries}
+              onSearchChange={setSelectedCountries}
               className={styles.filterBar}
             />
           </div>

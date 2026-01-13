@@ -10,12 +10,15 @@ import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
 import { MainPage } from '@pages/mainPage/MainPage';
 import { PartnersPage } from '@pages/partnersPage/PartnersPage';
+import { RexPage } from '@pages/REXPage/RexPage';
 import { ServicesPage } from '@pages/servicesPage/ServicesPage';
 import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
 import { StaffPage } from '@pages/staffPage/StaffPage';
 import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
+import { VendorPage } from '@pages/vendorPage/VendorPage';
+import { VendorsPage } from '@pages/vendorsPage/VendorsPage';
 import { paths } from '@shared/constants/consts';
 import { createBrowserRouter } from 'react-router-dom';
 
@@ -99,8 +102,20 @@ export const router = () =>
           element: <PartnersPage />,
         },
         {
-          path: '*',
+          path: paths.error,
           element: <ErrorPage />,
+        },
+        {
+          path: paths.rex,
+          element: <RexPage />,
+        },
+        {
+          path: paths.vendors,
+          element: <VendorsPage />,
+        },
+        {
+          path: paths.vendor,
+          element: <VendorPage />,
         },
       ],
     },

@@ -1,0 +1,19 @@
+.vendorList {
+  margin-top: 70px;
+  margin-bottom: 100px;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+
+  .list {
+    max-width: 925px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}

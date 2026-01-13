@@ -1,25 +1,25 @@
-import styles from './CountryFilterBar.module.scss';
-import { CountryFilterBarProps } from '../types/types';
+import styles from './SearchFilterBar.module.scss';
+import { SearchFilterBarProps } from '../types/types';
 import SearchIcon from '@shared/assets/icons/search.svg';
 import { Field } from '@shared/ui/field/view/Field';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React, { useState } from 'react';
 
-export const CountryFilterBar: React.FC<CountryFilterBarProps> = ({
-  countries = [],
-  selectedCountries = [],
-  onCountryChange,
+export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
+  data = [],
+  selected = [],
+  onSearchChange,
   className = '',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const filteredCountries = countries.filter((country) =>
-    country.name.toLowerCase().includes(searchQuery.toLowerCase()),
+  const filteredData = data.filter((item) =>
+    item.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
-  const handleCountryToggle = (countryId: string, isChecked: boolean) => {
+  const handleCountryToggle = (selectedId: string, isChecked: boolean) => {
     const updatedSelected = isChecked
-      ? [...selectedCountries, countryId]
-      : selectedCountries.filter((id) => id !== countryId);
-    onCountryChange(updatedSelected);
+      ? [...selected, selectedId]
+      : selected.filter((id: string) => id !== selectedId);
+    onSearchChange(updatedSelected);
   };
 
   return (
@@ -43,13 +43,13 @@ export const CountryFilterBar: React.FC<CountryFilterBarProps> = ({
         </div>
 
         <div className={styles.countriesList}>
-          {filteredCountries.length > 0 ? (
-            filteredCountries.map((country) => (
+          {filteredData.length > 0 ? (
+            filteredData.map((item) => (
               <Field
-                key={country.id}
-                label={country.name}
-                checked={selectedCountries.includes(country.id)}
-                onChange={(isChecked) => handleCountryToggle(country.id, isChecked)}
+                key={item.id}
+                label={item.name}
+                checked={selected.includes(item.value)}
+                onChange={(isChecked) => handleCountryToggle(item.value, isChecked)}
                 className={styles.countryField}
               />
             ))

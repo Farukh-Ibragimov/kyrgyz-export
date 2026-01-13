@@ -1,5 +1,11 @@
-import { ExportStepsBlock, GuidesBlock, ReviewsBlock, StepsHero } from '@modules/steps-to-export-page-module'
-import { FC } from 'react'
+import {
+  ExportStepsBlock,
+  GuidesBlock,
+  PdfSlider,
+  ReviewsBlock,
+  StepsHero,
+} from '@modules/steps-to-export-page-module';
+import { FC } from 'react';
 
 export const StepsToExportPage: FC = () => {
   return (
@@ -8,6 +14,7 @@ export const StepsToExportPage: FC = () => {
       <ExportStepsBlock />
       <ReviewsBlock />
       <GuidesBlock />
+      <PdfSlider />
     </div>
-  )
-}
+  );
+};
