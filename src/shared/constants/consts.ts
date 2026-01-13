@@ -64,7 +64,7 @@ export const languages = [
 
 export const headerNav = [
   { label: 'Аналитика', path: paths.analytics },
-  { label: 'Ближайшие выставки и мероприятия', path: paths.about },
+  { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
   { label: 'Академия экспорта', path: paths.academy },
 ];
 
@@ -73,7 +73,7 @@ export const footerNav = [
     links: [
       { label: 'О центре', path: paths.about },
       { label: 'Услуги', path: paths.services },
-      { label: 'Полезные материалы', path: paths.listExhibitions },
+      { label: 'Полезные материалы', path: paths.certification },
     ],
   },
   {
@@ -86,14 +86,14 @@ export const footerNav = [
   {
     links: [
       { label: 'Торговые дома и представительства', path: paths.tradeHouses },
-      { label: 'Ближайшие выставки и мероприятия', path: paths.about },
+      { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
       { label: 'Новости и события', path: paths.about },
     ],
   },
   {
     links: [
       { label: 'Академия экспорта', path: paths.academy },
-      { label: 'Партнеры', path: paths.about },
+      { label: 'Партнеры', path: paths.partners },
     ],
   },
 ];
@@ -601,12 +601,12 @@ export const secondHeaderMenu = [
   {
     id: 2,
     element: 'Новости и события',
-    path: '/home',
+    path: '/news',
   },
   {
     id: 3,
     element: 'REX',
-    path: '/home',
+    path: '/rex',
   },
   {
     id: 4,
@@ -621,7 +621,7 @@ export const secondHeaderMenu = [
   {
     id: 6,
     element: 'Поставщики услуг',
-    path: '/home',
+    path: '/vendors',
   },
   {
     id: 7,
