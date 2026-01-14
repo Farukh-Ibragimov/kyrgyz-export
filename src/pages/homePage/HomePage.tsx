@@ -12,7 +12,6 @@ import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard
 import { StepsToExport } from '@shared/ui/cards/stepsToExport/view/StepsToExport';
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
-// import { ContactFormData } from '@shared/ui/contactForm/types/types'
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { Dropdown } from '@shared/ui/dropdown/view/Dropdown';
 import { Field } from '@shared/ui/field/view/Field';

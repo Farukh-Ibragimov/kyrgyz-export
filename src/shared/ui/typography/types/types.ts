@@ -13,7 +13,8 @@ export type TVariants =
   | 'btn'
   | 'body'
   | 'microBody'
-  | 'microBody2';
+  | 'microBody2'
+  | 'error';
 export type TColors = 'black' | 'white' | 'text' | 'text2' | 'primary' | 'secondary' | 'dark';
 export type TWeights = 'regular' | 'medium' | 'semiBold' | 'bold';
 

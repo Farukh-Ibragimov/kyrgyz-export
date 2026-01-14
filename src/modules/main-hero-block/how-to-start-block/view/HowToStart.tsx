@@ -2,9 +2,9 @@ import styles from './HowToStart.module.scss';
 import BackgroundImage from '@shared/assets/images/MainBgStart.jpg';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactFormData } from '@shared/ui/contactForm/types/types'; // ← ДОБАВИЛИ импорт типа
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { Container } from '@shared/ui/container/view/Container';
+import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
 
 export const HowToStart: React.FC = () => {
@@ -16,12 +16,6 @@ export const HowToStart: React.FC = () => {
 
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
-  };
-
-  // ИСПРАВИЛИ тип параметра
-  const handleFormSubmit = (formData: ContactFormData) => {
-    console.log('Start export form submitted:', formData);
-    // Здесь можно отправить данные на бэкенд
   };
 
   return (
@@ -54,11 +48,11 @@ export const HowToStart: React.FC = () => {
         </Container>
       </section>
 
-      <ContactForm
-        isOpen={isContactModalOpen}
-        onClose={handleCloseModal}
-        onSubmit={handleFormSubmit}
-      />
+      {isContactModalOpen && (
+        <Modal onClose={handleCloseModal}>
+          <ContactForm />
+        </Modal>
+      )}
     </>
   );
 };
