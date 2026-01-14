@@ -29,6 +29,7 @@ export const Typography: FC<TTypography> = (props) => {
     body: 'p',
     microBody: 'p',
     microBody2: 'p',
+    error: 'span',
   };
   const TagName = Tags[variant];
 

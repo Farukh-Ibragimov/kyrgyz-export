@@ -1,86 +1,105 @@
 import styles from './Dropdown.module.scss';
-import { DropdownProps, DropdownState } from '../types/types';
-import React, { useEffect, useRef, useState } from 'react';
+import { DropdownProps } from '../types/types';
+import React, { useEffect, useRef, useState, KeyboardEvent } from 'react';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import { IconArrowDown } from '@shared/assets/icons/Icons';
+import classNames from 'classnames';
 
 export const Dropdown: React.FC<DropdownProps> = ({
   options,
-  defaultValue = '',
+  value,
   placeholder = 'Выберите опцию',
   onChange,
-  className = '',
+  className,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedValue, setSelectedValue] = useState(defaultValue);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Закрытие при клике вне dropdown
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  // close on outside click
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
 
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
 
-  const getDropdownState = (): DropdownState => {
-    if (isOpen) return 'open';
-    if (isHovered) return 'hover';
-    return 'default';
-  };
-
-  const dropdownState = getDropdownState();
-
-  const selectedOption = options.find((opt) => opt.value === selectedValue);
-
-  const dropdownClass = `
-    ${styles.dropdown}
-    ${styles[dropdownState]}
-    ${className}
-  `.trim();
-
-  const handleMouseEnter = () => setIsHovered(true);
-  const handleMouseLeave = () => setIsHovered(false);
-
-  const handleClick = () => setIsOpen(!isOpen);
-
-  const handleOptionClick = (optionValue: string) => {
-    setSelectedValue(optionValue);
-    onChange?.(optionValue);
+  const handleSelect = (optionValue: string) => {
+    onChange(optionValue);
     setIsOpen(false);
   };
 
-  return (
-    <div className={styles.dropdownWrapper} ref={dropdownRef}>
-      <div
-        className={dropdownClass}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleClick}
-      >
-        <span className={styles.text}>{selectedOption ? selectedOption.label : placeholder}</span>
-      </div>
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setIsOpen((prev) => !prev);
+    }
+    if (e.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
 
+  return (
+    <div
+      ref={dropdownRef}
+      className={classNames(styles.dropdown, { [styles.open]: isOpen }, className)}
+    >
+      {/* Toggle */}
+      <button
+        type='button'
+        className={styles.dropdownTitle}
+        onClick={() => setIsOpen((prev) => !prev)}
+        onKeyDown={handleKeyDown}
+        aria-haspopup='listbox'
+        aria-expanded={isOpen}
+      >
+        <Typography
+          variant='microBody'
+          color='black'
+          weight='regular'
+          className={styles.dropdownButton}
+        >
+          {selectedOption?.label ?? placeholder}
+        </Typography>
+
+        <span
+          className={classNames(styles.iconWrapper, {
+            [styles.rotated]: isOpen,
+          })}
+        >
+          <IconArrowDown />
+        </span>
+      </button>
+
+      {/* Menu */}
       {isOpen && (
-        <div className={styles.options}>
-          {options.map((option) => (
-            <div
-              key={option.value}
-              className={styles.option}
-              onClick={() => handleOptionClick(option.value)}
-            >
-              {option.label}
-            </div>
-          ))}
-        </div>
+        <ul className={styles.dropdownMenu} role='listbox'>
+          {options
+            .filter((opt) => opt.value !== value)
+            .map((opt) => (
+              <li
+                key={opt.value}
+                role='option'
+                tabIndex={0}
+                className={styles.option}
+                onClick={() => handleSelect(opt.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleSelect(opt.value);
+                }}
+              >
+                <Typography variant='microBody' color='black'>
+                  {opt.label}
+                </Typography>
+              </li>
+            ))}
+        </ul>
       )}
     </div>
   );

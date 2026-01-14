@@ -105,3 +105,11 @@
 .secondary {
   color: $secondary;
 }
+
+.error {
+  font-size: 16px;
+  line-height: 120%;
+  font-weight: 400;
+  color: $error;
+  letter-spacing: -4%;
+}
