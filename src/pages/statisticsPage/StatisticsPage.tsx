@@ -1,4 +1,6 @@
-import { StatisticsHero, LinksBlock, StatisticsDescription } from '@modules/statistics-hero-block';
+import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { LinksBlock, StatisticsDescription } from '@modules/statistics-hero-block';
+import { DataHeroBlock } from '@shared/constants/consts';
 import { ImageSlider } from '@shared/ui/image-slider/view/ImageSlider';
 
 export const StatisticsPage = () => {
@@ -21,7 +23,7 @@ export const StatisticsPage = () => {
   ];
   return (
     <div className='statistics-page'>
-      <StatisticsHero />
+      <CustomHeroBlock data={DataHeroBlock.statistics} />
       <StatisticsDescription />
       <ImageSlider images={sliderImg} />
       <LinksBlock />

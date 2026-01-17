@@ -2,6 +2,7 @@ import styles from './LinksBlockAccelerator.module.scss';
 import { FC } from 'react';
 import { linksBlockLinksAccelerator } from '@shared/constants/consts';
 import { MultiContainer, Typography } from '@shared/ui';
+import { Link } from 'react-router-dom';
 
 export const LinksBlockAccelerator: FC = () => {
   return (
@@ -12,9 +13,9 @@ export const LinksBlockAccelerator: FC = () => {
       <ul>
         {linksBlockLinksAccelerator.map((link) => (
           <li key={link.url}>
-            <a href={link.url} className={styles.link} target='blank'>
+            <Link to={link.url} target='_blank' className={styles.link}>
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
