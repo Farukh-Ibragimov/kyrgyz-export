@@ -56,7 +56,8 @@ export const ContactForm: React.FC = () => {
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     const fullPhone = `${data.phone.number}`;
-    console.log(fullPhone);
+    // console.log(fullPhone);
+    void fullPhone;
   };
 
   const handleReset = () => {

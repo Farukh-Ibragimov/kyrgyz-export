@@ -14,7 +14,7 @@ interface StaffDetailsBlockProps {
 
 export const StaffDetailsBlock: FC<StaffDetailsBlockProps> = () => {
   const { departmentId } = useParams<{ departmentId: string }>();
-  console.log(departmentId);
+  // console.log(departmentId);
 
   const getTitle = () => {
     switch (departmentId) {
