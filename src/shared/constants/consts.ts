@@ -5,6 +5,21 @@ import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
 export const BASE_URL = import.meta.env.VITE_API_URL;
+// удалить при подключении к беку
+import AboutBackgroundImage from '@shared/assets/images/AboutPageHeroBackground.png';
+import AcademyHeroBackground from '@shared/assets/images/AcademyExport.jpg';
+import AnalyticsHeroBackground from '@shared/assets/images/AnalyticsHeroBackground.jpg';
+import CertificationHeroBackground from '@shared/assets/images/CertificationHero.jpg';
+import ExportCaravanHeroBackground from '@shared/assets/images/ExportCaravanHeroBackground.jpg';
+import FinancialToolsHeroBackground from '@shared/assets/images/FinancialToolsHeroBackground.jpg';
+import PartnersHeroBackground from '@shared/assets/images/PartnersHeroBackground.jpg';
+import RexHeroBachground from '@shared/assets/images/RexPageHero.jpg';
+import ServicesHeroBackground from '@shared/assets/images/ServicesBackground.jpg';
+import StatisticsBackground from '@shared/assets/images/StatisticsHeroBlock.jpg';
+import StepsHeroBackground from '@shared/assets/images/StepsToExportHeroBG.jpg';
+import TradeHousesBackground from '@shared/assets/images/TradeHousesHeroBackground.jpg';
+import VendorsHeroBackground from '@shared/assets/images/VendorsPageHero.png';
+//
 
 export const paths = {
   main: '/',
@@ -87,7 +102,7 @@ export const footerNav = [
     links: [
       { label: 'Шаги к экспорту', path: paths.stepsToExport },
       { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
-      { label: 'Экспортный акселератор', path: paths.about },
+      { label: 'Экспортный акселератор', path: paths.exportAccelerator },
     ],
   },
   {
@@ -901,6 +916,147 @@ export const DataHeroBlock: Record<string, IHeroBlockData> = {
     title: 'Экспортный акселератор',
     description:
       'Интенсивная программа для малого и среднего бизнеса: аудит продукта, упаковки и логистики; обучение требованиям рынков ЕС, СНГ и Азии; подключение к поставщикам и маркетплейсам. Поддержка на каждом шаге — от подготовки документов до первых продаж.',
+  },
+
+  about: {
+    image: {
+      src: AboutBackgroundImage,
+      alt: 'About us image',
+    },
+    title: 'О центре',
+    description:
+      'Мы помогаем бизнесу выходить на международные рынки, продвигая кыргызскую продукцию за рубеж.',
+  },
+
+  academy: {
+    image: {
+      src: AcademyHeroBackground,
+      alt: 'Академия экспорта',
+    },
+    title: 'Академия экспорта',
+    description:
+      'Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателей на международных рынках. Мы сопровождаем компании на всех этапах экспортной деятельности: от консультаций и обучения до сертификации продукции и поиска зарубежных партнёров.',
+  },
+
+  analytics: {
+    image: {
+      src: AnalyticsHeroBackground,
+      alt: 'Аналитика',
+    },
+    title: 'Аналитика',
+    description: `Доступ к актуальной информации о зарубежных рынках, торговых барьерах и возможностях
+            экспорта. Мы предоставляем аналитические материалы, которые помогают компаниям принимать
+            стратегические решения и расширять своё присутствие на международных рынках.`,
+  },
+
+  certification: {
+    image: {
+      src: CertificationHeroBackground,
+      alt: 'Сертификация',
+    },
+    title: 'Сертификация',
+    description: `Помогаем экспортёрам получить международные сертификаты качества для выхода на новые
+            рынки. Сертификация открывает путь к доверию покупателей и международному
+            сотрудничеству.`,
+  },
+
+  exhibition: {
+    image: {
+      src: 'https://economist.kg/content/images/2025/11/shutterstock_160448204_1-1.jpg',
+      alt: 'exhibition',
+    },
+    title: 'Список выставок и торговых миссий',
+    description: `Фильтруйте мероприятия по стране, сектору и месяцу, чтобы узнать о выставках и
+              торговых миссиях.`,
+  },
+
+  exportCaravan: {
+    image: {
+      src: ExportCaravanHeroBackground,
+      alt: 'Export Caravan',
+    },
+    title: 'Export Caravan',
+    description: `Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателей
+            на международных рынках. Мы сопровождаем компании на всех этапах экспортной
+            деятельности: от консультаций и обучения до сертификации продукции и поиска зарубежных
+            партнёров.`,
+  },
+
+  financialTools: {
+    image: {
+      src: FinancialToolsHeroBackground,
+      alt: 'Финансовые инструменты экспортерам',
+    },
+    title: 'Финансовые инструменты экспортерам',
+    description: `Справочник по кредитам, гарантиям, страхованию и программам поддержки — собранные файлы,
+            ролики и последние новости в одном месте.`,
+  },
+
+  partners: {
+    image: {
+      src: PartnersHeroBackground,
+      alt: 'Партнеры',
+    },
+    title: 'Партнеры',
+    description: `Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателейна международных рынках. Мы сопровождаем компании на всех этапах экспортной деятельности: от консультаций и обучения до сертификации продукции и поиска зарубежных партнёров.`,
+  },
+
+  rex: {
+    image: {
+      src: RexHeroBachground,
+      alt: 'REX',
+    },
+    title: 'REX',
+    description: `Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателей на международных рынках. Мы сопровождаем компании на всех этапах экспортной деятельности: от консультаций и обучения до сертификации продукции и поиска зарубежных партнёров.`,
+  },
+
+  services: {
+    image: {
+      src: ServicesHeroBackground,
+      alt: 'Услуги центра',
+    },
+    title: 'Услуги центра',
+    description: `Полный спектр решений для развития бизнеса за рубежом: сопровождение сделок, логистика и таможня.`,
+  },
+
+  statistics: {
+    image: {
+      src: StatisticsBackground,
+      alt: 'Статистика',
+    },
+    title: 'Статистика',
+    description: `Статистика — это наука, которая изучает разные явления и процессы с помощью чисел. Она
+            собирает данные, анализирует их и делает выводы о том, как что-то меняется или
+            развивается со временем. Статистика помогает понять реальную картину происходящего и
+            принимать решения, основанные на фактах, а не на догадках.`,
+  },
+
+  steps: {
+    image: {
+      src: StepsHeroBackground,
+      alt: 'Шаги к экспорту',
+    },
+    title: 'Шаги к экспорту',
+    description: `Упростите экспортные процессы с помощью нашего полного руководства и аналитических инструментов. Откройте новые горизонты для вашего бизнеса.`,
+  },
+
+  trade: {
+    image: {
+      src: TradeHousesBackground,
+      alt: 'Торговые дома и представительства',
+    },
+    title: 'Торговые дома и представительства',
+    description: `Каталог крупных торговых домов и их представительств — удобно, красиво и с необычными
+            формами. Нажмите на карточку, чтобы узнать больше о каждом представителе.`,
+  },
+
+  vendors: {
+    image: {
+      src: VendorsHeroBackground,
+      alt: 'Поставщики услуг',
+    },
+    title: 'Поставщики услуг',
+    description: `Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателей на международных рынках. Мы сопровождаем компании на всех этапах экспортной деятельности: от консультаций и обучения до сертификации продукции и поиска зарубежных партнёров.`,
   },
 };
 

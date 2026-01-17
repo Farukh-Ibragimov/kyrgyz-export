@@ -9,7 +9,6 @@ export { Modal } from './modal/view/Modal';
 export { Logo } from './logo/view/Logo';
 export { CustomInput } from './input/view/Input';
 export { ImageSlider } from './image-slider/view/ImageSlider';
-export { HeroBlock } from './heroBlock/view/HeroBlock';
 export { FloatingButton } from './floatinButton/FloatingButton';
 export { FilterBar } from './filter-bar/view/FilterBar';
 export { Field } from './field/view/Field';

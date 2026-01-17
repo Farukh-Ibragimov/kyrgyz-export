@@ -1,14 +1,12 @@
-import {
-  ProfessionalServicesBlock,
-  ServicesAccordionsBlock,
-  ServicesHero,
-} from '@modules/services-page-module';
+import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { ProfessionalServicesBlock, ServicesAccordionsBlock } from '@modules/services-page-module';
+import { DataHeroBlock } from '@shared/constants/consts';
 import { FC } from 'react';
 
 export const ServicesPage: FC = () => {
   return (
     <div className='services-page'>
-      <ServicesHero />
+      <CustomHeroBlock data={DataHeroBlock.services} />
       <ProfessionalServicesBlock />
       <ServicesAccordionsBlock />
     </div>
