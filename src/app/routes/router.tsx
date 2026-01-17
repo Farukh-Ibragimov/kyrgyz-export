@@ -19,6 +19,7 @@ import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
 import { StaffPage } from '@pages/staffPage/StaffPage';
 import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
+import { TestPage } from '@pages/testPage/TestPage';
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
 import { VendorPage } from '@pages/vendorPage/VendorPage';
 import { VendorsPage } from '@pages/vendorsPage/VendorsPage';
@@ -131,6 +132,10 @@ export const router = () =>
         {
           path: paths.exportAccelerator,
           element: <ExportAcceleratorPage />,
+        },
+        {
+          path: paths.test,
+          element: <TestPage />,
         },
       ],
     },

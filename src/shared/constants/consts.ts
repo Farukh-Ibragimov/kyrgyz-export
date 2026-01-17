@@ -46,6 +46,7 @@ export const paths = {
   assistForHelpers: '/assistForHelpers',
   news: '/news',
   exportAccelerator: '/exportAccelerator',
+  test: '/test',
 };
 
 export const namesMap: Record<string, string> = {
@@ -109,7 +110,7 @@ export const footerNav = [
     links: [
       { label: 'Торговые дома и представительства', path: paths.tradeHouses },
       { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-      { label: 'Новости и события', path: paths.about },
+      { label: 'Новости и события', path: paths.news },
     ],
   },
   {
