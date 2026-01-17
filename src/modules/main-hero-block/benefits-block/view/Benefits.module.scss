@@ -1,0 +1,60 @@
+.benefits {
+  padding: 120px 0 80px 0;
+  background: $white;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 82px;
+  align-items: start;
+}
+
+.images {
+  position: relative;
+  height: 340px;
+}
+
+.image1 {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 480px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  z-index: 1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.image2 {
+  position: absolute;
+  top: -20px;
+  left: 40px;
+  width: 480px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  z-index: 2;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.image3 {
+  position: absolute;
+  top: 40px;
+  left: 80px;
+  width: 480px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  z-index: 3;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.content {
+  max-width: 600px;
+}
+
+.title {
+  margin-bottom: 24px;
+}

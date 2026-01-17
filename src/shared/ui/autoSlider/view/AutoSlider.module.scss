@@ -1,0 +1,56 @@
+.yearHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.yearNavigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navButton {
+  width: 46px;
+  height: 46px;
+  font-size: 25px;
+  padding: 17px 15px;
+  &:disabled {
+    background-color: rgba(185, 225, 254, 1) !important;
+  }
+}
+
+.pageInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0 12px;
+}
+.pageSeparator {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: rgba(114, 114, 114, 1);
+}
+
+.totalPages {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: rgba(114, 114, 114, 1);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.eventCard {
+  width: 100%;
+}

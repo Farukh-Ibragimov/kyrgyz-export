@@ -1,0 +1,22 @@
+.departmentTitle {
+  margin: 0 0 40px 0;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.staffCard {
+  width: 100%;
+}
+
+.viewAllButton {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+  button {
+    min-width: 250px;
+  }
+}

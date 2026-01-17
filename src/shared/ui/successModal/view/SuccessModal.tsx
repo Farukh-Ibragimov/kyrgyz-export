@@ -1,65 +1,51 @@
-import React, { useEffect, useRef } from 'react'
-import CancelIcon from '../../../../shared/assets/icons/bitcoin-icons_cross-filled.svg' 
-import PrimeCheckCircleIcon from '../../../../shared/assets/icons/prime_check-circle.svg'
-import { SuccessModalProps } from '../types/types'
-import styles from './SuccessModal.module.scss'
+import styles from './SuccessModal.module.scss';
+import CancelIcon from '../../../assets/icons/bitcoin-icons_cross-filled.svg';
+import PrimeCheckCircleIcon from '../../../assets/icons/prime_check-circle.svg';
+import { SuccessModalProps } from '../types/types';
+import React, { useEffect, useRef } from 'react';
 
 export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose, className = '' }) => {
-  const modalRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
-        onClose()
+        onClose();
       }
-    }
+    };
 
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [isOpen, onClose])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = 'unset';
     }
 
     return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [isOpen])
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
     <div className={styles.overlay}>
-      <div
-        ref={modalRef}
-        className={`${styles.modal} ${className}`}
-      >
-        <button
-          className={styles.closeIcon}
-          onClick={onClose}
-        >
-          <img
-            src={CancelIcon}
-            alt='Close'
-            className={styles.closeIconImage}
-          />
+      <div ref={modalRef} className={`${styles.modal} ${className}`}>
+        <button className={styles.closeIcon} onClick={onClose}>
+          <img src={CancelIcon} alt='Close' className={styles.closeIconImage} />
         </button>
 
         <div className={styles.logo}>
-          <img
-            src={PrimeCheckCircleIcon}
-            alt='Success'
-            className={styles.icon}
-          />
+          <img src={PrimeCheckCircleIcon} alt='Success' className={styles.icon} />
         </div>
 
         <div className={styles.textContainer}>
@@ -67,13 +53,10 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose, cla
           <p className={styles.subtitle}>Наш оператор свяжется с Вами в ближайшее время</p>
         </div>
 
-        <button
-          className={styles.closeButton}
-          onClick={onClose}
-        >
+        <button className={styles.closeButton} onClick={onClose}>
           <span className={styles.buttonText}>Закрыть</span>
         </button>
       </div>
     </div>
-  )
-}
+  );
+};

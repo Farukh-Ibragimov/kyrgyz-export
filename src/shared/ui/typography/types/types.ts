@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode } from 'react';
 
 export type TVariants =
   | 'h1'
@@ -13,20 +13,16 @@ export type TVariants =
   | 'btn'
   | 'body'
   | 'microBody'
-  | 'microBody2';
-export type TColors =
-  | 'black'
-  | 'white'
-  | 'gray'
-  | 'dark'
-  | 'primary'
+  | 'microBody2'
+  | 'error';
+export type TColors = 'black' | 'white' | 'text' | 'text2' | 'primary' | 'secondary' | 'dark';
 export type TWeights = 'regular' | 'medium' | 'semiBold' | 'bold';
 
 export type TTypography = {
   onClick?: () => void;
   variant: TVariants;
   className?: string;
-  color: TColors;
+  color?: TColors;
   weight?: TWeights;
   truncate?: number;
   TIsUpper?: boolean;

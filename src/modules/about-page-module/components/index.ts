@@ -1,5 +1,0 @@
-export { History } from '../components/history/History'
-export { AboutHero } from './about-hero/AboutHero'
-export { Goals } from '../components/goals/Goals'
-export { Leadership } from '../components/leadership/Leadership'
-export { Structure } from '../components/structure/Structure'

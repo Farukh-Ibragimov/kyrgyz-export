@@ -1,9 +1,9 @@
-include: 
+include:
   - project: 'template/ci-cd'
     ref: 'main'
     file: '.gitlab-ci.yml'
 
 variables:
-  PROJECT_NAME: "kyrgyz-expo"
-  DIR_NAME: "kyrgyz-expo"
-  DIRECTION: "frontend"
+  PROJECT_NAME: 'kyrgyz-expo'
+  DIR_NAME: 'kyrgyz-expo'
+  DIRECTION: 'frontend'
