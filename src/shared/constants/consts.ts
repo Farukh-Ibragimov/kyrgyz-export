@@ -1,4 +1,6 @@
+import { IHeroBlockData } from '@modules/custom-hero-block/types/types';
 import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/types';
+import { INewsItem } from '@modules/news-block/types/types';
 import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
@@ -23,10 +25,12 @@ export const paths = {
   staffDetails: '/staff/:id',
   certification: '/certification',
   partners: '/partners',
-  news: '/news',
   rex: '/rex',
   vendors: '/vendors',
   vendor: '/vendors/:vendor',
+  assistForHelpers: '/assistForHelpers',
+  news: '/news',
+  exportAccelerator: '/exportAccelerator',
 };
 
 export const namesMap: Record<string, string> = {
@@ -54,6 +58,9 @@ export const namesMap: Record<string, string> = {
   exportDevelopment: 'Отдел по развитию экспорта',
   financialEconomic: 'Финансово-экономический отдел',
   marketingInternational: 'Отдел маркетинга и международных связей',
+  assistForHelpers: 'Помощь экспортерам',
+  news: 'Новости',
+  exportAccelerator: 'Экспортный акселератор',
 };
 
 export const languages = [
@@ -96,6 +103,155 @@ export const footerNav = [
       { label: 'Партнеры', path: paths.partners },
     ],
   },
+];
+
+export const NewsFilters = [
+  { key: 'all', label: 'Все новости' },
+  { key: 'announcements', label: 'Анонсы' },
+  { key: 'reports', label: 'Отчеты' },
+  { key: 'pressReleases', label: 'Пресс-релизи' },
+] as const;
+export type NewsFilterKey = (typeof NewsFilters)[number]['key'];
+
+export const newsEvents: INewsItem[] = [
+  {
+    id: 1,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '09.09.25',
+    title: 'Заголовок новости 1 — короткий и ёмкий (до 120 символов)',
+    description:
+      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки. Здесь можно добавить немного деталей, чтобы описание стало полным и ровно 200.',
+    sector: 'Сектор',
+    category: 'announcements',
+  },
+  {
+    id: 2,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '08.09.25',
+    title: 'Заголовок новости 2 — аналитический обзор отрасли',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    sector: 'Экономика',
+    category: 'announcements',
+  },
+  {
+    id: 3,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '07.09.25',
+    title: 'Заголовок новости 3 — анонс важного события',
+    description:
+      'Описание новости о предстоящем событии. Дата, формат, ключевые участники и причины, по которым стоит обратить внимание на это мероприятие.',
+    sector: 'Мероприятия',
+    category: 'reports',
+  },
+  {
+    id: 4,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '06.09.25',
+    title: 'Заголовок новости 4 — итоги прошедшего мероприятия',
+    description:
+      'Краткое резюме прошедшего события: ключевые моменты, результаты, достижения и планы на будущее, которые были озвучены в рамках мероприятия.',
+    sector: 'Бизнес',
+    category: 'reports',
+  },
+  {
+    id: 5,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '05.09.25',
+    title: 'Заголовок новости 5 — обновления внутри компании',
+    description:
+      'Новость о внутренних изменениях компании: запуск новых продуктов, расширение команды или стратегические решения руководства.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 6,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 7,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 8,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 9,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 10,
+    imageUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    imageAlt: 'Новость',
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+];
+
+export const AcceleratorSliderImg = [
+  'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
+  'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
+  'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
+  'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
+  'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
+  'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
+  'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
+  'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
+  'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
+  'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
+  'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
+  'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
+  'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
+  'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
+  'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
 ];
 
 export const footerInfoIcons = [
@@ -591,6 +747,179 @@ export const ACADEMY_FILTERS: FilterConfig[] = [
     ],
   },
 ];
+
+//Fix me удалить когда бэк подтянется
+export const helpTradeHouses = [
+  {
+    id: 1,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Поддержка экспортеров в выходе на рынки стран Азии',
+    description:
+      'Программа помощи экспортёрам, направленная на продвижение продукции на рынках стран Азии. Включает консультации, поиск партнёров и сопровождение сделок.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Азия')
+    },
+  },
+  {
+    id: 2,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Торговые дома России: новые возможности для бизнеса',
+    description:
+      'Информационная поддержка и практическая помощь компаниям, заинтересованным в развитии экспортных поставок через сеть российских торговых домов.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Торговые дома')
+    },
+  },
+  {
+    id: 3,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Экспортная поддержка малого и среднего бизнеса',
+    description:
+      'Комплекс мер для МСП, включая аналитические отчёты по рынкам, юридическое сопровождение и помощь в поиске зарубежных покупателей.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: МСП')
+    },
+  },
+  {
+    id: 4,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Продвижение российской продукции за рубежом',
+    description:
+      'Поддержка производителей при выходе на международные рынки: маркетинговые исследования, участие в выставках и торговых миссиях.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Продвижение')
+    },
+  },
+  {
+    id: 5,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Консультации по экспортному законодательству',
+    description:
+      'Экспертные консультации по вопросам внешнеэкономической деятельности, таможенного оформления и международных контрактов.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Консультации')
+    },
+  },
+  {
+    id: 6,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Поиск зарубежных партнёров и дистрибьюторов',
+    description:
+      'Помощь в установлении деловых контактов с иностранными партнёрами и дистрибьюторами для расширения экспортных поставок.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Партнёры')
+    },
+  },
+  {
+    id: 7,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Поддержка экспорта в страны Ближнего Востока',
+    description:
+      'Сопровождение компаний при выходе на рынки стран Ближнего Востока, включая анализ спроса и адаптацию продукции.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Ближний Восток')
+    },
+  },
+  {
+    id: 8,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Обучающие программы для экспортёров',
+    description:
+      'Серия обучающих программ и вебинаров для компаний, планирующих начать или масштабировать экспортную деятельность.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Обучение')
+    },
+  },
+  {
+    id: 9,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Аналитика и исследования зарубежных рынков',
+    description:
+      'Доступ к аналитическим материалам и исследованиям зарубежных рынков для принятия обоснованных экспортных решений.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Аналитика')
+    },
+  },
+  {
+    id: 10,
+    imageUrl: '/path/to/trade-house-image.jpg',
+    imageAlt: 'Торговый дом экспорта',
+    title: 'Индивидуальное сопровождение экспортных проектов',
+    description:
+      'Персональное сопровождение экспортных проектов на всех этапах — от подготовки до выхода на зарубежные рынки.',
+    onLearnMoreClick: () => {
+      // console.log('Подробнее: Сопровождение')
+    },
+  },
+];
+
+export const DataHeroBlock: Record<string, IHeroBlockData> = {
+  helpForExp: {
+    image: {
+      src: 'https://expertcc.ru/upload/iblock/ee7/vryxmq0vzn8d4lt8jt22kxlljezl8q8z.jpg',
+      alt: 'Export hero image',
+    },
+    title: 'Помощь экспортерам',
+    description:
+      'Центр «Кыргыз Экспорт» предоставляет широкий спектр услуг для поддержки предпринимателей на международных рынках.',
+  },
+
+  exhibitions: {
+    image: {
+      src: 'https://economist.kg/content/images/2025/11/shutterstock_160448204_1-1.jpg',
+      alt: 'Kyrgiz export heroblock image',
+    },
+    title: 'Список выставок и торговых миссий',
+    description:
+      'Фильтруйте мероприятия по стране, сектору и месяцу, чтобы узнать о выставках и торговых миссиях.',
+  },
+
+  news: {
+    image: {
+      src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgr4DFPJ1KYaia1wojsoc1nFUbmqxVjz61Gw&s',
+      alt: 'News company image',
+    },
+    title: 'Новости и события',
+    description:
+      'Здесь вы найдёте последние анонсы, отчёты и официальные пресс-релизы организации. Краткое описание страницы до 250 символов — ёмко и по делу.',
+  },
+
+  exportAccelerator: {
+    image: {
+      src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_lIn6oghqEpf-cpIe-Unymni4AafgspbLNQ&s',
+      alt: 'Export Accelerator image',
+    },
+    title: 'Экспортный акселератор',
+    description:
+      'Интенсивная программа для малого и среднего бизнеса: аудит продукта, упаковки и логистики; обучение требованиям рынков ЕС, СНГ и Азии; подключение к поставщикам и маркетплейсам. Поддержка на каждом шаге — от подготовки документов до первых продаж.',
+  },
+};
+
+export const linksBlockLinksAccelerator = [
+  { label: 'Гиперссылка', url: 'https://www.instagram.com/cristiano/' },
+  { label: 'Гиперссылка', url: 'https://x.com/Cristiano' },
+  { label: 'Гиперссылка', url: 'https://www.youtube.com/@cristiano' },
+];
+
+export const exportAcceleratorTextData = {
+  exportAcceleratorTitle: 'Экспортный акселератор',
+  exportAcceleratorDesc: `
+Экспортный акселератор — это программа, которая помогает компаниям развивать и расширять свой бизнес за рубежом. 
+Основная цель акселератора — поддержать экспортёров на всех этапах выхода на международный рынок: от анализа возможностей и подготовки стратегии до поиска партнёров и увеличения объёмов продаж.
+Участие в экспортном акселераторе даёт компаниям доступ к обучению, консультациям и профессиональной поддержке. Эксперты помогают предприятиям изучить требования зарубежных рынков, правильно оформить документы, рассчитать стоимость поставок и понять, какие стандарты качества нужно соблюдать. Кроме того, программы акселерации часто включают помощь в сертификации продукции и адаптации бренда под нужды иностранных потребителей.
+Одним из главных преимуществ экспортного акселератора является возможность установить прямые контакты с потенциальными партнёрами, дистрибьюторами и инвесторами. Компании получают шанс участвовать в международных выставках, деловых форумах и бизнес-миссиях, где они могут представить свои товары и заключить реальные контракты.
+Также акселератор помогает снизить риски, связанные с экспортом. Например, участники получают информацию о доступных финансовых инструментах — таких как экспортное кредитование, страхование и факторинг. Это делает выход на внешний рынок безопаснее и стабильнее.
+В некоторых странах экспортные акселераторы работают при поддержке государства или торгово-промышленных палат. Это позволяет компаниям получать услуги бесплатно или на льготных условиях. Такие программы особенно полезны для малого и среднего бизнеса, у которого недостаточно опыта и ресурсов для самостоятельного выхода на международный уровень.`,
+};
 
 export const secondHeaderMenu = [
   {
