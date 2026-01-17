@@ -4,6 +4,6 @@ include:
     file: '.gitlab-ci.yml'
 
 variables:
-  PROJECT_NAME: 'kyrgyzexport'
-  DIR_NAME: 'kyrgyzexport'
+  PROJECT_NAME: 'kyrgyz-expo'
+  DIR_NAME: 'kyrgyz-expo'
   DIRECTION: 'frontend'
