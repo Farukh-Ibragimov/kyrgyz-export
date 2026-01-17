@@ -27,10 +27,10 @@ export const YearEventsBlock: React.FC = () => {
     return yearEventsData.slice(start, start + itemsPerPage);
   }, [currentYearPage]);
 
-  const handleEventClick = (id: number) => {
-    console.log('Подробнее о событии:', id);
-    // Здесь можно добавить переход на детальную страницу
-  };
+  // const handleEventClick = (id: number) => {
+  //   console.log('Подробнее о событии:', id);
+  //   // Здесь можно добавить переход на детальную страницу
+  // };
 
   return (
     <section className={styles.yearEvents}>
@@ -40,7 +40,8 @@ export const YearEventsBlock: React.FC = () => {
             return (
               <AutoSlider
                 title={yearBlock.year}
-                data={yearBlock.events}
+                // data={yearBlock.events}
+                data={[]}
                 renderItem={(event: CardT) => (
                   <CaravanCard
                     key={event.id}
@@ -49,7 +50,7 @@ export const YearEventsBlock: React.FC = () => {
                     date={event.date}
                     title={event.title}
                     description={`${event.description}`}
-                    onDetailsClick={() => handleEventClick(event.id)}
+                    // onDetailsClick={() => handleEventClick(event.id)}
                     className={styles.eventCard}
                   />
                 )}

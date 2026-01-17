@@ -14,10 +14,10 @@ export const AnalyticsCardsBlock: React.FC = () => {
     return analyticsData.slice(start, start + itemsPerPage);
   }, [currentPage]);
 
-  const handleDetailsClick = (id: number) => {
-    console.log('Подробнее об аналитике:', id);
-    // Здесь можно добавить переход на детальную страницу
-  };
+  // const handleDetailsClick = (id: number) => {
+  //   console.log('Подробнее об аналитике:', id);
+  //   // Здесь можно добавить переход на детальную страницу
+  // };
 
   return (
     <section className={styles.analyticsCards}>
@@ -31,7 +31,7 @@ export const AnalyticsCardsBlock: React.FC = () => {
               date={item.date}
               title={item.title}
               description={item.description}
-              onDetailsClick={() => handleDetailsClick(item.id)}
+              // onDetailsClick={() => handleDetailsClick(item.id)}
               className={styles.analyticsCard}
             />
           ))}

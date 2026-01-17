@@ -25,11 +25,11 @@ export const AcademyCoursesBlock: FC = () => {
     return coursesData.slice(start, start + itemsPerPage);
   }, [currentPage]);
 
-  const handleDetailsClick = (id: number) => {
-    console.log(id);
+  // const handleDetailsClick = (id: number) => {
+  //   console.log(id);
 
-    setOpenModal(true);
-  };
+  //   setOpenModal(true);
+  // };
 
   return (
     <>
@@ -44,7 +44,7 @@ export const AcademyCoursesBlock: FC = () => {
                 date={course.date}
                 title={course.title}
                 description={course.description}
-                onDetailsClick={() => handleDetailsClick(course.id)}
+                // onDetailsClick={() => handleDetailsClick(course.id)}
                 className={styles.courseCard}
               />
             ))}

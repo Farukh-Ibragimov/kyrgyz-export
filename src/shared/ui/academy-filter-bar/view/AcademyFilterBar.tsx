@@ -29,9 +29,9 @@ export const AcademyFilterBar: FC = () => {
   };
 
   const resetAll = () => setSelected({});
-  const applyFilters = () => {
-    console.log('Применены фильтры:', selected);
-  };
+  // const applyFilters = () => {
+  //   console.log('Применены фильтры:', selected);
+  // };
 
   return (
     <div className={styles.section}>
@@ -79,7 +79,7 @@ export const AcademyFilterBar: FC = () => {
             color='blue'
             variant='primary'
             size='md'
-            onClick={applyFilters}
+            // onClick={applyFilters}
             className={styles.acceptButton}
           >
             Применить
