@@ -1,4 +1,4 @@
-import { CustomButton } from '@shared/ui';
+import { Accordion, CustomButton } from '@shared/ui';
 
 export const TestPage = () => {
   return (
@@ -16,6 +16,10 @@ export const TestPage = () => {
       <CustomButton variant='primary' color='orange' size='md'>
         Кнопка
       </CustomButton>
+
+      <Accordion title='Заголовок' content='Описание' defaultOpened={true} />
+      <Accordion title='Заголовок' content='Описание' />
+      <Accordion title='Заголовок' content='Описание' />
     </div>
   );
 };

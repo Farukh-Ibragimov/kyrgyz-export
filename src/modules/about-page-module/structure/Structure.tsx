@@ -7,12 +7,11 @@ import { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 type CardT = {
+  id: number;
   imageUrl: string;
-  imageAlt: string;
   title: string;
   description: string;
-  onLearnMoreClick: () => void;
-  className: string;
+  className?: string;
 };
 
 export const Structure: FC = () => {
@@ -21,12 +20,18 @@ export const Structure: FC = () => {
   const handleLearnMore = () => {
     navigate('/staff');
   };
-
+  // временно, чтобы убрать ошибки
+  const adaptedData: CardT[] = tradeHousesData.map((item) => ({
+    ...item,
+    imageAlt: item.title,
+    onLearnMoreClick: handleLearnMore,
+    className: styles.tradeHouseCard,
+  }));
   return (
     <section className={styles.structure}>
       <Container className={styles.container}>
         <AutoSlider
-          data={tradeHousesData}
+          data={adaptedData}
           title='Структура центра'
           renderItem={(card: CardT) => (
             <TradeHouseCard

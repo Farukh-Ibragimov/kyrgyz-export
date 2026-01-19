@@ -1,5 +1,5 @@
-import { TIconProps } from '@types/types';
 import { FC } from 'react';
+import type { TIconProps } from '../../../../types/types';
 
 export const IconSteps: FC<TIconProps> = ({ color = '#F58220' }) => {
   return (
