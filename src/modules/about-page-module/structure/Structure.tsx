@@ -7,11 +7,10 @@ import { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 type CardT = {
+  id: number;
   imageUrl: string;
-  imageAlt: string;
   title: string;
   description: string;
-  // onLearnMoreClick?: () => void;
   className?: string;
 };
 
