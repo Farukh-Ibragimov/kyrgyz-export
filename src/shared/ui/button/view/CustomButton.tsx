@@ -14,8 +14,10 @@ export const CustomButton: React.FC<ButtonProps> = ({
   type = 'button',
   className = '',
   link,
+  // withArrows = true,
 }) => {
   const nav = useNavigate();
+
   const handleLink = () => {
     if (!link) return;
     nav(link);
@@ -26,6 +28,7 @@ export const CustomButton: React.FC<ButtonProps> = ({
     ${styles[color]}
     ${styles[variant]}
     ${styles[size]}
+    ${variant !== 'circle' ? styles.withArrows : ''}
     ${className}
   `.trim();
 
@@ -42,7 +45,7 @@ export const CustomButton: React.FC<ButtonProps> = ({
       onClick={link ? handleLink : handleClick}
       disabled={disabled || loading}
     >
-      {loading ? 'Loading...' : children}
+      <span className={styles.buttonText}>{loading ? 'Loading...' : children}</span>
     </button>
   );
 };
