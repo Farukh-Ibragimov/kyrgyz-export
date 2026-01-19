@@ -1,91 +1,163 @@
+@use 'sass:meta';
+@use 'sass:map';
+
 .accordion {
-    width: 1238px;
-    border-radius: 10px;
-    transition: all 0.1s ease-out;
-    font-family: "Inter", sans-serif;
-    overflow: hidden;
-
+  width: 1238px;
+  border-radius: 10px;
+  transition: all 0.1s ease-out;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  &.default {
+    height: 80px;
+    background: $white;
+    box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
+    padding: 16px 28px;
+    .title {
+      color: $black;
+    }
+    .icon {
+      color: $black;
+    }
+  }
+  &.hover {
+    height: 80px;
+    background: $primary-blue;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
+    padding: 16px 28px;
+    .title {
+      color: $white;
+    }
+    .icon {
+      color: $white;
+    }
+  }
+  &.opened {
+    height: auto;
+    min-height: 303px;
+    background: $white;
+    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+    padding: 16px 28px;
+    .title {
+      color: $black;
+    }
+    .icon {
+      color: $black;
+    }
+  }
+  @include breakpoint(tablet) {
+    width: 704px;
     &.default {
-        height: 80px;
-        background: $white;
-        box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
-        padding: 16px 28px;
-
-        .title {
-            color: $black;
-        }
-
-        .icon {
-            color: $black;
-        }
+      width: 704px;
+      height: 70px;
+      padding: 14px 26px;
+      justify-content: space-between;
+      border-bottom-width: 1px;
     }
-
     &.hover {
-        height: 80px;
-        background: $primary-blue;
-        box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
-        padding: 16px 28px;
-
-        .title {
-            color: $white;
-        }
-
-        .icon {
-            color: $white;
-        }
+      width: 704px;
+      height: 70px;
+      padding: 14px 26px;
+      justify-content: space-between;
+      border-bottom-width: 1px;
     }
-
     &.opened {
-        height: auto;
-        min-height: 303px;
-        background: $white;
-        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
-        padding: 16px 28px;
-
-        .title {
-            color: $black;
-        }
-
-        .icon {
-            color: $black;
-        }
+      width: 704px;
+      min-height: auto;
+      padding: 14px 26px;
+      justify-content: space-between;
+      border-bottom-width: 1px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
     }
+  }
+  @include breakpoint(mobile) {
+    width: 339px;
+    &.default {
+      width: 339px;
+      height: 52px;
+      padding: 14px 12px;
+      gap: 14px;
+      border-bottom-width: 1px;
+    }
+    &.hover {
+      width: 339px;
+      height: 52px;
+      padding: 14px 12px;
+      gap: 14px;
+      border-bottom-width: 1px;
+    }
+    &.opened {
+      width: 339px;
+      min-height: auto;
+      padding: 14px;
+      justify-content: space-between;
+      border-bottom-width: 1px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+  }
 }
-
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  height: 48px;
+  @include breakpoint(tablet) {
+    height: 42px;
+  }
+  @include breakpoint(mobile) {
+    height: 24px;
+  }
 }
-
 .title {
-    font-family: "Inter", sans-serif;
-    font-weight: 500;
-    font-size: 24px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    transition: color 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  transition: color 0.2s ease;
+  @include breakpoint(tablet) {
+    font-size: 20px;
+  }
+  @include breakpoint(mobile) {
+    font-size: 16px;
+  }
 }
-
 .icon {
-    font-family: "Inter", sans-serif;
-    font-weight: 500;
-    font-size: 24px;
-    line-height: 140%;
-    transition: color 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 140%;
+  transition: color 0.2s ease;
+  @include breakpoint(tablet) {
+    font-size: 20px;
+  }
+  @include breakpoint(mobile) {
+    font-size: 16px;
+  }
 }
-
 .content {
-    width: 1182px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 160%;
-    letter-spacing: 0%;
-    color: $black;
+  width: 1182px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 160%;
+  letter-spacing: 0%;
+  color: $black;
+  @include breakpoint(tablet) {
+    width: 652px;
+    font-size: 18px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  @include breakpoint(mobile) {
+    width: 311px;
+    font-size: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
 }

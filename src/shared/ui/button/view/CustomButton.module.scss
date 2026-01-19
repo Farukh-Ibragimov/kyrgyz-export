@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use '@app/styles/mixins.scss';
+
 .button {
   border: none;
   border-radius: 6px;
@@ -15,96 +18,239 @@
   white-space: normal;
   word-wrap: break-word;
   text-align: center;
-
+  position: relative;
   &:disabled {
     cursor: not-allowed;
   }
 }
-
 .sm {
   padding: 8px 14px;
   min-height: 44px;
   font-size: 14px;
 }
-
 .md {
   padding: 14px 16px;
   min-height: 54px;
   font-size: 18px;
 }
-
 .lg {
   padding: 16px 24px;
   min-height: 64px;
   font-size: 20px;
 }
-
+.withArrows {
+  &.sm,
+  &.md,
+  &.lg {
+    @media (min-width: 1031px) {
+      &::before,
+      &::after {
+        display: none !important;
+      }
+    }
+    @media (max-width: 1030px) {
+      padding: 7px 0 !important;
+      min-height: auto !important;
+      .buttonText {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 160%;
+        letter-spacing: -0.04em;
+        text-align: center;
+        margin: 0 20px;
+      }
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        top: 50%;
+        transform: translateY(-50%);
+        display: block !important;
+      }
+    }
+    @media (max-width: 720px) {
+      padding: 7px 0 !important;
+      .buttonText {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 160%;
+        letter-spacing: -0.04em;
+        text-align: center;
+        margin: 0 20px;
+      }
+      &::before,
+      &::after {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+.circle {
+  background-color: $primary;
+  color: $white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:hover:not(:disabled) {
+    background-color: #0076cb;
+  }
+  &:active:not(:disabled) {
+    background-color: #055087;
+    transform: translateY(1px);
+  }
+  &:disabled {
+    background-color: $text2;
+    cursor: not-allowed;
+  }
+  @media (min-width: 1031px) {
+    width: 54px;
+    height: 54px;
+    padding: 12px;
+  }
+  @media (max-width: 1030px) {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 12px !important;
+    border-radius: 30px !important;
+  }
+  @media (max-width: 720px) {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 12px !important;
+    border-radius: 30px !important;
+  }
+}
 .blue {
   &.primary {
     color: $white;
     border: none;
     background-color: $primary;
-
     &:hover:not(:disabled) {
       background-color: #0076cb;
     }
-
     &:active:not(:disabled) {
       background-color: #055087;
     }
-
     &:disabled {
       background-color: $text2;
       color: $white;
       border: none;
       cursor: not-allowed;
     }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+    }
   }
-
   &.secondary {
     background-color: transparent;
     color: $primary;
     border: 2px solid $primary;
-
     &:hover:not(:disabled) {
       color: #0076cb;
       border: 2px solid #0076cb;
     }
-
     &:active:not(:disabled) {
       color: #055087;
       border: 2px solid #055087;
     }
-
     &:disabled {
       color: $text2;
       border: 2px solid $text2;
       cursor: not-allowed;
     }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23006AB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="%23006AB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23006AB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="%23006AB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+    }
   }
-
   &.text {
     font-size: 16px;
     font-weight: 400;
     line-height: 160%;
     color: $primary;
     border: none;
-
     &:hover:not(:disabled) {
       color: #0076cb;
     }
-
     &:active:not(:disabled) {
       color: #055087;
     }
-
     &:disabled {
       color: $text2;
       border: none;
       cursor: not-allowed;
     }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        &::before,
+        &::after {
+          display: none !important;
+        }
+      }
+    }
   }
-
   &.circle {
     background-color: $primary;
     color: $white;
@@ -116,92 +262,173 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     &:hover:not(:disabled) {
       background-color: #0076cb;
     }
-
     &:active:not(:disabled) {
       background-color: #055087;
       transform: translateY(1px);
     }
-
     &:disabled {
       background-color: $text2;
       cursor: not-allowed;
     }
-
-    // &.sm {
-    //   width: 44px;
-    //   height: 44px;
-    //   min-width: 44px;
-    //   min-height: 44px;
-    //   padding: 10px;
-    // }
+    &.withArrows {
+      &::before,
+      &::after {
+        display: none !important;
+      }
+    }
   }
 }
-
 .orange {
   &.primary {
     color: $white;
     border: none;
     background-color: $secondary;
-
     &:hover:not(:disabled) {
       background-color: #f79b40;
     }
-
     &:active:not(:disabled) {
       background-color: #e66410;
     }
-
     &:disabled {
       background-color: $date-grey;
       color: $white;
       border: none;
       cursor: not-allowed;
     }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+    }
   }
-
   &.secondary {
     background-color: transparent;
-    color: $white;
-    border: 2px solid $secondary;
-
-    &:hover:not(:disabled) {
-      border: 2px solid #f79b40;
-    }
-
-    &:active:not(:disabled) {
-      border: 2px solid #e66410;
-    }
-
-    &:disabled {
-      color: $text2;
-      border: 2px solid $text2;
-      cursor: not-allowed;
-    }
-  }
-
-  &.text {
     color: $secondary;
-    border: none;
-
+    border: 2px solid $secondary;
     &:hover:not(:disabled) {
       color: #f79b40;
+      border: 2px solid #f79b40;
     }
-
     &:active:not(:disabled) {
       color: #e66410;
+      border: 2px solid #e66410;
     }
-
+    &:disabled {
+      color: rgba(130, 130, 130, 1);
+      border: 2px solid rgba(130, 130, 130, 1);
+      cursor: not-allowed;
+    }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23F57A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="%23F57A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &:hover:not(:disabled) {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23F79B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+        &:active:not(:disabled) {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23E66410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+        &:disabled {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23828282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23F57A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="%23F57A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &:hover:not(:disabled) {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23F79B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+        &:active:not(:disabled) {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23E66410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+        &:disabled {
+          &::before,
+          &::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23828282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          }
+        }
+      }
+    }
+  }
+  &.text {
+    color: rgba(245, 130, 32, 1);
+    border: none;
+    &:hover:not(:disabled) {
+      color: rgba(245, 130, 32, 1);
+    }
+    &:active:not(:disabled) {
+      color: rgba(230, 100, 16, 1);
+    }
     &:disabled {
       font-size: 16px;
       font-weight: 400;
       line-height: 160%;
-      color: $text2;
+      color: rgba(130, 130, 130, 1);
       border: none;
       cursor: not-allowed;
+    }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        &::before,
+        &::after {
+          display: none !important;
+        }
+      }
     }
   }
   &.circle {
@@ -217,29 +444,137 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     &:hover:not(:disabled) {
       background-color: #f79b40;
     }
-
     &:active:not(:disabled) {
       background-color: #e66410;
     }
-
     &:disabled {
       background-color: $text2;
       cursor: not-allowed;
     }
-    // &.sm {
-    //   width: 44px;
-    //   height: 44px;
-    //   min-width: 44px;
-    //   min-height: 44px;
-    //   padding: 10px;
-    // }
+    &.withArrows {
+      &::before,
+      &::after {
+        display: none !important;
+      }
+    }
   }
 }
-
 .grey {
   color: $text2;
+  &.primary {
+    color: $white;
+    border: none;
+    background-color: $text2;
+    &:hover:not(:disabled) {
+      background-color: color.adjust($text2, $lightness: -10%);
+    }
+    &:active:not(:disabled) {
+      background-color: color.adjust($text2, $lightness: -20%);
+    }
+    &:disabled {
+      background-color: color.adjust($text2, $lightness: 20%);
+      cursor: not-allowed;
+    }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+    }
+  }
+  &.secondary {
+    background-color: transparent;
+    color: $text2;
+    border: 2px solid $text2;
+    &:hover:not(:disabled) {
+      color: color.adjust($text2, $lightness: -10%);
+      border-color: color.adjust($text2, $lightness: -10%);
+    }
+    &:active:not(:disabled) {
+      color: color.adjust($text2, $lightness: -20%);
+      border-color: color.adjust($text2, $lightness: -20%);
+    }
+    &:disabled {
+      color: color.adjust($text2, $lightness: 20%);
+      border-color: color.adjust($text2, $lightness: 20%);
+      cursor: not-allowed;
+    }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="%23757575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="%23757575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+      @media (max-width: 720px) {
+        padding-left: 33px !important;
+        padding-right: 33px !important;
+        &::before {
+          left: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="%23757575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+        &::after {
+          right: 13px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="%23757575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        }
+      }
+    }
+  }
+  &.text {
+    color: $text2;
+    border: none;
+    &:hover:not(:disabled) {
+      color: color.adjust($text2, $lightness: -10%);
+    }
+    &:active:not(:disabled) {
+      color: color.adjust($text2, $lightness: -20%);
+    }
+    &:disabled {
+      color: color.adjust($text2, $lightness: 20%);
+      cursor: not-allowed;
+    }
+    &.withArrows {
+      @media (max-width: 1030px) {
+        &::before,
+        &::after {
+          display: none !important;
+        }
+      }
+    }
+  }
+}
+.text.withArrows {
+  &::before,
+  &::after {
+    display: none !important;
+  }
 }
