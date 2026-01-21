@@ -4,19 +4,88 @@
   box-shadow: 0 0 8px #00000029;
   padding: 24px;
   background-color: $background;
-
   form {
     margin-top: 15px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-
   .buttons {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: end;
     gap: 12px;
+  }
+  @include breakpoint(tablet) {
+    width: 524px;
+    height: auto;
+    min-height: 558px;
+    border-radius: 8px;
+    padding: 20px;
+    .input-wrapper:nth-child(3) {
+      display: none;
+    }
+    form {
+      margin-top: 0;
+      .input-wrapper:first-of-type {
+        margin-top: 16px;
+      }
+      .input-wrapper:not(:first-of-type) {
+        margin-top: 14px;
+      }
+    }
+    .buttons {
+      margin-top: 24px;
+    }
+  }
+  @include breakpoint(mobile) {
+    width: 351px;
+    height: auto;
+    min-height: 501px;
+    border-radius: 8px;
+    padding: 16px 18px;
+    .input-wrapper:nth-child(3) {
+      display: none;
+    }
+    form {
+      margin-top: 0;
+      .input-wrapper:first-of-type {
+        margin-top: 16px;
+      }
+      .input-wrapper:not(:first-of-type) {
+        margin-top: 14px;
+      }
+    }
+    .buttons {
+      margin-top: 24px;
+    }
+  }
+}
+.subtitle {
+  @include breakpoint(tablet) {
+    display: none;
+  }
+  @include breakpoint(mobile) {
+    display: none;
+  }
+}
+.emailField {
+  @include breakpoint(tablet) {
+    display: none;
+  }
+  @include breakpoint(mobile) {
+    display: none;
+  }
+}
+.infoText {
+  @include breakpoint(tablet) {
+    margin-top: 12px;
+  }
+  @include breakpoint(mobile) {
+    margin-top: 10px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 140%;
   }
 }
