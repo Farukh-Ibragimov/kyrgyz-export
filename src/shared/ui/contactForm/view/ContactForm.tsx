@@ -22,7 +22,6 @@ export const ContactForm: React.FC = () => {
       },
     },
   });
-
   const fields = [
     {
       name: 'name' as const,
@@ -30,6 +29,7 @@ export const ContactForm: React.FC = () => {
       placeholder: 'Имя',
       type: 'text' as const,
       error: errors.name?.message,
+      className: styles.inputWrapper,
     },
     {
       name: 'phone' as const,
@@ -37,6 +37,7 @@ export const ContactForm: React.FC = () => {
       placeholder: '(555) 000-000',
       type: 'phone' as const,
       error: errors.phone?.message,
+      className: styles.inputWrapper,
     },
     {
       name: 'email' as const,
@@ -44,6 +45,7 @@ export const ContactForm: React.FC = () => {
       placeholder: 'olivia@untitledui.com',
       type: 'text' as const,
       error: errors.email?.message,
+      className: `${styles.inputWrapper} ${styles.emailField}`,
     },
     {
       name: 'description' as const,
@@ -51,12 +53,12 @@ export const ContactForm: React.FC = () => {
       placeholder: 'Введите текст',
       type: 'textarea' as const,
       error: errors.description?.message,
+      className: styles.inputWrapper,
     },
   ];
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
     const fullPhone = `${data.phone.number}`;
-    // console.log(fullPhone);
     void fullPhone;
   };
 
@@ -70,16 +72,15 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <>
-      <div className={styles.form}>
-        <Typography variant='section'>Контактная форма</Typography>
-        <Typography variant='microBody' color='text2'>
-          Заполните форму, чтобы связаться с нами.
-        </Typography>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          {fields.map((field) => (
+    <div className={styles.form}>
+      <Typography variant='section'>Контактная форма</Typography>
+      <Typography variant='microBody' color='text2' className={styles.subtitle}>
+        Заполните форму, чтобы связаться с нами.
+      </Typography>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        {fields.map((field) => (
+          <div key={field.name} className={field.className}>
             <CustomInput
-              key={field.name}
               label={field.label}
               name={field.name}
               placeholder={field.placeholder}
@@ -87,26 +88,25 @@ export const ContactForm: React.FC = () => {
               control={control}
               error={field.error}
             />
-          ))}
-          <Typography variant='microBody2' color='text'>
-            Информация: О сроках обратной связи.
-            <br />
-            Мы отвечаем в течение 1-2 рабочих дней.
-          </Typography>
-          <div className={styles.buttons}>
-            <CustomButton
-              type='button'
-              onClick={handleReset}
-              disabled={!isDirty || isSubmitting}
-              variant='text'
-            >
-              Очистить форму
-            </CustomButton>
-            <CustomButton type='submit'>Отправить</CustomButton>
           </div>
-        </form>
-      </div>
-      {/* <SuccessModal isOpen={isSuccessModalOpen} onClose={() => setIsSuccessModalOpen(false)} /> */}
-    </>
+        ))}
+        <Typography variant='microBody2' color='text' className={styles.infoText}>
+          Информация: О сроках обратной связи.
+          <br />
+          Мы отвечаем в течение 1-2 рабочих дней.
+        </Typography>
+        <div className={styles.buttons}>
+          <CustomButton
+            type='button'
+            onClick={handleReset}
+            disabled={!isDirty || isSubmitting}
+            variant='text'
+          >
+            Очистить форму
+          </CustomButton>
+          <CustomButton type='submit'>Отправить</CustomButton>
+        </div>
+      </form>
+    </div>
   );
 };
