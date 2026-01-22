@@ -10,12 +10,10 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-
     &:hover {
         box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
     }
 }
-
 .image {
     width: 100%;
     height: 210px;
@@ -28,15 +26,13 @@
     color: transparent;
     flex-shrink: 0;
 }
-
 .content {
     padding: 10px 12px 12px;
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px; 
+    gap: 10px;
 }
-
 .title {
     margin: 0;
     font-family: "Inter", sans-serif;
@@ -47,7 +43,6 @@
     letter-spacing: 0%;
     color: $departments-text;
 }
-
 .description {
     margin: 0;
     font-family: "Inter", sans-serif;
@@ -58,7 +53,6 @@
     letter-spacing: 0%;
     color: $description-grey;
 }
-
 .date {
     margin: 0;
     font-family: "Inter", sans-serif;
@@ -69,28 +63,24 @@
     letter-spacing: 0%;
     color: $black;
 }
-
 .footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: auto; 
+    margin-top: auto;
     flex-shrink: 0;
 }
-
 .emptyContainer {
     min-width: 1px;
     height: 1px;
     visibility: hidden;
 }
-
 .buttonContainer {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-right: 12px;
 }
-
 .detailsButton {
     display: flex !important;
     align-items: center !important;
@@ -100,8 +90,59 @@
     padding: 8px 0 !important;
     justify-content: flex-start !important;
 }
-
 .arrowIcon {
     width: 24px;
     height: 24px;
+}
+@include breakpoint(tablet) {
+    .card {
+        width: 344px;
+        min-height: 459px;
+        gap: 10px;
+    }
+    .image {
+        height: 210px;
+        padding: 12px 14px;
+    }
+    .content {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .title {
+        font-size: 18px;
+    }
+    .footer {
+        margin-top: 16px;
+        margin-bottom: 18px;
+    }
+    .detailsButton {
+        font-size: 14px;
+    }
+}
+@include breakpoint(mobile) {
+    .card {
+        width: 339px;
+        min-height: 388px;
+        gap: 10px;
+    }
+    .image {
+        height: 210px;
+        padding: 12px 14px;
+    }
+    .content {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .title {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 130%;
+    }
+    .footer {
+        margin-top: 16px;
+        margin-bottom: 18px;
+    }
+    .detailsButton {
+        font-size: 14px;
+    }
 }
