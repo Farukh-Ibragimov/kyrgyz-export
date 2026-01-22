@@ -1,142 +1,212 @@
 .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
 }
-
 .modal {
-    width: 650px;
-    height: 350px;
-    opacity: 1;
-    border-radius: 10px;
-    background: $white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    box-sizing: border-box;
+  width: 650px;
+  height: 350px;
+  opacity: 1;
+  border-radius: 10px;
+  background: $white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
 }
-
 .closeIcon {
-    position: absolute;
-    top: 24px;
-    left: 590px;
-    width: 36px;
-    height: 36px;
-    opacity: 1;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-
-    &:hover {
-        opacity: 0.7;
-    }
+  position: absolute;
+  top: 24px;
+  left: 590px;
+  width: 36px;
+  height: 36px;
+  opacity: 1;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  &:hover {
+    opacity: 0.7;
+  }
 }
-
 .closeIconImage {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-
 .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding-top: 70px; 
-    padding-bottom: 38px;
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 70px;
+  padding-bottom: 38px;
+  box-sizing: border-box;
 }
-
 .logo {
-    margin-top: 70px;
-    width: 100px;
-    height: 100px;
-    opacity: 1;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  margin-top: 70px;
+  width: 100px;
+  height: 100px;
+  opacity: 1;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
 .icon {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-
 .textContainer {
-    text-align: center;
-    margin-bottom: 36px;
-    width: 100%;
+  text-align: center;
+  margin-bottom: 36px;
+  width: 100%;
 }
-
 .title {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 120%;
-    letter-spacing: 0%;
-    text-align: center;
-    color: $black;
-    margin: 0 0 8px 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: $black;
+  margin: 0 0 8px 0;
 }
-
 .subtitle {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 120%;
-    letter-spacing: 0%;
-    text-align: center;
-    color: $black;
-    margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  // line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: $black;
+  margin: 0;
 }
-
 .closeButton {
-    width: 200px;
-    height: 44px;
-    opacity: 1;
-    border-radius: 10px;
-    padding: 10px 16px;
-    background: $success;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 38px;
-
-    &:hover {
-        background: rgba(45, 179, 78, 1);
-    }
-
-    &:active {
-        background: rgba(40, 159, 69, 1);
-    }
+  width: 200px;
+  height: 44px;
+  opacity: 1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: $success;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 38px;
+  &:hover {
+    background: rgba(45, 179, 78, 1);
+  }
+  &:active {
+    background: rgba(40, 159, 69, 1);
+  }
 }
-
 .buttonText {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color: rgba(253, 253, 253, 1);
-    margin: 0;
-    padding: 11px 62px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: rgba(253, 253, 253, 1);
+  margin: 0;
+  padding: 11px 62px;
+}
+@include breakpoint(tablet) {
+  .modal {
+    width: 500px;
+    height: 300px;
+    border-radius: 10px;
+  }
+  .closeIcon {
+    top: 20px;
+    right: 20px;
+    left: auto;
+  }
+  .logo {
+    margin-top: 44px;
+    width: 80px;
+    height: 80px;
+    margin-left: 205px;
+    margin-right: 205px;
+  }
+  .textContainer {
+    margin-top: 14px;
+    margin-bottom: 0;
+    .title,
+    .subtitle {
+      font-size: 16px;
+      // line-height: 160%;
+      letter-spacing: -0.04em;
+    }
+  }
+  .closeButton {
+    width: 200px;
+    height: 40px;
+    margin-top: 24px;
+    margin-bottom: 36px;
+    padding: 10px 16px;
+    .buttonText {
+      font-size: 16px;
+      padding: 10px 16px;
+    }
+  }
+}
+@include breakpoint(mobile) {
+  .modal {
+    width: 339px;
+    height: 320px;
+    border-radius: 10px;
+  }
+  .closeIcon {
+    top: 18px;
+    right: 18px;
+    left: auto;
+    width: 30px;
+    height: 30px;
+  }
+  .logo {
+    margin-top: 56px;
+    width: 70px;
+    height: 70px;
+    margin-left: 130px;
+    margin-right: 130px;
+  }
+  .textContainer {
+    margin-top: 12px;
+    margin-bottom: 0;
+    .title,
+    .subtitle {
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      padding-inline: 35px;
+    }
+  }
+  .closeButton {
+    width: 198px;
+    height: 40px;
+    margin-top: 20px;
+    margin-bottom: 34px;
+    padding: 10px 16px;
+    top: 246px;
+    left: 72px;
+    .buttonText {
+      font-size: 16px;
+      padding: 10px 16px;
+    }
+  }
 }
