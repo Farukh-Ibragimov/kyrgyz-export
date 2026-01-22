@@ -10,12 +10,10 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-
     &:hover {
         box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
     }
 }
-
 .image {
     width: 100%;
     height: 210px;
@@ -28,14 +26,12 @@
     color: transparent;
     flex-shrink: 0;
 }
-
 .content {
     padding: 0 12px 12px;
     flex: 1;
     display: flex;
     flex-direction: column;
 }
-
 .date {
     margin-top: 10px;
     font-family: "Inter", sans-serif;
@@ -46,7 +42,6 @@
     letter-spacing: 0%;
     color: $date-grey;
 }
-
 .title {
     margin-top: 10px;
     font-family: "Inter", sans-serif;
@@ -57,7 +52,6 @@
     letter-spacing: 0%;
     color: $black;
 }
-
 .description {
     margin-top: 10px;
     font-family: "Inter", sans-serif;
@@ -69,7 +63,6 @@
     color: $description-grey;
     flex: 1;
 }
-
 .footer {
     display: flex;
     justify-content: space-between;
@@ -77,17 +70,14 @@
     margin-top: 22px;
     flex-shrink: 0;
 }
-
 .emptyContainer {
     min-width: 1px;
     height: 1px;
     visibility: hidden;
 }
-
 .buttonContainer {
     min-width: 1px;
 }
-
 .detailsButton {
     display: flex;
     align-items: center;
@@ -98,8 +88,78 @@
     justify-content: flex-start !important;
     margin-right: 12px !important;
 }
-
 .arrowIcon {
     width: 24px;
     height: 24px;
+}
+@include breakpoint(tablet) {
+    .card {
+        width: 344px;
+        min-height: 425px;
+        gap: 10px;
+    }
+    .image {
+        height: 170px;
+        padding: 12px 14px;
+    }
+    .content {
+        padding-top: 10px;
+    }
+    .date {
+        font-size: 16px;
+        line-height: 160%;
+        letter-spacing: -0.04em;
+    }
+    .title {
+        margin-top: 6px;
+        font-size: 18px;
+        line-height: 140%;
+    }
+    .description {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 140%;
+    }
+    .footer {
+        margin-top: 16px;
+        margin-bottom: 18px;
+    }
+    .detailsButton {
+        font-size: 16px;
+    }
+}
+@include breakpoint(mobile) {
+    .card {
+        width: 339px;
+        min-height: 436px;
+        gap: 10px;
+    }
+    .image {
+        height: 170px;
+        padding: 12px 14px;
+    }
+    .content {
+        padding-top: 10px;
+    }
+    .date {
+        font-size: 14px;
+        line-height: 140%;
+    }
+    .title {
+        margin-top: 6px;
+        font-size: 16px;
+        line-height: 140%;
+    }
+    .description {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 140%;
+    }
+    .footer {
+        margin-top: 16px;
+        margin-bottom: 18px;
+    }
+    .detailsButton {
+        font-size: 16px;
+    }
 }

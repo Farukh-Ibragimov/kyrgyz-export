@@ -10,13 +10,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-
   &:hover {
     box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
     background: var(--Background, rgba(253, 253, 253, 1));
   }
 }
-
 .image {
   width: 100%;
   height: 210px;
@@ -29,7 +27,6 @@
   color: transparent;
   flex-shrink: 0;
 }
-
 .content {
   padding: 10px 12px 12px;
   flex: 1;
@@ -37,7 +34,6 @@
   flex-direction: column;
   gap: 8px;
 }
-
 .footer {
   display: flex;
   justify-content: space-between;
@@ -45,7 +41,6 @@
   margin-top: auto;
   flex-shrink: 0;
 }
-
 .sectorButton {
   display: flex !important;
   align-items: center !important;
@@ -54,15 +49,61 @@
   padding: 8px 0 !important;
   justify-content: flex-start !important;
 }
-
 .buttonContainer {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-right: 12px;
 }
-
 .arrowIcon {
   width: 24px;
   height: 24px;
+}
+@include breakpoint(tablet) {
+  .card {
+    width: 344px;
+    min-height: 425px;
+    gap: 10px;
+  }
+  .image {
+    height: 170px;
+    padding: 12px 14px;
+  }
+  .content {
+    padding: 10px 12px;
+  }
+  .footer {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+  .sector {
+    font-size: 16px;
+  }
+  .detailsButton {
+    font-size: 16px;
+  }
+}
+@include breakpoint(mobile) {
+  .card {
+    width: 339px;
+    min-height: 436px;
+    gap: 10px;
+  }
+  .image {
+    height: 170px;
+    padding: 12px 14px;
+  }
+  .content {
+    padding: 10px 12px;
+  }
+  .footer {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+  .sector {
+    font-size: 14px;
+  }
+  .detailsButton {
+    font-size: 16px;
+  }
 }
