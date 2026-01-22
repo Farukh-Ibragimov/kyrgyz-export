@@ -1,4 +1,12 @@
-import { Accordion, ContactForm, CustomButton, CustomInput, Modal, Search, SuccessModal } from '@shared/ui';
+import {
+  Accordion,
+  ContactForm,
+  CustomButton,
+  CustomInput,
+  Modal,
+  Search,
+  SuccessModal,
+} from '@shared/ui';
 import { useState } from 'react';
 import './TestPage.scss';
 import { useForm } from 'react-hook-form';
@@ -21,21 +29,18 @@ export const TestPage = () => {
   return (
     <div className='test-page'>
       <h1>Тестирование UI kits</h1>
-      
+
       <div className='components-grid'>
         <CustomButton variant='primary' onClick={() => setIsContactModalOpen(true)}>
           Открыть контактную форму
         </CustomButton>
-        
+
         <CustomButton variant='secondary' onClick={() => setIsSuccessModalOpen(true)}>
           Открыть SuccessModal
         </CustomButton>
       </div>
 
-      <SuccessModal 
-        isOpen={isSuccessModalOpen} 
-        onClose={() => setIsSuccessModalOpen(false)} 
-      />
+      <SuccessModal isOpen={isSuccessModalOpen} onClose={() => setIsSuccessModalOpen(false)} />
 
       {isContactModalOpen && (
         <Modal onClose={() => setIsContactModalOpen(false)}>

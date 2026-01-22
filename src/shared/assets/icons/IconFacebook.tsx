@@ -1,0 +1,19 @@
+import { TIconProps } from '../types/types';
+import { FC } from 'react';
+
+export const IconFacebook: FC<TIconProps> = ({ width = 29, height = 29, color = '#0066B3' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 29 29'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M28.3333 14.1667C28.3333 6.34667 21.9867 0 14.1667 0C6.34667 0 0 6.34667 0 14.1667C0 21.0233 4.87333 26.7325 11.3333 28.05V18.4167H8.5V14.1667H11.3333V10.625C11.3333 7.89083 13.5575 5.66667 16.2917 5.66667H19.8333V9.91667H17C16.2208 9.91667 15.5833 10.5542 15.5833 11.3333V14.1667H19.8333V18.4167H15.5833V28.2625C22.7375 27.5542 28.3333 21.5192 28.3333 14.1667Z'
+        fill={color}
+      />
+    </svg>
+  );
+};
