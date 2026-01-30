@@ -6,7 +6,7 @@ import { FC, useRef, useState } from 'react';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
 import { Link } from 'react-router-dom';
 
-export const HeaderDropdown: FC<DropdownProps> = ({ label, items }) => {
+export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white' }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const toggle = () => setOpen((prev) => !prev);
@@ -43,11 +43,11 @@ export const HeaderDropdown: FC<DropdownProps> = ({ label, items }) => {
   return (
     <div ref={ref} className={styles.box}>
       <button onClick={toggle} className={styles.btnn}>
-        <Typography variant={'microBody'} color={'white'}>
+        <Typography variant={'microBody'} color={color}>
           {label}
         </Typography>
         <div className={`${styles.iconWrapper} ${open ? styles.rotated : ''}`}>
-          <IconArrowDown color='white' />
+          <IconArrowDown color={color} />
         </div>
       </button>
 

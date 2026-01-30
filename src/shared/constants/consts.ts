@@ -92,6 +92,13 @@ export const headerNav = [
   { label: 'Академия экспорта', path: paths.academy },
 ];
 
+export const headerBurgerNav = [
+  { label: 'Главная', path: paths.main },
+  { label: 'Аналитика', path: paths.analytics },
+  { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+  { label: 'Академия экспорта', path: paths.academy },
+];
+
 export const footerNav = [
   {
     links: [
@@ -116,6 +123,29 @@ export const footerNav = [
   },
   {
     links: [
+      { label: 'Академия экспорта', path: paths.academy },
+      { label: 'Партнеры', path: paths.partners },
+    ],
+  },
+];
+
+export const footerNavAdaptive = [
+  {
+    links: [
+      { label: 'О центре', path: paths.about },
+      { label: 'Услуги', path: paths.services },
+      { label: 'Полезные материалы', path: paths.certification },
+      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
+      { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+      { label: 'Новости и события', path: paths.news },
+    ],
+  },
+  {
+    links: [
+      { label: 'Шаги к экспорту', path: paths.stepsToExport },
+      { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
+      { label: 'Экспортный акселератор', path: paths.exportAccelerator },
+      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
       { label: 'Академия экспорта', path: paths.academy },
       { label: 'Партнеры', path: paths.partners },
     ],
