@@ -1,4 +1,4 @@
-import { Footer } from '@modules/footer/view/Footer';
+import { Footer } from '@modules/footer';
 import { Header } from '@modules/header';
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
 import '@shared/lib/i18n/18n';

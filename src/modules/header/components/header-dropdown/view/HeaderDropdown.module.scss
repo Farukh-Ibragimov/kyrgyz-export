@@ -1,19 +1,31 @@
-.box{
+.box {
   position: relative;
-  .btnn{
+  @include breakpoint(tablet) {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 42px;
+  }
+  .btnn {
     display: flex;
     gap: 10px;
+    @include breakpoint(tablet) {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 42px;
+    }
     .iconWrapper {
       display: flex;
       align-items: center;
       transition: transform 0.3s ease;
-      
+
       &.rotated {
         transform: rotate(180deg);
       }
     }
   }
-  .dropdown{
+  .dropdown {
     position: absolute;
     top: 50px;
     border-radius: 8px;
@@ -21,7 +33,7 @@
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -33,10 +45,14 @@
       transform: translateY(0);
       padding-top: 10px;
     }
-    .elementBox{
+    .elementBox {
       background-color: white;
       width: 315px;
       height: 39px;
+      // @include breakpoint(tablet){
+      //   width: 100%;
+      //   height: 42px;
+      // }
     }
   }
 }

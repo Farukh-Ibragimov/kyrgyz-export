@@ -1,17 +1,22 @@
 header {
-  white-space: nowrap; //без переносов
+  white-space: nowrap;
   width: 100%;
-  height: 172px;
+  min-height: 172px;
+  height: 100%;
   background-color: #fdfdfd;
   .header {
     height: 93px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     .search {
       height: 44px;
       border-radius: 10px;
       box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
+      @include breakpoint(mobile) {
+        display: none;
+      }
     }
     .rightSection {
       display: flex;
@@ -23,38 +28,69 @@ header {
         align-items: center;
         justify-content: center;
         gap: 12px;
+        .rightDesktop {
+          @include breakpoint(tablet) {
+            display: none;
+          }
+        }
+        .searchAdapt {
+          display: none;
+          @include breakpoint(mobile) {
+            display: block;
+          }
+        }
+        .burger {
+          display: none;
+          @include breakpoint(tablet) {
+            display: block;
+          }
+        }
       }
     }
     .btn {
       width: 191px;
       height: 45px;
       border-radius: 6px;
+      @include breakpoint(tablet) {
+        display: none;
+      }
     }
   }
 
   .secondFloor {
-    height: 79px;
+    padding: 17px;
+    min-height: 79px;
+    height: 100%;
     background-color: $primary;
     display: flex;
     justify-content: center;
+    @include breakpoint(tablet) {
+      display: none;
+    }
     .foot {
       display: flex;
+      gap: 20px;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      nav {
+      flex-wrap: wrap;
+      .footUp {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
         gap: 24px;
+        nav {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+        }
       }
       .btns {
         display: flex;
         gap: 12px;
         .lastBtn {
-          white-space: nowrap; // без переносов
+          white-space: nowrap;
           width: max-content;
-          // min-width: 133px;
-          // max-width: 223px;
           height: 44px;
           font-size: 16px;
           font-weight: 400;

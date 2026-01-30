@@ -5,4 +5,5 @@ export type DropdownProps = {
     element: string;
     path: string;
   }[];
+  color?: 'black' | 'white';
 };

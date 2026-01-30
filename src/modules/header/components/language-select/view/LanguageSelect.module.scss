@@ -7,6 +7,9 @@
   height: 40px;
   z-index: 200;
   background-color: white;
+  @include breakpoint(mobile) {
+    display: none;
+  }
 
   .dropdownMenu {
     background-color: white;
@@ -56,12 +59,11 @@
   transition: transform 0.3s ease;
 }
 
-
 .iconWrapper {
   display: flex;
   align-items: center;
   transition: transform 0.3s ease;
-  
+
   &.rotated {
     transform: rotate(180deg);
   }
