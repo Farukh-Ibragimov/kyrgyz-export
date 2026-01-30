@@ -1,16 +1,12 @@
 import styles from './Header.module.scss';
-import { HeaderDropdown } from '../../header-dropdown/view/HeaderDropdown';
-import { BurgerMenu } from '../../burger-menu/BurgerMenu';
-import { LanguageSelect } from '@modules/header';
+import { BurgerMenu, HeaderDropdown, LanguageSelect, SearchInput } from '@modules/header';
 import { IconEye } from '@shared/assets/icons/Icons';
 import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/consts';
-import { MultiContainer, Typography } from '@shared/ui';
+import { MultiContainer, Search, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
-import { Search } from '@shared/ui/search/view/Search';
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { IconBurgerHeader } from '@shared/assets/icons';
 
 export const Header: FC = () => {
   return (
@@ -25,7 +21,7 @@ export const Header: FC = () => {
             </div>
             <LanguageSelect />
             <div className={styles.searchAdapt}>
-              <IconBurgerHeader />
+              <SearchInput />
             </div>
             <div className={styles.burger}>
               <BurgerMenu />

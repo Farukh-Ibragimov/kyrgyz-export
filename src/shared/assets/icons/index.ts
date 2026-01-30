@@ -5,3 +5,4 @@ export { IconTelegram } from './IconTelegram';
 export { IconFacebook } from './IconFacebook';
 export { IconBurgerHeader } from './IconBurgerHeader';
 export { IconBurgerClose } from './IconBurgerClose';
+export { IconSearchGlass } from './IconSearchGlass';

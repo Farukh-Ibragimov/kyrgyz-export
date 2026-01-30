@@ -38,20 +38,35 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
           modules={[Navigation]}
           slidesPerView={3}
           spaceBetween={20}
+          breakpoints={{
+            0: {
+              width: 300,
+              slidesPerView: 1,
+              spaceBetween: 8,
+            },
+            720: {
+              slidesPerView: 2,
+              spaceBetween: 14,
+            },
+            1030: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+          }}
           navigation={{
             nextEl: '.slide-next',
             prevEl: '.slide-prev',
           }}
           className={styles.uiSlider}
         >
-          {images.map((src, i) => (
-            <SwiperSlide key={i}>
+          {images.map((src, image) => (
+            <SwiperSlide key={image}>
               <div
                 className={styles.uiSliderItem}
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img src={src} alt={`slide-${i}`} className={styles.sliderImage} />
+                <img src={src} alt={`slide-${image}`} className={styles.sliderImage} />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>

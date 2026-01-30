@@ -4,6 +4,9 @@ header {
   min-height: 172px;
   height: 100%;
   background-color: #fdfdfd;
+  @include breakpoint(tablet) {
+    min-height: 0;
+  }
   .header {
     height: 93px;
     display: flex;

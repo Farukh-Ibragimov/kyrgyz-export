@@ -3,6 +3,9 @@
   align-items: center;
   gap: 25px;
   padding-bottom: 70px;
+  @include breakpoint(tablet) {
+    padding-bottom: 40px;
+  }
   .uiSlider {
     width: 100%;
 
@@ -14,6 +17,7 @@
       overflow: hidden;
       position: relative;
       cursor: pointer;
+      padding: 0 auto;
 
       img {
         width: 100%;
@@ -55,6 +59,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    @include breakpoint(mobile) {
+      display: none;
+    }
   }
 }
 

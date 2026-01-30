@@ -1,0 +1,76 @@
+.burgerWrapper {
+  display: none;
+  @include breakpoint(mobile) {
+    display: block;
+    position: relative;
+  }
+}
+
+.burgerButton {
+  width: 50px;
+  height: 40px;
+  cursor: pointer;
+  background-color: #efefef;
+  border-radius: 10px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.burgerMenu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(-10px);
+  padding: 13px 18px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+  gap: 20px;
+  z-index: 3;
+
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+
+  .headBox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.burgerMenu.open {
+  opacity: 1;
+  transform: translate(-50%, -410px) translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  display: flex;
+  gap: 20px;
+}
+
+.headBlock {
+  display: flex;
+  justify-content: right;
+  .closeButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 40px;
+  }
+  .search {
+    width: 200px;
+    height: 40px;
+    border-radius: 6px;
+    background-color: #efefef;
+  }
+}
