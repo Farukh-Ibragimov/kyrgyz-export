@@ -3,31 +3,36 @@ import { IExhibitionsListProps } from '../types/types';
 import { ExhibitionsFilters } from '@shared/constants/consts';
 import { MultiContainer, Typography } from '@shared/ui';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
-import { FC, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
+import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
   const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('exhibition');
   const [currentPage, setCurrentPage] = useState(1);
+
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
   const handleFilterChange = (nextFilter: 'exhibition' | 'trade-mission') => {
     setFilter(nextFilter);
     setCurrentPage(1);
   };
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [resetKey]);
+
   const filteredEvents = useMemo(
     () => events.filter((event) => event.category === filter),
     [events, filter],
   );
-
-  const itemsPerPage = 9;
 
   const totalPages = Math.ceil(filteredEvents.length / itemsPerPage);
 
   const paginatedEvents = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return filteredEvents.slice(start, start + itemsPerPage);
-  }, [filteredEvents, currentPage]);
+  }, [filteredEvents, currentPage, itemsPerPage]);
 
   return (
     <section>
@@ -35,6 +40,7 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
         <div className={styles.filters}>
           {ExhibitionsFilters.map(({ key, label }) => {
             const isActive = filter === key;
+
             return (
               <button
                 key={key}
@@ -59,7 +65,7 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={(val) => setCurrentPage(val)}
+            onPageChange={setCurrentPage}
           />
         )}
       </MultiContainer>

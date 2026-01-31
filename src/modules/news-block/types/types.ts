@@ -1,7 +1,5 @@
 export interface INewsItem {
   id: number;
-  // imageUrl: string;
-  // imageAlt?: string;
   images: string[];
   date: string;
   title: string;
