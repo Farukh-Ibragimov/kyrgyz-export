@@ -1,34 +1,40 @@
 import styles from './NewsList.module.scss';
 import { INewsListProps } from '../types/types';
-import { FC, useMemo, useState } from 'react';
-import { MultiContainer, Pagination, Typography } from '@shared/ui';
+import { FC, useEffect, useMemo, useState } from 'react';
+import { MultiContainer, Pagination, ScrollBar, Typography } from '@shared/ui';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
 import { NewsFilters, NewsFilterKey, paths } from '@shared/constants/consts';
 import { useNavigate } from 'react-router';
+import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 export const NewsList: FC<INewsListProps> = ({ news }) => {
   const [filter, setFilter] = useState<NewsFilterKey>('all');
   const [currentPage, setCurrentPage] = useState(1);
+
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
+
+  const navigate = useNavigate();
 
   const handleFilterChange = (nextFilter: NewsFilterKey) => {
     setFilter(nextFilter);
     setCurrentPage(1);
   };
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [resetKey]);
+
   const filteredNews = useMemo(() => {
     if (filter === 'all') return news;
     return news.filter((item) => item.category === filter);
   }, [news, filter]);
 
-  const itemsPerPage = 9;
   const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
 
   const paginatedNews = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return filteredNews.slice(start, start + itemsPerPage);
-  }, [filteredNews, currentPage]);
-
-  const navigate = useNavigate();
+  }, [filteredNews, currentPage, itemsPerPage]);
 
   return (
     <section>
@@ -51,6 +57,10 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
           })}
         </div>
 
+        <div className={styles.filterAdaptive}>
+          <ScrollBar items={NewsFilters} selectedKey={filter} onSelect={handleFilterChange} />
+        </div>
+
         <div className={styles.cardsList}>
           {paginatedNews.map((item) => (
             <NewsEventCard
@@ -69,8 +79,8 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
         {totalPages > 1 && (
           <Pagination
             currentPage={currentPage}
-            onPageChange={(v) => setCurrentPage(v)}
             totalPages={totalPages}
+            onPageChange={setCurrentPage}
           />
         )}
       </MultiContainer>

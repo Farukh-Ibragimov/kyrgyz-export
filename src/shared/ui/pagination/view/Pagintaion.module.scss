@@ -4,6 +4,9 @@
   justify-content: center;
   margin-top: 50px;
   margin-bottom: 90px;
+  @include breakpoint(mobile) {
+    gap: 10px;
+  }
 }
 
 .pageBtn {
