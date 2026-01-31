@@ -2,10 +2,32 @@
   background: transparent;
   position: relative;
   margin-top: -52px;
+  z-index: 10;
+  @include breakpoint(tablet) {
+    margin-top: -270px;
+  }
+  @include breakpoint(mobile) {
+    margin-top: -392px;
+  }
 }
-
 .container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  @include breakpoint(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    justify-content: center;
+    & > :nth-child(3) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 344px;
+    }
+  }
+  @include breakpoint(mobile) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
 }

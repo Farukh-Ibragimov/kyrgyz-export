@@ -5,9 +5,8 @@
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -17,25 +16,84 @@
     z-index: 1;
   }
 }
-
 .container {
   position: relative;
   z-index: 2;
 }
-
 .title {
   margin: 0 0 24px;
   text-align: center;
 }
-
 .description {
   margin-top: 24px;
   max-width: 1070px;
   text-align: center;
 }
-
 .startButton {
   margin: 42px auto 37px;
   display: block;
   width: 250px;
+}
+@include breakpoint(tablet) {
+  br {
+    display: none;
+  }
+  .howToStart {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 344px;
+    display: flex;
+    align-items: center;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 140%;
+    text-align: center;
+    margin-top: 30.5px;
+    margin-bottom: 14px;
+  }
+  .description {
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: -4%;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .startButton {
+    margin-top: 30px;
+    margin-bottom: 34.5px;
+    width: 170px;
+    height: 40px;
+  }
+}
+@include breakpoint(mobile) {
+  .howToStart {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 405px;
+    display: flex;
+    align-items: center;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 140%;
+    text-align: center;
+    margin-top: 34.5px;
+    margin-bottom: 12px;
+  }
+  .description {
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: -4%;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .startButton {
+    margin-top: 16px;
+    margin-bottom: 34.5px;
+    width: 339px;
+    height: 40px;
+  }
 }

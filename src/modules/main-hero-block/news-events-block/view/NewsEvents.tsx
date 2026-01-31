@@ -60,7 +60,7 @@ export const NewsEvents: React.FC = () => {
         ))}
       </div>
 
-      <CustomButton link={paths.news} className={styles.detailsButton} variant='secondary'>
+      <CustomButton link={paths.news} className={styles.detailsButton} variant='secondary' withArrows={false}>
         Подробнее
       </CustomButton>
     </section>

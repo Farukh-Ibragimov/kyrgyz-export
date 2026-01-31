@@ -17,6 +17,12 @@ export const MainHero: React.FC = () => {
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
   };
+  const desktopDescription = `«КыргызЭкспорт» помогает компаниям выходить
+на международные рынки и укреплять позиции отечественного бизнеса
+за рубежом. Мы поддерживаем экспортёров, вдохновляем на
+масштабное мышление и создаём новые возможности
+для развития`;
+  const mobileDescription = `«КыргызЭкспорт» помогает компаниям выходить на международные рынки и укреплять позиции отечественного бизнеса за рубежом.`;
 
   return (
     <>
@@ -32,17 +38,15 @@ export const MainHero: React.FC = () => {
               weight='regular'
               className={styles.description}
             >
-              {`«КыргызЭкспорт» помогает компаниям выходить
-на международные рынки и укреплять позиции отечественного бизнеса
-за рубежом. Мы поддерживаем экспортёров, вдохновляем на
-масштабное мышление и создаём новые возможности
-для развития`}
+              <span className={styles.desktopText}>{desktopDescription}</span>
+              <span className={styles.mobileText}>{mobileDescription}</span>
             </Typography>
             <CustomButton
               color='orange'
               variant='primary'
               className={styles.get_consultation_btn}
               onClick={handleConsultationClick}
+              withArrows={false}
             >
               Получить консультацию
             </CustomButton>
