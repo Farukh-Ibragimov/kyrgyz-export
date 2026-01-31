@@ -42,6 +42,7 @@ export const HowToStart: React.FC = () => {
             className={styles.startButton}
             variant='primary'
             color='orange'
+            withArrows={false}
           >
             Начать
           </CustomButton>

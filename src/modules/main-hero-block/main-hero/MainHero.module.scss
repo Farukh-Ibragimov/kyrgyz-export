@@ -3,14 +3,12 @@
   margin: 0 auto;
   padding-top: 60px;
 }
-
 .container {
   display: grid;
   gap: 125px;
   grid-template-columns: 1fr auto;
   align-items: center;
 }
-
 .content {
   display: flex;
   flex-direction: column;
@@ -18,18 +16,21 @@
   height: 100%;
   max-width: 600px;
 }
-
 .description {
   margin: 14px 0 0 0;
   letter-spacing: -4%;
 }
-
+.desktopText {
+  display: block;
+}
+.mobileText {
+  display: none;
+}
 .get_consultation_btn {
   margin-top: 20px;
   margin-bottom: 52px;
   width: fit-content;
 }
-
 .media {
   width: 505px;
   height: 314px;
@@ -38,10 +39,120 @@
   opacity: 1;
   margin-bottom: 94px;
 }
-
 .video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+@include breakpoint(tablet) {
+  .hero {
+    min-height: 595px;
+    padding-top: 40px;
+  }
+  .container {
+    gap: 74px;
+  }
+  .title {
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 140%;
+  }
+  .description {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 160%;
+  }
+  .desktopText {
+    display: none;
+  }
+  .mobileText {
+    display: block;
+  }
+  .get_consultation_btn {
+    margin-top: 26px;
+  }
+  .media {
+    width: 270px;
+    height: 170px;
+    margin-bottom: 0;
+  }
+}
+@include breakpoint(mobile) {
+  .hero {
+    min-height: 934px;
+    padding-top: 20px;
+    margin-top: 0;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0;
+  }
+  .title {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 140%;
+  }
+  .description {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 160%;
+  }
+  .desktopText {
+    display: none;
+  }
+  .mobileText {
+    display: block;
+  }
+  .get_consultation_btn {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  .media {
+    width: 339px;
+    height: 202px;
+    margin-top: 18px;
+    margin-bottom: 0;
+  }
+}
+.hero {
+  background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
+  margin: 0 auto;
+  padding-top: 60px;
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: inherit;
+    z-index: -1;
+    display: none;
+  }
+}
+@include breakpoint(tablet) {
+  .hero {
+    min-height: 595px;
+    padding-top: 40px;
+    &::after {
+      display: block;
+      height: 15px;
+      bottom: -10px;
+    }
+  }
+}
+@include breakpoint(mobile) {
+  .hero {
+    min-height: 934px;
+    padding-top: 20px;
+    margin-top: 0;
+    &::after {
+      display: block;
+      height: 47px;
+      bottom: -47px;
+    }
+  }
 }

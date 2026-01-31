@@ -78,6 +78,7 @@ export const Exhibitions: React.FC = () => {
           onClick={handleDetailsClick}
           className={styles.detailsButton}
           variant='secondary'
+          withArrows={false}
         >
           Подробнее
         </CustomButton>

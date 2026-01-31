@@ -14,7 +14,7 @@ export const CustomButton: React.FC<ButtonProps> = ({
   type = 'button',
   className = '',
   link,
-  // withArrows = true,
+  withArrows = true,
 }) => {
   const nav = useNavigate();
 
@@ -28,7 +28,7 @@ export const CustomButton: React.FC<ButtonProps> = ({
     ${styles[color]}
     ${styles[variant]}
     ${styles[size]}
-    ${variant !== 'circle' ? styles.withArrows : ''}
+    ${variant !== 'circle' && withArrows ? styles.withArrows : ''}
     ${className}
   `.trim();
 

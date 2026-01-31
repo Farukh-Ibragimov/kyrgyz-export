@@ -32,7 +32,7 @@ export const Statistics: React.FC = () => {
         />
       </div>
 
-      <CustomButton link={paths.statistics} className={styles.detailsButton} variant='secondary'>
+      <CustomButton link={paths.statistics} className={styles.detailsButton} variant='secondary' withArrows={false}>
         Подробнее
       </CustomButton>
     </section>

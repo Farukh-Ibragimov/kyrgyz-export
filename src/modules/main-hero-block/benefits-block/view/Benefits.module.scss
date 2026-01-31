@@ -2,19 +2,16 @@
   padding: 120px 0 80px 0;
   background: $white;
 }
-
 .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 82px;
   align-items: start;
 }
-
 .images {
   position: relative;
   height: 340px;
 }
-
 .image1 {
   position: absolute;
   top: 30px;
@@ -26,7 +23,6 @@
   z-index: 1;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
-
 .image2 {
   position: absolute;
   top: -20px;
@@ -38,7 +34,6 @@
   z-index: 2;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
-
 .image3 {
   position: absolute;
   top: 40px;
@@ -50,11 +45,135 @@
   z-index: 3;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
-
 .content {
   max-width: 600px;
 }
-
 .title {
   margin-bottom: 24px;
+}
+@include breakpoint(tablet) {
+  .benefits {
+    padding-top: 60px;
+    padding-bottom: 38px;
+    position: relative;
+    top: -130px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .images {
+    height: 240px;
+    width: 500px;
+    margin: 0 auto;
+  }
+  .image1 {
+    top: 20px;
+    left: 0;
+    width: 380px;
+    height: 210px;
+  }
+  .image2 {
+    top: -10px;
+    left: 30px;
+    width: 380px;
+    height: 210px;
+  }
+  .image3 {
+    top: 30px;
+    left: 60px;
+    width: 380px;
+    height: 210px;
+  }
+  .content {
+    max-width: 100%;
+    margin-top: 50px;
+    text-align: center;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 140%;
+    text-align: center;
+  }
+  .description {
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: -4%;
+    text-align: center;
+    margin-top: 14px;
+  }
+}
+@include breakpoint(mobile) {
+  .benefits {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .images {
+    height: 180px;
+    width: 340px;
+    margin: 0 auto;
+  }
+  .image1 {
+    top: 15px;
+    left: 0;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
+  .image2 {
+    top: -5px;
+    left: 20px;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
+  .image3 {
+    top: 25px;
+    left: 40px;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
+  .content {
+    max-width: 100%;
+    margin-top: 20px;
+    text-align: left;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 140%;
+    text-align: left;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .description {
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: -4%;
+    text-align: left;
+    margin-top: 12px;
+  }
+}
+
+.scrollToTopButton {
+  display: none;
+  @include breakpoint(mobile) {
+    display: flex;
+    align-self: flex-end;
+    gap: 8px;
+    margin-top: -20px;
+    width: 117px;
+    &::after {
+      content: "↑";
+      margin-left: 8px;
+    }
+  }
 }
