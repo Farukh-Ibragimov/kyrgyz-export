@@ -21,9 +21,9 @@ export const stepsData: StepItem[] = [
       'Рекомендации: выполните SWOT, сузьте 2–3 приоритета, подготовьте план сертификации и расчёт P&L, оцените риски (юридические, валютные, операционные), задайте бюджет и дорожную карту на 6–12 месяцев.',
     ],
     links: [
-      { label: 'hyperlink', url: 'link' },
-      { label: 'hyperlink', url: 'link' },
-      { label: 'hyperlink', url: 'link' },
+      { label: 'Гиперссылка', url: 'link' },
+      { label: 'Гиперссылка', url: 'link' },
+      { label: 'Гиперссылка', url: 'link' },
     ],
   },
   {

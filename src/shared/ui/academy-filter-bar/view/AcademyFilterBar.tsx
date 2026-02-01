@@ -70,7 +70,7 @@ export const AcademyFilterBar: FC = () => {
         })}
 
         <div className={styles.btns}>
-          <CustomButton variant='text' onClick={resetAll} className={styles.resetBtn}>
+          <CustomButton variant='text' onClick={resetAll} className={styles.resetBtn} withArrows={false}>
             <IconReset color='currentColor' />
             <span className={styles.resetText}>Сбросить</span>
           </CustomButton>
@@ -81,6 +81,7 @@ export const AcademyFilterBar: FC = () => {
             size='md'
             // onClick={applyFilters}
             className={styles.acceptButton}
+            withArrows={false}
           >
             Применить
           </CustomButton>

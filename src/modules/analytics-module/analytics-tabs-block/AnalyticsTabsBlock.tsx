@@ -28,6 +28,7 @@ export const AnalyticsTabsBlock: React.FC = () => {
               size='md'
               onClick={() => handleTabClick(tab.id)}
               className={styles.tabButton}
+              withArrows={false}
             >
               {tab.label}
             </CustomButton>

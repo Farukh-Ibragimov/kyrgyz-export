@@ -1,0 +1,39 @@
+.section {
+    margin-top: -120px;
+}
+.filesBlock {
+    border-radius: 10px;
+    background: $background;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
+    padding: 24px;
+    max-width: 715px;
+}
+.title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 140%;
+    margin: 0;
+}
+.filesList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+@include breakpoint(tablet) {
+    .filesBlock {
+        max-width: 668px;
+        box-shadow: none;
+    }
+}
+@include breakpoint(mobile) {
+    .filesBlock {
+        max-width: 339px;
+        box-shadow: none;
+    }
+    .filesList {
+        margin-top: 12px;
+        gap: 12px;
+    }
+}
