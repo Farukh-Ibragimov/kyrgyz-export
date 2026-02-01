@@ -4,14 +4,12 @@
   display: flex;
   align-items: center;
 }
-
 .errorWrapper {
   position: relative;
   width: 880px;
   height: 540px;
   margin: 0 auto;
 }
-
 .imageContainer {
   position: absolute;
   width: 100%;
@@ -24,7 +22,6 @@
     height: 100%;
   }
 }
-
 .content {
   position: relative;
   z-index: 2;
@@ -37,14 +34,57 @@
   padding: 180px 191.5px;
   text-align: center;
 }
-
 .description {
   margin: 14px 0 0 0;
 }
-
 .return {
   margin-top: 40px;
   width: 250px;
   height: 54px;
   font-size: 18px;
+}
+@include breakpoint(tablet) {
+  .error {
+    margin-top: 50px;
+    margin-bottom: 52px;
+  }
+  .errorWrapper {
+    width: 558px;
+    height: 324px;
+  }
+  .content {
+    padding: 92px 85px;
+  }
+  .title {
+    max-width: 366px;
+  }
+  .description {
+    margin-top: 10px;
+  }
+  .return {
+    margin-top: 30px;
+    width: 144px;
+    height: 40px;
+  }
+}
+@include breakpoint(mobile) {
+  .error {
+    margin-top: 220px;
+    margin-bottom: 290px;
+  }
+  .errorWrapper {
+    width: 314px;
+    height: 192px;
+  }
+  .content {
+    padding: 43px 0.5px 23px;
+  }
+  .description {
+    margin-top: 10px;
+  }
+  .return {
+    margin-top: 20px;
+    width: 144px;
+    height: 40px;
+  }
 }

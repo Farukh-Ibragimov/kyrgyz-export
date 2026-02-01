@@ -104,7 +104,7 @@ export const ContactForm: React.FC = () => {
           >
             Очистить форму
           </CustomButton>
-          <CustomButton type='submit'>Отправить</CustomButton>
+          <CustomButton type='submit' withArrows={false}>Отправить</CustomButton>
         </div>
       </form>
     </div>
