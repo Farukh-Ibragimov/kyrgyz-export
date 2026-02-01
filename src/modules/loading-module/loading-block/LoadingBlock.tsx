@@ -1,10 +1,32 @@
 import styles from './LoadingBlock.module.scss';
-import { LoadingImage } from '@shared/assets/images/LoadingImage';
+import {
+  LoadingImage,
+  LoadingImageTablet,
+  LoadingImageMobile,
+} from '@shared/assets/images/LoadingImage';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 export const LoadingBlock: React.FC = () => {
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+  const getLoadingImage = () => {
+    if (windowWidth <= 720) {
+      return <LoadingImageMobile />;
+    } else if (windowWidth <= 1030) {
+      return <LoadingImageTablet />;
+    } else {
+      return <LoadingImage />;
+    }
+  };
+  
   return (
     <div className={styles.loading}>
       <Container className={styles.container}>
@@ -14,9 +36,7 @@ export const LoadingBlock: React.FC = () => {
         <Typography variant='h4' color='primary' className={styles.title}>
           Загрузка...
         </Typography>
-        <div className={styles.spinnerWrapper}>
-          <LoadingImage />
-        </div>
+        <div className={styles.spinnerWrapper}>{getLoadingImage()}</div>
       </Container>
     </div>
   );

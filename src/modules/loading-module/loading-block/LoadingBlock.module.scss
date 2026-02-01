@@ -6,7 +6,6 @@
   padding-bottom: 160px;
   box-sizing: border-box;
 }
-
 .container {
   display: flex;
   flex-direction: column;
@@ -16,18 +15,16 @@
   max-width: 1440px;
   margin: 0 auto;
 }
-
 .description {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
   font-size: 18px;
   line-height: 140%;
   color: $description-grey;
   margin: 0 0 11px 0;
 }
-
 .title {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 42px;
   line-height: 120%;
@@ -35,11 +32,64 @@
   margin: 0 0 34px 0;
   margin-left: 39px;
 }
-
 .spinnerWrapper {
   width: 53px;
   height: 53px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+@include breakpoint(tablet) {
+  .loading {
+    padding-top: 70px;
+    padding-bottom: 220px;
+  }
+  .container {
+    max-width: 768px;
+  }
+  .description {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .title {
+    font-size: 30px;
+    font-weight: 600;
+    margin-left: 22px;
+    margin-bottom: 20px;
+  }
+  .spinnerWrapper {
+    width: 44px;
+    height: 44px;
+  }
+}
+@include breakpoint(mobile) {
+  .loading {
+    padding-top: 260px;
+    padding-bottom: 322px;
+    justify-content: center;
+  }
+  .container {
+    max-width: 375px;
+    align-items: center;
+    justify-content: center;
+  }
+  .description {
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .title {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-left: 0;
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+  .spinnerWrapper {
+    width: 36px;
+    height: 36px;
+    margin-top: 18px;
+  }
 }
