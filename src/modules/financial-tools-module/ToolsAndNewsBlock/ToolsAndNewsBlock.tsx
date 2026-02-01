@@ -114,6 +114,7 @@ export const ToolsAndNewsBlock: React.FC = () => {
               size='md'
               link={paths.news}
               className={styles.newButton}
+              withArrows={false}
             >
               Все новости
             </CustomButton>

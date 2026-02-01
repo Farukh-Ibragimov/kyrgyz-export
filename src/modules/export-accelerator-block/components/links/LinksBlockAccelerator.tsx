@@ -1,12 +1,12 @@
 import styles from './LinksBlockAccelerator.module.scss';
 import { FC } from 'react';
 import { linksBlockLinksAccelerator } from '@shared/constants/consts';
-import { MultiContainer, Typography } from '@shared/ui';
+import { Container, Typography } from '@shared/ui';
 import { Link } from 'react-router-dom';
 
 export const LinksBlockAccelerator: FC = () => {
   return (
-    <MultiContainer className={styles.container}>
+    <Container className={styles.container}>
       <Typography variant='h6' color='black'>
         Дополнительные гиперссылки
       </Typography>
@@ -19,6 +19,6 @@ export const LinksBlockAccelerator: FC = () => {
           </li>
         ))}
       </ul>
-    </MultiContainer>
+    </Container>
   );
 };

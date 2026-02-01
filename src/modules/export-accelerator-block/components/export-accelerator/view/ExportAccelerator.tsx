@@ -1,12 +1,12 @@
 import styles from './ExportAccelerator.module.scss';
-import { MultiContainer, Typography } from '@shared/ui';
+import { Container, Typography } from '@shared/ui';
 import { FC } from 'react';
 import { exportAcceleratorTextData } from '@shared/constants/consts';
 
 export const ExportAccelerator: FC = () => {
   return (
     <section className={styles.description}>
-      <MultiContainer>
+      <Container>
         <div className={styles.content}>
           <Typography variant='h6' weight='semiBold' color='black'>
             {exportAcceleratorTextData.exportAcceleratorTitle}
@@ -16,7 +16,7 @@ export const ExportAccelerator: FC = () => {
             {exportAcceleratorTextData.exportAcceleratorDesc}
           </Typography>
         </div>
-      </MultiContainer>
+      </Container>
     </section>
   );
 };

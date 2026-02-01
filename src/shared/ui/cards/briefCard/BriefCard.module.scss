@@ -1,5 +1,6 @@
 .card {
-  max-width: 570px;
+  // max-width: 570px;
+  max-width: 660px;
   width: 100%;
   height: 98px;
   padding: 22px 16px;
@@ -34,7 +35,7 @@
 }
 @include breakpoint(tablet) {
   .card {
-    width: 660px;
+    max-width: 660px;
     height: 101px;
     padding: 22px 16px;
     gap: 16px;
