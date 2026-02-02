@@ -2,22 +2,18 @@
   background: #ffffff;
   padding: 60px 0 50px;
 }
-
 .container {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 101px;
   align-items: start;
 }
-
 .content {
   max-width: 800px;
 }
-
 .title {
   margin: 0 0 24px 0;
 }
-
 .videoContainer {
   width: 400px;
   height: 225px;
@@ -26,10 +22,59 @@
   align-items: center;
   justify-content: center;
 }
-
 .video {
   width: 400px;
   height: 225px;
   border-radius: 10px;
   object-fit: cover;
+}
+@include breakpoint(tablet) {
+  .description {
+    margin-top: -40px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .content {
+    max-width: 704px;
+    order: 2;
+  }
+  .videoContainer {
+    order: 1;
+    width: 100%;
+    margin-top: 0;
+    justify-content: center;
+  }
+  .video {
+    width: 400px;
+    height: 225px;
+  }
+}
+@include breakpoint(mobile) {
+  .description {
+    margin-top: -40px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .content {
+    order: 2;
+  }
+  .text {
+    margin-top: 12px;
+  }
+  .videoContainer {
+    order: 1;
+    width: 100%;
+    margin-top: 0;
+    justify-content: center;
+  }
+  .video {
+    width: 339px;
+    height: 202px;
+  }
 }

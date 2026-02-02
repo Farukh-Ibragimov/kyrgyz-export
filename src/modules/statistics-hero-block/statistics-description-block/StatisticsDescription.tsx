@@ -8,7 +8,6 @@ export const StatisticsDescription: React.FC = () => {
   return (
     <section className={styles.description}>
       <Container className={styles.container}>
-        {/* Левый блок с текстом */}
         <div className={styles.content}>
           <Typography variant='h6' className={styles.title}>
             Статистика
@@ -38,7 +37,6 @@ export const StatisticsDescription: React.FC = () => {
           </Typography>
         </div>
 
-        {/* Правый блок с видео */}
         <div className={styles.videoContainer}>
           <video
             className={styles.video}
