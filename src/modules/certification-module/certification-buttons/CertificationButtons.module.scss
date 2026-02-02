@@ -1,6 +1,6 @@
-.social {
-  margin-bottom: 100px;
-}
+// .social {
+//   // margin-bottom: 100px;
+// }
 .buttons {
   display: flex;
   align-items: center;
@@ -9,4 +9,24 @@
 .download {
   width: 200px;
   height: 54px;
+}
+@include breakpoint(tablet) {
+  .social {
+    margin-top: -40px;
+  }
+}
+@include breakpoint(mobile) {
+  .social {
+    margin-top: -30px;
+  }
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .download {
+    width: 339px;
+    height: 40px;
+  }
 }

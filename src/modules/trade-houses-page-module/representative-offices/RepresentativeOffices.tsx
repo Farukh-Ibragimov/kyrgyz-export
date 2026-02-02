@@ -1,27 +1,45 @@
 import { representativeOfficesData } from './data/representative-offices.data';
 import styles from './RepresentativeOffices.module.scss';
-import { Typography } from '@shared/ui';
+import { Container, Typography } from '@shared/ui';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 export const RepresentativeOffices: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 9;
-  const totalPages = Math.ceil(representativeOfficesData.length / itemsPerPage);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
+  const itemsPerPage = useMemo(() => {
+    if (isMobile) return 9;
+    if (isTablet) return 6;
+    return 9;
+  }, [isMobile, isTablet]);
+  useEffect(() => {
+    const checkScreenSize = () => {
+      const width = window.innerWidth;
+      setIsMobile(width <= 720);
+      setIsTablet(width <= 1030 && width > 720);
+    };
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [itemsPerPage]);
 
+  const totalPages = Math.ceil(representativeOfficesData.length / itemsPerPage);
   const paginatedOffices = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return representativeOfficesData.slice(start, start + itemsPerPage);
-  }, [currentPage]);
+  }, [currentPage, itemsPerPage]);
 
   return (
     <section className={styles.representativeOffices}>
-      <div className={styles.container}>
+      <Container>
         <Typography variant='h4' className={styles.title}>
           Торговые представительства
         </Typography>
-
         <div className={styles.cards}>
           {paginatedOffices.map((office) => (
             <TradeHouseCard
@@ -42,7 +60,7 @@ export const RepresentativeOffices: React.FC = () => {
             onPageChange={(val) => setCurrentPage(val)}
           />
         )}
-      </div>
+      </Container>
     </section>
   );
 };

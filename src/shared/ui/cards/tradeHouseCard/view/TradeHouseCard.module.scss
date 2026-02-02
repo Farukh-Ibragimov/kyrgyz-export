@@ -56,7 +56,7 @@
 }
 @include breakpoint(tablet) {
   .card {
-    width: 344px;
+    max-width: 344px;
     min-height: 393px;
   }
   .image {
@@ -87,7 +87,7 @@
 }
 @include breakpoint(mobile) {
   .card {
-    width: 339px;
+    max-width: 339px;
     min-height: 412px;
   }
   .image {
