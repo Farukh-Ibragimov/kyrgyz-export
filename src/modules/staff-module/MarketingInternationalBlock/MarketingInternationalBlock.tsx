@@ -33,6 +33,8 @@ export const MarketingInternationalBlock: React.FC = () => {
               variant='secondary'
               size='md'
               link={'marketingInternational'}
+              withArrows={false}
+              className={styles.moreBtn}
             >
               Подробнее
             </CustomButton>
