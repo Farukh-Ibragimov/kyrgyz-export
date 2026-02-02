@@ -35,7 +35,7 @@ export const DepartmentsBlock: React.FC = () => {
           </div>
 
           <div className={styles.viewAllButton}>
-            <CustomButton color='blue' variant='secondary' size='md' link={`leadership`}>
+            <CustomButton color='blue' variant='secondary' size='md' link={`leadership`} withArrows={false} className={styles.moreBtn}>
               Подробнее
             </CustomButton>
           </div>
