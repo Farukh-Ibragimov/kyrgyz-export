@@ -13,7 +13,6 @@ type CardT = {
   date: string;
   title: string;
   description: string;
-  onDetailsClick: (val: number) => void;
   className: string;
 };
 
@@ -27,30 +26,30 @@ export const YearEventsBlock: React.FC = () => {
     return yearEventsData.slice(start, start + itemsPerPage);
   }, [currentYearPage]);
 
-  // const handleEventClick = (id: number) => {
-  //   console.log('Подробнее о событии:', id);
-  //   // Здесь можно добавить переход на детальную страницу
-  // };
-
   return (
     <section className={styles.yearEvents}>
       <Container className={styles.container}>
         <div className={styles.blocks}>
           {currentYearBlocks.map((yearBlock) => {
+            const adaptedEvents = yearBlock.events.map((event) => ({
+              ...event,
+              imageAlt: event.title,
+              className: styles.eventCard,
+            }));
+
             return (
               <AutoSlider
+                key={yearBlock.year}
                 title={yearBlock.year}
-                // data={yearBlock.events}
-                data={[]}
+                data={adaptedEvents}
                 renderItem={(event: CardT) => (
                   <CaravanCard
                     key={event.id}
                     imageUrl={event.imageUrl}
-                    imageAlt={event.title}
+                    imageAlt={event.imageAlt}
                     date={event.date}
                     title={event.title}
-                    description={`${event.description}`}
-                    // onDetailsClick={() => handleEventClick(event.id)}
+                    description={event.description}
                     className={styles.eventCard}
                   />
                 )}
