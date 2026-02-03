@@ -1,17 +1,38 @@
-.leadership {
-  margin-top: 70px;
-}
 .title {
   margin: 0 0 50px 0;
 }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
-
 .personCard {
   width: 100%;
   max-width: 610px;
+}
+@include breakpoint(tablet) {
+  .leadership {
+    margin-top: -40px;
+  }
+  .title {
+    margin: 0 0 26px 0;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@include breakpoint(mobile) {
+  .leadership {
+    margin-top: -80px;
+  }
+  .title {
+    margin: 0 0 16px 0;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
 }
