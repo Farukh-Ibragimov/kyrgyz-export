@@ -1,11 +1,35 @@
 .academyFiltersBlock {
-  margin-top: 60px;
+  @include breakpoint(tablet) {
+    margin-top: -50px;
+  }
+  @include breakpoint(mobile) {
+    display: none;
+  }
 }
-
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  @include breakpoint(mobile) {
+    display: none;
+  }
+}
 .title {
-  margin: 0 0 16px 0;
+  margin: 0;
+  @include breakpoint(tablet) {
+    font-size: 20px;
+  }
 }
-
-.filterBarContainer {
+.mobileFilterBar {
+  display: none;
+  @include breakpoint(mobile) {
+    display: block;
+  }
+}
+.desktopFilterBar {
   width: 100%;
+  @include breakpoint(mobile) {
+    display: none;
+  }
 }

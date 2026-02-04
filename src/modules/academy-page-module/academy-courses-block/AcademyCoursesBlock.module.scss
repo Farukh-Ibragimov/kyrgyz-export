@@ -1,21 +1,23 @@
 .academyCourses {
-  margin-top: 30px;
-  padding-inline: 230px;
+  margin-top: -60px;
   background: #ffffff;
 }
-
-.container {
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 400px);
   gap: 20px;
   justify-content: center;
+  @include breakpoint(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    row-gap: 20px;
+  }
+  @include breakpoint(mobile) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 }
-
 .courseCard {
   width: 100%;
 }

@@ -15,12 +15,10 @@
   }
   .textBlock {
     padding: 35px 56px 64px;
-
     .description {
       margin-top: 22px;
       margin-bottom: 22px;
     }
-
     .link {
       min-height: unset !important;
       padding-top: 0 !important;
@@ -29,7 +27,7 @@
       padding-left: 14px;
       text-decoration: underline;
       &::before {
-        content: '';
+        content: "";
         position: absolute;
         left: 0;
         width: 6px;
@@ -37,6 +35,75 @@
         background-color: $primary;
         border-radius: 50%;
       }
+    }
+  }
+}
+.modal {
+  max-width: 1022px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: $background;
+  .image {
+    height: 398px;
+    width: 100%;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  .textBlock {
+    padding: 35px 56px 64px;
+    .description {
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    .link {
+      min-height: unset !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      position: relative;
+      padding-left: 14px;
+      text-decoration: underline;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        background-color: $primary;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+@include breakpoint(tablet) {
+  .modal {
+    max-width: 557px;
+    border-radius: 10px;
+    .image {
+      width: 557px;
+      height: 217px;
+    }
+    .textBlock {
+      padding: 20px 45px 20px 30px;
+    }
+  }
+}
+@include breakpoint(mobile) {
+  .modal {
+    max-width: 339px;
+    width: 100%;
+    .image {
+      width: 482px;
+      height: 199px;
+      gap: 20px;
+      top: 237px;
+      left: 30px;
+    }
+    .textBlock {
+      padding: 16px 26px 16px 19px;
     }
   }
 }

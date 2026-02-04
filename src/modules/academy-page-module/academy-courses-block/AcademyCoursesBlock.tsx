@@ -3,8 +3,9 @@ import { coursesData } from './data/courses-data';
 import { AcademyModal } from './components/AcademyModal';
 import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
-import { FC, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
+import { Container } from '@shared/ui';
 
 const modal = {
   title: 'Заголовок',
@@ -17,24 +18,32 @@ const modal = {
 export const AcademyCoursesBlock: FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
-  const itemsPerPage = 9;
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== 'undefined' ? window.innerWidth : 1200,
+  );
+  const itemsPerPage = useMemo(() => {
+    if (windowWidth <= 720) return 4;
+    if (windowWidth <= 1030) return 8;
+    return 9;
+  }, [windowWidth]);
   const totalPages = Math.ceil(coursesData.length / itemsPerPage);
-
   const paginatedCourses = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return coursesData.slice(start, start + itemsPerPage);
-  }, [currentPage]);
-
-  // const handleDetailsClick = (id: number) => {
-  //   console.log(id);
-
-  //   setOpenModal(true);
-  // };
+  }, [currentPage, itemsPerPage]);
+  const handleDetailsClick = () => {
+    setOpenModal(true);
+  };
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <>
       <section className={styles.academyCourses}>
-        <div className={styles.container}>
+        <Container className={styles.container}>
           <div className={styles.cards}>
             {paginatedCourses.map((course) => (
               <AnalyticsCard
@@ -44,17 +53,19 @@ export const AcademyCoursesBlock: FC = () => {
                 date={course.date}
                 title={course.title}
                 description={course.description}
-                // onDetailsClick={() => handleDetailsClick(course.id)}
+                onDetailsClick={() => handleDetailsClick()}
                 className={styles.courseCard}
               />
             ))}
           </div>
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={(val) => setCurrentPage(val)}
-          />
-        </div>
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(val) => setCurrentPage(val)}
+            />
+          )}
+        </Container>
       </section>
       {openModal && (
         <Modal onClose={() => setOpenModal(false)}>
