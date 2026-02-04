@@ -1,11 +1,42 @@
 .infoBlock {
   margin-top: 70px;
   margin-bottom: 100px;
+  @include breakpoint(mobile) {
+    margin-bottom: 0;
+  }
 
   .container {
     display: flex;
     gap: 16px;
     justify-content: space-between;
+    @include breakpoint(mobile) {
+      flex-direction: column;
+    }
+
+    .videoAdaptiveMobileBlock {
+      display: none;
+      width: 100%;
+      @include breakpoint(mobile) {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .videoAdapt {
+        margin-top: 24px;
+        height: 212px;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        @include breakpoint(tablet) {
+          height: 154px;
+        }
+
+        video {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
   }
 
   .shadow {
@@ -19,6 +50,9 @@
     max-width: 715px;
     min-width: 434px;
     width: 100%;
+    @include breakpoint(tablet) {
+      min-width: 0;
+    }
 
     .shortDesc {
       margin-top: 24px;
@@ -26,18 +60,27 @@
     }
   }
 
-  .video {
-    margin-top: 24px;
-    height: 212px;
-    width: 100%;
-    border-radius: 10px;
-    overflow: hidden;
-
-    video {
+  .vidBlock {
+    @include breakpoint(mobile) {
+      display: none;
+    }
+    .video {
+      margin-top: 24px;
+      height: 212px;
       width: 100%;
-      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      @include breakpoint(tablet) {
+        height: 154px;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+      }
     }
   }
+
   .side {
     max-width: 420px;
     width: 100%;

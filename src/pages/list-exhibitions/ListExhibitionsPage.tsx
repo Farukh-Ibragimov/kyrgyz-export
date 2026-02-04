@@ -1,3 +1,4 @@
+import styles from '@shared/ui/filter-bar/view/FilterBar.module.scss';
 import { FC } from 'react';
 import { ExhibitionsList } from '@modules/exhibitions-block';
 import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
@@ -8,7 +9,9 @@ export const ListExhibitionsPage: FC = () => {
   return (
     <>
       <CustomHeroBlock data={DataHeroBlock.exhibitions} />
-      <FilterBar />
+      <div className={styles.filt}>
+        <FilterBar />
+      </div>
       <ExhibitionsList events={events} />
     </>
   );

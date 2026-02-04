@@ -160,6 +160,13 @@ export const NewsFilters = [
 ] as const;
 export type NewsFilterKey = (typeof NewsFilters)[number]['key'];
 
+export const AnalyticsTabs = [
+  { key: 'analytics', label: 'Аналитика' },
+  { key: 'profiles', label: 'Профили рынков' },
+  { key: 'roadmap', label: 'Страновой путеводитель' },
+];
+export type AnalyticsFilterKey = (typeof AnalyticsTabs)[number]['key'];
+
 //Fix-me
 export const newsEvents: INewsItem[] = [
   {

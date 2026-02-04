@@ -11,6 +11,23 @@ export const RexInfo: FC = () => {
   return (
     <section className={styles.infoBlock}>
       <Container className={styles.container}>
+        <div className={styles.videoAdaptiveMobileBlock}>
+          <Typography variant='section'>Видеоматериалы</Typography>
+          <div className={styles.videoAdapt}>
+            <video
+              controls
+              controlsList='nodownload'
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster='/images/video-poster.jpg'
+            >
+              <source src={MainVideoDemo} type='video/mp4' />
+              Ваш браузер не поддерживает видео
+            </video>
+          </div>
+        </div>
         <div className={classNames(styles.textBlock, styles.shadow)}>
           <Typography variant='h6'>Общая информация о REX</Typography>
           <Typography className={styles.shortDesc} variant='body' weight='regular'>
@@ -49,7 +66,7 @@ export const RexInfo: FC = () => {
           </Typography>
         </div>
         <div className={styles.side}>
-          <div className={styles.shadow}>
+          <div className={classNames(styles.vidBlock, styles.shadow)}>
             <Typography variant='section'>Видеоматериалы</Typography>
             <div className={styles.video}>
               <video
