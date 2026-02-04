@@ -1,14 +1,16 @@
 .field {
-    width: 296px;
-    height: 52px;
+    width: 100%;
+    min-height: 52px;
     display: flex;
-    align-items: center;
     gap: 12px;
     padding: 14px 16px;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.1s ease-out;
     font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+    height: auto !important;
+    max-height: 164px !important;
     &.default {
         background: $white;
     }
@@ -16,13 +18,13 @@
         background: rgba(246, 246, 246, 1);
     }
 }
-
 .checkboxWrapper {
     position: relative;
     width: 24px;
     height: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
 }
-
 .checkbox {
     position: absolute;
     opacity: 0;
@@ -31,7 +33,6 @@
     height: 100%;
     margin: 0;
 }
-
 .checkmark {
     position: absolute;
     top: 0;
@@ -45,7 +46,6 @@
     .checkbox:checked + & {
         background: #007bff;
         border-color: #007bff;
-
         &::after {
             content: "";
             position: absolute;
@@ -58,17 +58,20 @@
             transform: rotate(45deg);
         }
     }
-
     .field:hover & {
         border-color: #007bff;
     }
 }
-
 .label {
     font-family: "Inter", sans-serif;
     font-weight: 400;
     font-size: 16px;
-    line-height: 120%;
+    line-height: 140%;
     letter-spacing: 0%;
     color: $departments-text;
+    flex: 1;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    padding-top: 1px;
 }
