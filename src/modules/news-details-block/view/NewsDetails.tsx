@@ -1,7 +1,7 @@
 import styles from './NewsDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 import { newsEvents } from '@shared/constants/consts';
-import { BreadCrumbs, CustomButton, ImageSlider, MultiContainer, Typography } from '@shared/ui';
+import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
 import { FC, useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 
@@ -24,7 +24,7 @@ export const NewsDetails: FC = () => {
 
   return (
     <section>
-      <MultiContainer className={styles.container}>
+      <Container className={styles.container}>
         <BreadCrumbs color='black' />
 
         <div className={styles.upperBox}>
@@ -45,7 +45,7 @@ export const NewsDetails: FC = () => {
           </div>
 
           <div className={styles.underBox}>
-            <CustomButton variant='secondary' className={styles.btn}>
+            <CustomButton variant='secondary' className={styles.btn} withArrows={false}>
               Скачать PDF
             </CustomButton>
 
@@ -56,7 +56,7 @@ export const NewsDetails: FC = () => {
             </div>
           </div>
         </div>
-      </MultiContainer>
+      </Container>
     </section>
   );
 };
