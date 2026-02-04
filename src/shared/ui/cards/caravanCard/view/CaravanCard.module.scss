@@ -1,148 +1,146 @@
 .card {
-    width: 400px;
-    min-height: 404px;
-    opacity: 1;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
-    transition: all 0.1s ease-out;
-    cursor: pointer;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    &:hover {
-        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
-    }
+  width: 400px;
+  min-height: 404px;
+  opacity: 1;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
+  transition: all 0.1s ease-out;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  &:hover {
+    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+  }
 }
 .image {
-    width: 100%;
-    height: 210px;
-    opacity: 1;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    background: rgba(217, 217, 217, 1);
-    object-fit: cover;
-    object-position: center;
-    color: transparent;
-    flex-shrink: 0;
+  width: 100%;
+  height: 210px;
+  opacity: 1;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background: rgba(217, 217, 217, 1);
+  object-fit: cover;
+  object-position: center;
+  color: transparent;
+  flex-shrink: 0;
 }
 .content {
-    padding: 10px 12px 12px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  padding: 10px 12px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .title {
-    margin: 0;
-    font-family: "Inter", sans-serif;
-    font-weight: 500;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    color: $departments-text;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: $departments-text;
 }
 .description {
-    margin: 0;
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    color: $description-grey;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: $description-grey;
 }
 .date {
-    margin: 0;
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    color: $black;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: $black;
 }
 .footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 .emptyContainer {
-    min-width: 1px;
-    height: 1px;
-    visibility: hidden;
+  min-width: 1px;
+  height: 1px;
+  visibility: hidden;
 }
 .buttonContainer {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
 }
 .detailsButton {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 8px 0 !important;
-    justify-content: flex-start !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 0 !important;
+  justify-content: flex-start !important;
 }
 .arrowIcon {
-    width: 24px;
-    height: 24px;
+  width: 24px;
+  height: 24px;
 }
 @include breakpoint(tablet) {
-    .card {
-        width: 344px;
-        min-height: 459px;
-        gap: 10px;
-    }
-    .image {
-        height: 210px;
-        padding: 12px 14px;
-    }
-    .content {
-        padding: 10px 12px;
-        gap: 8px;
-    }
-    .title {
-        font-size: 18px;
-    }
-    .footer {
-        margin-top: 16px;
-        margin-bottom: 18px;
-    }
-    .detailsButton {
-        font-size: 14px;
-    }
+  .card {
+    width: 344px;
+    min-height: 459px;
+    gap: 10px;
+  }
+  .image {
+    height: 210px;
+  }
+  .content {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .footer {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+  .detailsButton {
+    font-size: 14px;
+  }
 }
 @include breakpoint(mobile) {
-    .card {
-        width: 339px;
-        min-height: 388px;
-        gap: 10px;
-    }
-    .image {
-        height: 210px;
-        padding: 12px 14px;
-    }
-    .content {
-        padding: 10px 12px;
-        gap: 8px;
-    }
-    .title {
-        font-weight: 600;
-        font-size: 16px;
-        line-height: 130%;
-    }
-    .footer {
-        margin-top: 16px;
-        margin-bottom: 18px;
-    }
-    .detailsButton {
-        font-size: 14px;
-    }
+  .card {
+    width: 339px;
+    min-height: 388px;
+    gap: 10px;
+  }
+  .image {
+    height: 210px;
+  }
+  .content {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 130%;
+  }
+  .footer {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+  .detailsButton {
+    font-size: 14px;
+  }
 }

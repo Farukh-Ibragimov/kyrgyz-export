@@ -1,51 +1,92 @@
-.goals {
-  margin-top: 38px;
-}
-
+// .goals {
+//   // margin-top: 38px;
+// }
 .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   align-items: start;
 }
-
 .leftBlock {
   width: 100%;
   max-width: 610px;
 }
-
 .title {
   margin: 0 0 24px 0;
 }
-
 .list {
   margin: 0;
   padding: 0;
   list-style: disc;
   padding-left: 24px;
 }
-
 .listItem {
   margin-bottom: 12px;
-
   &:last-child {
     margin-bottom: 0;
   }
-  // 4й пункт переносим
   &:nth-child(4) {
     white-space: pre-line;
   }
 }
-
 .rightBlock {
   max-width: 610px;
   width: 100%;
 }
-
 .image {
   width: 100%;
   height: 100%;
   border-radius: 10px;
   object-fit: cover;
   display: block;
+}
+@include breakpoint(tablet) {
+  .goals {
+    margin-top: -40px;
+  }
+  .leftBlock {
+    max-width: 314px;
+  }
+  .list {
+    margin-top: 18px;
+  }
+  .rightBlock {
+    max-width: 370px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 96px;
+  }
+  .image {
+    width: 370px;
+    height: 224px;
+  }
+}
+@include breakpoint(mobile) {
+  .goals {
+    margin-top: -40px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  .leftBlock {
+    max-width: 339px;
+  }
+  .list {
+    margin-top: 12px;
+  }
+  .rightBlock {
+    max-width: 339px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0px;
+  }
+  .image {
+    width: 339px;
+    height: 224px;
+  }
 }

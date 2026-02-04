@@ -27,7 +27,7 @@ export const Header: FC = () => {
               <BurgerMenu />
             </div>
           </div>
-          <CustomButton variant='primary' color='orange' className={styles.btn}>
+          <CustomButton variant='primary' color='orange' className={styles.btn} withArrows={false}>
             <Typography variant={'body'} color={'white'} weight='regular'>
               Made in KG
             </Typography>
@@ -50,10 +50,10 @@ export const Header: FC = () => {
             <HeaderDropdown label='Ещё' items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>
-            <CustomButton color='blue' className={styles.lastBtn}>
+            <CustomButton color='blue' className={styles.lastBtn} withArrows={false}>
               Получить консультацию
             </CustomButton>
-            <CustomButton color='blue' className={styles.lastBtn}>
+            <CustomButton color='blue' className={styles.lastBtn} withArrows={false}>
               Импортерам
             </CustomButton>
           </div>

@@ -1,6 +1,6 @@
 import styles from './Assistance.module.scss';
 import { IHelpExportersListProps } from '../types/types';
-import { MultiContainer, Pagination, Typography } from '@shared/ui';
+import { Container, Pagination, Typography } from '@shared/ui';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
@@ -23,7 +23,7 @@ export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses }) => {
 
   return (
     <section>
-      <MultiContainer className={styles.container}>
+      <Container className={styles.container}>
         <Typography variant='microBody' weight='regular' color='black'>
           Центр «Кыргыз Экспорт» предоставляет предпринимателям комплексную поддержку для выхода на
           международные рынки. Мы сопровождаем компании на каждом этапе — от выбора направления и
@@ -47,7 +47,7 @@ export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses }) => {
             onPageChange={setCurrentPage}
           />
         )}
-      </MultiContainer>
+      </Container>
     </section>
   );
 };

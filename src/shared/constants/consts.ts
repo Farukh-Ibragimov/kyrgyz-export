@@ -37,7 +37,7 @@ export const paths = {
   analytics: '/analytics',
   exportCaravan: '/exportCaravan',
   staff: '/staff',
-  staffDetails: '/staff/:id',
+  staffDetails: '/staff/:departmentId',
   certification: '/certification',
   partners: '/partners',
   rex: '/rex',

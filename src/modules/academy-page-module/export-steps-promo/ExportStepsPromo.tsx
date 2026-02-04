@@ -33,6 +33,7 @@ export const ExportStepsPromo: FC = () => {
             variant='secondary'
             onClick={handleButtonClick}
             className={styles.button}
+            withArrows={false}
           >
             Подробнее
           </CustomButton>

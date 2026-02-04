@@ -49,10 +49,6 @@ export const router = () =>
           path: paths.about,
           element: <AboutPage />,
         },
-        // {
-        //   path: paths.home,
-        //   element: <HomePage />,
-        // },
         {
           path: paths.listExhibitions,
           element: <ListExhibitionsPage />,

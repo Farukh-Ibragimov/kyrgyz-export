@@ -4,13 +4,11 @@
   align-items: center;
   margin-bottom: 34px;
 }
-
 .yearNavigation {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .navButton {
   width: 46px;
   height: 46px;
@@ -20,7 +18,6 @@
     background-color: rgba(185, 225, 254, 1) !important;
   }
 }
-
 .pageInfo {
   display: flex;
   align-items: baseline;
@@ -35,7 +32,6 @@
   letter-spacing: 0%;
   color: rgba(114, 114, 114, 1);
 }
-
 .totalPages {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
@@ -44,13 +40,61 @@
   letter-spacing: 0%;
   color: rgba(114, 114, 114, 1);
 }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-
 .eventCard {
   width: 100%;
+}
+.dotsContainer {
+  display: none;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(217, 217, 217, 1);
+  cursor: pointer;
+  transition: background-color 0.3s;
+  &.active {
+    background-color: $primary-blue;
+  }
+}
+@include breakpoint(tablet) {
+  .yearHeader {
+    margin-bottom: 26px;
+  }
+  .yearTitle {
+    font-size: 34px;
+    line-height: 140%;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+}
+@include breakpoint(mobile) {
+  .yearHeader {
+    margin-bottom: 16px;
+  }
+  .yearTitle {
+    font-size: 28px;
+    line-height: 140%;
+  }
+  .yearNavigation {
+    display: none !important;
+  }
+  .cards {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 16px !important;
+    margin-bottom: 20px;
+  }
+  .dotsContainer {
+    display: flex !important;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
 }
