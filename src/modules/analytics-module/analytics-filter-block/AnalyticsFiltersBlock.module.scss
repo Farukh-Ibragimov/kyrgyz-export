@@ -1,6 +1,9 @@
 .analyticsFiltersBlock {
   margin-top: 60px;
   background: $white;
+  @include breakpoint(mobile) {
+    display: none;
+  }
 }
 
 .title {

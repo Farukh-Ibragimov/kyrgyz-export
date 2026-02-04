@@ -28,7 +28,14 @@ export const FinancialEconomicBlock: React.FC = () => {
           </div>
 
           <div className={styles.viewAllButton}>
-            <CustomButton color='blue' variant='secondary' size='md' link={'financialEconomic'} withArrows={false} className={styles.moreBtn}>
+            <CustomButton
+              color='blue'
+              variant='secondary'
+              size='md'
+              link={'financialEconomic'}
+              withArrows={false}
+              className={styles.moreBtn}
+            >
               Подробнее
             </CustomButton>
           </div>

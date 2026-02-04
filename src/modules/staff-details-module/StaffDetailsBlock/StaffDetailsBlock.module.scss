@@ -6,7 +6,7 @@
   }
 }
 .departmentTitle {
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 50px;
   line-height: 140%;
@@ -28,7 +28,7 @@
     margin-top: 40px;
   }
   .departmentTitle {
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 34px;
     line-height: 140%;
@@ -44,7 +44,7 @@
 }
 @include breakpoint(mobile) {
   .departmentTitle {
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 30px;
     line-height: 140%;

@@ -43,13 +43,28 @@ export const BurgerMenu: FC = () => {
           </div>
 
           <div className={styles.btns}>
-            <CustomButton variant='secondary' color='blue' className={styles.lastBtn} withArrows={false}>
+            <CustomButton
+              variant='secondary'
+              color='blue'
+              className={styles.lastBtn}
+              withArrows={false}
+            >
               Импортерам
             </CustomButton>
-            <CustomButton variant='secondary' color='blue' className={styles.lastBtn} withArrows={false}>
+            <CustomButton
+              variant='secondary'
+              color='blue'
+              className={styles.lastBtn}
+              withArrows={false}
+            >
               Получить консультацию
             </CustomButton>
-            <CustomButton variant='primary' color='orange' className={styles.btn} withArrows={false}>
+            <CustomButton
+              variant='primary'
+              color='orange'
+              className={styles.btn}
+              withArrows={false}
+            >
               <Typography variant='body' color='white' weight='regular'>
                 Made in KG
               </Typography>

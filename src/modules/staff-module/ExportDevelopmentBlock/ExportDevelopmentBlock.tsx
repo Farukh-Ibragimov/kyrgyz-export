@@ -28,7 +28,14 @@ export const ExportDevelopmentBlock: React.FC = () => {
           </div>
 
           <div className={styles.viewAllButton}>
-            <CustomButton color='blue' variant='secondary' size='md' link={'exportDevelopment'} withArrows={false} className={styles.moreBtn}>
+            <CustomButton
+              color='blue'
+              variant='secondary'
+              size='md'
+              link={'exportDevelopment'}
+              withArrows={false}
+              className={styles.moreBtn}
+            >
               Подробнее
             </CustomButton>
           </div>

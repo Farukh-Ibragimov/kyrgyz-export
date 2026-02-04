@@ -1,7 +1,7 @@
 import styles from './ExhibitionsList.module.scss';
 import { IExhibitionsListProps } from '../types/types';
 import { ExhibitionsFilters } from '@shared/constants/consts';
-import { MultiContainer, Typography } from '@shared/ui';
+import { FilterBar, MultiContainer, Typography } from '@shared/ui';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
@@ -37,22 +37,27 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
   return (
     <section>
       <MultiContainer className={styles.container}>
-        <div className={styles.filters}>
-          {ExhibitionsFilters.map(({ key, label }) => {
-            const isActive = filter === key;
+        <div className={styles.uppetFiltBox}>
+          <div className={styles.upperFilt}>
+            <FilterBar />
+          </div>
+          <div className={styles.filters}>
+            {ExhibitionsFilters.map(({ key, label }) => {
+              const isActive = filter === key;
 
-            return (
-              <button
-                key={key}
-                className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
-                onClick={() => handleFilterChange(key)}
-              >
-                <Typography variant='btn' color={isActive ? 'white' : 'primary'}>
-                  {label}
-                </Typography>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={key}
+                  className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
+                  onClick={() => handleFilterChange(key)}
+                >
+                  <Typography variant='btn' color={isActive ? 'white' : 'primary'}>
+                    {label}
+                  </Typography>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className={styles.cardsList}>
