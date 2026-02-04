@@ -8,10 +8,15 @@ export const AcademyFiltersBlock: React.FC = () => {
   return (
     <section className={styles.academyFiltersBlock}>
       <Container className={styles.container}>
-        <Typography variant='section' className={styles.title}>
-          Фильтры
-        </Typography>
-        <div className={styles.filterBarContainer}>
+        <div className={styles.header}>
+          <Typography variant='section' className={styles.title}>
+            Фильтры
+          </Typography>
+          <div className={styles.mobileFilterBar}>
+            <AcademyFilterBar />
+          </div>
+        </div>
+        <div className={styles.desktopFilterBar}>
           <AcademyFilterBar />
         </div>
       </Container>

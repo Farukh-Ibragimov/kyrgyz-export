@@ -100,7 +100,7 @@ export const AcademyFilterBar: FC = () => {
         <div className={styles.mobileOverlay}>
           <div className={styles.mobilePanel}>
             <div className={styles.mobileHeader}>
-              <Typography variant={'textBlock'}>Фильтры</Typography>
+              <Typography variant={'textBlock'}>Фильтр</Typography>
 
               <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
                 <IconBurgerClose />

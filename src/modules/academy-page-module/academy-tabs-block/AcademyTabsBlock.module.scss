@@ -1,14 +1,95 @@
+.academyTabsBlock {
+  @include breakpoint(tablet) {
+    margin-top: -80px;
+  }
+  @include breakpoint(mobile) {
+    margin-top: -90px;
+  }
+}
+.container {
+  @include breakpoint(mobile) {
+    padding-inline: 16px;
+  }
+}
+.content {
+  display: flex;
+  justify-content: flex-end;
+  @include breakpoint(tablet) {
+    justify-content: flex-start;
+  }
+  @include breakpoint(mobile) {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+}
+.mobileFilterIcon {
+  display: none;
+  @include breakpoint(mobile) {
+    display: block;
+    flex-shrink: 0;
+  }
+}
+.tabsWrapper {
+  overflow-x: auto;
+  width: 100%;
+  @include breakpoint(tablet) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @include breakpoint(mobile) {
+    flex: 1;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+      background: transparent;
+    }
+  }
+}
 .tabs {
   display: flex;
   gap: 20px;
+  padding: 5px 0;
   justify-content: flex-end;
-  flex-wrap: wrap;
+  @include breakpoint(tablet) {
+    gap: 16px;
+    flex-wrap: nowrap;
+    padding: 5px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    justify-content: flex-start;
+    &::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+  @include breakpoint(mobile) {
+    gap: 8px;
+    min-width: max-content;
+    padding: 4px 0 8px;
+    justify-content: flex-start;
+  }
 }
-
 .tabButton {
   flex: 0 0 auto;
   width: auto;
   min-width: 250px;
   white-space: nowrap;
   text-align: center;
+  @include breakpoint(tablet) {
+    min-width: 200px;
+  }
+  @include breakpoint(mobile) {
+    min-width: 140px;
+    max-width: 275px;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
 }
