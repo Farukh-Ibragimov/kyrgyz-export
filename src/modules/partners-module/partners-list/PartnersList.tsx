@@ -1,10 +1,9 @@
 import styles from './PartnersList.module.scss';
 import { PARTNERS_DATA } from '../data/partners-data';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
-import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
-import { SearchFilterBar } from '@shared/ui';
+import { Container, SearchFilterBar } from '@shared/ui';
 
 const TEST_COUNTRIES = [
   { id: '1', name: 'Кыргызстан', value: 'kg' },
@@ -18,20 +17,32 @@ const TEST_COUNTRIES = [
 export const PartnersList = () => {
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const isMobile = windowWidth <= 720;
+  const isTablet = windowWidth <= 1030 && windowWidth > 720;
+  const itemsPerPage = isMobile ? 4 : isTablet ? 8 : 12;
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+      setCurrentPage(1);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const filteredPartners = useMemo(() => {
     if (selectedCountries.length === 0) return PARTNERS_DATA;
     return PARTNERS_DATA.filter((item) => selectedCountries.includes(item.country));
   }, [selectedCountries]);
-  const totalPages = Math.ceil(PARTNERS_DATA.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredPartners.length / itemsPerPage);
   const paginatedPartners = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return filteredPartners.slice(start, start + itemsPerPage);
-  }, [currentPage, selectedCountries]);
+  }, [currentPage, filteredPartners, itemsPerPage]);
 
   return (
     <section className={styles.partnersSection}>
-      <MultiContainer className={styles.container}>
+      <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.filterColumn}>
             <SearchFilterBar
@@ -63,7 +74,7 @@ export const PartnersList = () => {
             onPageChange={(val) => setCurrentPage(val)}
           />
         )}
-      </MultiContainer>
+      </Container>
     </section>
   );
 };
