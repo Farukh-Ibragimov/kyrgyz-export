@@ -2,9 +2,6 @@
   padding: 80px 0;
   background-color: $white;
 }
-.container {
-  max-width: 1440px;
-}
 .content {
   display: flex;
   gap: 20px;
@@ -57,7 +54,7 @@
   transition: 0.2s;
   box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
   border: none;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 400;
   font-size: 16px;
   &:hover:not(.disabled) {
@@ -87,4 +84,50 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+@include breakpoint(tablet) {
+  .content {
+    gap: 16px;
+  }
+  .filterColumn {
+    flex: 0 0 164px;
+    margin-top: 0;
+  }
+  .cardsColumn {
+    margin-top: 0;
+  }
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .partnerCard {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@include breakpoint(mobile) {
+  .content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .filterColumn {
+    flex: 0 0 auto;
+    margin-top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .cardsColumn {
+    margin-top: 0;
+    width: 100%;
+  }
+  .cardsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .partnerCard {
+    width: 100%;
+    max-width: 100%;
+  }
 }
