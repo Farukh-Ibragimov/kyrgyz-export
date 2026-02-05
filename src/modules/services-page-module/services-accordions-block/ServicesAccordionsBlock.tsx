@@ -13,7 +13,6 @@ export const ServicesAccordionsBlock: React.FC = () => {
               key={service.id}
               title={service.title}
               content={service.content}
-              //   defaultOpened={service.defaultOpened}
               className={styles.accordionItem}
             />
           ))}
