@@ -1,9 +1,9 @@
 import styles from './SearchInput.module.scss';
+import { HeaderSearch } from '../header-search/view/HeaderSearch';
 import { IconBurgerClose, IconSearchGlass } from '@shared/assets/icons';
 import { FC, useRef, useState } from 'react';
 import cn from 'classnames';
 import { useOutsideClick } from '@hooks/useOutsideClick';
-import { Search } from '@shared/ui';
 
 export const SearchInput: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,7 +33,7 @@ export const SearchInput: FC = () => {
         >
           <div className={styles.headBox}>
             <div className={styles.headBlock}>
-              <Search className={styles.search} />
+              <HeaderSearch />
               <button className={styles.closeButton} onClick={closeMenu}>
                 <IconBurgerClose />
               </button>

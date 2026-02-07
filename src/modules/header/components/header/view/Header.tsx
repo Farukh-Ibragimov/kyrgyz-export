@@ -1,8 +1,9 @@
 import styles from './Header.module.scss';
+import { HeaderSearch } from '../../header-search/view/HeaderSearch';
 import { BurgerMenu, HeaderDropdown, LanguageSelect, SearchInput } from '@modules/header';
 import { IconEye } from '@shared/assets/icons/Icons';
 import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/consts';
-import { MultiContainer, Search, Typography } from '@shared/ui';
+import { MultiContainer, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC } from 'react';
@@ -13,7 +14,10 @@ export const Header: FC = () => {
     <header>
       <MultiContainer className={styles.header}>
         <Logo type='header' />
-        <Search className={styles.search} />
+        <div className={styles.search}>
+          <HeaderSearch />
+        </div>
+
         <div className={styles.rightSection}>
           <div className={styles.controlSection}>
             <div className={styles.rightDesktop}>

@@ -26,6 +26,7 @@ import { VendorPage } from '@pages/vendorPage/VendorPage';
 import { VendorsPage } from '@pages/vendorsPage/VendorsPage';
 import { paths } from '@shared/constants/consts';
 import { createBrowserRouter } from 'react-router-dom';
+import { SearchPage } from '@pages/searchPage/SearchPage';
 
 export const router = () =>
   createBrowserRouter([
@@ -137,6 +138,10 @@ export const router = () =>
         {
           path: paths.newsDetails,
           element: <NewsDetailsPage />,
+        },
+        {
+          path: paths.search,
+          element: <SearchPage />,
         },
       ],
     },
