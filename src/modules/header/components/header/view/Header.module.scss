@@ -5,7 +5,10 @@ header {
   height: 100%;
   background-color: #fdfdfd;
   @include breakpoint(tablet) {
-    min-height: 0;
+    min-height: 120px;
+  }
+  @include breakpoint(mobile) {
+    min-height: 80px;
   }
   .header {
     height: 93px;
@@ -13,6 +16,14 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    @include breakpoint(tablet) {
+      height: 70px;
+      padding: 0 15px;
+    }
+    @include breakpoint(mobile) {
+      height: 60px;
+      padding: 0 10px;
+    }
     .search {
       @include breakpoint(mobile) {
         display: none;
@@ -23,6 +34,12 @@ header {
       align-items: center;
       justify-content: center;
       gap: 19px;
+      @include breakpoint(tablet) {
+        gap: 12px;
+      }
+      @include breakpoint(mobile) {
+        gap: 8px;
+      }
       .controlSection {
         display: flex;
         align-items: center;
@@ -52,6 +69,11 @@ header {
       height: 45px;
       border-radius: 6px;
       @include breakpoint(tablet) {
+        width: 160px;
+        height: 40px;
+        font-size: 14px;
+      }
+      @include breakpoint(mobile) {
         display: none;
       }
     }
@@ -65,6 +87,10 @@ header {
     display: flex;
     justify-content: center;
     @include breakpoint(tablet) {
+      min-height: 60px;
+      padding: 12px;
+    }
+    @include breakpoint(mobile) {
       display: none;
     }
     .foot {
@@ -73,21 +99,33 @@ header {
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
+      @include breakpoint(tablet) {
+        gap: 15px;
+      }
       .footUp {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 24px;
+        @include breakpoint(tablet) {
+          gap: 16px;
+        }
         nav {
           display: flex;
           align-items: center;
           gap: 24px;
+          @include breakpoint(tablet) {
+            gap: 16px;
+          }
         }
       }
       .btns {
         display: flex;
         gap: 12px;
+        @include breakpoint(tablet) {
+          gap: 8px;
+        }
         .lastBtn {
           white-space: nowrap;
           width: max-content;
@@ -96,6 +134,11 @@ header {
           font-weight: 400;
           border: 1px solid #fdfdfd;
           border-radius: 10px;
+          @include breakpoint(tablet) {
+            height: 38px;
+            font-size: 14px;
+            padding: 0 12px;
+          }
         }
       }
     }

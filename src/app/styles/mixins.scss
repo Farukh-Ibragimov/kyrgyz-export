@@ -1,9 +1,10 @@
-@use "sass:meta";
-@use "sass:map";
+@use 'sass:meta';
+@use 'sass:map';
 
 $breakpoints: (
-  mobile: 720px,
-  tablet: 1030px,
+  mobile: 768px,
+  tablet: 1024px,
+  desktop: 1200px,
 );
 
 // $breakpoints: (
@@ -12,11 +13,11 @@ $breakpoints: (
 // );
 
 @mixin breakpoint($breakpoint) {
-  @if meta.type-of($breakpoint) == "string" {
+  @if meta.type-of($breakpoint) == 'string' {
     @media screen and (max-width: map.get($breakpoints, $breakpoint)) {
       @content;
     }
-  } @else if meta.type-of($breakpoint) == "number" {
+  } @else if meta.type-of($breakpoint) == 'number' {
     @media screen and (max-width: $breakpoint) {
       @content;
     }

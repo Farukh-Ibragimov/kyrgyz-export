@@ -1066,6 +1066,26 @@ export const headerMenu = [
     element: 'Сертификация',
     path: '/certification',
   },
+  {
+    id: 2,
+    element: 'Шаги к экспорту',
+    path: '/stepsToExport',
+  },
+  {
+    id: 3,
+    element: 'Финансовые инструменты',
+    path: '/financialTools',
+  },
+  {
+    id: 4,
+    element: 'Экспортный акселератор',
+    path: '/exportAccelerator',
+  },
+  {
+    id: 5,
+    element: 'Помощь экспортерам',
+    path: '/assistForHelpers',
+  },
 ];
 
 export const ExhibitionsFilters = [

@@ -1,4 +1,5 @@
 @use './null.scss';
+@use './mixins.scss' as *;
 @use '@shared/assets/fonts/fonts.scss';
 
 body {
@@ -7,6 +8,20 @@ body {
   margin: 0;
   padding: 0;
 }
+
+// Пример использования адаптивных стилей
+.example-responsive {
+  padding: 20px;
+
+  @include breakpoint(tablet) {
+    padding: 15px;
+  }
+
+  @include breakpoint(mobile) {
+    padding: 10px;
+  }
+}
+
 html::-webkit-scrollbar {
   display: none;
 }

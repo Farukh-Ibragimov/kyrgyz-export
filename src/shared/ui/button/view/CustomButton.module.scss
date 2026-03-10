@@ -23,6 +23,17 @@
     cursor: not-allowed;
   }
 }
+
+.buttonText {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buttonText > svg {
+  flex-shrink: 0;
+}
 .sm {
   padding: 8px 14px;
   min-height: 44px;
@@ -231,6 +242,7 @@
     line-height: 160%;
     color: $primary;
     border: none;
+    white-space: nowrap;
     &:hover:not(:disabled) {
       color: #0076cb;
     }
@@ -408,6 +420,7 @@
   &.text {
     color: rgba(245, 130, 32, 1);
     border: none;
+    white-space: nowrap;
     &:hover:not(:disabled) {
       color: rgba(245, 130, 32, 1);
     }
@@ -552,6 +565,7 @@
   &.text {
     color: $text2;
     border: none;
+    white-space: nowrap;
     &:hover:not(:disabled) {
       color: color.adjust($text2, $lightness: -10%);
     }

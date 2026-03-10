@@ -1,16 +1,44 @@
 .benefits {
   padding: 120px 0 80px 0;
   background: $white;
+  @include breakpoint(tablet) {
+    padding: 60px 0 38px 0;
+  }
+  @include breakpoint(mobile) {
+    padding: 40px 0 40px 0;
+  }
 }
 .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 82px;
   align-items: start;
+  @include breakpoint(tablet) {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  @include breakpoint(mobile) {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
 }
 .images {
   position: relative;
   height: 340px;
+  @include breakpoint(tablet) {
+    height: 240px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  @include breakpoint(mobile) {
+    height: 180px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
 }
 .image1 {
   position: absolute;
@@ -22,6 +50,19 @@
   border-radius: 10px;
   z-index: 1;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  @include breakpoint(tablet) {
+    top: 20px;
+    left: 0;
+    width: 380px;
+    height: 210px;
+  }
+  @include breakpoint(mobile) {
+    top: 15px;
+    left: 0;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
 }
 .image2 {
   position: absolute;
@@ -33,6 +74,19 @@
   border-radius: 10px;
   z-index: 2;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  @include breakpoint(tablet) {
+    top: -10px;
+    left: 30px;
+    width: 380px;
+    height: 210px;
+  }
+  @include breakpoint(mobile) {
+    top: -5px;
+    left: 20px;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
 }
 .image3 {
   position: absolute;
@@ -44,9 +98,32 @@
   border-radius: 10px;
   z-index: 3;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  @include breakpoint(tablet) {
+    top: 30px;
+    left: 60px;
+    width: 380px;
+    height: 210px;
+  }
+  @include breakpoint(mobile) {
+    top: 25px;
+    left: 40px;
+    width: 297px;
+    height: 167px;
+    border-radius: 6.41px;
+  }
 }
 .content {
   max-width: 600px;
+  @include breakpoint(tablet) {
+    max-width: 100%;
+    margin-top: 0;
+    text-align: center;
+  }
+  @include breakpoint(mobile) {
+    max-width: 100%;
+    margin-top: 0;
+    text-align: left;
+  }
 }
 .title {
   margin-bottom: 24px;
@@ -169,10 +246,10 @@
     display: flex;
     align-self: flex-end;
     gap: 8px;
-    margin-top: -20px;
+    margin-top: 24px;
     width: 117px;
     &::after {
-      content: "↑";
+      content: '↑';
       margin-left: 8px;
     }
   }

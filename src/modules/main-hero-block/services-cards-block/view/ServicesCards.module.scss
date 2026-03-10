@@ -4,10 +4,10 @@
   margin-top: -52px;
   z-index: 10;
   @include breakpoint(tablet) {
-    margin-top: -270px;
+    margin-top: -200px;
   }
   @include breakpoint(mobile) {
-    margin-top: -392px;
+    margin-top: -250px;
   }
 }
 .container {

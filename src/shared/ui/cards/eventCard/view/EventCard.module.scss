@@ -67,6 +67,12 @@
   margin-top: 23.5px;
   flex-shrink: 0;
 }
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+}
 @include breakpoint(tablet) {
   .card {
     width: 344px;
@@ -112,10 +118,10 @@
     margin-top: 16px;
     margin-bottom: 18px;
   }
-  .sector{
+  .sector {
     font-size: 16px;
   }
-  .detailsButton{
+  .detailsButton {
     font-size: 16px;
   }
 }
@@ -164,10 +170,10 @@
     margin-top: 16px;
     margin-bottom: 18px;
   }
-  .sector{
+  .sector {
     font-size: 14px;
   }
-  .detailsButton{
+  .detailsButton {
     font-size: 14px;
   }
 }

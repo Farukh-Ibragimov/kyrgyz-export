@@ -1,6 +1,12 @@
 .statistics {
   padding-top: 75px;
   background: $white;
+  @include breakpoint(tablet) {
+    padding-top: 50px;
+  }
+  @include breakpoint(mobile) {
+    padding-top: 30px;
+  }
 }
 .title {
   text-align: center;
@@ -13,12 +19,35 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 100px;
+  @include breakpoint(tablet) {
+    gap: 16px;
+    padding: 0 50px;
+    max-width: 100%;
+  }
+  @include breakpoint(mobile) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+  }
 }
 .detailsButton {
   width: 250px;
   height: 54px;
   display: block;
   margin: 42px auto 0 auto;
+  @include breakpoint(tablet) {
+    margin-top: 30px;
+    width: 200px;
+    height: 48px;
+  }
+  @include breakpoint(mobile) {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 339px;
+    height: 44px;
+  }
 }
 .messageIcon {
   position: absolute;
