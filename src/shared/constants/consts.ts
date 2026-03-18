@@ -254,16 +254,16 @@ export const languages = [
 ];
 
 export const headerNav = [
-  { label: 'Аналитика', path: paths.analytics },
-  { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-  { label: 'Академия экспорта', path: paths.academy },
+  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
+  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
 ];
 
 export const headerBurgerNav = [
-  { label: 'Главная', path: paths.main },
-  { label: 'Аналитика', path: paths.analytics },
-  { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-  { label: 'Академия экспорта', path: paths.academy },
+  { key: 'main', label: 'Главная', path: paths.main },
+  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
+  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
 ];
 
 export const footerNav = [
@@ -1065,26 +1065,6 @@ export const headerMenu = [
     id: 1,
     element: 'Сертификация',
     path: '/certification',
-  },
-  {
-    id: 2,
-    element: 'Шаги к экспорту',
-    path: '/stepsToExport',
-  },
-  {
-    id: 3,
-    element: 'Финансовые инструменты',
-    path: '/financialTools',
-  },
-  {
-    id: 4,
-    element: 'Экспортный акселератор',
-    path: '/exportAccelerator',
-  },
-  {
-    id: 5,
-    element: 'Помощь экспортерам',
-    path: '/assistForHelpers',
   },
 ];
 

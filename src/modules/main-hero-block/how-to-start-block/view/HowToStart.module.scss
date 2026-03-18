@@ -1,124 +1,38 @@
 .howToStart {
-  padding-top: 78px;
-  padding-bottom: 78px;
+  padding: 80px 0;
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
   position: relative;
-  @include breakpoint(tablet) {
-    padding-top: 50px;
-    padding-bottom: 50px;
-    min-height: 344px;
-    display: flex;
-    align-items: center;
-  }
-  @include breakpoint(mobile) {
-    padding-top: 40px;
-    padding-bottom: 40px;
-    min-height: 405px;
-    display: flex;
-    align-items: center;
-  }
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.371), rgba(0, 0, 0, 0.645));
-    z-index: 1;
-  }
 }
+
+.howToStart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+}
+
 .container {
   position: relative;
   z-index: 2;
+  text-align: center;
 }
+
 .title {
-  margin: 0 0 24px;
-  text-align: center;
+  margin-bottom: 24px;
 }
+
 .description {
-  margin-top: 24px;
-  max-width: 1070px;
-  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
 }
+
 .startButton {
-  margin: 42px auto 37px;
-  display: block;
+  margin: 40px auto 0;
   width: 250px;
-  @include breakpoint(tablet) {
-    margin: 30px auto 34.5px;
-    width: 200px;
-    height: 48px;
-  }
+
   @include breakpoint(mobile) {
-    margin: 20px auto 34.5px;
     width: 100%;
     max-width: 339px;
-    height: 44px;
-  }
-}
-@include breakpoint(tablet) {
-  br {
-    display: none;
-  }
-  .howToStart {
-    padding-top: 0;
-    padding-bottom: 0;
-    min-height: 344px;
-    display: flex;
-    align-items: center;
-  }
-  .title {
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 140%;
-    text-align: center;
-    margin-top: 30.5px;
-    margin-bottom: 14px;
-  }
-  .description {
-    font-size: 16px;
-    line-height: 160%;
-    letter-spacing: -4%;
-    text-align: center;
-    margin-top: 14px;
-  }
-  .startButton {
-    margin-top: 30px;
-    margin-bottom: 34.5px;
-    width: 170px;
-    height: 40px;
-  }
-}
-@include breakpoint(mobile) {
-  .howToStart {
-    padding-top: 0;
-    padding-bottom: 0;
-    min-height: 405px;
-    display: flex;
-    align-items: center;
-  }
-  .title {
-    font-weight: 600;
-    font-size: 24px;
-    line-height: 140%;
-    text-align: center;
-    margin-top: 34.5px;
-    margin-bottom: 12px;
-  }
-  .description {
-    font-size: 16px;
-    line-height: 160%;
-    letter-spacing: -4%;
-    text-align: center;
-    margin-top: 12px;
-  }
-  .startButton {
-    margin-top: 16px;
-    margin-bottom: 34.5px;
-    width: 339px;
-    height: 40px;
   }
 }

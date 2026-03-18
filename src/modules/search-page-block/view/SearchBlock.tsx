@@ -55,8 +55,15 @@ export const SearchBlock: FC = () => {
           weight='medium'
           className={styles.searchTextInfo}
         >
-          По запросу {query} найдено {filteredData.length} материалов
+          По запросу <b style={{ color: '#0066B3' }}>{query}</b> найдено {filteredData.length} материалов
         </Typography>
+        <Typography
+          variant={'body'}
+          color='description-grey'
+          weight='medium'
+          className={styles.searchTextInfo}
+        >
+          Попробуйте изменить запрос или уточнить ключевые слова, чтобы получить более точные результаты.        </Typography>
 
         <div className={styles.cardsList}>
           {paginatedData.map((item) => (

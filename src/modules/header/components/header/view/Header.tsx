@@ -6,10 +6,36 @@ import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/const
 import { MultiContainer, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
-import { FC } from 'react';
+import { FC, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 export const Header: FC = () => {
+  const secondFloorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const secondFloor = secondFloorRef.current;
+    if (!secondFloor) return;
+
+    const handleScroll = () => {
+      const scrollLeft = secondFloor.scrollLeft;
+      const scrollWidth = secondFloor.scrollWidth;
+      const clientWidth = secondFloor.clientWidth;
+
+      const canScrollLeft = scrollLeft > 0;
+      const canScrollRight = scrollLeft < scrollWidth - clientWidth;
+
+      secondFloor.classList.toggle('scrollable-left', canScrollLeft);
+      secondFloor.classList.toggle('scrollable-right', canScrollRight);
+    };
+
+    secondFloor.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => {
+      secondFloor.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <header>
       <MultiContainer className={styles.header}>
@@ -23,7 +49,9 @@ export const Header: FC = () => {
             <div className={styles.rightDesktop}>
               <IconEye />
             </div>
-            <LanguageSelect />
+            <div className={styles.languageSelect}>
+              <LanguageSelect />
+            </div>
             <div className={styles.searchAdapt}>
               <SearchInput />
             </div>
@@ -38,7 +66,7 @@ export const Header: FC = () => {
           </CustomButton>
         </div>
       </MultiContainer>
-      <div className={styles.secondFloor}>
+     <div ref={secondFloorRef} className={styles.secondFloor}>
         <MultiContainer className={styles.foot}>
           <div className={styles.footUp}>
             <nav>
@@ -50,7 +78,7 @@ export const Header: FC = () => {
                 </Link>
               ))}
             </nav>
-            <HeaderDropdown label='Полезные материалы' items={headerMenu} />
+            <HeaderDropdown label='Полезные материалы' items={headerMenu}  />
             <HeaderDropdown label='Ещё' items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>
@@ -63,6 +91,7 @@ export const Header: FC = () => {
           </div>
         </MultiContainer>
       </div>
+
     </header>
   );
 };

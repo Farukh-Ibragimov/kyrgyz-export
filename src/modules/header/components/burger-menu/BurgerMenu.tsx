@@ -4,6 +4,7 @@ import { IconBurgerClose, IconBurgerHeader } from '@shared/assets/icons';
 import { FC, useRef, useState } from 'react';
 import cn from 'classnames';
 import { CustomButton, Typography } from '@shared/ui';
+import { LanguageSelect } from '@modules/header';
 import { Link } from 'react-router-dom';
 import { headerBurgerNav, headerMenu, secondHeaderMenu } from '@shared/constants/consts';
 import { IconEye } from '@shared/assets/icons/Icons';
@@ -88,12 +89,20 @@ export const BurgerMenu: FC = () => {
             <HeaderDropdown label='Ещё' items={secondHeaderMenu} color='black' />
           </div>
 
-          <div className={styles.eye}>
-            <IconEye />
-            <Typography variant='body' weight='regular'>
-              Версия для слабо видящих
-            </Typography>
+          <div className={styles.languageAndEye}>
+            <div style={
+              window.matchMedia('(max-width: 768px)').matches ? { display: 'block' } : { display: 'block' }
+            } className={styles.languageSelectBurger}>
+              <LanguageSelect />
+            </div>
+            <div className={styles.eye}>
+              <IconEye />
+              <Typography variant='body' weight='regular'>
+                Версия для слабо видящих
+              </Typography>
+            </div>
           </div>
+
         </nav>
       </div>
     </div>

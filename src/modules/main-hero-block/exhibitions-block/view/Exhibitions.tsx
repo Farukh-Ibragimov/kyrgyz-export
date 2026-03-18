@@ -47,13 +47,13 @@ const data = [
 
 export const Exhibitions: React.FC = () => {
   const handleDetailsClick = () => {
-    window.location.href = '/exhibitions';
-  };
+    window.location.href = '/exhibitions'
+  }
 
   return (
     <section className={styles.exhibitions}>
       <Container>
-        <Typography variant='h5' className={styles.title}>
+        <Typography variant="h5" className={styles.title}>
           Ближайшие выставки и мероприятия
         </Typography>
 
@@ -77,12 +77,12 @@ export const Exhibitions: React.FC = () => {
         <CustomButton
           onClick={handleDetailsClick}
           className={styles.detailsButton}
-          variant='secondary'
+          variant="secondary"
           withArrows={false}
         >
           Подробнее
         </CustomButton>
       </Container>
     </section>
-  );
-};
+  )
+}

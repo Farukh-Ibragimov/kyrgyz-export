@@ -388,3 +388,97 @@ export const IconError: FC<TIconProps> = ({ color = '#ED1515', className }) => {
     </svg>
   );
 };
+
+export const IconGraph: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M3 3V18H21'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+      <path
+        d='M7 16V10M11 16V6M15 16V12M19 16V8'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconMedal: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M12 15L8 21H16L12 15Z'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+      <circle
+        cx='12'
+        cy='9'
+        r='6'
+        stroke={color}
+        stroke-width='2'
+      />
+      <path
+        d='M12 3V6M12 12V15M3 9H6M18 9H21'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+      />
+    </svg>
+  );
+};
+
+export const IconSteps: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M3 11H9V21H3V11Z'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+      <path
+        d='M9 7H15V21H9V7Z'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+      <path
+        d='M15 3H21V21H15V3Z'
+        stroke={color}
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+      />
+    </svg>
+  );
+};

@@ -1,179 +1,100 @@
 .card {
-  width: 400px;
+  width: 100%;
   min-height: 531px;
-  opacity: 1;
+
   border-radius: 10px;
   background: $white;
-  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.12);
-  transition: all 0.1s ease-out;
+
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.12);
+  transition: all 0.15s ease;
+
   cursor: pointer;
   overflow: hidden;
+
   display: flex;
   flex-direction: column;
+
   &:hover {
-    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
   }
 }
+
 .image {
   width: 100%;
   height: 210px;
-  opacity: 1;
+
+  object-fit: cover;
+
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
-  background: $white;
-  object-fit: cover;
-  object-position: center;
-  color: transparent;
-  flex-shrink: 0;
-  .card:hover & {
-    border-top-left-radius: 10.24px;
-    border-top-right-radius: 10.24px;
-  }
 }
+
 .content {
-  padding: 0 12px 12px;
+  padding: 12px;
   flex: 1;
+
   display: flex;
   flex-direction: column;
 }
+
 .date {
   margin-top: 10px;
 }
+
 .title {
   margin-top: 10px;
 }
+
 .duration {
   margin-top: 10px;
 }
+
 .infoRow {
   display: flex;
   align-items: center;
   margin-top: 10px;
   gap: 7px;
 }
+
 .icon {
   width: 16px;
   height: 16px;
-  flex-shrink: 0;
 }
+
 .description {
   margin-top: 10px;
   flex: 1;
 }
+
 .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 23.5px;
-  flex-shrink: 0;
+  margin-top: 16px;
 }
+
 .buttonContainer {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-right: 12px;
 }
+
 @include breakpoint(tablet) {
   .card {
-    width: 344px;
-    min-height: 542px;
+    min-height: 500px;
   }
-  .content {
-    padding: 10px 12px 12px;
-  }
-  .date {
-    margin-top: 0;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .title {
-    margin-top: 8px;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 140%;
-  }
-  .duration {
-    margin-top: 8px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .infoRow {
-    margin-top: 8px;
-  }
-  .locationText,
-  .organizerText {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .description {
-    margin-top: 8px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .footer {
-    margin-top: 16px;
-    margin-bottom: 18px;
-  }
-  .sector {
-    font-size: 16px;
-  }
-  .detailsButton {
-    font-size: 16px;
+
+  .image {
+    height: 190px;
   }
 }
+
 @include breakpoint(mobile) {
   .card {
-    width: 339px;
-    min-height: 576px;
+    min-height: auto;
   }
-  .content {
-    padding: 10px 12px 12px;
-  }
-  .date {
-    margin-top: 0;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 120%;
-  }
-  .title {
-    margin-top: 8px;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 140%;
-  }
-  .duration {
-    margin-top: 8px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 130%;
-  }
-  .infoRow {
-    margin-top: 8px;
-  }
-  .locationText,
-  .organizerText {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .description {
-    margin-top: 8px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-  }
-  .footer {
-    margin-top: 16px;
-    margin-bottom: 18px;
-  }
-  .sector {
-    font-size: 14px;
-  }
-  .detailsButton {
-    font-size: 14px;
+
+  .image {
+    height: 170px;
   }
 }

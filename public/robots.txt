@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://kyrgyz-export.kg/sitemap.xml
+
+# Block admin areas (if any)
+Disallow: /admin/
+Disallow: /private/
+
+# Block temporary files
+Disallow: /tmp/
+Disallow: /*.tmp$
+
+# Allow specific important directories
+Allow: /assets/
+Allow: /images/
+Allow: /css/
+Allow: /js/
+
+# Crawl delay (optional, 1 second between requests)
+Crawl-delay: 1

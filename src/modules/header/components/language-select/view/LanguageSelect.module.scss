@@ -5,10 +5,14 @@
   gap: 5px;
   width: 77px;
   height: 40px;
-  z-index: 200;
   background-color: white;
-  @include breakpoint(mobile) {
+  @include breakpoint(tablet) {
     display: none;
+  }
+
+  @include breakpoint(mobile) {
+    display: block;
+    right: 10px;
   }
 
   .dropdownMenu {

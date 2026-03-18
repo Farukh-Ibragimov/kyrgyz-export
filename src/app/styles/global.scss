@@ -9,6 +9,11 @@ body {
   padding: 0;
 }
 
+body.low-vision {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
 // Пример использования адаптивных стилей
 .example-responsive {
   padding: 20px;

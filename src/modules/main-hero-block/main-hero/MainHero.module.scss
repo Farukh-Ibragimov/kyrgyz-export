@@ -69,13 +69,12 @@
 }
 .description {
   margin: 14px 0 0 0;
-  letter-spacing: -4%;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  line-height: 1.6;
 }
 .desktopText {
   display: block;
-}
-.mobileText {
-  display: none;
 }
 .get_consultation_btn {
   margin-top: 20px;
@@ -112,17 +111,13 @@
     font-weight: 700;
     font-size: 36px;
     line-height: 140%;
+    
   }
   .description {
     margin-top: 12px;
     font-size: 16px;
     line-height: 160%;
-  }
-  .desktopText {
-    display: none;
-  }
-  .mobileText {
-    display: block;
+    max-width: 900px;
   }
   .get_consultation_btn {
     margin-top: 26px;
@@ -136,18 +131,16 @@
   .title {
     font-weight: 700;
     font-size: 32px;
-    line-height: 140%;
+    line-height: 120%;
   }
   .description {
     margin-top: 8px;
     font-size: 16px;
     line-height: 160%;
+    max-width: 100%;
   }
   .desktopText {
-    display: none;
-  }
-  .mobileText {
-    display: block;
+    max-width: 100%;
   }
   .get_consultation_btn {
     margin-top: 20px;

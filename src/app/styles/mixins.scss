@@ -3,14 +3,9 @@
 
 $breakpoints: (
   mobile: 768px,
-  tablet: 1024px,
-  desktop: 1200px,
+  tablet: 1200px,
+  desktop: 1440px,
 );
-
-// $breakpoints: (
-//   mobile: 375px,
-//   tablet: 768px
-// );
 
 @mixin breakpoint($breakpoint) {
   @if meta.type-of($breakpoint) == 'string' {

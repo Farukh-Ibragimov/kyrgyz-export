@@ -1,3 +1,17 @@
 {
-  "text": "Рус"
+  "text": "Рус",
+  "header": {
+    "madeInKg": "Made in KG",
+    "consultation": "Получить консультацию",
+    "importers": "Импортерам",
+    "usefulMaterials": "Полезные материалы",
+    "more": "Ещё",
+    "lowVision": "Версия для слабо видящих",
+    "nav": {
+      "main": "Главная",
+      "analytics": "Аналитика",
+      "events": "Ближайшие выставки и мероприятия",
+      "academy": "Академия экспорта"
+    }
+  }
 }

@@ -1,58 +1,69 @@
 .box {
   position: relative;
+
   @include breakpoint(tablet) {
     display: flex;
     align-items: center;
     width: 100%;
     height: 42px;
   }
+
   .btnn {
     display: flex;
+    align-items: center;
     gap: 10px;
+
     @include breakpoint(tablet) {
-      display: flex;
-      align-items: center;
       width: 100%;
       height: 42px;
     }
-    .iconWrapper {
-      display: flex;
-      align-items: center;
-      transition: transform 0.3s ease;
-
-      &.rotated {
-        transform: rotate(180deg);
-      }
-    }
   }
+
+  .iconWrapper {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  .rotated {
+    transform: rotate(180deg);
+  }
+
   .dropdown {
     position: absolute;
-    top: 50px;
-    border-radius: 8px;
-    padding-left: 18px;
+    top: 48px;
+    right: 0px;
+    min-width: 315px;
+    background: $background;
+    border-radius: 10px;
+    padding: 10px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background-color: $background;
-    z-index: 5;
-    &.dropdownOpen {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      padding-top: 10px;
-    }
-    .elementBox {
-      background-color: white;
-      width: 315px;
-      height: 39px;
-      // @include breakpoint(tablet){
-      //   width: 100%;
-      //   height: 42px;
-      // }
+    transform: translateY(-5px);
+    transition: all 0.25s ease;
+    z-index: 100;
+  }
+
+  .dropdownOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .elementBox {
+    width: 100%;
+  }
+
+  .link {
+    display: block;
+    padding: 10px 18px;
+    width: 100%;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #f5f5f5;
     }
   }
 }
