@@ -1,5 +1,41 @@
+.portalDropdown {
+  background: $background;
+  border-radius: 10px;
+  padding: 10px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  margin-top: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: all 0.25s ease;
+  z-index: 10000;
+}
+
+.portalDropdownOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.elementBox {
+  width: 100%;
+}
+
+.link {
+  display: block;
+  padding: 10px 18px;
+  width: 100%;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
 .box {
   position: relative;
+  z-index: 100;
 
   @include breakpoint(tablet) {
     display: flex;
@@ -27,43 +63,5 @@
 
   .rotated {
     transform: rotate(180deg);
-  }
-
-  .dropdown {
-    position: absolute;
-    top: 48px;
-    right: 0px;
-    min-width: 315px;
-    background: $background;
-    border-radius: 10px;
-    padding: 10px 0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-5px);
-    transition: all 0.25s ease;
-    z-index: 100;
-  }
-
-  .dropdownOpen {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .elementBox {
-    width: 100%;
-  }
-
-  .link {
-    display: block;
-    padding: 10px 18px;
-    width: 100%;
-    transition: background 0.2s ease;
-
-    &:hover {
-      background: #f5f5f5;
-    }
   }
 }

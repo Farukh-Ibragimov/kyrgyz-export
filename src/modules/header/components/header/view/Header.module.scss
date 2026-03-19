@@ -4,87 +4,110 @@ header {
   min-height: 172px;
   height: 100%;
   background-color: #fdfdfd;
+
   @include breakpoint(tablet) {
     min-height: 80px;
   }
+
   @include breakpoint(mobile) {
     min-height: 80px;
   }
+
   .header {
     height: 93px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    position: relative;
+    z-index: 9999;
+
     @include breakpoint(tablet) {
       height: 70px;
       padding: 0 15px;
     }
+
     @include breakpoint(mobile) {
       height: 60px;
       padding: 0 10px;
     }
+
     .search {
       @include breakpoint(mobile) {
         display: none;
       }
     }
+
     .rightSection {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 19px;
+
       @include breakpoint(tablet) {
         gap: 12px;
       }
+
       @include breakpoint(mobile) {
         gap: 8px;
       }
+
       .controlSection {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 12px;
+
         .rightDesktop {
           @include breakpoint(tablet) {
             display: none;
           }
+
           @include breakpoint(mobile) {
             display: none;
           }
         }
+
         .searchAdapt {
           display: none;
+
           @include breakpoint(mobile) {
             display: block;
           }
         }
+
         .burger {
           display: none;
+
           @include breakpoint(tablet) {
             display: block;
           }
         }
       }
+
       .languageSelect {
         @include breakpoint(tablet) {
           display: none;
         }
+
         @include breakpoint(mobile) {
           display: none;
         }
       }
     }
+
     .btn {
       width: 191px;
       height: 45px;
       border-radius: 6px;
+
       @include breakpoint(tablet) {
         display: none;
         width: 160px;
         height: 40px;
         font-size: 14px;
       }
+
       @include breakpoint(mobile) {
         display: none;
       }
@@ -94,12 +117,11 @@ header {
   .secondFloor {
     padding: 17px;
     min-height: 79px;
-    background-color: #0066B3;
+    background-color: #0066b3;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow-x: auto;
-    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
@@ -107,18 +129,22 @@ header {
     position: relative;
     width: 100%;
     flex-shrink: 0;
+
     &::-webkit-scrollbar {
       height: 4px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 2px;
     }
+
     &::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.3);
       border-radius: 2px;
+
       &:hover {
         background: rgba(255, 255, 255, 0.5);
       }
     }
+
     &::before,
     &::after {
       content: '';
@@ -131,26 +157,33 @@ header {
       opacity: 0;
       transition: opacity 0.3s ease;
     }
+
     &::before {
       left: 0;
       background: linear-gradient(to right, $primary, transparent);
     }
+
     &::after {
       right: 0;
       background: linear-gradient(to left, $primary, transparent);
     }
+
     &.scrollable-left::before {
       opacity: 1;
     }
+
     &.scrollable-right::after {
       opacity: 1;
     }
+
     @include breakpoint(tablet) {
       display: none;
     }
+
     @include breakpoint(mobile) {
       display: none;
     }
+
     .foot {
       display: flex;
       gap: 20px;
@@ -160,15 +193,18 @@ header {
       width: 100%;
       max-width: none;
       flex-shrink: 0;
+
       @include breakpoint(tablet) {
         gap: 15px;
         padding: 0 10px;
       }
+
       @include breakpoint(mobile) {
         gap: 12px;
         padding: 0 8px;
         justify-content: flex-start;
       }
+
       .footUp {
         display: flex;
         align-items: center;
@@ -176,13 +212,16 @@ header {
         gap: 24px;
         flex-shrink: 0;
         min-width: max-content;
+
         @include breakpoint(tablet) {
           gap: 16px;
         }
+
         @include breakpoint(mobile) {
           gap: 12px;
           justify-content: flex-start;
         }
+
         nav {
           display: flex;
           align-items: center;
@@ -190,6 +229,7 @@ header {
           min-width: max-content;
           flex-shrink: 0;
           white-space: nowrap;
+
           a {
             color: white;
             text-decoration: none;
@@ -199,13 +239,16 @@ header {
             padding: 8px 12px;
             border-radius: 6px;
             position: relative;
+
             &:hover {
               background: rgba(255, 255, 255, 0.1);
               transform: translateY(-1px);
             }
+
             &:active {
               transform: translateY(0);
             }
+
             &::after {
               content: '';
               position: absolute;
@@ -217,19 +260,24 @@ header {
               background: white;
               transition: width 0.3s ease;
             }
+
             &:hover::after {
               width: 80%;
             }
           }
+
           @include breakpoint(tablet) {
             gap: 16px;
+
             a {
               font-size: 14px;
               padding: 6px 8px;
             }
           }
+
           @include breakpoint(mobile) {
             gap: 12px;
+
             a {
               font-size: 12px;
               padding: 4px 6px;
@@ -237,17 +285,21 @@ header {
           }
         }
       }
+
       .btns {
         display: flex;
         gap: 12px;
         flex-shrink: 0;
         min-width: max-content;
+
         @include breakpoint(tablet) {
           gap: 8px;
         }
+
         @include breakpoint(mobile) {
           gap: 6px;
         }
+
         .lastBtn {
           white-space: nowrap;
           width: max-content;
@@ -266,15 +318,18 @@ header {
           justify-content: center;
           position: relative;
           overflow: hidden;
+
           &:hover {
             background: rgba(255, 255, 255, 0.1);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             border-color: rgba(255, 255, 255, 0.8);
           }
+
           &:active {
             transform: translateY(0);
           }
+
           &::before {
             content: '';
             position: absolute;
@@ -285,15 +340,18 @@ header {
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transition: left 0.5s ease;
           }
+
           &:hover::before {
             left: 100%;
           }
+
           @include breakpoint(tablet) {
             height: 38px;
             font-size: 14px;
             padding: 0 12px;
             border-radius: 8px;
           }
+
           @include breakpoint(mobile) {
             height: 32px;
             font-size: 12px;
