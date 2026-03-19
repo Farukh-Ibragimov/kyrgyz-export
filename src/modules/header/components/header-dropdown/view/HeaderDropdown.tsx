@@ -2,18 +2,35 @@ import styles from './HeaderDropdown.module.scss';
 import { DropdownProps } from '../types/types';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { Typography } from '@shared/ui';
-import { FC, useRef, useState } from 'react';
+import { FC, useRef, useState, useEffect } from 'react';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
+
 import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
-export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white' }) => {
+export const HeaderDropdown: FC<DropdownProps> = ({
+  label,
+  items,
+  forceClose,
+  color = 'white',
+}) => {
   const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const toggle = () => setOpen((prev) => !prev);
+  useEffect(() => {
+    if (forceClose) setOpen(false);
+  }, [forceClose]);
 
-  useOutsideClick(ref, () => setOpen(false));
+  const toggle = () => {
+    if (!open && ref.current) {
+      setPosition(ref.current.getBoundingClientRect());
+    }
+    setOpen((prev) => !prev);
+  };
+
+  useOutsideClick([ref, dropdownRef], () => setOpen(false));
 
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -37,8 +54,6 @@ export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white
     }
   };
 
-  const dropdownPosition = ref.current?.getBoundingClientRect();
-
   return (
     <div ref={ref} className={styles.box}>
       <button onClick={toggle} className={styles.btnn}>
@@ -51,15 +66,17 @@ export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white
       </button>
 
       {open &&
-        dropdownPosition &&
+        position &&
         createPortal(
           <div
-            className={`${styles.portalDropdown} ${open ? styles.portalDropdownOpen : ''}`}
+            ref={dropdownRef}
+            data-dropdown='true'
+            className={`${styles.dropdown} ${open ? styles.dropdownOpen : ''}`}
             style={{
               position: 'absolute',
-              top: dropdownPosition.bottom + window.scrollY,
-              left: dropdownPosition.left + window.scrollX,
-              minWidth: dropdownPosition.width,
+              top: position.bottom + window.scrollY,
+              left: position.left + window.scrollX,
+              minWidth: position.width,
             }}
           >
             {items.map((item) => (

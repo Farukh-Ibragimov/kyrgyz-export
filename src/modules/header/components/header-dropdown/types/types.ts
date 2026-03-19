@@ -5,5 +5,6 @@ export type DropdownProps = {
     element: string;
     path: string;
   }[];
+  forceClose?: boolean;
   color?: 'black' | 'white';
 };
