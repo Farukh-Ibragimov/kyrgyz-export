@@ -3,7 +3,7 @@ import { SearchFilterBarProps } from '../types/types';
 import { IconBurgerClose, IconFilter } from '@shared/assets/icons';
 import { Field } from '@shared/ui/field/view/Field';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import SearchIcon from '@shared/assets/icons/search.svg';
 
@@ -15,6 +15,20 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  // Manage body scroll when mobile modal is open/closed
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.classList.add('mobile-filter-open');
+    } else {
+      document.body.classList.remove('mobile-filter-open');
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.classList.remove('mobile-filter-open');
+    };
+  }, [isMobileOpen]);
   const filteredData = data.filter((item) =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );

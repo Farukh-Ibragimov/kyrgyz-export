@@ -1,5 +1,5 @@
 .countryFilterBar {
-  width: 295px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   background: transparent;
@@ -20,10 +20,10 @@
 }
 .searchContainer {
   margin-top: 16px;
-  width: 295px;
+  width: 100%;
 }
 .searchWrapper {
-  width: 295px;
+  width: 100%;
   height: 56px;
   border-radius: 10px;
   gap: 8px;
@@ -131,13 +131,14 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 375px;
+    max-width: 100%;
     height: 740px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     opacity: 1;
     background: $white;
     padding: 18px;
+    overflow-y: auto;
   }
 }
 .mobileHeader {

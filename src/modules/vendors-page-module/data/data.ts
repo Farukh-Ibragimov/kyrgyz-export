@@ -11,12 +11,12 @@ export const TEST_VENDORS = [
 export const VENTORS_DATA = [
   {
     id: 1,
-    title: 'Заголовок новости 1 — короткий и ёмкий (до 60 символов)',
+    title: 'Aiyl Bank',
     description:
       'Краткое описание новости (до 250 символов). Пример текста, дающий пользователю понимание содержания карточки.',
     image: 'https://i.banks.kg/322/aiylbanklogo.jpg',
     type: 'transport',
-    endpoint: 'coca-cola',
+    endpoint: 'aiyl-bank',
   },
   {
     id: 2,

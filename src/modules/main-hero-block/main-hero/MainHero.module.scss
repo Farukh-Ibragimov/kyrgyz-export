@@ -2,57 +2,12 @@
   background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
   margin: 0 auto;
   padding-top: 60px;
-  position: relative;
-
-  @include breakpoint(tablet) {
-    padding-top: 40px;
-    min-height: 595px;
-  }
-  @include breakpoint(mobile) {
-    padding-top: 20px;
-    min-height: 934px;
-    margin-top: 0;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: inherit;
-    z-index: -1;
-    display: none;
-  }
-
-  @include breakpoint(tablet) {
-    &::after {
-      display: block;
-      height: 15px;
-      bottom: -10px;
-    }
-  }
-  @include breakpoint(mobile) {
-    &::after {
-      display: block;
-      height: 47px;
-      bottom: -47px;
-    }
-  }
 }
 .container {
   display: grid;
   gap: 125px;
   grid-template-columns: 1fr auto;
   align-items: center;
-  @include breakpoint(tablet) {
-    gap: 74px;
-  }
-  @include breakpoint(mobile) {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
 }
 .content {
   display: flex;
@@ -60,21 +15,16 @@
   justify-content: center;
   height: 100%;
   max-width: 600px;
-  @include breakpoint(tablet) {
-    max-width: 480px;
-  }
-  @include breakpoint(mobile) {
-    max-width: 100%;
-  }
 }
 .description {
   margin: 14px 0 0 0;
-  letter-spacing: -0.02em;
-  max-width: 800px;
-  line-height: 1.6;
+  letter-spacing: -4%;
 }
 .desktopText {
   display: block;
+}
+.mobileText {
+  display: none;
 }
 .get_consultation_btn {
   margin-top: 20px;
@@ -88,17 +38,6 @@
   overflow: hidden;
   opacity: 1;
   margin-bottom: 94px;
-  @include breakpoint(tablet) {
-    width: 270px;
-    height: 170px;
-    margin-bottom: 0;
-  }
-  @include breakpoint(mobile) {
-    width: 100%;
-    max-width: 350px;
-    height: 200px;
-    margin: 0 auto;
-  }
 }
 .video {
   width: 100%;
@@ -107,40 +46,65 @@
   display: block;
 }
 @include breakpoint(tablet) {
+  .hero {
+    min-height: 595px;
+    padding-top: 40px;
+  }
+  .container {
+    gap: 74px;
+  }
   .title {
     font-weight: 700;
     font-size: 36px;
     line-height: 140%;
-    
   }
   .description {
     margin-top: 12px;
     font-size: 16px;
     line-height: 160%;
-    max-width: 900px;
+  }
+  .desktopText {
+    display: none;
+  }
+  .mobileText {
+    display: block;
   }
   .get_consultation_btn {
     margin-top: 26px;
   }
+  .media {
+    width: 270px;
+    height: 170px;
+    margin-bottom: 0;
+  }
 }
 @include breakpoint(mobile) {
+  .hero {
+    min-height: 934px;
+    padding-top: 20px;
+    margin-top: 0;
+  }
   .container {
+    display: flex;
+    flex-direction: column;
     gap: 0;
     padding-top: 0;
   }
   .title {
     font-weight: 700;
     font-size: 32px;
-    line-height: 120%;
+    line-height: 140%;
   }
   .description {
     margin-top: 8px;
     font-size: 16px;
     line-height: 160%;
-    max-width: 100%;
   }
   .desktopText {
-    max-width: 100%;
+    display: none;
+  }
+  .mobileText {
+    display: block;
   }
   .get_consultation_btn {
     margin-top: 20px;
@@ -153,3 +117,43 @@
     margin-bottom: 0;
   }
 }
+.hero {
+  background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
+  margin: 0 auto;
+  padding-top: 60px;
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: inherit;
+    z-index: -1;
+    display: none;
+  }
+}
+@include breakpoint(tablet) {
+  .hero {
+    min-height: 595px;
+    padding-top: 40px;
+    &::after {
+      display: block;
+      height: 15px;
+      bottom: -10px;
+    }
+  }
+}
+@include breakpoint(mobile) {
+  .hero {
+    min-height: 934px;
+    padding-top: 20px;
+    margin-top: 0;
+    &::after {
+      display: block;
+      height: 47px;
+      bottom: -47px;
+    }
+  }
+}
+

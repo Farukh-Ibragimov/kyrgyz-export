@@ -8,7 +8,7 @@ export const ServicesCards: React.FC = () => {
   const handleCardClick = (cardTitle: string) => {
     switch (cardTitle) {
       case 'Помощь экспортерам':
-        window.location.href = '/exporters-help';
+        window.location.href = '/assistForHelpers';
         break;
       case 'Аналитика':
         window.location.href = '/analytics';

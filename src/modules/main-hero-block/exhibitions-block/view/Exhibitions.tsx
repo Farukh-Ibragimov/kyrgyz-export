@@ -52,7 +52,7 @@ export const Exhibitions: React.FC = () => {
 
   return (
     <section className={styles.exhibitions}>
-      <Container>
+      {/* <Container> */}
         <Typography variant="h5" className={styles.title}>
           Ближайшие выставки и мероприятия
         </Typography>
@@ -82,7 +82,7 @@ export const Exhibitions: React.FC = () => {
         >
           Подробнее
         </CustomButton>
-      </Container>
+      {/* </Container> */}
     </section>
   )
 }
