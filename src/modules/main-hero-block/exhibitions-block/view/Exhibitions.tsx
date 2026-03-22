@@ -2,7 +2,6 @@ import styles from './Exhibitions.module.scss';
 import { paths } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
-import { Container } from '@shared/ui/container/view/Container';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
 
