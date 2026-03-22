@@ -17,7 +17,6 @@ export const LoadingBlock: React.FC = () => {
   });
 
   const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const [loadingProgress, setLoadingProgress] = useState(0);
   const progressInterval = useRef<number | null>(null);
 
   useEffect(() => {
@@ -34,18 +33,13 @@ export const LoadingBlock: React.FC = () => {
           progress += Math.random() * 30;
           if (progress >= 100) {
             progress = 100;
-            setLoadingProgress(progress);
             if (progressInterval.current) {
               clearInterval(progressInterval.current);
             }
             setTimeout(() => setIsInitialLoad(false), 500);
-          } else {
-            setLoadingProgress(progress);
           }
         }, 200);
       }
-
-      console.log(loadingProgress);
 
       return () => {
         window.removeEventListener('resize', handleResize);

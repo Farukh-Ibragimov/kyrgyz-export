@@ -54,7 +54,7 @@ export const VendorsList: FC = () => {
                 title={item.title}
                 description={item.description}
                 className={styles.vendorCard}
-                link={item.endpoint}
+                link={`/vendors/${item.endpoint}`}
               />
             ))}
           </div>

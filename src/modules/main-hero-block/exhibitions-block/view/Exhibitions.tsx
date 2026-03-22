@@ -2,7 +2,6 @@ import styles from './Exhibitions.module.scss';
 import { paths } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
-import { Container } from '@shared/ui/container/view/Container';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
 
@@ -47,42 +46,42 @@ const data = [
 
 export const Exhibitions: React.FC = () => {
   const handleDetailsClick = () => {
-    window.location.href = '/exhibitions'
-  }
+    window.location.href = '/exhibitions';
+  };
 
   return (
     <section className={styles.exhibitions}>
-      <Container>
-        <Typography variant="h5" className={styles.title}>
-          Ближайшие выставки и мероприятия
-        </Typography>
+      {/* <Container> */}
+      <Typography variant='h5' className={styles.title}>
+        Ближайшие выставки и мероприятия
+      </Typography>
 
-        <div className={styles.cards}>
-          {data.map((item, index) => (
-            <EventCard
-              key={index}
-              imageUrl={item.imageUrl}
-              date={item.date}
-              title={item.title}
-              duration={item.duration}
-              location={item.location}
-              organizer={item.organizer}
-              description={item.description}
-              sector={item.sector}
-              onDetailsClick={() => window.open(paths.listExhibitions)}
-            />
-          ))}
-        </div>
+      <div className={styles.cards}>
+        {data.map((item, index) => (
+          <EventCard
+            key={index}
+            imageUrl={item.imageUrl}
+            date={item.date}
+            title={item.title}
+            duration={item.duration}
+            location={item.location}
+            organizer={item.organizer}
+            description={item.description}
+            sector={item.sector}
+            onDetailsClick={() => window.open(paths.listExhibitions)}
+          />
+        ))}
+      </div>
 
-        <CustomButton
-          onClick={handleDetailsClick}
-          className={styles.detailsButton}
-          variant="secondary"
-          withArrows={false}
-        >
-          Подробнее
-        </CustomButton>
-      </Container>
+      <CustomButton
+        onClick={handleDetailsClick}
+        className={styles.detailsButton}
+        variant='secondary'
+        withArrows={false}
+      >
+        Подробнее
+      </CustomButton>
+      {/* </Container> */}
     </section>
-  )
-}
+  );
+};

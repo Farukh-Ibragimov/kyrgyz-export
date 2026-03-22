@@ -14,7 +14,6 @@ body.low-vision {
   line-height: 1.7;
 }
 
-// Пример использования адаптивных стилей
 .example-responsive {
   padding: 20px;
 
@@ -29,4 +28,12 @@ body.low-vision {
 
 html::-webkit-scrollbar {
   display: none;
+}
+
+// Prevent body scroll when mobile filter modal is open
+body.mobile-filter-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
 }
