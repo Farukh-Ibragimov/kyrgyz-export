@@ -51,12 +51,11 @@ export const Exhibitions: React.FC = () => {
 
   return (
     <section className={styles.exhibitions}>
-      {/* <Container> */}
       <Typography variant='h5' className={styles.title}>
         Ближайшие выставки и мероприятия
       </Typography>
 
-      <div className={styles.cards}>
+      <div className={styles.exhibitionsCards}>
         {data.map((item, index) => (
           <EventCard
             key={index}
@@ -81,7 +80,6 @@ export const Exhibitions: React.FC = () => {
       >
         Подробнее
       </CustomButton>
-      {/* </Container> */}
     </section>
   );
 };
