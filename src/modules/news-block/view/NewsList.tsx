@@ -4,7 +4,7 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { MultiContainer, Pagination, ScrollBar, Typography } from '@shared/ui';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
 import { NewsFilters, NewsFilterKey, paths } from '@shared/constants/consts';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 export const NewsList: FC<INewsListProps> = ({ news }) => {

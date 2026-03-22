@@ -4,6 +4,7 @@ export { SocialLinks } from './socialLinks/SocialLinks';
 export { Typography } from './typography/view/Typography';
 export { SuccessModal } from './successModal/view/SuccessModal';
 export { Search } from './search/view/Search';
+export { SearchDropdown } from './search-dropdown/view/SearchDropdown';
 export { Pagination } from './pagination/view/Pagination';
 export { Modal } from './modal/view/Modal';
 export { Logo } from './logo/view/Logo';

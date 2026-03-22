@@ -2,7 +2,6 @@ import styles from './Exhibitions.module.scss';
 import { paths } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
-import { Container } from '@shared/ui/container/view/Container';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
 
@@ -47,13 +46,13 @@ const data = [
 
 export const Exhibitions: React.FC = () => {
   const handleDetailsClick = () => {
-    window.location.href = '/exhibitions';
-  };
+    window.location.href = '/exhibitions'
+  }
 
   return (
     <section className={styles.exhibitions}>
-      <Container>
-        <Typography variant='h5' className={styles.title}>
+      {/* <Container> */}
+        <Typography variant="h5" className={styles.title}>
           Ближайшие выставки и мероприятия
         </Typography>
 
@@ -77,12 +76,12 @@ export const Exhibitions: React.FC = () => {
         <CustomButton
           onClick={handleDetailsClick}
           className={styles.detailsButton}
-          variant='secondary'
+          variant="secondary"
           withArrows={false}
         >
           Подробнее
         </CustomButton>
-      </Container>
+      {/* </Container> */}
     </section>
-  );
-};
+  )
+}

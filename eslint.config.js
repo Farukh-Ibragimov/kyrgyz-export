@@ -12,6 +12,9 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig([
   {
+    ignores: ['**/node_modules/**', '**/dist/**', '**/dist-ssr/**', '**/*.tsbuildinfo'],
+  },
+  {
     files: ['**/*.{jsx,tsx}'],
     languageOptions: {
       globals: {

@@ -6,17 +6,50 @@ import {
 } from '@shared/assets/images/LoadingImage';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 export const LoadingBlock: React.FC = () => {
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [windowWidth, setWindowWidth] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth;
+    }
+    return 1024; 
+  });
+  
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const progressInterval = useRef<number | null>(null);
+
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', handleResize);
+      
+      if (isInitialLoad) {
+        let progress = 0;
+        progressInterval.current = setInterval(() => {
+          progress += Math.random() * 30;
+          if (progress >= 100) {
+            progress = 100;
+            if (progressInterval.current) {
+              clearInterval(progressInterval.current);
+            }
+            setTimeout(() => setIsInitialLoad(false), 500);
+          }
+        }, 200);
+      }
+      
+      return () => {
+        window.removeEventListener('resize', handleResize);
+        if (progressInterval.current) {
+          clearInterval(progressInterval.current);
+        }
+      };
+    }
+  }, [isInitialLoad]);
+
   const getLoadingImage = () => {
     if (windowWidth <= 720) {
       return <LoadingImageMobile />;
@@ -36,7 +69,9 @@ export const LoadingBlock: React.FC = () => {
         <Typography variant='h4' color='primary' className={styles.title}>
           Загрузка...
         </Typography>
-        <div className={styles.spinnerWrapper}>{getLoadingImage()}</div>
+        <div className={styles.spinnerWrapper}>
+          {getLoadingImage()}
+        </div>
       </Container>
     </div>
   );

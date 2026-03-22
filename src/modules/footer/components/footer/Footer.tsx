@@ -6,7 +6,7 @@ import { FooterNav } from '../nav/FooterNav';
 import { IconGeeksPro } from '@shared/assets/icons/Logos';
 import { footerNav, footerNavAdaptive } from '@shared/constants/consts';
 import { MultiContainer, Typography } from '@shared/ui';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC } from 'react';
 
@@ -22,9 +22,9 @@ export const Footer: FC = () => {
     <footer id='footer'>
       <MultiContainer className={styles.footer}>
         <div className={styles.upperBlock}>
-          <Link to='/' className={styles.logoBlock} onClick={() => handleLinkClick('/')}>
+          <div className={styles.logoBlock} onClick={() => handleLinkClick('/')} style={{ cursor: 'pointer' }}>
             <Logo type='footer' />
-          </Link>
+          </div>
 
           <SocialLinksFooter
             wrapperClass={styles.socialLinksAdaptiveMob}

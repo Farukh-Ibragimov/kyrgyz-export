@@ -4,8 +4,8 @@ import Image2 from '../assets/benefit2.jpg';
 import Image3 from '../assets/benefit3.jpg';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton'; 
-import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
+import { ArrowUp } from 'lucide-react';
 
 export const Benefits: React.FC = () => {
   const handleScrollToTop = () => {
@@ -17,7 +17,6 @@ export const Benefits: React.FC = () => {
 
   return (
     <section className={styles.benefits}>
-      <Container className={styles.container}>
         <div className={styles.images}>
           <img src={Image1} alt='Экспорт преимущество 1' className={styles.image1} />
           <img src={Image2} alt='Экспорт преимущество 2' className={styles.image2} />
@@ -37,16 +36,15 @@ export const Benefits: React.FC = () => {
             успеху.
           </Typography>
         </div>
-        <CustomButton
-          color='orange'
-          variant='primary'
-          className={styles.scrollToTopButton}
-          onClick={handleScrollToTop}
-          withArrows={false}
-        >
-          Наверх 
-        </CustomButton>
-      </Container>
+      <CustomButton
+        color='orange'
+        variant='primary'
+        className={styles.scrollToTopButton}
+        onClick={handleScrollToTop}
+        withArrows={false}
+      >
+        Наверх <ArrowUp />
+      </CustomButton>
     </section>
   );
 };

@@ -2,6 +2,12 @@ footer {
   width: 100%;
   background-color: $primary;
   padding-top: 24px;
+  @include breakpoint(tablet) {
+    padding-top: 20px;
+  }
+  @include breakpoint(mobile) {
+    padding-top: 16px;
+  }
   .footer {
     .upperBlock {
       display: flex;
@@ -32,8 +38,13 @@ footer {
     .container {
       display: flex;
       justify-content: space-between;
+      gap: 30px;
+      @include breakpoint(tablet) {
+        gap: 20px;
+      }
       @include breakpoint(mobile) {
         flex-direction: column;
+        gap: 24px;
       }
       .contacts {
         display: flex;
@@ -124,7 +135,7 @@ footer {
         @include breakpoint(mobile) {
           flex-direction: column;
           margin-bottom: 36px;
-          gap: 2px;
+          gap: 20px;
         }
         .column {
           max-width: 220px;
@@ -155,7 +166,7 @@ footer {
           }
           @include breakpoint(mobile) {
             width: 100%;
-            gap: 2px;
+            gap: 16px;
             margin-bottom: 0;
             max-width: max-content;
           }
