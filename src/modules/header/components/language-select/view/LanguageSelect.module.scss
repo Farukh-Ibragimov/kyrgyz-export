@@ -7,11 +7,11 @@
   height: 40px;
   background-color: white;
   @include breakpoint(tablet) {
-    display: none;
+    display: flex;
   }
 
   @include breakpoint(mobile) {
-    display: block;
+    display: none;
     right: 10px;
   }
 

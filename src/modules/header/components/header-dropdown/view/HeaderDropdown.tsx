@@ -2,25 +2,42 @@ import styles from './HeaderDropdown.module.scss';
 import { DropdownProps } from '../types/types';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { Typography } from '@shared/ui';
-import { FC, useRef, useState } from 'react';
+import { FC, useRef, useState, useEffect } from 'react';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
+
 import { Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 
-export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white' }) => {
+export const HeaderDropdown: FC<DropdownProps> = ({
+  label,
+  items,
+  forceClose,
+  color = 'white',
+}) => {
   const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const toggle = () => setOpen((prev) => !prev);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useOutsideClick(ref, () => setOpen(false));
+  useEffect(() => {
+    if (forceClose) setOpen(false);
+  }, [forceClose]);
+
+  const toggle = () => {
+    if (!open && ref.current) {
+      setPosition(ref.current.getBoundingClientRect());
+    }
+    setOpen((prev) => !prev);
+  };
+
+  useOutsideClick([ref, dropdownRef], () => setOpen(false));
+
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
     const footerElement = document.getElementById('footer');
     if (footerElement) {
-      footerElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      footerElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -30,10 +47,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white
     if (path.startsWith('#')) {
       const element = document.getElementById(path.substring(1));
       if (element) {
-        element.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } else {
       window.location.href = path;
@@ -51,29 +65,44 @@ export const HeaderDropdown: FC<DropdownProps> = ({ label, items, color = 'white
         </div>
       </button>
 
-      <div className={`${styles.dropdown} ${open ? styles.dropdownOpen : ''}`}>
-        {items.map((item) => (
-          <div key={item.id} className={styles.elementBox}>
-            {item.element === 'Контакты' ? (
-              <Link to='#footer' onClick={handleContactClick} className={styles.link}>
-                <Typography variant={'microBody'} color={'black'}>
-                  {item.element}
-                </Typography>
-              </Link>
-            ) : (
-              <Link
-                to={item.path}
-                onClick={(e) => handleRegularLinkClick(e, item.path)}
-                className={styles.link}
-              >
-                <Typography variant={'microBody'} color={'black'}>
-                  {item.element}
-                </Typography>
-              </Link>
-            )}
-          </div>
-        ))}
-      </div>
+      {open &&
+        position &&
+        createPortal(
+          <div
+            ref={dropdownRef}
+            data-dropdown='true'
+            className={`${styles.dropdown} ${open ? styles.dropdownOpen : ''}`}
+            style={{
+              position: 'absolute',
+              top: position.bottom + window.scrollY,
+              left: position.left + window.scrollX,
+              minWidth: position.width,
+            }}
+          >
+            {items.map((item) => (
+              <div key={item.id} className={styles.elementBox}>
+                {item.element === 'Контакты' ? (
+                  <Link to='#footer' onClick={handleContactClick} className={styles.link}>
+                    <Typography variant={'microBody'} color={'black'}>
+                      {item.element}
+                    </Typography>
+                  </Link>
+                ) : (
+                  <Link
+                    to={item.path}
+                    onClick={(e) => handleRegularLinkClick(e, item.path)}
+                    className={styles.link}
+                  >
+                    <Typography variant={'microBody'} color={'black'}>
+                      {item.element}
+                    </Typography>
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

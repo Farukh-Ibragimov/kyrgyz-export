@@ -20,7 +20,6 @@
   }
 
   .iconWrapper {
-    
     display: flex;
     align-items: center;
     transition: transform 0.3s ease;
@@ -29,42 +28,38 @@
   .rotated {
     transform: rotate(180deg);
   }
+}
 
-  .dropdown {
-    position: absolute;
-    top: 48px;
-    right: 0px;
-    min-width: 315px;
-    background: $background;
-    border-radius: 10px;
-    padding: 10px 0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+.dropdown {
+  min-width: 315px;
+  background: $background;
+  border-radius: 10px;
+  padding: 10px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  margin-top: 20px;
 
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-5px);
-    transition: all 0.25s ease;
-    z-index: 100;
-  }
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.25s ease;
+  z-index: 10000;
+}
 
-  .dropdownOpen {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
+.dropdownOpen {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  .elementBox {
-    width: 100%;
-  }
+.elementBox {
+  width: 100%;
+}
 
-  .link {
-    display: block;
-    padding: 10px 18px;
-    width: 100%;
-    transition: background 0.2s ease;
+.link {
+  display: block;
+  padding: 10px 18px;
+  width: 100%;
+  transition: background 0.2s ease;
 
-    &:hover {
-      background: #f5f5f5;
-    }
+  &:hover {
+    background: #f5f5f5;
   }
 }

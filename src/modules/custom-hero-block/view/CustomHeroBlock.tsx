@@ -21,11 +21,11 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
         <BreadCrumbs />
 
         <div className={styles.head}>
-          <Typography variant='h1' color='white'>
+          <Typography variant='h1' color='white' className={styles.title}>
             {title}
           </Typography>
 
-          <Typography variant='body' color='white'>
+          <Typography variant='body' color='white' className={styles.description}>
             {description}
           </Typography>
         </div>

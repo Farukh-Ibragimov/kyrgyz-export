@@ -17,22 +17,23 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(77.65deg, rgba(192, 192, 192, 0) 17.88%, rgba(0, 0, 0, 0.6) 69.26%),
-  linear-gradient(0deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+  background:
+    linear-gradient(77.65deg, rgba(192, 192, 192, 0) 17.88%, rgba(0, 0, 0, 0.6) 69.26%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
   z-index: -1;
 }
 
 .title {
   font-size: 38px;
   margin-bottom: 24px;
-  color: #FDFDFD;
+  color: #fdfdfd;
 }
 
 .description {
   max-width: 900px;
   font-size: 18px;
   margin: 0 auto;
-  color: #FDFDFD;
+  color: #fdfdfd;
 }
 
 .startButton {

@@ -43,7 +43,6 @@ export const Header: FC = () => {
         <div className={styles.search}>
           <HeaderSearch />
         </div>
-
         <div className={styles.rightSection}>
           <div className={styles.controlSection}>
             <div className={styles.rightDesktop}>
@@ -66,7 +65,7 @@ export const Header: FC = () => {
           </CustomButton>
         </div>
       </MultiContainer>
-     <div ref={secondFloorRef} className={styles.secondFloor}>
+      <div ref={secondFloorRef} className={styles.secondFloor}>
         <MultiContainer className={styles.foot}>
           <div className={styles.footUp}>
             <nav>
@@ -78,7 +77,7 @@ export const Header: FC = () => {
                 </Link>
               ))}
             </nav>
-            <HeaderDropdown label='Полезные материалы' items={headerMenu}  />
+            <HeaderDropdown label='Полезные материалы' items={headerMenu} />
             <HeaderDropdown label='Ещё' items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>
@@ -91,7 +90,6 @@ export const Header: FC = () => {
           </div>
         </MultiContainer>
       </div>
-
     </header>
   );
 };

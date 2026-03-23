@@ -35,6 +35,7 @@ export const Structure: FC = () => {
           title='Структура центра'
           renderItem={(card: CardT) => (
             <TradeHouseCard
+              key={card.id}
               imageUrl={card.imageUrl}
               imageAlt={card.title}
               title={card.title}

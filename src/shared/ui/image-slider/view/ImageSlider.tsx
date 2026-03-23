@@ -31,24 +31,23 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
   return (
     <>
       <MultiContainer className={styles.box}>
-        <button className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}>
+        <button
+          className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}
+          aria-label='Previous slide'
+        >
           <IconPaginationLeft width={11} height={21} />
         </button>
         <Swiper
           modules={[Navigation]}
-          slidesPerView={3}
-          spaceBetween={20}
+          slidesPerView={1}
+          spaceBetween={12}
+          watchOverflow
           breakpoints={{
-            0: {
-              width: 300,
-              slidesPerView: 1,
-              spaceBetween: 8,
-            },
-            720: {
+            768: {
               slidesPerView: 2,
               spaceBetween: 14,
             },
-            1030: {
+            1200: {
               slidesPerView: 3,
               spaceBetween: 20,
             },
@@ -74,7 +73,10 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
             </SwiperSlide>
           ))}
         </Swiper>
-        <button className={clsx(styles.sliderNext, arrowBase, 'slide-next')}>
+        <button
+          className={clsx(styles.sliderNext, arrowBase, 'slide-next')}
+          aria-label='Next slide'
+        >
           <IconPaginationRight width={11} height={21} />
         </button>
       </MultiContainer>
@@ -86,7 +88,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
               ✕
             </button>
             <div className={styles.fullscreenContent}>
-              <img src={selectedImage} className={styles.fullscreenImage} />
+              <img src={selectedImage} alt='Selected slide' className={styles.fullscreenImage} />
             </div>
           </div>,
           document.body,

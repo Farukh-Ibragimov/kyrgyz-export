@@ -18,11 +18,13 @@ export const BurgerMenu: FC = () => {
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
 
-  useOutsideClick(menuRef, () => {
-    if (isOpen) {
-      closeMenu();
-    }
-  });
+  useOutsideClick(
+    menuRef,
+    () => {
+      if (isOpen) closeMenu();
+    },
+    '[data-dropdown="true"]',
+  );
 
   return (
     <div className={styles.burgerWrapper}>
@@ -85,14 +87,22 @@ export const BurgerMenu: FC = () => {
               </Link>
             ))}
 
-            <HeaderDropdown label='Полезные материалы' items={headerMenu} color='black' />
-            <HeaderDropdown label='Ещё' items={secondHeaderMenu} color='black' />
+            <HeaderDropdown
+              forceClose={!isOpen}
+              label='Полезные материалы'
+              items={headerMenu}
+              color='black'
+            />
+            <HeaderDropdown
+              forceClose={!isOpen}
+              label='Ещё'
+              items={secondHeaderMenu}
+              color='black'
+            />
           </div>
 
           <div className={styles.languageAndEye}>
-            <div style={
-              window.matchMedia('(max-width: 768px)').matches ? { display: 'block' } : { display: 'block' }
-            } className={styles.languageSelectBurger}>
+            <div className={styles.languageSelectBurger}>
               <LanguageSelect />
             </div>
             <div className={styles.eye}>
@@ -102,7 +112,6 @@ export const BurgerMenu: FC = () => {
               </Typography>
             </div>
           </div>
-
         </nav>
       </div>
     </div>

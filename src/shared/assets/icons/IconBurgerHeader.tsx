@@ -13,9 +13,9 @@ export const IconBurgerHeader: FC<TIconProps> = ({ width = 21, height = 15 }) =>
       <path
         d='M20.0996 13.6016H0.599609M20.0996 7.10156H0.599609M20.0996 0.601562H0.599609'
         stroke='black'
-        stroke-width='1.2'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );

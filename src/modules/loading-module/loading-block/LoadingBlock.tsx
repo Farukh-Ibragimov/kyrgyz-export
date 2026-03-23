@@ -13,9 +13,9 @@ export const LoadingBlock: React.FC = () => {
     if (typeof window !== 'undefined') {
       return window.innerWidth;
     }
-    return 1024; 
+    return 1024;
   });
-  
+
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const progressInterval = useRef<number | null>(null);
 
@@ -23,10 +23,10 @@ export const LoadingBlock: React.FC = () => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };
-    
+
     if (typeof window !== 'undefined') {
       window.addEventListener('resize', handleResize);
-      
+
       if (isInitialLoad) {
         let progress = 0;
         progressInterval.current = setInterval(() => {
@@ -40,7 +40,7 @@ export const LoadingBlock: React.FC = () => {
           }
         }, 200);
       }
-      
+
       return () => {
         window.removeEventListener('resize', handleResize);
         if (progressInterval.current) {
@@ -59,7 +59,7 @@ export const LoadingBlock: React.FC = () => {
       return <LoadingImage />;
     }
   };
-  
+
   return (
     <div className={styles.loading}>
       <Container className={styles.container}>
@@ -69,9 +69,7 @@ export const LoadingBlock: React.FC = () => {
         <Typography variant='h4' color='primary' className={styles.title}>
           Загрузка...
         </Typography>
-        <div className={styles.spinnerWrapper}>
-          {getLoadingImage()}
-        </div>
+        <div className={styles.spinnerWrapper}>{getLoadingImage()}</div>
       </Container>
     </div>
   );

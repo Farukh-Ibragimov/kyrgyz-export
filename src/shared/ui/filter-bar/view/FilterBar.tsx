@@ -102,7 +102,7 @@ export const FilterBar: FC = () => {
           <div className={styles.mobilePanel}>
             <div className={styles.mobileHeader}>
               <Typography variant='section' color='black'>
-                Фильтры 
+                Фильтры
               </Typography>
 
               <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>

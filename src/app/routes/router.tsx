@@ -8,7 +8,7 @@ import { ErrorPage } from '@pages/errorPage/ErrorPage';
 import { ExportAcceleratorPage } from '@pages/exportAcceleratorPage/ExportAccelerator';
 import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage';
 import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage';
-import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';  
+import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
 import { MainPage } from '@pages/mainPage/MainPage';
 import { NewsPage } from '@pages/newsPage/NewsPage';

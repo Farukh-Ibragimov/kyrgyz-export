@@ -1,11 +1,11 @@
-.sectionText{
-    margin-top: -80px;
+.sectionText {
+  margin-top: -66px;
 }
-.content{
-    max-width: 925px;
+.content {
+  max-width: 925px;
 }
-@include breakpoint(tablet){
-    .sectionText{
-        margin-top: -100px;
-    }
+@include breakpoint(tablet) {
+  .sectionText {
+    margin-top: -66px;
+  }
 }

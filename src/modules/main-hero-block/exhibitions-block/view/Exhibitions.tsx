@@ -46,42 +46,40 @@ const data = [
 
 export const Exhibitions: React.FC = () => {
   const handleDetailsClick = () => {
-    window.location.href = '/exhibitions'
-  }
+    window.location.href = '/exhibitions';
+  };
 
   return (
     <section className={styles.exhibitions}>
-      {/* <Container> */}
-        <Typography variant="h5" className={styles.title}>
-          Ближайшие выставки и мероприятия
-        </Typography>
+      <Typography variant='h5' className={styles.title}>
+        Ближайшие выставки и мероприятия
+      </Typography>
 
-        <div className={styles.cards}>
-          {data.map((item, index) => (
-            <EventCard
-              key={index}
-              imageUrl={item.imageUrl}
-              date={item.date}
-              title={item.title}
-              duration={item.duration}
-              location={item.location}
-              organizer={item.organizer}
-              description={item.description}
-              sector={item.sector}
-              onDetailsClick={() => window.open(paths.listExhibitions)}
-            />
-          ))}
-        </div>
+      <div className={styles.exhibitionsCards}>
+        {data.map((item, index) => (
+          <EventCard
+            key={index}
+            imageUrl={item.imageUrl}
+            date={item.date}
+            title={item.title}
+            duration={item.duration}
+            location={item.location}
+            organizer={item.organizer}
+            description={item.description}
+            sector={item.sector}
+            onDetailsClick={() => window.open(paths.listExhibitions)}
+          />
+        ))}
+      </div>
 
-        <CustomButton
-          onClick={handleDetailsClick}
-          className={styles.detailsButton}
-          variant="secondary"
-          withArrows={false}
-        >
-          Подробнее
-        </CustomButton>
-      {/* </Container> */}
+      <CustomButton
+        onClick={handleDetailsClick}
+        className={styles.detailsButton}
+        variant='secondary'
+        withArrows={false}
+      >
+        Подробнее
+      </CustomButton>
     </section>
-  )
-}
+  );
+};

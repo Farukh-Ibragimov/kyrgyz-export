@@ -11,8 +11,8 @@ export const AutoSlider = <T,>({ title, data, renderItem }: AutoSliderProps<T>) 
   const [touchEnd, setTouchEnd] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(0);
   const cardsRef = useRef<HTMLDivElement>(null);
-  const isMobile = windowWidth <= 720;
-  const isTablet = windowWidth <= 1030 && windowWidth > 720;
+  const isMobile = windowWidth <= 768;
+  const isTablet = windowWidth <= 1030 && windowWidth > 768;
   const getItemsPerPage = () => {
     if (isMobile) return 1;
     if (isTablet) return 2;

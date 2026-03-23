@@ -1,159 +1,159 @@
 .hero {
+  position: relative;
   background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
   margin: 0 auto;
-  padding-top: 60px;
+  padding: 60px 0 132px;
 }
+
 .container {
   display: grid;
-  gap: 125px;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 505px);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
 }
+
 .content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  max-width: 600px;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: 8px;
 }
+
+.title {
+  margin: 0;
+  max-width: 700px;
+}
+
 .description {
-  margin: 14px 0 0 0;
-  letter-spacing: -4%;
+  margin: 18px 0 0 0;
+  max-width: 560px;
+  letter-spacing: 0;
 }
+
 .desktopText {
   display: block;
 }
+
+.tabletText,
 .mobileText {
   display: none;
 }
+
 .get_consultation_btn {
-  margin-top: 20px;
-  margin-bottom: 52px;
+  margin-top: 32px;
   width: fit-content;
 }
+
 .media {
-  width: 505px;
-  height: 314px;
+  width: 100%;
+  max-width: 505px;
+  aspect-ratio: 505 / 314;
   border-radius: 10px;
   overflow: hidden;
-  opacity: 1;
-  margin-bottom: 94px;
+  justify-self: end;
 }
+
 .video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
+  object-fit: cover;
 }
+
 @include breakpoint(tablet) {
   .hero {
-    min-height: 595px;
-    padding-top: 40px;
+    padding: 40px 0 300px;
   }
+
   .container {
-    gap: 74px;
+    width: calc(100% - 48px);
+    max-width: 1040px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
   }
+
   .title {
-    font-weight: 700;
-    font-size: 36px;
-    line-height: 140%;
+    max-width: none;
+    font-size: 48px;
+    line-height: 120%;
   }
+
   .description {
-    margin-top: 12px;
+    margin-top: 16px;
+    max-width: none;
     font-size: 16px;
     line-height: 160%;
   }
+
   .desktopText {
     display: none;
   }
-  .mobileText {
+
+  .tabletText {
     display: block;
   }
-  .get_consultation_btn {
-    margin-top: 26px;
-  }
-  .media {
-    width: 270px;
-    height: 170px;
-    margin-bottom: 0;
-  }
-}
-@include breakpoint(mobile) {
-  .hero {
-    min-height: 934px;
-    padding-top: 20px;
-    margin-top: 0;
-  }
-  .container {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding-top: 0;
-  }
-  .title {
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 140%;
-  }
-  .description {
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 160%;
-  }
-  .desktopText {
-    display: none;
-  }
+
   .mobileText {
-    display: block;
-  }
-  .get_consultation_btn {
-    margin-top: 20px;
-    margin-bottom: 20px;
-  }
-  .media {
-    width: 339px;
-    height: 202px;
-    margin-top: 18px;
-    margin-bottom: 0;
-  }
-}
-.hero {
-  background: linear-gradient(85.55deg, $leftGradient 4.58%, $rightGradient 101.2%);
-  margin: 0 auto;
-  padding-top: 60px;
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: inherit;
-    z-index: -1;
     display: none;
   }
-}
-@include breakpoint(tablet) {
-  .hero {
-    min-height: 595px;
-    padding-top: 40px;
-    &::after {
-      display: block;
-      height: 15px;
-      bottom: -10px;
-    }
+
+  .get_consultation_btn {
+    margin-top: 28px;
   }
-}
-@include breakpoint(mobile) {
-  .hero {
-    min-height: 934px;
-    padding-top: 20px;
-    margin-top: 0;
-    &::after {
-      display: block;
-      height: 47px;
-      bottom: -47px;
-    }
+
+  .media {
+    max-width: 320px;
+    aspect-ratio: 320 / 200;
   }
 }
 
+@include breakpoint(mobile) {
+  .hero {
+    padding: 20px 0 330px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .content {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .title {
+    max-width: 100%;
+    font-size: 32px;
+    line-height: 130%;
+  }
+
+  .description {
+    margin-top: 14px;
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 160%;
+  }
+
+  .desktopText,
+  .tabletText {
+    display: none;
+  }
+
+  .mobileText {
+    display: block;
+  }
+
+  .get_consultation_btn {
+    margin-top: 24px;
+  }
+
+  .media {
+    max-width: none;
+    width: 100%;
+    aspect-ratio: 339 / 202;
+  }
+}
