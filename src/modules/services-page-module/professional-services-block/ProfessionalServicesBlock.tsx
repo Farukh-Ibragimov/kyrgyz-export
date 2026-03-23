@@ -1,12 +1,13 @@
 import styles from './ProfessionalServicesBlock.module.scss';
 import { Typography } from '@shared/ui';
+import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
 
 export const ProfessionalServicesBlock: React.FC = () => {
   const services = ['торговое информирование', 'развитие экспорта', 'продвижение экспорта'];
   return (
     <section className={styles.professionalServices}>
-      <div className={styles.container}>
+      <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.textBlock}>
             <div className={styles.textContent}>
@@ -32,7 +33,7 @@ export const ProfessionalServicesBlock: React.FC = () => {
           </div>
           <div className={styles.imageBlock}></div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

@@ -54,10 +54,6 @@
     border-radius: 10px 10px 0 10px;
   }
 
-
-
-
-
   .headBox {
     display: flex;
     flex-direction: column;
@@ -86,16 +82,21 @@
     }
   }
 
-  .burgerFoot{
-    .languageAndEye{
-      border-top: 1px solid #F0F0F0;
+  .burgerFoot {
+    .languageAndEye {
+      border-top: 1px solid #f0f0f0;
       padding-top: 10px;
-      
-      .languageSelectBurger{
+
+      .languageSelectBurger {
         display: none;
 
         @include breakpoint(mobile) {
           display: block !important;
+
+          > div {
+            display: flex !important;
+            // right: 0;
+          }
         }
       }
     }
@@ -118,7 +119,6 @@
     }
   }
 
-
   .eye {
     display: flex;
     gap: 6px;
@@ -135,9 +135,10 @@
     }
   }
 
-  transition: opacity 0.25s ease,
-  transform 0.25s ease,
-  visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
 }
 
 .burgerMenu.open {

@@ -29,7 +29,22 @@
         color: #0066b3;
         display: flex;
         gap: 10px;
+        overflow-wrap: anywhere;
       }
     }
+  }
+}
+
+@include breakpoint(tablet) {
+  .container {
+    gap: 20px;
+    padding-bottom: 72px;
+  }
+}
+
+@include breakpoint(mobile) {
+  .container {
+    gap: 16px;
+    padding-bottom: 48px;
   }
 }

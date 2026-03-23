@@ -102,14 +102,7 @@ export const BurgerMenu: FC = () => {
           </div>
 
           <div className={styles.languageAndEye}>
-            <div
-              style={
-                window.matchMedia('(max-width: 768px)').matches
-                  ? { display: 'block' }
-                  : { display: 'block' }
-              }
-              className={styles.languageSelectBurger}
-            >
+            <div className={styles.languageSelectBurger}>
               <LanguageSelect />
             </div>
             <div className={styles.eye}>

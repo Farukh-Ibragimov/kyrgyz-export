@@ -26,14 +26,39 @@ export const Search: React.FC<SearchProps> = ({
       if (history) {
         setSearchHistory(JSON.parse(history));
       }
-    } catch(e) {
+    } catch (e) {
       console.error(e);
     }
   }, []);
 
+  useEffect(() => {
+    if (!isDropdownOpen) {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, [isDropdownOpen]);
+
   const addSearchToHistory = (query: string) => {
     if (!query.trim()) return;
-    const newHistory = [query.trim(), ...searchHistory.filter(item => item !== query.trim())].slice(0, 5);
+    const newHistory = [
+      query.trim(),
+      ...searchHistory.filter((item) => item !== query.trim()),
+    ].slice(0, 5);
     setSearchHistory(newHistory);
     try {
       localStorage.setItem('kyrgyz_export_search_history', JSON.stringify(newHistory));
@@ -43,7 +68,7 @@ export const Search: React.FC<SearchProps> = ({
   };
 
   const deleteHistoryItem = (itemToDelete: string) => {
-    const newHistory = searchHistory.filter(item => item !== itemToDelete);
+    const newHistory = searchHistory.filter((item) => item !== itemToDelete);
     setSearchHistory(newHistory);
     try {
       localStorage.setItem('kyrgyz_export_search_history', JSON.stringify(newHistory));
@@ -133,7 +158,7 @@ export const Search: React.FC<SearchProps> = ({
           onFocus={handleFocus}
         />
       </div>
-      
+
       <SearchDropdown
         isOpen={isDropdownOpen}
         onClose={handleDropdownClose}

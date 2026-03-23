@@ -1,61 +1,73 @@
 .professionalServices {
-  padding-inline: 230px;
   background: #ffffff;
+  padding: 80px 0;
 }
+
 .container {
-  max-width: 1440px;
-  margin: 0 auto;
+  width: 100%;
 }
+
 .content {
-  display: flex;
-  gap: 101px;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 610px);
+  gap: clamp(32px, 7vw, 101px);
+  align-items: start;
 }
+
 .textBlock {
   flex: 1;
   min-width: 0;
 }
+
 .textContent {
-  padding-top: 35px;
+  padding-top: 24px;
 }
+
 .title {
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 34px;
   line-height: 120%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   color: $black;
   margin: 0;
+  max-width: 620px;
 }
+
 .description {
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 18px;
   line-height: 160%;
   letter-spacing: -0.04em;
   color: $black;
   margin: 24px 0 0 0;
-  max-width: 500px;
+  max-width: 620px;
 }
+
 .servicesList {
-  margin: 5px 0 0 0;
+  margin: 12px 0 0 0;
   padding-left: 20px;
   list-style-type: none;
 }
+
 .serviceItem {
   margin-bottom: 8px;
   position: relative;
+
   &:before {
-    content: "•";
+    content: '•';
     font-size: 20px;
     position: absolute;
     left: -20px;
   }
+
   &:last-child {
     margin-bottom: 0;
   }
+
   :global(.typography) {
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 160%;
@@ -63,94 +75,109 @@
     color: $black;
   }
 }
+
 .imageBlock {
-  width: 610px;
-  height: 420px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 610px;
+  aspect-ratio: 61 / 42;
+  justify-self: end;
   border-radius: 10px;
   background: $white
-    url("https://cdn.prod.website-files.com/6119a9516fe7354e7a20e99a/66562373c57041ba69e2eba3_5%20questions%20you%20need%20to%20ask.jpg")
+    url('https://cdn.prod.website-files.com/6119a9516fe7354e7a20e99a/66562373c57041ba69e2eba3_5%20questions%20you%20need%20to%20ask.jpg')
     center center / cover no-repeat;
 }
+
 @include breakpoint(tablet) {
   .professionalServices {
-    padding-inline: 0;
-    margin-top: -100px;
+    padding: 56px 0;
   }
+
   .content {
-    align-items: center;
-    flex-direction: row;
-    gap: 18px;
-    max-width: 704px;
-    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
   }
-  .title {
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 26px;
-    line-height: 140%;
-  }
-  .description {
-    margin-top: 18px;
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 160%;
-    letter-spacing: -4%;
-    max-width: 100%;
-  }
-  .servicesList {
-    margin-top: 12px;
-  }
-  .serviceItem {
-    :global(.typography) {
-      font-size: 16px;
-    }
-  }
-  .imageBlock {
-    width: 360px;
-    height: 330px;
-  }
-}
-@include breakpoint(mobile) {
-  .professionalServices {
-    padding-inline: 0;
-    margin-top: 50px;
-  }
-  .content {
-    flex-direction: column;
-    gap: 30px;
-    max-width: 339px;
-  }
+
   .textContent {
     padding-top: 0;
   }
+
   .title {
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 22px;
+    font-size: 28px;
     line-height: 140%;
+    max-width: none;
   }
+
   .description {
-    margin-top: 12px;
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
+    margin-top: 18px;
     font-size: 16px;
     line-height: 160%;
-    letter-spacing: -4%;
     max-width: 100%;
   }
+
   .servicesList {
     margin-top: 12px;
   }
+
   .serviceItem {
-    margin-bottom: 6px;
     :global(.typography) {
       font-size: 16px;
     }
   }
+
   .imageBlock {
-    width: 339px;
-    height: 224px;
+    max-width: 300px;
+    aspect-ratio: 300 / 330;
+  }
+}
+
+@include breakpoint(mobile) {
+  .professionalServices {
+    padding: 40px 0;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .textContent {
+    padding-top: 0;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 140%;
+    max-width: 100%;
+  }
+
+  .description {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 160%;
+    max-width: 100%;
+  }
+
+  .servicesList {
+    margin-top: 12px;
+  }
+
+  .serviceItem {
+    margin-bottom: 6px;
+
+    :global(.typography) {
+      font-size: 16px;
+    }
+  }
+
+  .imageBlock {
+    max-width: none;
+    width: 100%;
+    aspect-ratio: 339 / 224;
   }
 }

@@ -86,8 +86,11 @@ header {
       }
 
       .languageSelect {
+        display: flex;
+        align-items: center;
+
         @include breakpoint(tablet) {
-          display: none;
+          display: flex;
         }
 
         @include breakpoint(mobile) {
