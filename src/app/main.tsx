@@ -3,6 +3,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import './styles/global.scss';
+import '../i18n/config';
+import { AccessibilityProvider } from '../contexts/AccessibilityContext';
+import { TextToSpeechInitializer } from '../components/TextToSpeechInitializer';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -13,8 +16,15 @@ const queryClient = new QueryClient({
   },
 });
 
+const AppContent = () => {
+  return <RouterProvider router={router()} />;
+};
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
-    <RouterProvider router={router()} />
+    <AccessibilityProvider>
+      <TextToSpeechInitializer />
+      <AppContent />
+    </AccessibilityProvider>
   </QueryClientProvider>,
 );

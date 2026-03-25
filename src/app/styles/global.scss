@@ -1,6 +1,7 @@
 @use './null.scss';
 @use './mixins.scss' as *;
 @use '@shared/assets/fonts/fonts.scss';
+@use './accessibility.scss';
 
 body {
   font-family: 'Inter 18pt', sans-serif;

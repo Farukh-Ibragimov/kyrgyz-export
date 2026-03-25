@@ -22,3 +22,4 @@ export { AutoSlider } from './autoSlider/view/AutoSlider';
 export { Accordion } from './accordion/view/Accordion';
 export { AcademyFilterBar } from './academy-filter-bar/view/AcademyFilterBar';
 export { ScrollBar } from './scroll-bar/view/ScrollBar';
+export { AccessibilityToolbar } from './accessibilityToolbar/view/AccessibilityToolbar';
