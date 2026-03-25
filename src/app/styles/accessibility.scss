@@ -1,0 +1,324 @@
+// Accessibility mode styles
+:root {
+  // Font size variables
+  --font-size-normal: 16px;
+  --font-size-large: 18px;
+  --font-size-extra-large: 20px;
+  
+  // Line height variables
+  --line-height-normal: 1.5;
+  --line-height-accessible: 1.8;
+}
+
+// Base accessibility mode styles
+.accessibility-mode {
+  * {
+    font-family: 'Arial', sans-serif !important;
+    letter-spacing: 0.5px !important;
+    line-height: var(--line-height-accessible) !important;
+  }
+
+  // Font size variations
+  &.font-normal {
+    font-size: var(--font-size-normal) !important;
+  }
+
+  &.font-large {
+    font-size: var(--font-size-large) !important;
+  }
+
+  &.font-extra-large {
+    font-size: var(--font-size-extra-large) !important;
+  }
+
+  // Color schemes
+  &.color-normal {
+    // Default colors - use existing site colors (no overrides needed)
+    color: inherit; // Dummy rule to prevent empty ruleset warning
+  }
+
+  &.color-bw {
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    * {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+
+    a {
+      color: #0000ff !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  &.color-wb {
+    background: #000000 !important;
+    color: #ffffff !important;
+
+    * {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+    }
+
+    a {
+      color: #ffff00 !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  &.color-blue {
+    background: #e6f3ff !important;
+    color: #003366 !important;
+
+    * {
+      background: #e6f3ff !important;
+      color: #003366 !important;
+      border-color: #003366 !important;
+    }
+
+    a {
+      color: #0066cc !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  &.color-brown {
+    background: #f5f5dc !important;
+    color: #5d4037 !important;
+
+    * {
+      background: #f5f5dc !important;
+      color: #5d4037 !important;
+      border-color: #5d4037 !important;
+    }
+
+    a {
+      color: #8d6e63 !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  &.color-green {
+    background: #e8f5e8 !important;
+    color: #2e7d32 !important;
+
+    * {
+      background: #e8f5e8 !important;
+      color: #2e7d32 !important;
+      border-color: #2e7d32 !important;
+    }
+
+    a {
+      color: #4caf50 !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  // High contrast mode
+  &.high-contrast {
+    background: #000 !important;
+    color: #fff !important;
+
+    * {
+      background: #000 !important;
+      color: #fff !important;
+      border-color: #fff !important;
+    }
+
+    a {
+      color: #ffff00 !important;
+      text-decoration: underline !important;
+    }
+
+    button {
+      background: #fff !important;
+      color: #000 !important;
+      border: 2px solid #fff !important;
+    }
+
+    input, textarea, select {
+      background: #000 !important;
+      color: #fff !important;
+      border: 2px solid #fff !important;
+    }
+
+    .modal {
+      background: #000 !important;
+      color: #fff !important;
+    }
+
+    .wrapper {
+      background: rgba(0, 0, 0, 0.9) !important;
+    }
+  }
+
+  // Hide images
+  &.hide-images {
+    img {
+      display: none !important;
+    }
+
+    // Show alt text for images
+    img[alt] {
+      &::after {
+        content: attr(alt) !important;
+        display: block !important;
+        background: #f0f0f0 !important;
+        color: #333 !important;
+        padding: 8px !important;
+        border: 1px solid #ccc !important;
+        font-style: italic !important;
+      }
+    }
+  }
+
+  // Enhanced focus styles
+  *:focus {
+    outline: 3px solid #0066cc !important;
+    outline-offset: 2px !important;
+  }
+
+  // Button enhancements
+  button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 8px 16px !important;
+    font-weight: bold !important;
+  }
+
+  // Link enhancements
+  a {
+    text-decoration: underline !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  // Input enhancements
+  input, textarea, select {
+    min-height: 44px !important;
+    font-size: inherit !important;
+    padding: 8px 12px !important;
+    border: 2px solid #666 !important;
+    border-radius: 4px !important;
+  }
+
+  // Navigation enhancements
+  nav {
+    a {
+      padding: 12px 16px !important;
+      margin: 4px !important;
+    }
+  }
+
+  // Card and interactive element enhancements
+  [role="button"], [role="link"], [tabindex="0"] {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  // Image alt text indicators
+  img:not([alt]) {
+    border: 3px solid #ff0000 !important;
+    
+    &::after {
+      content: "Missing alt text" !important;
+      display: block !important;
+      background: #ff0000 !important;
+      color: #fff !important;
+      padding: 4px !important;
+      font-size: 14px !important;
+    }
+  }
+
+  // Table enhancements
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+
+    th, td {
+      border: 2px solid #666 !important;
+      padding: 8px 12px !important;
+      text-align: left !important;
+    }
+
+    th {
+      background: #f0f0f0 !important;
+      font-weight: bold !important;
+    }
+  }
+
+  // List enhancements
+  ul, ol {
+    padding-left: 24px !important;
+    margin: 16px 0 !important;
+  }
+
+  li {
+    margin: 8px 0 !important;
+  }
+
+  // Heading enhancements
+  h1, h2, h3, h4, h5, h6 {
+    margin: 24px 0 16px 0 !important;
+    font-weight: bold !important;
+    line-height: 1.3 !important;
+  }
+
+  // Paragraph enhancements
+  p {
+    margin: 16px 0 !important;
+  }
+
+  // Modal enhancements
+  .modal {
+    border: 3px solid #fff !important;
+  }
+
+  // Form enhancements
+  form {
+    label {
+      font-weight: bold !important;
+      margin-bottom: 8px !important;
+      display: block !important;
+    }
+
+    .error {
+      color: #ff0000 !important;
+      font-weight: bold !important;
+    }
+  }
+}
+
+// Screen reader only content
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Skip to main content link
+.skip-link {
+  position: absolute !important;
+  top: -40px !important;
+  left: 6px !important;
+  background: #000 !important;
+  color: #fff !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  z-index: 100000 !important;
+  border-radius: 4px !important;
+
+  &:focus {
+    top: 6px !important;
+  }
+}

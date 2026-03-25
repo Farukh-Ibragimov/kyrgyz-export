@@ -24,8 +24,11 @@ export const Modal: FC<IModal> = ({ onClose, children, closeBtn }) => {
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
+    document.body.style.pointerEvents = 'none';
+    
     return () => {
       document.body.style.overflow = '';
+      document.body.style.pointerEvents = '';
     };
   }, []);
 

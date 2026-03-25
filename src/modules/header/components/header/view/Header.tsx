@@ -1,17 +1,25 @@
 import styles from './Header.module.scss';
 import { HeaderSearch } from '../../header-search/view/HeaderSearch';
 import { BurgerMenu, HeaderDropdown, LanguageSelect, SearchInput } from '@modules/header';
-import { IconEye } from '@shared/assets/icons/Icons';
 import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/consts';
 import { MultiContainer, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Modal } from '@shared/ui/modal/view/Modal';
+import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { useTranslation } from 'react-i18next';
 
 export const Header: FC = () => {
+  const { t } = useTranslation();
   const secondFloorRef = useRef<HTMLDivElement>(null);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
+  const handleCloseModal = () => {
+    setIsContactModalOpen(false);
+  };
   useEffect(() => {
     const secondFloor = secondFloorRef.current;
     if (!secondFloor) return;
@@ -46,7 +54,6 @@ export const Header: FC = () => {
         <div className={styles.rightSection}>
           <div className={styles.controlSection}>
             <div className={styles.rightDesktop}>
-              <IconEye />
             </div>
             <div className={styles.languageSelect}>
               <LanguageSelect />
@@ -78,18 +85,24 @@ export const Header: FC = () => {
               ))}
             </nav>
             <HeaderDropdown label='Полезные материалы' items={headerMenu} />
-            <HeaderDropdown label='Ещё' items={secondHeaderMenu} />
+            <HeaderDropdown label={t('header.more')} items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>
-            <CustomButton color='blue' className={styles.lastBtn} withArrows={false}>
-              Получить консультацию
+            <CustomButton color='blue' onClick={() => setIsContactModalOpen(true)} className={styles.lastBtn} withArrows={false}>
+              {t('header.getConsultation')}
             </CustomButton>
-            <CustomButton color='blue' className={styles.lastBtn} withArrows={false}>
-              Импортерам
+            <CustomButton color='blue' onClick={() => setIsContactModalOpen(true)} className={styles.lastBtn} withArrows={false}>
+              {t('header.importers')}
             </CustomButton>
           </div>
         </MultiContainer>
       </div>
+      {isContactModalOpen && (
+        <Modal onClose={handleCloseModal}>
+          <ContactForm />
+        </Modal>
+      )}
     </header>
   );
 };
+
