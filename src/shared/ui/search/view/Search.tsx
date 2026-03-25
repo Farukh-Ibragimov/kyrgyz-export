@@ -131,6 +131,11 @@ export const Search: React.FC<SearchProps> = ({
     setIsDropdownOpen(false);
   };
 
+  const handleClearInput = () => {
+    setInputValue('');
+    onChange?.('');
+  };
+
   const handleHistorySelect = (query: string) => {
     setInputValue(query);
     addSearchToHistory(query);
@@ -157,6 +162,16 @@ export const Search: React.FC<SearchProps> = ({
           onKeyPress={handleKeyPress}
           onFocus={handleFocus}
         />
+
+        {inputValue && (
+          <button
+            className={styles.clearButton}
+            onClick={handleClearInput}
+            aria-label='Clear search'
+          >
+            ×
+          </button>
+        )}
       </div>
 
       <SearchDropdown

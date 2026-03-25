@@ -13,6 +13,9 @@
   border-radius: 4px;
   transition: all 0.1s ease;
   font-family: 'Inter', sans-serif;
+  justify-content: flex-start; /* Выравнивание по левому краю */
+  flex-wrap: nowrap; /* Запрет переноса на новую строку */
+  white-space: nowrap; /* Запрет переноса текста */
   &.default {
     background: $white;
     .input {
@@ -108,6 +111,7 @@
 }
 .input {
   flex: 1;
+  min-width: 0; /* Позволяет сжиматься */
   border: none;
   background: transparent;
   outline: none;
@@ -116,11 +120,53 @@
   font-size: 16px;
   line-height: 120%;
   letter-spacing: 0%;
+  overflow: hidden; /* Скрывает переполнение */
+  text-overflow: ellipsis; /* Добавляет ... при переполнении */
+  white-space: nowrap; /* Запрет переноса текста в input */
   &::placeholder {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 120%;
     letter-spacing: 0%;
+  }
+}
+
+.clearButton {
+  background: none;
+  border: none;
+  color: $date-grey;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  min-width: 32px; /* Минимальная ширина */
+  min-height: 32px; /* Минимальная высота */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* Не сжимается */
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: $black;
+  }
+
+  &:focus {
+    outline: 2px solid $primary-blue;
+    outline-offset: 2px;
+  }
+
+  .variant2 & {
+    color: rgba(255, 255, 255, 0.7);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: $white;
+    }
   }
 }
