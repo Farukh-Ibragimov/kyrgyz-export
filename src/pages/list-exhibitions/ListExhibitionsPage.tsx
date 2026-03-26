@@ -1,14 +1,15 @@
-import { FC } from 'react'
-import { ExhibitionsList, HeroBlock } from '@modules/exhibitions-block'
-import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar'
-import { events } from '@shared/constants/consts'
+import { FC } from 'react';
+import { ExhibitionsList } from '@modules/exhibitions-block';
+import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
+import { DataHeroBlock, events } from '@shared/constants/consts';
+import { CustomHeroBlock } from '@modules/custom-hero-block';
 
 export const ListExhibitionsPage: FC = () => {
   return (
     <>
-      <HeroBlock/>
-      <FilterBar/>
-      <ExhibitionsList events={events}/>
+      <CustomHeroBlock data={DataHeroBlock.exhibitions} />
+      <FilterBar />
+      <ExhibitionsList events={events} />
     </>
-  )
-}
+  );
+};

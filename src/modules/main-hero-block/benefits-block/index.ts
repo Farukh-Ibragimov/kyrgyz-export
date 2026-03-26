@@ -1,1 +1,1 @@
-export { Benefits } from './components/benefits/Benefits'
+export { Benefits } from './view/Benefits';

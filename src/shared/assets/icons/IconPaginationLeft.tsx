@@ -1,5 +1,5 @@
-import type { FC } from 'react'
-import type { TIconProps } from '../types/types'
+import { TIconProps } from '../types/types';
+import { FC } from 'react';
 
 export const IconPaginationLeft: FC<TIconProps> = ({
   width = 8,
@@ -19,5 +19,5 @@ export const IconPaginationLeft: FC<TIconProps> = ({
         fill={color}
       />
     </svg>
-  )
-}
+  );
+};

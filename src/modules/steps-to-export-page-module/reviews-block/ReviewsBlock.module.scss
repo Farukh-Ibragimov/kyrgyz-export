@@ -1,0 +1,13 @@
+.title {
+  margin: 0 0 18px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 610px);
+  gap: 20px;
+}
+
+.reviewCard {
+  width: 100%;
+}

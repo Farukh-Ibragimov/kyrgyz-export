@@ -1,1 +1,1 @@
-export { Exhibitions } from './components/exhibitions/Exhibitions'
+export { Exhibitions } from './view/Exhibitions';

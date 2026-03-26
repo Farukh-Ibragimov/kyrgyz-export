@@ -1,0 +1,16 @@
+# images
+*.jpg
+*.jpeg
+*.png
+*.svg
+*.webp
+
+# media
+*.gif
+*.mp4
+
+
+dist
+build
+.prettierignore
+.gitignore

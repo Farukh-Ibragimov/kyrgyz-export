@@ -1,1 +1,1 @@
-export { Statistics } from './components/statistics/Statistics'
+export { Statistics } from './view/Statistics';

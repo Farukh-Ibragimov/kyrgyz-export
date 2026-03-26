@@ -1,8 +1,9 @@
-import { CustomButton } from '@shared/ui/button/view/CustomButton'
-import React from 'react'
-import ArrowIcon from '../../../../assets/icons/arrow-right.svg'
-import { NewsEventCardProps } from '../types/types'
-import styles from './NewsEventCard.module.scss'
+import styles from './NewsEventCard.module.scss';
+import { NewsEventCardProps } from '../types/types';
+import { IconArrowStick } from '@shared/assets/icons/Icons';
+import { CustomButton } from '@shared/ui/button/view/CustomButton';
+import { Typography } from '@shared/ui/typography/view/Typography';
+import React from 'react';
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   imageUrl,
@@ -15,8 +16,8 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-news-image.jpg'
-  }
+    e.currentTarget.src = '/default-news-image.jpg';
+  };
 
   return (
     <div className={`${styles.card} ${className}`}>
@@ -28,17 +29,16 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
       />
 
       <div className={styles.content}>
-        <div className={styles.date}>{date}</div>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.description}>{description}</div>
+        <Typography variant='microBody' color='text2'>
+          {date}
+        </Typography>
+        <Typography variant='body'>{title}</Typography>
+        <Typography variant='microBody2' color='text' truncate={200}>
+          {description}
+        </Typography>
 
         <div className={styles.footer}>
-          <CustomButton
-            color='blue'
-            variant='text'
-            disabled={true}
-            className={styles.sectorButton}
-          >
+          <CustomButton variant='text' color='grey' className={styles.sectorButton}>
             {sector}
           </CustomButton>
 
@@ -50,15 +50,11 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
               className={styles.detailsButton}
             >
               Подробнее
-              <img
-                src={ArrowIcon}
-                alt='Arrow'
-                className={styles.arrowIcon}
-              />
+              <IconArrowStick color='currentColor' />
             </CustomButton>
           </div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,6 +1,7 @@
-import React from 'react'
-import { ReviewsCardProps } from '../types/types'
-import styles from './ReviewsCard.module.scss'
+import styles from './ReviewsCard.module.scss';
+import { ReviewsCardProps } from '../types/types';
+import React from 'react';
+import { Typography } from '@shared/ui/typography/view/Typography';
 
 export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   imageUrl,
@@ -12,8 +13,8 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-review-image.jpg'
-  }
+    e.currentTarget.src = '/default-review-image.jpg';
+  };
 
   return (
     <div
@@ -32,10 +33,16 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
       </div>
 
       <div className={styles.content}>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.date}>{date}</div>
-        <p className={styles.description}>{description}</p>
+        <Typography variant='body' className={styles.title}>
+          {title}
+        </Typography>
+        <Typography variant='microBody2' color='text' className={styles.date}>
+          {date}
+        </Typography>
+        <Typography variant='microBody' color='text' className={styles.description}>
+          {description}
+        </Typography>
       </div>
     </div>
-  )
-}
+  );
+};

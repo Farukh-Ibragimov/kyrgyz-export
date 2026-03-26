@@ -1,1 +1,1 @@
-export { HowToStart } from './components/how-to-start/HowToStart'
+export { HowToStart } from './view/HowToStart';

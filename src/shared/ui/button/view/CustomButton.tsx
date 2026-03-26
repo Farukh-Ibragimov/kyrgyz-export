@@ -1,6 +1,7 @@
-import React from 'react'
-import { ButtonProps } from '../types/types'
-import styles from './CustomButton.module.scss'
+import styles from './CustomButton.module.scss';
+import { ButtonProps } from '../types/types';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const CustomButton: React.FC<ButtonProps> = ({
   color = 'blue',
@@ -12,32 +13,39 @@ export const CustomButton: React.FC<ButtonProps> = ({
   onClick,
   type = 'button',
   className = '',
+  link,
+  // withArrows = true,
 }) => {
-  const buttonState = disabled || loading ? 'disabled' : 'default'
+  const nav = useNavigate();
+
+  const handleLink = () => {
+    if (!link) return;
+    nav(link);
+  };
 
   const buttonClass = `
     ${styles.button}
     ${styles[color]}
     ${styles[variant]}
     ${styles[size]}
-    ${styles[buttonState]}
+    ${variant !== 'circle' ? styles.withArrows : ''}
     ${className}
-  `.trim()
+  `.trim();
 
   const handleClick = () => {
     if (!disabled && !loading && onClick) {
-      onClick()
+      onClick();
     }
-  }
+  };
 
   return (
     <button
       type={type}
       className={buttonClass}
-      onClick={handleClick}
+      onClick={link ? handleLink : handleClick}
       disabled={disabled || loading}
     >
-      {loading ? 'Loading...' : children}
+      <span className={styles.buttonText}>{loading ? 'Loading...' : children}</span>
     </button>
-  )
-}
+  );
+};

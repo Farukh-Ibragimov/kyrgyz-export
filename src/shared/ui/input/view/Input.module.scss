@@ -1,132 +1,112 @@
 .inputWrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .label {
-    font-family: "Inter", sans-serif;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    color: rgba(70, 70, 70, 1);
+  margin-bottom: 6px;
 }
 
 .inputContainer {
-    position: relative;
-    width: fit-content;
+  width: 100%;
+  position: relative;
 }
 
 .input {
-    width: 752px;
-    height: 53px;
+  width: 100%;
+  height: 53px;
+  border-radius: 8px;
+  border: 1px solid #d5d7da;
+  padding: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 140%;
+  color: $black;
+  letter-spacing: 0%;
+  transition: all 0.2s ease;
+  outline: none;
+
+  &.phoneInput {
+    padding-left: 71px;
+  }
+
+  &.error {
+    padding-right: 38px;
+    border: 1px solid $error;
+  }
+
+  &::placeholder {
+    color: $text;
+  }
+
+  &:focus {
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(164, 178, 253, 1);
+    color: rgba(14, 14, 14, 1);
+  }
+
+  &.disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.phoneSelect {
+  position: absolute;
+  z-index: 1000;
+  left: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: fit-content;
+
+  .phoneDropdown {
+    width: 71px;
+  }
+
+  .labelPhone {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .list {
+    background-color: $background;
+    width: 100px;
+    z-index: 100;
+    border: 1px $text solid;
+    position: absolute;
+    top: 5px;
+    left: 0;
+    background-color: $background;
     border-radius: 8px;
-    padding: 14px;
-    gap: 8px;
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 140%;
-    letter-spacing: 0%;
-    transition: all 0.2s ease;
-    outline: none;
-
-    &.error {
-        padding-right: 50px;
+    &Item {
+      padding: 10px;
     }
-
-    &.default {
-        &.placeholder {
-            background: rgba(255, 255, 255, 1);
-            border: 1px solid rgba(213, 215, 218, 1);
-            box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
-            color: rgba(160, 160, 160, 1);
-
-            &::placeholder {
-                color: rgba(160, 160, 160, 1);
-            }
-        }
-
-        &.filled {
-            background: rgba(255, 255, 255, 1);
-            border: 1px solid rgba(213, 215, 218, 1);
-            box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
-            color: rgba(14, 14, 14, 1);
-        }
-
-        &.focused {
-            background: rgba(255, 255, 255, 1);
-            border: 1px solid rgba(164, 178, 253, 1);
-            color: rgba(14, 14, 14, 1);
-        }
-
-        &.disabled {
-            background-color: rgba(213, 215, 218, 1);
-            border: 1px solid rgba(213, 215, 218, 1);
-            box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
-            color: rgba(160, 160, 160, 1);
-            cursor: not-allowed;
-        }
-    }
-
-    &.error {
-        &.placeholder {
-            background: rgba(253, 253, 253, 1);
-            border: 1px solid rgba(253, 162, 155, 1);
-            box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
-            color: rgba(160, 160, 160, 1);
-
-            &::placeholder {
-                color: rgba(160, 160, 160, 1);
-            }
-        }
-
-        &.filled {
-            background: rgba(253, 253, 253, 1);
-            border: 1px solid rgba(253, 162, 155, 1);
-            box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
-            color: rgba(14, 14, 14, 1);
-        }
-
-        &.focused {
-            background: rgba(253, 253, 253, 1);
-            border: 1px solid rgba(253, 162, 155, 1);
-            color: rgba(14, 14, 14, 1);
-        }
-    }
+  }
 }
 
 .errorIcon {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 13px;
-    height: 13px;
-    pointer-events: none;
-}
-
-.textWrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
 }
 
 .helperText {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 20px;
-    letter-spacing: 0%;
-    color: rgba(83, 88, 98, 1);
+  margin-top: 6px;
 }
 
 .errorText {
-    font-family: "Inter", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 120%;
-    letter-spacing: -4%;
-    color: rgba(237, 21, 21, 1);
+  margin-top: 6px;
+}
+
+.area {
+  height: 152px;
 }
