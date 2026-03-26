@@ -20,7 +20,7 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={imageUrl}
+        src={imageUrl[0].image}
         alt={imageAlt || title}
         className={styles.image}
         onError={handleImageError}
@@ -31,7 +31,7 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
           {title}
         </Typography>
         <Typography variant='microBody2' color='text' className={styles.description}>
-          {description}
+          <span dangerouslySetInnerHTML={{ __html: description }}></span>
         </Typography>
 
         <div className={styles.footer}>

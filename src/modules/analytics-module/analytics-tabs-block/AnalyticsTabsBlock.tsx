@@ -4,10 +4,10 @@ import { AcademyFilterBar, MultiContainer, ScrollBar } from '@shared/ui';
 import { FC, useState } from 'react';
 
 export const AnalyticsTabsBlock: FC = () => {
-  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics');
+  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); // Используем правильный тип
 
   const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId);
+    setActiveTab(tabId as AnalyticsFilterKey);
   };
 
   return (

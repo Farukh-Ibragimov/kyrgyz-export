@@ -1,24 +1,39 @@
 import styles from './ProfessionalServicesBlock.module.scss';
+import { useServiceCenterProf } from '@shared/hooks/useMainPageData';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
 
 export const ProfessionalServicesBlock: React.FC = () => {
-  const services = ['торговое информирование', 'развитие экспорта', 'продвижение экспорта'];
+  const { data: profData, isLoading } = useServiceCenterProf();
+
+  if (isLoading) {
+    return <div>loading professional services...</div>;
+  }
+
+  const topDesc = profData?.[0]?.top_description || '';
+
+  const afterFirstBr = topDesc
+    .split(/<br\s*\/?>/i)
+    .slice(1)
+    .join('<br />');
+
+  const cleanedText = afterFirstBr.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '');
+
+  const services = cleanedText
+    .split(',')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
   return (
     <section className={styles.professionalServices}>
       <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.textBlock}>
             <div className={styles.textContent}>
-              <h2 className={styles.title}>
-                Профессиональные услуги для роста и развития вашего бизнеса
-              </h2>
+              <h2 className={styles.title}>{profData?.[0]?.title}</h2>
               <Typography variant='body' weight='regular' className={styles.description}>
-                Центр по развитию и продвижению экспорта «Кыргыз Экспорт» при Министерстве экономики
-                и коммерции Кыргызской Республики, предоставляет сервисную поддержку производителям
-                и экспортерам Кыргызской Республики. Спектр услуг Центра состоит из трех основных
-                направлений:
+                <span dangerouslySetInnerHTML={{ __html: topDesc.slice(0, 280) }}></span>
               </Typography>
               <ul className={styles.servicesList}>
                 {services.map((service, index) => (
@@ -31,7 +46,11 @@ export const ProfessionalServicesBlock: React.FC = () => {
               </ul>
             </div>
           </div>
-          <div className={styles.imageBlock}></div>
+          <img
+            className={styles.imageBlock}
+            src={profData?.[0]?.image}
+            alt={profData?.[0]?.title}
+          />
         </div>
       </Container>
     </section>

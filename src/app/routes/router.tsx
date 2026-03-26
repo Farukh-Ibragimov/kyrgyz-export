@@ -1,7 +1,9 @@
 import { Layout } from '@app/layouts/Layout';
 import { AboutPage } from '@pages/aboutPage/AboutPage';
 import { AcademyPage } from '@pages/academyPage/AcademyPage';
+// import { AcademyDetailPage } from '@pages/academyDetailPage/AcademyDetailPage';
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage';
+import { AnalyticsDetailPage } from '@pages/analyticsDetailPage/AnalyticsDetailPage';
 import { AssistForHelpersPage } from '@pages/assistForHelpersPage/AssistForHelpersPage';
 import { CertificationPage } from '@pages/certificationPage/CertificationPage';
 import { ErrorPage } from '@pages/errorPage/ErrorPage';
@@ -11,7 +13,10 @@ import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
 import { MainPage } from '@pages/mainPage/MainPage';
+import { MissionDetailPage } from '@pages/missionDetailPage/MissionDetailPage';
+import { NewsDetailPage } from '@pages/newsDetailPage/NewsDetailPage';
 import { NewsPage } from '@pages/newsPage/NewsPage';
+// import { NewsDetailsPage } from '@pages/newsDetailsPage/NewsDetailsPage';
 import { PartnersPage } from '@pages/partnersPage/PartnersPage';
 import { RexPage } from '@pages/REXPage/RexPage';
 import { SearchPage } from '@pages/searchPage/SearchPage';
@@ -52,6 +57,10 @@ export const router = () =>
           element: <ListExhibitionsPage />,
         },
         {
+          path: '/mission/:id',
+          element: <MissionDetailPage />,
+        },
+        {
           path: paths.statistics,
           element: <StatisticsPage />,
         },
@@ -78,6 +87,10 @@ export const router = () =>
         {
           path: paths.analytics,
           element: <AnalyticsPage />,
+        },
+        {
+          path: '/analytics/:id',
+          element: <AnalyticsDetailPage />,
         },
         {
           path: paths.exportCaravan,
@@ -118,6 +131,10 @@ export const router = () =>
         {
           path: paths.news,
           element: <NewsPage />,
+        },
+        {
+          path: '/news/:id',
+          element: <NewsDetailPage />,
         },
         {
           path: paths.exportAccelerator,

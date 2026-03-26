@@ -82,9 +82,7 @@
   aspect-ratio: 61 / 42;
   justify-self: end;
   border-radius: 10px;
-  background: $white
-    url('https://cdn.prod.website-files.com/6119a9516fe7354e7a20e99a/66562373c57041ba69e2eba3_5%20questions%20you%20need%20to%20ask.jpg')
-    center center / cover no-repeat;
+  background: $white center center / cover no-repeat;
 }
 
 @include breakpoint(tablet) {

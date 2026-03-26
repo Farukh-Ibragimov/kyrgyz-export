@@ -11,7 +11,7 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
     <div
       className={styles.section}
       style={{
-        background: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${image.src})`,
+        background: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${image})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -24,10 +24,11 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
           <Typography variant='h1' color='white' className={styles.title}>
             {title}
           </Typography>
-
-          <Typography variant='body' color='white' className={styles.description}>
-            {description}
-          </Typography>
+          <div>
+            <Typography variant='body' color='white' className={styles.description}>
+              <span dangerouslySetInnerHTML={{ __html: description }}></span>
+            </Typography>
+          </div>
         </div>
       </Container>
     </div>

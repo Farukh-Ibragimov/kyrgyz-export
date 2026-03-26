@@ -3,18 +3,34 @@ import { FacebookFilled, TelegramFilled, WhatsAppFilled } from '@shared/assets/i
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-export const SocialLinks: FC = () => {
+interface SocialLinksProps {
+  whatsapp?: string;
+  telegram?: string | null;
+  facebook?: string | null;
+}
+
+export const SocialLinks: FC<SocialLinksProps> = ({
+  whatsapp = 'https://www.whatsapp.com/?lang=ru',
+  telegram = 'https://web.telegram.org/',
+  facebook = 'https://www.facebook.com/',
+}) => {
   return (
     <div className={styles.icons}>
-      <Link target='_blank' to={'https://www.whatsapp.com/?lang=ru'}>
-        <WhatsAppFilled />
-      </Link>
-      <Link target='_blank' to={'https://web.telegram.org/'}>
-        <TelegramFilled />
-      </Link>
-      <Link target='_blank' to={'https://www.facebook.com/'}>
-        <FacebookFilled />
-      </Link>
+      {whatsapp && (
+        <Link target='_blank' to={whatsapp}>
+          <WhatsAppFilled />
+        </Link>
+      )}
+      {telegram && (
+        <Link target='_blank' to={telegram}>
+          <TelegramFilled />
+        </Link>
+      )}
+      {facebook && (
+        <Link target='_blank' to={facebook}>
+          <FacebookFilled />
+        </Link>
+      )}
     </div>
   );
 };

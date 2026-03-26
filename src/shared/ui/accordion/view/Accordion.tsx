@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 
 export const Accordion: React.FC<AccordionProps> = ({
   title,
-  content,
+  description,
   defaultOpened = false,
   onChange,
   className = '',
@@ -42,7 +42,9 @@ export const Accordion: React.FC<AccordionProps> = ({
         <span className={styles.icon}>{isOpened ? '-' : '+'}</span>
       </div>
 
-      {isOpened && <div className={styles.content}>{content}</div>}
+      {isOpened && (
+        <div className={styles.content} dangerouslySetInnerHTML={{ __html: description }}></div>
+      )}
     </div>
   );
 };

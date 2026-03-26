@@ -1,5 +1,6 @@
 import { newsItems } from './data/newsData';
 import styles from './ToolsAndNewsBlock.module.scss';
+import { useFinanceBlock } from '@shared/hooks/useMainPageData';
 import { paths } from '@shared/constants/consts';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
@@ -9,6 +10,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export const ToolsAndNewsBlock: React.FC = () => {
+  const { data: financeBlockData, isLoading } = useFinanceBlock();
+
+  if (isLoading) {
+    return <div>Loading block...</div>;
+  }
+
   const financialImages = [
     {
       id: 1,
@@ -35,7 +42,7 @@ export const ToolsAndNewsBlock: React.FC = () => {
       <Container className={styles.toolsAndNewsContainer}>
         <div className={styles.toolsBlock}>
           <Typography variant='h6' className={styles.toolsTitle}>
-            Финансовые инструменты
+            {financeBlockData?.title}
           </Typography>
 
           <Typography variant='body' weight='regular' className={styles.toolsText}>
