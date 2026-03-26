@@ -1,0 +1,100 @@
+global:
+  environment: production
+
+# Override the name used for resources
+nameOverride: "kyrgyz-expo"
+
+# Common image settings
+image:
+  repository: geekstech/kyrgyz-expo-frontend
+  tag: "latest"
+  pullPolicy: Always
+
+imagePullSecrets:
+  name: docker-secret
+
+deployments:
+  frontend:
+    enabled: false
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "100Mi"
+      limits:
+        memory: "1Gi"
+    ports:
+      - containerPort: 3000
+        name: http
+
+# Topology Spread Constraints configuration
+# Controls how pods are distributed across the cluster nodes
+topologySpread:
+  # Enable or disable topology spread constraints
+  enabled: true
+  
+  # maxSkew defines the maximum difference between the number of pods
+  # that can be scheduled on nodes with a particular topology
+  # Example: maxSkew: 1 means the difference in number of pods
+  # between any two nodes cannot be more than 1
+  maxSkew: 1
+  
+  # topologyKey determines the basis for pod distribution
+  # - kubernetes.io/hostname: spread across nodes
+  # - kubernetes.io/zone: spread across availability zones
+  # - kubernetes.io/region: spread across regions
+  topologyKey: "kubernetes.io/hostname"
+  
+  # whenUnsatisfiable determines what happens when constraints cannot be met
+  # - ScheduleAnyway: still schedule pods even if constraints are not satisfied (more flexible)
+  # - DoNotSchedule: don't schedule if constraints cannot be met (strict enforcement)
+  whenUnsatisfiable: ScheduleAnyway
+
+# common:
+#   securityContext:
+#     runAsNonRoot: true
+#     runAsUser: 1000
+#     allowPrivilegeEscalation: false
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+persistentVolumeClaims:
+  enable: false
+  name: "frontend"
+
+probes:
+  enabled: false
+
+# Ingress configuration
+ingress:
+  enabled: false
+  className: public
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "8m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "180"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "180"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "180"
+  hosts:
+    - host: nar-medical.geekstudio.kg
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: frontend
+              port: 3000
+  tls:
+    - secretName: lex-tls
+      hosts:
+        - nar-medical.geekstudio.kg

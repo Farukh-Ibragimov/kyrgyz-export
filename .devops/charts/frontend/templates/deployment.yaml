@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chart.fullname" . }}
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.deployments.frontend.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "chart.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "chart.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- include "chart.topologySpreadConstraints" . | nindent 6 }}
+      containers:
+      - {{- include "chart.container" (dict "name" (include "chart.fullname" .) "root" . "command" .Values.command "resources" .Values.deployments.frontend.resources "ports" .Values.deployments.frontend.ports) | nindent 8 }}
+        {{- if .Values.persistentVolumeClaims.enable }}
+        volumeMounts:
+        {{- include "chart.volumeMounts" . | nindent 12 }}
+        {{- end }}
+      {{- if .Values.persistentVolumeClaims.enable }}  
+      volumes:
+        {{- include "chart.volumes" . | nindent 8 }}
+      {{- end }}
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecrets.name }}
