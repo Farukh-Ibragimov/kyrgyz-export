@@ -9,9 +9,11 @@ import { MultiContainer, Typography } from '@shared/ui';
 import { useNavigate } from 'react-router-dom';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC } from 'react';
+import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext';
 
 export const Footer: FC = () => {
   const navigate = useNavigate();
+  const { data: headerFooterData } = useHeaderFooterContext();
 
   const handleLinkClick = (to: string) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,20 +28,49 @@ export const Footer: FC = () => {
             <Logo type='footer' />
           </div>
 
-          <SocialLinksFooter
-            wrapperClass={styles.socialLinksAdaptiveMob}
-            iconWrapperClass={styles.socialIconWrapperAdaptive}
-          />
+          {headerFooterData && (
+            <SocialLinksFooter
+              wrapperClass={styles.socialLinksAdaptiveMob}
+              iconWrapperClass={styles.socialIconWrapperAdaptive}
+              socialLinks={{
+                instagram: headerFooterData.instagram,
+                telegram: headerFooterData.telegram,
+                youtube: headerFooterData.youtube,
+              }}
+            />
+          )}
         </div>
 
         <div className={styles.container}>
           <div className={styles.contacts}>
-            <ContactsFooter className='' />
-            <PartnersFooter className={styles.partnersContainerAdaptive} />
-            <SocialLinksFooter
-              wrapperClass={styles.socialLinksAdaptive}
-              iconWrapperClass={styles.socialIconWrapperAdaptive}
-            />
+            {headerFooterData && (
+              <ContactsFooter 
+                className='' 
+                contactInfo={{
+                  phone: headerFooterData.phone,
+                  email: headerFooterData.email,
+                  address: headerFooterData.address,
+                  addressUrl: headerFooterData.address_url,
+                }}
+              />
+            )}
+            {headerFooterData && (
+              <PartnersFooter 
+                className={styles.partnersContainerAdaptive} 
+                partnersText={headerFooterData.partners_text}
+              />
+            )}
+            {headerFooterData && (
+              <SocialLinksFooter
+                wrapperClass={styles.socialLinksAdaptive}
+                iconWrapperClass={styles.socialIconWrapperAdaptive}
+                socialLinks={{
+                  instagram: headerFooterData.instagram,
+                  telegram: headerFooterData.telegram,
+                  youtube: headerFooterData.youtube,
+                }}
+              />
+            )}
           </div>
 
           <nav>
@@ -61,21 +92,55 @@ export const Footer: FC = () => {
           </nav>
 
           <div className={styles.contactsAdaptive}>
-            <ContactsFooter className='' />
-            <PartnersFooter className={styles.partnersContainerAdaptive} />
-            <SocialLinksFooter
-              wrapperClass={styles.socialLinksAdaptive}
-              iconWrapperClass={styles.socialIconWrapperAdaptive}
-            />
+            {headerFooterData && (
+              <ContactsFooter 
+                className='' 
+                contactInfo={{
+                  phone: headerFooterData.phone,
+                  email: headerFooterData.email,
+                  address: headerFooterData.address,
+                  addressUrl: headerFooterData.address_url,
+                }}
+              />
+            )}
+            {headerFooterData && (
+              <PartnersFooter 
+                className={styles.partnersContainerAdaptive} 
+                partnersText={headerFooterData.partners_text}
+              />
+            )}
+            {headerFooterData && (
+              <SocialLinksFooter
+                wrapperClass={styles.socialLinksAdaptive}
+                iconWrapperClass={styles.socialIconWrapperAdaptive}
+                socialLinks={{
+                  instagram: headerFooterData.instagram,
+                  telegram: headerFooterData.telegram,
+                  youtube: headerFooterData.youtube,
+                }}
+              />
+            )}
           </div>
         </div>
 
-        <PartnersFooter className={styles.partnersContainer} />
+        {headerFooterData && (
+          <PartnersFooter 
+            className={styles.partnersContainer} 
+            partnersText={headerFooterData.partners_text}
+          />
+        )}
 
-        <SocialLinksFooter
-          wrapperClass={styles.socialLinks}
-          iconWrapperClass={styles.socialIconWrapper}
-        />
+        {headerFooterData && (
+          <SocialLinksFooter
+            wrapperClass={styles.socialLinks}
+            iconWrapperClass={styles.socialIconWrapper}
+            socialLinks={{
+              instagram: headerFooterData.instagram,
+              telegram: headerFooterData.telegram,
+              youtube: headerFooterData.youtube,
+            }}
+          />
+        )}
 
         <div className={styles.bottom}>
           <Typography variant='microBody' color='white'>

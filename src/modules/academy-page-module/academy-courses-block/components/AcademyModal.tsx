@@ -2,14 +2,16 @@ import styles from './AcademyModal.module.scss';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { FC } from 'react';
+import { ExportAcademyCardLink } from '@shared/api/mainApi';
 
 type ModalProps = {
   title: string;
   description: string;
   image: string;
+  links?: ExportAcademyCardLink[];
 };
 
-export const AcademyModal: FC<ModalProps> = ({ image, title, description }) => {
+export const AcademyModal: FC<ModalProps> = ({ image, title, description, links = [] }) => {
   return (
     <div className={styles.modal}>
       <div className={styles.image}>
@@ -18,14 +20,21 @@ export const AcademyModal: FC<ModalProps> = ({ image, title, description }) => {
       <div className={styles.textBlock}>
         <Typography variant='h6'>{title}</Typography>
         <Typography variant='body' weight='regular' className={styles.description}>
-          {description}
+          <div dangerouslySetInnerHTML={{ __html: description }} />
         </Typography>
-        <CustomButton variant='text' color='blue' className={styles.link}>
-          Торговая карта
-        </CustomButton>
-        <CustomButton variant='text' color='blue' className={styles.link}>
-          Карта доступа к рынку
-        </CustomButton>
+        <div className={styles.buttons}>
+          {links.map((link) => (
+            <CustomButton 
+              key={link.id}
+              variant='text' 
+              color='blue' 
+              className={styles.link}
+              onClick={() => window.open(link.link, '_blank')}
+            >
+              {link.link_name}
+            </CustomButton>
+          ))}
+        </div>
       </div>
     </div>
   );

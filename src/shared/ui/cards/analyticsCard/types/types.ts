@@ -5,5 +5,6 @@ export interface AnalyticsCardProps {
     title: string
     description: string
     onDetailsClick?: () => void
+    onClick?: () => void
     className?: string
 }

@@ -4,8 +4,23 @@ import { paths } from '@shared/constants/consts'
 import { Typography } from '@shared/ui'
 import { CustomButton } from '@shared/ui/button/view/CustomButton'
 import React from 'react'
+import { useStatistics } from '@shared/hooks/useMainPageData'
 
 export const Statistics: React.FC = () => {
+  const { data: statistics, isLoading, error } = useStatistics();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !statistics) {
+    return <div>Error loading statistics</div>;
+  }
+
+  // Sort by order field
+  const sortedStatistics = statistics.sort((a, b) => a.order - b.order);
+
+  
   return (
     <section className={styles.statistics}>
       <Typography variant="h5" className={styles.title}>
@@ -13,23 +28,14 @@ export const Statistics: React.FC = () => {
       </Typography>
 
       <div className={styles.cards}>
-        <StatisticsCard
-          number="150+"
-          title="Партнёрских компаний"
-          description="Сформировали сеть проверенных компаний в ключевых отраслях и регионах. Это ускоряет поиск покупателей."
-        />
-
-        <StatisticsCard
-          number="$1.2 млрд"
-          title="Объём экспортных сделок"
-          description="Комплексно наращиваем экспорт: помогаем находить спрос, оптимизировать логистику и финансирование."
-        />
-
-        <StatisticsCard
-          number="25 лет"
-          title="Опыт работы"
-          description="Опираемся на реальный опыт проектов и отраслевую экспертизу."
-        />
+        {sortedStatistics.map((stat) => (
+          <StatisticsCard
+            key={stat.id}
+            number={stat.value}
+            title={stat.title}
+            description={stat.description.replace(/<[^>]*>/g, '')}
+          />
+        ))}
       </div>
 
       <CustomButton

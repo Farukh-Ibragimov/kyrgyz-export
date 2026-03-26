@@ -4,8 +4,11 @@ import { IconArrowStick } from '@shared/assets/icons/Icons'
 import { CustomButton } from '@shared/ui/button/view/CustomButton'
 import { Typography } from '@shared/ui/typography/view/Typography'
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { paths } from '@shared/constants/consts'
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
+  id,
   imageUrl,
   imageAlt,
   date,
@@ -15,6 +18,12 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
+  const navigate = useNavigate();
+  
+  const handleCardClick = () => {
+    navigate(`${paths.news}/${id}`);
+  };
+
   const handleImageError = (
     e: React.SyntheticEvent<HTMLImageElement, Event>
   ) => {
@@ -22,7 +31,11 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   }
 
   return (
-    <div className={`${styles.card} ${className}`}>
+    <div 
+      className={`${styles.card} ${className}`}
+      onClick={handleCardClick}
+      style={{ cursor: 'pointer' }}
+    >
       <img
         src={imageUrl}
         alt={imageAlt || title}
@@ -54,7 +67,10 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
             <CustomButton
               color="blue"
               variant="text"
-              onClick={onDetailsClick}
+              onClick={(e: React.MouseEvent) => {
+                e.stopPropagation();
+                onDetailsClick?.();
+              }}
             >
               Подробнее
               <IconArrowStick color="currentColor" />

@@ -6,6 +6,7 @@ import './styles/global.scss';
 import '../i18n/config';
 import { AccessibilityProvider } from '../contexts/AccessibilityContext';
 import { TextToSpeechInitializer } from '../components/TextToSpeechInitializer';
+import { HeaderFooterProvider } from '../shared/contexts/HeaderFooterContext';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -23,8 +24,10 @@ const AppContent = () => {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
     <AccessibilityProvider>
-      <TextToSpeechInitializer />
-      <AppContent />
+      <HeaderFooterProvider>
+        <TextToSpeechInitializer />
+        <AppContent />
+      </HeaderFooterProvider>
     </AccessibilityProvider>
   </QueryClientProvider>,
 );

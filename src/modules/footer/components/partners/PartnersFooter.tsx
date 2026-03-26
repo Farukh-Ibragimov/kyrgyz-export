@@ -1,16 +1,20 @@
 import { Typography } from '@shared/ui';
 
-const PARTNERS = ['Министерство экономики', 'Торгово-промышленная палата'];
+interface PartnersFooterProps {
+  className?: string;
+  partnersText?: string;
+}
 
-export const PartnersFooter = ({ className }: { className: string }) => (
-  <div className={className}>
-    <Typography variant='body' weight='semiBold' color='white'>
-      Партнеры
-    </Typography>
-    {PARTNERS.map((name, index) => (
-      <Typography key={index} variant='microBody' color='white'>
-        {name}
+export const PartnersFooter = ({ className, partnersText }: PartnersFooterProps) => {
+  const defaultPartnersText = '<p>Министерство экономики</p><p>Торгово-промышленная палата</p>';
+  const text = partnersText || defaultPartnersText;
+
+  return (
+    <div className={className}>
+      <Typography variant='body' weight='semiBold' color='white'>
+        Партнеры
       </Typography>
-    ))}
-  </div>
-);
+      <div dangerouslySetInnerHTML={{ __html: text }} />
+    </div>
+  );
+};

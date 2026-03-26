@@ -6,10 +6,12 @@ import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
+import { useNavigate } from 'react-router-dom';
 
 export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
-  const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('exhibition');
+  const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('trade-mission');
   const [currentPage, setCurrentPage] = useState(1);
+  const navigate = useNavigate();
 
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
@@ -33,6 +35,15 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
     const start = (currentPage - 1) * itemsPerPage;
     return filteredEvents.slice(start, start + itemsPerPage);
   }, [filteredEvents, currentPage, itemsPerPage]);
+
+  const handleDetailsClick = (event: any) => {
+    if (event.category === 'trade-mission') {
+      navigate(`/mission/${event.id}`);
+    } else {
+      // Для выставок можно добавить другой роут в будущем
+      navigate(`/exhibition/${event.id}`);
+    }
+  };
 
   return (
     <section>
@@ -62,7 +73,11 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
 
         <div className={styles.cardsList}>
           {paginatedEvents.map((event) => (
-            <EventCard key={event.id} {...event} />
+            <EventCard 
+              key={event.id} 
+              {...event} 
+              onDetailsClick={() => handleDetailsClick(event)}
+            />
           ))}
         </div>
 

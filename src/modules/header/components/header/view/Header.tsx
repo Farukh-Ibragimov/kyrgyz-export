@@ -11,15 +11,18 @@ import { useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { useTranslation } from 'react-i18next';
+import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext';
 
 export const Header: FC = () => {
   const { t } = useTranslation();
+  const { data: headerData, isLoading } = useHeaderFooterContext();
   const secondFloorRef = useRef<HTMLDivElement>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
   };
+
   useEffect(() => {
     const secondFloor = secondFloorRef.current;
     if (!secondFloor) return;
@@ -43,6 +46,10 @@ export const Header: FC = () => {
       secondFloor.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  if (isLoading) {
+    return <div>Loading header...</div>;
+  }
 
   return (
     <header>

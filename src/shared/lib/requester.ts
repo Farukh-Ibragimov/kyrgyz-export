@@ -2,7 +2,7 @@ import { BASE_URL } from '@shared/constants/consts';
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
 
-const createApi = (): AxiosInstance => axios.create({ baseURL: BASE_URL + '/api/' });
+const createApi = (): AxiosInstance => axios.create({ baseURL: BASE_URL });
 
 const $mainApi: AxiosInstance = createApi();
 
