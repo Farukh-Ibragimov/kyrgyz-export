@@ -1,9 +1,30 @@
 include:
-  - project: 'template/ci-cd'
-    ref: 'main'
-    file: '.gitlab-ci.yml'
-
+  - project: "geekops/ci-cd"
+    ref: main
+    file: "/staging-gitlab-ci.yml"
+ 
 variables:
-  PROJECT_NAME: 'kyrgyz-expo'
-  DIR_NAME: 'kyrgyz-expo'
-  DIRECTION: 'frontend'
+  DOCKERFILE_PATH: ".devops/Dockerfile"
+  HELM_RELEASE_NAME: "frontend"
+  NAMESPACE: "kyrgyz-expo"
+  HELM_CHART_PATH: ".devops/charts"
+  TIMEOUT: "5m0s"
+
+
+build&push:
+  before_script:
+    - mkdir -p .docker
+    - |
+      case "$CI_COMMIT_REF_NAME" in
+        "staging")
+          VITE_API_URL="$VITE_API_URL_STAGING"
+          ;;
+        "production")
+          VITE_API_URL="$VITE_API_URL_PRODUCTION"
+          ;;
+        *)
+          VITE_API_URL="https://kyrgyz-expo.geekspro.kg/api/v1/"
+          ;;
+      esac
+      echo "VITE_API_URL=$VITE_API_URL" > .env
+    - !reference [.before_build, before_script]
