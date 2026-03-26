@@ -5,21 +5,23 @@ import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/const
 import { MultiContainer, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { useTranslation } from 'react-i18next';
+import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
 
 export const Header: FC = () => {
   const { t } = useTranslation();
+  const { isLoading } = useHeaderFooterContext();
   const secondFloorRef = useRef<HTMLDivElement>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
   };
+
   useEffect(() => {
     const secondFloor = secondFloorRef.current;
     if (!secondFloor) return;
@@ -44,6 +46,10 @@ export const Header: FC = () => {
     };
   }, []);
 
+  if (isLoading) {
+    return <div>Loading header...</div>;
+  }
+
   return (
     <header>
       <MultiContainer className={styles.header}>
@@ -53,8 +59,7 @@ export const Header: FC = () => {
         </div>
         <div className={styles.rightSection}>
           <div className={styles.controlSection}>
-            <div className={styles.rightDesktop}>
-            </div>
+            <div className={styles.rightDesktop}></div>
             <div className={styles.languageSelect}>
               <LanguageSelect />
             </div>
@@ -88,10 +93,20 @@ export const Header: FC = () => {
             <HeaderDropdown label={t('header.more')} items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>
-            <CustomButton color='blue' onClick={() => setIsContactModalOpen(true)} className={styles.lastBtn} withArrows={false}>
+            <CustomButton
+              color='blue'
+              onClick={() => setIsContactModalOpen(true)}
+              className={styles.lastBtn}
+              withArrows={false}
+            >
               {t('header.getConsultation')}
             </CustomButton>
-            <CustomButton color='blue' onClick={() => setIsContactModalOpen(true)} className={styles.lastBtn} withArrows={false}>
+            <CustomButton
+              color='blue'
+              onClick={() => setIsContactModalOpen(true)}
+              className={styles.lastBtn}
+              withArrows={false}
+            >
               {t('header.importers')}
             </CustomButton>
           </div>
@@ -105,4 +120,3 @@ export const Header: FC = () => {
     </header>
   );
 };
-

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useAccessibility } from '../contexts/AccessibilityContext';
+import { useAccessibility } from '../contexts/AccessibilityContext.shared';
 
 export const useTextToSpeech = () => {
   const { isSpeechEnabled, speakText } = useAccessibility();
@@ -18,7 +18,7 @@ export const useTextToSpeech = () => {
     const getTextContent = (element: HTMLElement): string => {
       // Check if element has meaningful text content
       const tagName = element.tagName.toLowerCase();
-      
+
       // Skip form inputs, buttons, and other interactive elements that have their own labels
       if (['input', 'textarea', 'select', 'button'].includes(tagName)) {
         return '';
@@ -28,31 +28,31 @@ export const useTextToSpeech = () => {
       if (element.textContent) {
         return element.textContent.trim();
       }
-      
+
       if (element.getAttribute('aria-label')) {
         return element.getAttribute('aria-label') || '';
       }
-      
+
       if (element.getAttribute('title')) {
         return element.getAttribute('title') || '';
       }
-      
+
       if (element.getAttribute('alt')) {
         return element.getAttribute('alt') || '';
       }
-      
+
       // For elements with placeholder
       if (element.getAttribute('placeholder')) {
         return element.getAttribute('placeholder') || '';
       }
-      
+
       return '';
     };
 
     // Add event listeners to all elements with text
     const addListeners = () => {
       const allElements = document.querySelectorAll('*');
-      allElements.forEach(element => {
+      allElements.forEach((element) => {
         (element as HTMLElement).addEventListener('mouseenter', handleMouseEnter);
       });
     };
@@ -67,12 +67,12 @@ export const useTextToSpeech = () => {
 
     observer.observe(document.body, {
       childList: true,
-      subtree: true
+      subtree: true,
     });
 
     return () => {
       const allElements = document.querySelectorAll('*');
-      allElements.forEach(element => {
+      allElements.forEach((element) => {
         (element as HTMLElement).removeEventListener('mouseenter', handleMouseEnter);
       });
       observer.disconnect();
@@ -94,7 +94,7 @@ export const useTextToSpeech = () => {
     const getTextContent = (element: HTMLElement): string => {
       // Check if element has meaningful text content
       const tagName = element.tagName.toLowerCase();
-      
+
       // Skip form inputs, buttons, and other interactive elements that have their own labels
       if (['input', 'textarea', 'select', 'button'].includes(tagName)) {
         return '';
@@ -104,31 +104,31 @@ export const useTextToSpeech = () => {
       if (element.textContent) {
         return element.textContent.trim();
       }
-      
+
       if (element.getAttribute('aria-label')) {
         return element.getAttribute('aria-label') || '';
       }
-      
+
       if (element.getAttribute('title')) {
         return element.getAttribute('title') || '';
       }
-      
+
       if (element.getAttribute('alt')) {
         return element.getAttribute('alt') || '';
       }
-      
+
       // For elements with placeholder
       if (element.getAttribute('placeholder')) {
         return element.getAttribute('placeholder') || '';
       }
-      
+
       return '';
     };
 
     // Add event listeners to all elements with text
     const addListeners = () => {
       const allElements = document.querySelectorAll('*');
-      allElements.forEach(element => {
+      allElements.forEach((element) => {
         (element as HTMLElement).addEventListener('mouseenter', handleMouseEnter);
       });
     };
@@ -143,12 +143,12 @@ export const useTextToSpeech = () => {
 
     observer.observe(document.body, {
       childList: true,
-      subtree: true
+      subtree: true,
     });
 
     return () => {
       const allElements = document.querySelectorAll('*');
-      allElements.forEach(element => {
+      allElements.forEach((element) => {
         (element as HTMLElement).removeEventListener('mouseenter', handleMouseEnter);
       });
       observer.disconnect();

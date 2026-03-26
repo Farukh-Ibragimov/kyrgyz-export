@@ -1,5 +1,6 @@
 import { representativeOfficesData } from './data/representative-offices.data';
 import styles from './RepresentativeOffices.module.scss';
+import { useSalesRepresentative } from '@shared/hooks/useMainPageData';
 import { Container, Typography } from '@shared/ui';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
@@ -9,6 +10,7 @@ export const RepresentativeOffices: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
+  const { data: salesData = [], isLoading } = useSalesRepresentative();
   const itemsPerPage = useMemo(() => {
     if (isMobile) return 9;
     if (isTablet) return 6;
@@ -29,10 +31,10 @@ export const RepresentativeOffices: React.FC = () => {
   }, [itemsPerPage]);
 
   const totalPages = Math.ceil(representativeOfficesData.length / itemsPerPage);
-  const paginatedOffices = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return representativeOfficesData.slice(start, start + itemsPerPage);
-  }, [currentPage, itemsPerPage]);
+
+  if (isLoading) {
+    return <div>loading...</div>;
+  }
 
   return (
     <section className={styles.representativeOffices}>
@@ -41,10 +43,10 @@ export const RepresentativeOffices: React.FC = () => {
           Торговые представительства
         </Typography>
         <div className={styles.cards}>
-          {paginatedOffices.map((office) => (
+          {salesData.map((office) => (
             <TradeHouseCard
               key={office.id}
-              imageUrl={office.imageUrl}
+              imageUrl={office.images}
               imageAlt={office.title}
               title={office.title}
               description={office.description}

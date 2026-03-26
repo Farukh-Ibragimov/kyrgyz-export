@@ -1,13 +1,14 @@
 import styles from './HowToStart.module.scss';
-import BackgroundImage from '@shared/assets/images/MainBgStart.jpg';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
+import { useExportGuide } from '@shared/hooks/useMainPageData';
 
 export const HowToStart: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const { data: exportGuide, isLoading, error } = useExportGuide();
 
   const handleStartClick = () => {
     setIsContactModalOpen(true);
@@ -17,20 +18,25 @@ export const HowToStart: React.FC = () => {
     setIsContactModalOpen(false);
   };
 
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !exportGuide || exportGuide.length === 0) {
+    return <div>Error loading export guide</div>;
+  }
+
+  const guide = exportGuide[0];
+
   return (
     <>
-      <section className={styles.howToStart} style={{ backgroundImage: `url(${BackgroundImage})` }}>
+      <section className={styles.howToStart} style={{ backgroundImage: `url(${guide.image})` }}>
         <Typography variant='h5' color='white' className={styles.title}>
-          Как начать экспорт
+          {guide.title}
         </Typography>
 
         <Typography variant='body' weight='regular' color='white' className={styles.description}>
-          «Начать экспорт может любая компания, готовая развивать свой бизнес за пределами
-          Кыргызстана. Первый шаг —это выбор продукции и анализ её конкурентоспособности на
-          зарубежных рынках. Затем важно подготовить документы, привести производство к
-          международным стандартам и изучить условия торговли с выбранной страной. На каждом этапе
-          вы можете рассчитывать на нашу поддержку: мы предоставляем консультации, помогаем с
-          сертификацией, логистикой и поиском надёжных партнёров.
+          {guide.description}
         </Typography>
 
         <CustomButton

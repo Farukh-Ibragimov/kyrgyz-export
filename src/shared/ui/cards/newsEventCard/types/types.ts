@@ -1,10 +1,11 @@
 export interface NewsEventCardProps {
-  imageUrl: string
-  imageAlt?: string
-  date: string
-  title: string
-  description: string
-  sector: string
-  onDetailsClick?: () => void
-  className?: string
+  id: number;
+  imageUrl: string;
+  imageAlt?: string;
+  date: string;
+  title: string;
+  description: string;
+  sector: string;
+  onDetailsClick?: (e?: React.MouseEvent) => void;
+  className?: string;
 }

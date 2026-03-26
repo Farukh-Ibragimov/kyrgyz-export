@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
 import styles from './AccessibilityToolbar.module.scss';
-import { useAccessibility } from '../../../../contexts/AccessibilityContext';
+import { useAccessibility } from '../../../../contexts/AccessibilityContext.shared';
+import React, { useState, useEffect } from 'react';
 
 export const AccessibilityToolbar: React.FC = () => {
   const {
@@ -80,8 +80,8 @@ export const AccessibilityToolbar: React.FC = () => {
       <button
         className={styles.accessibilityToggle}
         onClick={toggleAccessibilityMode}
-        title="Включить режим для слабовидящих"
-        aria-label="Включить режим для слабовидящих"
+        title='Включить режим для слабовидящих'
+        aria-label='Включить режим для слабовидящих'
       >
         <span className={styles.eyeIcon}>👁</span>
       </button>
@@ -94,8 +94,8 @@ export const AccessibilityToolbar: React.FC = () => {
       <button
         className={styles.accessibilityToggle}
         onClick={() => setIsExpanded(true)}
-        title="Настройки доступности"
-        aria-label="Настройки доступности"
+        title='Настройки доступности'
+        aria-label='Настройки доступности'
       >
         <span className={styles.eyeIcon}>⚙️</span>
       </button>
@@ -110,7 +110,7 @@ export const AccessibilityToolbar: React.FC = () => {
         <button
           className={styles.toggleBtn}
           onClick={() => setIsExpanded(false)}
-          aria-label="Свернуть панель"
+          aria-label='Свернуть панель'
         >
           ✕
         </button>
@@ -124,14 +124,14 @@ export const AccessibilityToolbar: React.FC = () => {
             <button
               onClick={handleFontSizeDecrease}
               className={fontSize === 'normal' ? styles.active : ''}
-              aria-label="Уменьшить размер шрифта"
+              aria-label='Уменьшить размер шрифта'
             >
               A-
             </button>
             <button
               onClick={handleFontSizeIncrease}
               className={fontSize === 'extra-large' ? styles.active : ''}
-              aria-label="Увеличить размер шрифта"
+              aria-label='Увеличить размер шрифта'
             >
               A+
             </button>
@@ -145,35 +145,35 @@ export const AccessibilityToolbar: React.FC = () => {
             <button
               onClick={() => handleColorSchemeChange('bw')}
               className={colorScheme === 'bw' ? styles.active : ''}
-              aria-label="Черно-белая схема"
+              aria-label='Черно-белая схема'
             >
               Ч/Б
             </button>
             <button
               onClick={() => handleColorSchemeChange('wb')}
               className={colorScheme === 'wb' ? styles.active : ''}
-              aria-label="Бело-черная схема"
+              aria-label='Бело-черная схема'
             >
               Б/Ч
             </button>
             <button
               onClick={() => handleColorSchemeChange('blue')}
               className={colorScheme === 'blue' ? styles.active : ''}
-              aria-label="Синяя схема"
+              aria-label='Синяя схема'
             >
               С
             </button>
             <button
               onClick={() => handleColorSchemeChange('brown')}
               className={colorScheme === 'brown' ? styles.active : ''}
-              aria-label="Коричневая схема"
+              aria-label='Коричневая схема'
             >
               К
             </button>
             <button
               onClick={() => handleColorSchemeChange('green')}
               className={colorScheme === 'green' ? styles.active : ''}
-              aria-label="Зеленая схема"
+              aria-label='Зеленая схема'
             >
               З
             </button>
@@ -213,7 +213,7 @@ export const AccessibilityToolbar: React.FC = () => {
           <button
             onClick={handleNormalVersion}
             className={styles.normalVersionBtn}
-            aria-label="Обычная версия сайта"
+            aria-label='Обычная версия сайта'
           >
             − Обычная версия
           </button>

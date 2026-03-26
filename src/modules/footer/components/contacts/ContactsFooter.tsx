@@ -1,18 +1,53 @@
 import styles from '../footer/Footer.module.scss';
-import { footerInfoIcons } from '@shared/constants/consts';
 import { Typography } from '@shared/ui';
+import { IconCall, IconMail, IconLocation } from '@shared/assets/icons/Icons';
 
-export const ContactsFooter = ({ className }: { className: string }) => (
-  <div className={className}>
-    <Typography variant='body' weight='semiBold' color='white' className={styles.con}>
-      Контакты
-    </Typography>
+interface ContactsFooterProps {
+  className?: string;
+  contactInfo?: {
+    phone: string;
+    email: string;
+    address: string;
+    addressUrl: string;
+  };
+}
 
-    {footerInfoIcons.map((item, index) => (
-      <Typography key={index} variant='microBody' color='white' className={styles.info}>
-        <item.Icon />
-        {item.text}
+export const ContactsFooter = ({ className, contactInfo }: ContactsFooterProps) => {
+  const defaultContactInfo = {
+    phone: '+996 550 718 123',
+    email: 'kyrgyzexport@gmail.com',
+    address: 'Открыть карту в 2ГИС',
+    addressUrl: 'https://2gis.kg',
+  };
+
+  const info = contactInfo || defaultContactInfo;
+
+  return (
+    <div className={className}>
+      <Typography variant='body' weight='semiBold' color='white' className={styles.con}>
+        Контакты
       </Typography>
-    ))}
-  </div>
-);
+
+      <Typography variant='microBody' color='white' className={styles.info}>
+        <IconCall />
+        {info.phone}
+      </Typography>
+
+      <Typography variant='microBody' color='white' className={styles.info}>
+        <IconMail />
+        {info.email}
+      </Typography>
+
+      <a
+        style={{ color: '#FFFFFF' }}
+        href={info.addressUrl}
+        target='_blank'
+        rel='noopener noreferrer'
+        className={styles.info}
+      >
+        <IconLocation />
+        {info.address}
+      </a>
+    </div>
+  );
+};

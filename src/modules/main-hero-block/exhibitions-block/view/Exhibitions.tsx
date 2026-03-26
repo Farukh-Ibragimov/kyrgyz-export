@@ -4,50 +4,22 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
-
-const data = [
-  {
-    date: '09.09.25',
-    title: 'Заголовок мероприятия и выставки (до 120 символов)',
-    duration: '07.07.2025 - 09.07.2025',
-    location: 'Город 7, Страна 0 Город 7, Страна 0',
-    organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description:
-      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
-    sector: 'Сектор',
-    imageUrl:
-      'https://images.unsplash.com/photo-1632383380175-812d44ec112b?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  },
-  {
-    date: '09.09.25',
-    title: 'Заголовок мероприятия и выставки (до 120 символов)',
-    duration: '07.07.2025 - 09.07.2025',
-    location: 'Город 7, Страна 0 Город 7, Страна 0',
-    organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description:
-      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
-    sector: 'Сектор',
-    imageUrl:
-      'https://images.unsplash.com/photo-1711390811937-1b061eaf28ea?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  },
-  {
-    date: '09.09.25',
-    title: 'Заголовок мероприятия и выставки (до 120 символов)',
-    duration: '07.07.2025 - 09.07.2025',
-    location: 'Город 7, Страна 0 Город 7, Страна 0',
-    organizer: 'Организатор мероприятия 7 (до 150 символов)',
-    description:
-      'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки.',
-    sector: 'Сектор',
-    imageUrl:
-      'https://images.unsplash.com/photo-1711390811443-ae5a33144f7d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-  },
-];
+import { useExhibitions } from '@shared/hooks/useMainPageData';
 
 export const Exhibitions: React.FC = () => {
+  const { data: exhibitions, isLoading, error } = useExhibitions();
+
   const handleDetailsClick = () => {
     window.location.href = '/exhibitions';
   };
+
+  if (isLoading) {
+    return <div>Loading exhibitions...</div>;
+  }
+
+  if (error || !exhibitions) {
+    return <div>Error loading exhibitions</div>;
+  }
 
   return (
     <section className={styles.exhibitions}>
@@ -56,16 +28,16 @@ export const Exhibitions: React.FC = () => {
       </Typography>
 
       <div className={styles.exhibitionsCards}>
-        {data.map((item, index) => (
+        {exhibitions.map((item) => (
           <EventCard
-            key={index}
-            imageUrl={item.imageUrl}
+            key={item.id}
+            imageUrl={item.images[0]?.image || '/images/default-exhibition.jpg'}
             date={item.date}
             title={item.title}
-            duration={item.duration}
+            duration={item.period}
             location={item.location}
-            organizer={item.organizer}
-            description={item.description}
+            organizer={item.participants}
+            description={item.description.replace(/<[^>]*>/g, '')}
             sector={item.sector}
             onDetailsClick={() => window.open(paths.listExhibitions)}
           />

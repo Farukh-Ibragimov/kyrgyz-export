@@ -61,6 +61,9 @@ footer {
           gap: 3px;
           margin-top: 24px;
           margin-bottom: 20px;
+          p {
+            color: #ffffff;
+          }
           :nth-child(1) {
             margin-bottom: 7px;
           }
@@ -68,6 +71,9 @@ footer {
         @include breakpoint(tablet) {
           .partnersContainerAdaptive {
             display: flex;
+            p {
+              color: #ffffff;
+            }
           }
         }
 
@@ -116,6 +122,7 @@ footer {
         .info {
           display: flex;
           gap: 8px;
+          color: #ffffff;
         }
 
         .socialLinksAdaptive {
@@ -184,6 +191,9 @@ footer {
     margin-bottom: 18px;
     :nth-child(1) {
       margin-bottom: 7px;
+    }
+    p {
+      color: #ffffff;
     }
     @include breakpoint(tablet) {
       display: none;

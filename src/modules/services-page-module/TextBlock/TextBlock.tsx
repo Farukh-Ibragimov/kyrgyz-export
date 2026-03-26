@@ -1,34 +1,24 @@
 import styles from './TextBlock.module.scss';
+import { useServiceCenterProf } from '@shared/hooks/useMainPageData';
 import { Container, Typography } from '@shared/ui';
 
 export const TextBlock = () => {
+  const { data: profData, isLoading } = useServiceCenterProf();
+
+  if (isLoading) {
+    return <div>loading description</div>;
+  }
+
   return (
     <section className={styles.sectionText}>
       <Container className={styles.container}>
         <div className={styles.content}>
           <Typography variant='body' weight='regular' className={styles.servicesBlockText}>
-            Экспортеры Кыргызской Республики могут обращаться в адрес Центра для получения
-            информации относительно аналитики внешних рынков, получения рекомендации и выбору
-            целевого рынка, участия в торговых миссиях и зарубежных выставках. Основными задачами
-            Центра является рекомендация целевого рынка для отечественного экспортера и организация
-            площадки для встречи с потенциальными покупателями как внутри страны, так и за ее
-            пределами.
-          </Typography>
-
-          <Typography variant='body' weight='regular' className={styles.servicesBlockText}>
-            Экспортеры Кыргызской Республики могут обращаться в адрес Центра для получения
-            информации относительно аналитики внешних рынков, получения рекомендации и выбору
-            целевого рынка, участия в торговых миссиях и зарубежных выставках. Основными задачами
-            Центра является рекомендация целевого рынка для отечественного экспортера и организация
-            площадки для встречи с потенциальными покупателями как внутри страны, так и за ее
-            пределами.
-          </Typography>
-
-          <Typography variant='body' weight='regular' className={styles.servicesBlockText}>
-            Отечественные производители, экспортеры в целях получения оперативной информации по всем
-            вопросам, связанных с экспортом, могут воспользоваться порталом Центра, подписаться на
-            официальной страничке в Facebook. Контакты: 0 312 62 05 17; +996 550 305 305. Более
-            подробную информацию об услугах для экспортеров можете ознакомиться ниже.
+            <span
+              dangerouslySetInnerHTML={{
+                __html: profData?.[0]?.down_description || '',
+              }}
+            ></span>
           </Typography>
         </div>
       </Container>
