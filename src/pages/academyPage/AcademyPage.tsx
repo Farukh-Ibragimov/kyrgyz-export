@@ -5,21 +5,23 @@ import {
   ExportStepsPromo,
 } from '@modules/academy-page-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useExportAcademyBanner } from '@shared/hooks/useMainPageData';
+import { useExportAcademyBanner, useExportAcademyFilters } from '@hooks/useExportAcademy';
 import { FC } from 'react';
 
 export const AcademyPage: FC = () => {
   const { data: academyBanner, isLoading, error } = useExportAcademyBanner();
+  const { data: academyFilters } = useExportAcademyFilters();
 
   if (isLoading) {
     return <div>Loading academy...</div>;
   }
 
   if (error || !academyBanner) {
-    return <div>Error loading academy</div>;
+    return <div>Error loa ding academy</div>;
   }
 
   const heroData = {
+    id: academyBanner.id,
     image: { src: academyBanner.image, alt: academyBanner.title },
     title: academyBanner.title,
     description: academyBanner.description.replace(/<[^>]*>/g, ''),
@@ -30,7 +32,7 @@ export const AcademyPage: FC = () => {
       <CustomHeroBlock data={heroData} />
       <ExportStepsPromo />
       <AcademyFiltersBlock />
-      <AcademyTabsBlock />
+      <AcademyTabsBlock categoriesData={academyFilters} />
       <AcademyCoursesBlock />
     </div>
   );

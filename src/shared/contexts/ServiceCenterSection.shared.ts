@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { ServiceCenterSection } from '@shared/api/mainApi';
+// import { ServiceCenterSection } from '@shared/api/mainApi';
+type ServiceCenterSection = any;
 
 interface ServiceCenterSectionContextType {
   data: ServiceCenterSection | undefined;

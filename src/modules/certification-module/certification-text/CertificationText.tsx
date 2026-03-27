@@ -1,7 +1,7 @@
 import styles from './CertificationText.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import { useCertificationList } from '@shared/hooks/useMainPageData';
+import { useCertificationList } from '@hooks/useCertification';
 import { FC } from 'react';
 
 export const CertificationText: FC = () => {

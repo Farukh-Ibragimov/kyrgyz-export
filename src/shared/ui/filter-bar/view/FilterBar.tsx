@@ -2,12 +2,22 @@ import styles from './FilterBar.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconBurgerClose, IconFilter } from '@shared/assets/icons';
 import { IconArrowDown, IconReset } from '@shared/assets/icons/Icons';
-import { FILTERS } from '@shared/constants/consts';
 import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
 
-export const FilterBar: FC = () => {
+interface FilterBarProps {
+  filtersData?: {
+    sectors?: Array<{ id: number; name: string }>;
+    countries?: Array<{ id: number; name: string }>;
+    statuses?: Array<{ id: number; name: string }>;
+    months?: Array<{ id: number; name: string }>;
+    categories?: Array<{ id: number; name: string }>;
+  };
+  isLoading?: boolean;
+}
+
+export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
   const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -33,8 +43,17 @@ export const FilterBar: FC = () => {
 
   const resetAll = () => setSelected({});
 
-  const renderFilters = () =>
-    FILTERS.map((filter) => {
+  const renderFilters = () => {
+    if (isLoading || !filtersData) return <div>Loading filters...</div>;
+
+    const filters = [
+      { key: 'sectors', label: 'Сектор', options: filtersData.sectors || [] },
+      { key: 'countries', label: 'Страны', options: filtersData.countries || [] },
+      { key: 'statuses', label: 'Статус', options: filtersData.statuses || [] },
+      { key: 'months', label: 'Месяцы', options: filtersData.months || [] },
+    ];
+
+    return filters.map((filter) => {
       const isOpen = open === filter.key;
 
       return (
@@ -49,14 +68,14 @@ export const FilterBar: FC = () => {
           {isOpen && (
             <div className={styles.opened}>
               {filter.options.map((opt) => (
-                <label key={opt.value}>
+                <label key={opt.id}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key]?.includes(opt.value) || false}
-                    onChange={() => toggleOption(filter.key, opt.value)}
+                    checked={selected[filter.key]?.includes(opt.name) || false}
+                    onChange={() => toggleOption(filter.key, opt.name)}
                   />
                   <Typography variant='microBody' color='black'>
-                    {opt.label}
+                    {opt.name}
                   </Typography>
                 </label>
               ))}
@@ -65,6 +84,7 @@ export const FilterBar: FC = () => {
         </div>
       );
     });
+  };
 
   return (
     <MultiContainer className={styles.section}>

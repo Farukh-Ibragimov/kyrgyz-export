@@ -5,13 +5,30 @@ import {
   PdfSlider,
   ReviewsBlock,
 } from '@modules/steps-to-export-page-module';
-import { DataHeroBlock } from '@shared/constants/consts';
 import { FC } from 'react';
+import { useStepsExportingBanner } from '@hooks/useStepsExporting';
 
 export const StepsToExportPage: FC = () => {
+  const { data: bannerData, isLoading, error } = useStepsExportingBanner();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !bannerData) {
+    return <div>Error loading banner</div>;
+  }
+
+  const heroData = {
+    id: bannerData.id,
+    image: { src: bannerData.image, alt: bannerData.title },
+    title: bannerData.title,
+    description: bannerData.description.replace(/<[^>]*>/g, ''),
+  };
+ 
   return (
     <div className='steps-to-export-page'>
-      <CustomHeroBlock data={DataHeroBlock.steps} />
+      <CustomHeroBlock data={heroData} />
       <ExportStepsBlock />
       <ReviewsBlock />
       <GuidesBlock />

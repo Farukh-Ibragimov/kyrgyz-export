@@ -3,25 +3,24 @@ import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
-import { useAnalyticsProducts } from '@shared/hooks/useMainPageData';
+import { useAnalytics } from '@hooks/useAnalytics';
 import { useNavigate } from 'react-router-dom';
 
 export const AnalyticsCardsBlock: FC = () => {
-  const { data: analyticsProducts, isLoading, error } = useAnalyticsProducts();
+  const { data: analyticsData, isLoading, error } = useAnalytics();
   const [currentPage, setCurrentPage] = useState(1);
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
   const navigate = useNavigate();
 
   const totalPages = useMemo(() => {
-    if (!analyticsProducts) return 0;
-    return Math.ceil(analyticsProducts.length / itemsPerPage);
-  }, [analyticsProducts, itemsPerPage]);
+    if (!analyticsData) return 0;
+    return Math.ceil(analyticsData.count / itemsPerPage);
+  }, [analyticsData, itemsPerPage]);
 
   const paginatedAnalytics = useMemo(() => {
-    if (!analyticsProducts) return [];
-    const start = (currentPage - 1) * itemsPerPage;
-    return analyticsProducts.slice(start, start + itemsPerPage);
-  }, [currentPage, itemsPerPage, analyticsProducts]);
+    if (!analyticsData?.results) return [];
+    return analyticsData.results;
+  }, [analyticsData]);
 
   const handleDetailsClick = (id: number) => {
     navigate(`/analytics/${id}`);
@@ -35,7 +34,7 @@ export const AnalyticsCardsBlock: FC = () => {
     return <div>Loading analytics...</div>;
   }
 
-  if (error || !analyticsProducts) {
+  if (error || !analyticsData) {
     return <div>Error loading analytics</div>;
   }
 
@@ -43,7 +42,7 @@ export const AnalyticsCardsBlock: FC = () => {
     <section className={styles.analyticsCards}>
       <div className={styles.container}>
         <div className={styles.cards}>
-          {paginatedAnalytics.map((item) => (
+          {paginatedAnalytics.map((item: any) => (
             <AnalyticsCard
               key={item.id}
               imageUrl={item.images[0]?.image || '/images/default-analytics.jpg'}
@@ -57,11 +56,13 @@ export const AnalyticsCardsBlock: FC = () => {
           ))}
         </div>
 
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={(val) => setCurrentPage(val)}
-        />
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={(val) => setCurrentPage(val)}
+          />
+        )}
       </div>
     </section>
   );

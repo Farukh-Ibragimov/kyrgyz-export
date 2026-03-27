@@ -2,7 +2,7 @@ import styles from './CertificationButtons.module.scss';
 import { SocialLinks } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Container } from '@shared/ui/container/view/Container';
-import { useCertificationList } from '@shared/hooks/useMainPageData';
+import { useCertificationList } from '@hooks/useCertification';
 import { FC } from 'react';
 
 export const CertificationButtons: FC = () => {

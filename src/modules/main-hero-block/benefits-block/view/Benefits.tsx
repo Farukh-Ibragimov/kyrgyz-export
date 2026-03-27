@@ -3,7 +3,7 @@ import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
-import { useExportBenefits } from '@shared/hooks/useMainPageData';
+import { useExportBenefits } from '@hooks/useMainPage';
 
 export const Benefits: React.FC = () => {
   const { data: exportBenefits, isLoading, error } = useExportBenefits();
@@ -43,7 +43,7 @@ export const Benefits: React.FC = () => {
           {benefit.title}
         </Typography>
         <Typography variant='body' weight='regular' className={styles.description}>
-          {benefit.description.replace(/<[^>]*>/g, '')}
+          <span dangerouslySetInnerHTML={{ __html: benefit.description }} />
         </Typography>
       </div>
       <CustomButton

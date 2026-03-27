@@ -1,7 +1,7 @@
 import styles from './MissionDetailPage.module.scss';
 import { FC, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { useMissionDetail } from '@shared/hooks/useMainPageData';
+import { useMissionDetail } from '@hooks/useMission';
 import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 
@@ -39,7 +39,7 @@ export const MissionDetailPage: FC = () => {
   return (
     <section>
       <Container className={styles.container}>
-        <BreadCrumbs color='black' />
+        <BreadCrumbs color='black' paths={['listExhibitions', title || 'Миссия']} />
 
         <div className={styles.upperBox}>
           <Typography variant='h2' weight='semiBold'>
@@ -49,31 +49,7 @@ export const MissionDetailPage: FC = () => {
           <Typography variant='body' color='description-grey'>
             Дата: {date}
           </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Период: {missionDetail.period}
-          </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Место: {missionDetail.location}
-          </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Категория: {missionDetail.card_category}
-          </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Сектор: {missionDetail.sector}
-          </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Страна: {missionDetail.country}
-          </Typography>
-
-          <Typography variant='body' color='description-grey'>
-            Статус: {missionDetail.status}
-          </Typography>
-
+          
           <Typography variant='body' className={styles.participants}>
             <div dangerouslySetInnerHTML={{ __html: missionDetail.participants }} />
           </Typography>

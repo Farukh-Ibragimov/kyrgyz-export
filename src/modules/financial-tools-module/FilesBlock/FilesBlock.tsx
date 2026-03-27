@@ -3,31 +3,12 @@ import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import { BriefCard } from '@shared/ui/cards/briefCard/BriefCard';
 import React from 'react';
+import { useFinance } from '@hooks/useFinance';
 
 export const FilesBlock: React.FC = () => {
-  const files = [
-    {
-      id: '1',
-      title: 'Практическое руководство по финансированию...',
-      date: '07.07.2025',
-      memory: '1.2 MB',
-      downloadId: '1'
-    },
-    {
-      id: '2',
-      title: 'Как снизить риски при экспорте: кредитование...',
-      date: '07.07.2025',
-      memory: '1.2 MB',
-      downloadId: '2'
-    },
-    {
-      id: '3',
-      title: 'Финансовые инструменты для поддержки экс...',
-      date: '07.07.2025',
-      memory: '1.2 MB',
-      downloadId: '3'
-    }
-  ];
+  const { data: financeData } = useFinance();
+
+  const files = financeData?.files || [];
 
   return (
     <section className={styles.section}>
@@ -38,13 +19,13 @@ export const FilesBlock: React.FC = () => {
           </Typography>
           
           <div className={styles.filesList}>
-            {files.map((file) => (
+            {files.map((file: any) => (
               <BriefCard
                 key={file.id}
                 title={file.title}
-                date={file.date}
-                memory={file.memory}
-                downloadId={file.downloadId}
+                date={file.data}
+                memory={file.pdf ? 'PDF файл' : '0.0 MB'}
+                fileUrl={file.pdf}
               />
             ))}
           </div>

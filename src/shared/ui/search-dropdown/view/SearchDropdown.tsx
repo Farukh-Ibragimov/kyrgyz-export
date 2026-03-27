@@ -156,12 +156,6 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
             </div>
           )}
         </div>
-
-        <div className={styles.consultationButton}>
-          <button className={styles.consultationBtn} onClick={handleConsultationClick}>
-            Получить консультацию
-          </button>
-        </div>
       </div>
     </div>
   );

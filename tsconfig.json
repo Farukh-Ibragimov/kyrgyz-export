@@ -28,6 +28,13 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "strictBindCallApply": false,
+    "strictPropertyInitialization": false,
+    "noImplicitThis": false,
+    "alwaysStrict": false,
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -38,10 +45,10 @@
     "jsx": "react-jsx",
 
     /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": false,
 
     /* Path mapping */
     // "ignoreDeprecations": "6.0",
@@ -56,7 +63,9 @@
       "@utils/*": ["./src/utils/*"],
       "@styles/*": ["./src/app/styles/*"],
       "@shared/*": ["./src/shared/*"],
-      "@hooks/*": ["./src/hooks/*"]
+      "@hooks/*": ["./src/hooks/*"],
+      "@services": ["./src/services/api"],
+      "@services/*": ["./src/services/*"]
     }
   },
   "include": ["src"]

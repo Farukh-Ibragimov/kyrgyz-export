@@ -1,5 +1,5 @@
 import { ServiceCenterProfContext } from './ServiceCenterProfContext.shared';
-import { useServiceCenterProf } from '@shared/hooks/useMainPageData';
+import { useServiceCenterProf } from '@hooks/useServicesCenter';
 import { ReactNode } from 'react';
 
 export const ServiceCenterProfProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

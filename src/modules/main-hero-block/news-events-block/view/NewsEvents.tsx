@@ -4,24 +4,35 @@ import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
 import React from 'react';
-import { useNews } from '@shared/hooks/useMainPageData';
+import { useNews } from '@hooks/useNews';
 import { useNavigate } from 'react-router-dom';
 
 export const NewsEvents: React.FC = () => {
-  const { data: news, isLoading, error } = useNews();
+  const { data: newsData, isLoading, error } = useNews();
   const navigate = useNavigate();
 
   if (isLoading) {
     return <div>Loading news...</div>;
   }
 
-  if (error || !news) {
+  if (error || !newsData) {
     return <div>Error loading news</div>;
   }
 
   const handleDetailsClick = () => {
     navigate(paths.news);
   };
+
+  const transformedNews = newsData.results.map((item: any) => ({
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    fullDesc: item.description,
+    date: item.date,
+    images: [{ image: item.images[0]?.image || '/images/default-news.jpg' }],
+    category: 'announcements' as const,
+    sector: item.category,
+  }));
 
   return (
     <section className={styles.newsEvents}>
@@ -30,7 +41,7 @@ export const NewsEvents: React.FC = () => {
       </Typography>
 
       <div className={styles.cards}>
-        {news.slice(0, 3).map((item) => (
+        {transformedNews.slice(0, 3).map((item) => (
           <NewsEventCard
             key={item.id}
             id={item.id}

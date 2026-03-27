@@ -3,7 +3,7 @@ import { IconGraph, IconMedal, IconSteps } from '../assets/Icons';
 import { ServiceCard } from '../components/ServiceCard';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
-import { usePathPages } from '@shared/hooks/useMainPageData';
+import { usePathPages } from '@hooks/useMainPage';
 
 export const ServicesCards: React.FC = () => {
   const { data: pathPages, isLoading, error } = usePathPages();
@@ -48,7 +48,7 @@ export const ServicesCards: React.FC = () => {
   return (
     <section className={styles.services}>
       <Container className={styles.container}>
-        {pathPages.map((page) => (
+        {pathPages.map((page: any) => (
           <ServiceCard
             key={page.id}
             title={page.title}

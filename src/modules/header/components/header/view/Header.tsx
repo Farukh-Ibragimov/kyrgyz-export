@@ -114,7 +114,7 @@ export const Header: FC = () => {
       </div>
       {isContactModalOpen && (
         <Modal onClose={handleCloseModal}>
-          <ContactForm />
+          <ContactForm onSuccess={handleCloseModal} />
         </Modal>
       )}
     </header>

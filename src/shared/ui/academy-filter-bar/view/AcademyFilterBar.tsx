@@ -2,12 +2,13 @@ import styles from './AcademyFilterBar.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconArrowDown, IconReset } from '@shared/assets/icons/Icons';
 import { IconBurgerClose, IconFilter } from '@shared/assets/icons';
-import { ACADEMY_FILTERS } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
+import { useExportAcademyFilters } from '@hooks/useExportAcademy';
 
 export const AcademyFilterBar: FC = () => {
+  const { data: filtersData, isLoading } = useExportAcademyFilters();
   const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -33,8 +34,16 @@ export const AcademyFilterBar: FC = () => {
 
   const resetAll = () => setSelected({});
 
-  const renderFilters = () =>
-    ACADEMY_FILTERS.map((filter) => {
+  const renderFilters = () => {
+    if (isLoading || !filtersData) return <div>Loading filters...</div>;
+
+    const filters = [
+      { key: 'products', label: 'Продукты', options: filtersData.products },
+      { key: 'countries', label: 'Страны', options: filtersData.countries },
+      { key: 'years', label: 'Годы', options: filtersData.years },
+    ];
+
+    return filters.map((filter) => {
       const isOpen = open === filter.key;
 
       return (
@@ -48,14 +57,14 @@ export const AcademyFilterBar: FC = () => {
 
           {isOpen && (
             <div className={styles.opened}>
-              {filter.options.map((opt) => (
-                <label key={opt.value} className={styles.optionItem}>
+              {filter.options.map((opt: any) => (
+                <label key={opt.id} className={styles.optionItem}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key]?.includes(opt.value) || false}
-                    onChange={() => toggleOption(filter.key, opt.value)}
+                    checked={selected[filter.key]?.includes(opt.name) || false}
+                    onChange={() => toggleOption(filter.key, opt.name)}
                   />
-                  <Typography variant='microBody'>{opt.label}</Typography>
+                  <Typography variant='microBody'>{opt.name}</Typography>
                 </label>
               ))}
             </div>
@@ -63,6 +72,7 @@ export const AcademyFilterBar: FC = () => {
         </div>
       );
     });
+  };
 
   return (
     <div className={styles.section}>

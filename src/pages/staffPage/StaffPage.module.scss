@@ -1,0 +1,55 @@
+.container {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.section {
+  margin-top: 60px;
+}
+
+.sectionTitle {
+  margin-bottom: 24px;
+  color: var(--primary-color, #0066B3);
+}
+
+.sectionDesc {
+  margin-bottom: 40px;
+  line-height: 1.6;
+  color: var(--text-grey, #4D4D4D);
+}
+
+.department {
+  margin-top: 40px;
+}
+
+.departmentTitle {
+  margin-bottom: 30px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E6E6E6;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.staffCard {
+  height: 100%;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 720px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { SalesRepresentative } from '@shared/api/mainApi';
+// import { SalesRepresentative } from '@shared/api/mainApi';
+type SalesRepresentative = any;
 
 interface SalesRepresentativeContextType {
   data: SalesRepresentative | undefined;

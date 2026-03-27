@@ -4,7 +4,7 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
-import { useExhibitions } from '@shared/hooks/useMainPageData';
+import { useExhibitions } from '@hooks/useMission';
 
 export const Exhibitions: React.FC = () => {
   const { data: exhibitions, isLoading, error } = useExhibitions();
@@ -39,7 +39,7 @@ export const Exhibitions: React.FC = () => {
             organizer={item.participants}
             description={item.description.replace(/<[^>]*>/g, '')}
             sector={item.sector}
-            onDetailsClick={() => window.open(paths.listExhibitions)}
+            onDetailsClick={() => (window.location.href = `${paths.listExhibitions}/${item.id}`)}
           />
         ))}
       </div>

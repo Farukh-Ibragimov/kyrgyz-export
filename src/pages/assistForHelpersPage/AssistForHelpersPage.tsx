@@ -1,13 +1,42 @@
 import { FC } from 'react';
 import { Assistance } from '@modules/assistance-for-exporters/view/Assistance';
-import { DataHeroBlock, helpTradeHouses } from '@shared/constants/consts';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { useAssistanceExportersBanner, useAssistanceExporters } from '@hooks/useAssistanceExporters';
 
 export const AssistForHelpersPage: FC = () => {
+  const { data: assistanceBanner, isLoading: isBannerLoading } = useAssistanceExportersBanner();
+  const { data: assistanceCards, isLoading: isCardsLoading } = useAssistanceExporters();
+
+  if (isBannerLoading || isCardsLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!assistanceBanner) {
+    return <div>Error loading data</div>;
+  }
+
+  const heroData = {
+    id: assistanceBanner.id,
+    image: { src: assistanceBanner.image, alt: assistanceBanner.title },
+    title: assistanceBanner.title,
+    description: assistanceBanner.banner_description?.replace(/<[^>]*>/g, '') || '',
+  };
+
+  const adaptedCards = assistanceCards?.results?.map((card: any) => ({
+    id: card.id,
+    imageUrl: card.images?.[0]?.image || '',
+    imageAlt: card.title,
+    title: card.title,
+    description: card.description?.replace(/<[^>]*>/g, '') || '',
+    onLearnMoreClick: () => {}, // Handled by cards if needed
+  })) || [];
+
+  const downDescription = assistanceBanner.down_description?.replace(/<[^>]*>/g, '') || '';
+
   return (
     <>
-      <CustomHeroBlock data={DataHeroBlock.helpForExp} />
-      <Assistance tradeHouses={helpTradeHouses} />
+      <CustomHeroBlock data={heroData} />
+      <Assistance tradeHouses={adaptedCards} downDescription={downDescription} />
     </>
   );
 };

@@ -11,7 +11,7 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
     <div
       className={styles.section}
       style={{
-        background: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${image})`,
+        background: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${typeof image === 'string' ? image : image.src})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',

@@ -3,7 +3,7 @@ import { Typography } from '@shared/ui';
 import { AcademyFilterBar } from '@shared/ui/academy-filter-bar/view/AcademyFilterBar';
 import { Container } from '@shared/ui/container/view/Container';
 import { FC } from 'react';
-import { useAnalyticsFilters } from '@shared/hooks/useMainPageData';
+import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 export const AnalyticsFiltersBlock: FC = () => {
   const { data: analyticsFilters, isLoading, error } = useAnalyticsFilters();

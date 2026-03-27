@@ -1,5 +1,5 @@
 import { HeaderFooterContext } from './HeaderFooterContext.shared';
-import { useHeaderFooter } from '@shared/hooks/useMainPageData';
+import { useHeaderFooter } from '@hooks/useMainPage';
 import React, { ReactNode } from 'react';
 
 export const HeaderFooterProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

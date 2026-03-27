@@ -5,11 +5,11 @@ import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { Container } from '@shared/ui/container/view/Container';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
-import { useBanner } from '@shared/hooks/useMainPageData';
+import { useMainBanner } from '@hooks/useMainPage';
 
 export const MainHero: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const { data: banner, isLoading, error } = useBanner();
+  const { data: banner, isLoading, error } = useMainBanner();
 
   const handleConsultationClick = () => {
     setIsContactModalOpen(true);
@@ -51,19 +51,27 @@ export const MainHero: React.FC = () => {
           </div>
 
           <div className={styles.media}>
-            <video
-              className={styles.video}
-              controls
-              controlsList='nodownload'
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster='/images/video-poster.jpg'
-            >
-              <source src={banner.video} type='video/mp4' />
-              Ваш браузер не поддерживает видео
-            </video>
+            {banner.video ? (
+              <video
+                className={styles.video}
+                controls
+                controlsList='nodownload'
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster='/images/video-poster.jpg'
+              >
+                <source src={banner.video} type='video/mp4' />
+                Ваш браузер не поддерживает видео
+              </video>
+            ) : banner.image ? (
+              <img
+                className={styles.video}
+                src={banner.image}
+                alt="Banner"
+              />
+            ) : null}
           </div>
         </Container>
       </section>

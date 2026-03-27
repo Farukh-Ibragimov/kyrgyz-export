@@ -259,7 +259,7 @@ export const TestPage = () => {
           title='Заголовок новости 1 — короткий и ёмкий (до 120 символов)'
           date='07.07.2025'
           memory='1.2 MB'
-          downloadId='123'
+          fileUrl='https://example.com/sample.pdf'
         />
       </div>
     </div>

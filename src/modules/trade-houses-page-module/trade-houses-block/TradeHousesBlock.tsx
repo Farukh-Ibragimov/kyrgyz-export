@@ -3,14 +3,19 @@ import { Container } from '@shared/ui/container/view/Container';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 import React from 'react';
 import { Typography } from '@shared/ui';
-import { useTradingHouses } from '@shared/hooks/useMainPageData';
+import { useNavigate } from 'react-router-dom';
+import { paths } from '@shared/constants/consts';
+import { useTradingHouses } from '@hooks/useTradingHouses';
 
 export const TradeHousesBlock: React.FC = () => {
-  const { data: houseData = [], isLoading } = useTradingHouses();
+  const { data: sectionData, isLoading, error } = useTradingHouses();
+  const navigate = useNavigate();
 
-  if (isLoading) {
-    return <div>loading...</div>;
-  }
+  if (isLoading) return <div>loading...</div>;
+  if (error) return <div>Error loading data</div>;
+
+  // API returns array directly, not paginated response
+  const dataArray = sectionData || [];
 
   return (
     <section className={styles.tradeHousesBlock}>
@@ -19,15 +24,20 @@ export const TradeHousesBlock: React.FC = () => {
           Торговые дома
         </Typography>
         <div className={styles.cards}>
-          {houseData.map((tradeHouse) => (
-            <TradeHouseCard
+          {dataArray.map((tradeHouse: any) => (
+            <div
               key={tradeHouse.id}
-              imageUrl={tradeHouse.images}
-              imageAlt={tradeHouse.title}
-              title={tradeHouse.title}
-              description={tradeHouse.description}
-              className={styles.tradeHouseCard}
-            />
+              onClick={() => navigate(`${paths.tradeHouses}/${tradeHouse.id}`)}
+              style={{ cursor: 'pointer' }}
+            >
+              <TradeHouseCard
+                imageUrl={tradeHouse.images?.[0]?.image || ''}
+                imageAlt={tradeHouse.title}
+                title={tradeHouse.title}
+                description={tradeHouse.description}
+                className={styles.tradeHouseCard}
+              />
+            </div>
           ))}
         </div>
       </Container>

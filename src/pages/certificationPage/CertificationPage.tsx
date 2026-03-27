@@ -2,7 +2,7 @@ import { CertificationText } from '@modules/certification-module';
 import { CertificationButtons } from '@modules/certification-module/certification-buttons/CertificationButtons';
 import { CertificationSlider } from '@modules/certification-module/certification-slider/CertificationSlider';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useCertificationBanner } from '@shared/hooks/useMainPageData';
+import { useCertificationBanner } from '@hooks/useCertification';
 import { FC } from 'react';
 
 export const CertificationPage: FC = () => {
@@ -17,6 +17,7 @@ export const CertificationPage: FC = () => {
   }
 
   const heroData = {
+    id: certificationBanner.id,
     image: { src: certificationBanner.image, alt: certificationBanner.title },
     title: certificationBanner.title,
     description: certificationBanner.description.replace(/<[^>]*>/g, ''),

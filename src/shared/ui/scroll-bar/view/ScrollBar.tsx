@@ -70,7 +70,7 @@ export const ScrollBar = <T extends string>({
       onMouseMove={handleMouseMove}
       onWheel={handleWheel}
     >
-      {items.map(({ key, label }) => (
+      {items.map(({ key, name }) => (
         <button
           key={key}
           className={classNames(styles.btn, classNameButton, {
@@ -79,7 +79,7 @@ export const ScrollBar = <T extends string>({
           })}
           onClick={() => onSelect(key)}
         >
-          {label}
+          {name}
         </button>
       ))}
     </div>

@@ -1,10 +1,8 @@
 export interface TradeHouseCardProps {
-  imageUrl: {
-    id: number;
-    image: string;
-  }[];
+  imageUrl: string;
   imageAlt?: string;
   title: string;
+  down_description?: string;
   description: string;
   onLearnMoreClick?: () => void;
   className?: string;
