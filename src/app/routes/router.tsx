@@ -5,19 +5,21 @@ import { AcademyPage } from '@pages/academyPage/AcademyPage';
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage';
 import { AnalyticsDetailPage } from '@pages/analyticsDetailPage/AnalyticsDetailPage';
 import { AssistForHelpersPage } from '@pages/assistForHelpersPage/AssistForHelpersPage';
+import { AssistanceDetailsPage } from '@pages/assistanceDetailsPage/AssistanceDetailsPage';
 import { CertificationPage } from '@pages/certificationPage/CertificationPage';
 import { ErrorPage } from '@pages/errorPage/ErrorPage';
 import { ExportAcceleratorPage } from '@pages/exportAcceleratorPage/ExportAccelerator';
 import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage';
+import { ExportCaravanDetailPage } from '@pages/exportCaravanDetailPage/ExportCaravanDetailPage';
 import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage';
 import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
 import { MainPage } from '@pages/mainPage/MainPage';
 import { MissionDetailPage } from '@pages/missionDetailPage/MissionDetailPage';
-import { NewsDetailPage } from '@pages/newsDetailPage/NewsDetailPage';
+import { NewsDetailsPage } from '@pages/newsDetailsPage/NewsDetailsPage';
 import { NewsPage } from '@pages/newsPage/NewsPage';
-// import { NewsDetailsPage } from '@pages/newsDetailsPage/NewsDetailsPage';
 import { PartnersPage } from '@pages/partnersPage/PartnersPage';
+import { PartnerDetailPage } from '@pages/partnerDetailPage/PartnerDetailPage';
 import { RexPage } from '@pages/REXPage/RexPage';
 import { SearchPage } from '@pages/searchPage/SearchPage';
 import { ServicesPage } from '@pages/servicesPage/ServicesPage';
@@ -27,9 +29,11 @@ import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
 import { TestPage } from '@pages/testPage/TestPage';
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
+import { TradeHouseDetailPage } from '@pages/tradeHouseDetailPage/TradeHouseDetailPage';
+import { SalesRepresentativeDetailPage } from '@pages/salesRepresentativeDetailPage/SalesRepresentativeDetailPage';
 import { VendorPage } from '@pages/vendorPage/VendorPage';
 import { VendorsPage } from '@pages/vendorsPage/VendorsPage';
-import { NewsDetailsPage } from '@pages/newsDetailsPage/NewsDetailsPage';
+import { ServiceProviderDetailPage } from '@pages/serviceProviderDetailPage/ServiceProviderDetailPage';
 import { paths } from '@shared/constants/consts';
 import { createBrowserRouter } from 'react-router-dom';
 
@@ -57,7 +61,7 @@ export const router = () =>
           element: <ListExhibitionsPage />,
         },
         {
-          path: '/mission/:id',
+          path: 'exhibitions/:id',
           element: <MissionDetailPage />,
         },
         {
@@ -67,6 +71,14 @@ export const router = () =>
         {
           path: paths.tradeHouses,
           element: <TradeHousesPage />,
+        },
+        {
+          path: `${paths.tradeHouses}/:id`,
+          element: <TradeHouseDetailPage />,
+        },
+        {
+          path: `${paths.tradeHouses}/representative/:id`,
+          element: <SalesRepresentativeDetailPage />,
         },
         {
           path: paths.stepsToExport,
@@ -97,6 +109,10 @@ export const router = () =>
           element: <ExportCaravanPage />,
         },
         {
+          path: `${paths.exportCaravan}/:id`,
+          element: <ExportCaravanDetailPage />,
+        },
+        {
           path: paths.staff,
           element: <StaffPage />,
         },
@@ -113,12 +129,20 @@ export const router = () =>
           element: <PartnersPage />,
         },
         {
+          path: `${paths.partners}/:id`,
+          element: <PartnerDetailPage />,
+        },
+        {
           path: paths.rex,
           element: <RexPage />,
         },
         {
           path: paths.vendors,
           element: <VendorsPage />,
+        },
+        {
+          path: `${paths.vendors}/:id`,
+          element: <ServiceProviderDetailPage />,
         },
         {
           path: paths.vendor,
@@ -129,12 +153,16 @@ export const router = () =>
           element: <AssistForHelpersPage />,
         },
         {
+          path: `${paths.assistForHelpers}/:id`,
+          element: <AssistanceDetailsPage />,
+        },
+        {
           path: paths.news,
           element: <NewsPage />,
         },
         {
           path: '/news/:id',
-          element: <NewsDetailPage />,
+          element: <NewsDetailsPage />,
         },
         {
           path: paths.exportAccelerator,

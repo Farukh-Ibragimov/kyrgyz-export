@@ -1,21 +1,22 @@
 import styles from './AcademyCoursesBlock.module.scss';
 import { AcademyModal } from './components/AcademyModal';
-import { ExportAcademyCard } from '@shared/api/mainApi';
 import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { Container } from '@shared/ui';
-import { useExportAcademyCards } from '@shared/hooks/useMainPageData';
+import { useExportAcademy } from '@hooks/useExportAcademy';
 
 export const AcademyCoursesBlock: FC = () => {
-  const { data: courses, isLoading, error } = useExportAcademyCards();
+  const { data: academyData, isLoading, error } = useExportAcademy();
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
-  const [selectedCourse, setSelectedCourse] = useState<ExportAcademyCard | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== 'undefined' ? window.innerWidth : 1200,
   );
+
+  const courses = academyData?.results || [];
 
   const itemsPerPage = useMemo(() => {
     if (windowWidth <= 720) return 4;
@@ -24,17 +25,16 @@ export const AcademyCoursesBlock: FC = () => {
   }, [windowWidth]);
 
   const totalPages = useMemo(() => {
-    if (!courses) return 0;
-    return Math.ceil(courses.length / itemsPerPage);
-  }, [courses, itemsPerPage]);
+    if (!academyData) return 0;
+    return Math.ceil(academyData.count / itemsPerPage);
+  }, [academyData, itemsPerPage]);
 
   const paginatedCourses = useMemo(() => {
     if (!courses) return [];
-    const start = (currentPage - 1) * itemsPerPage;
-    return courses.slice(start, start + itemsPerPage);
-  }, [currentPage, itemsPerPage, courses]);
+    return courses;
+  }, [courses]);
 
-  const handleDetailsClick = (course: ExportAcademyCard) => {
+  const handleDetailsClick = (course: any) => {
     setSelectedCourse(course);
     setOpenModal(true);
   };

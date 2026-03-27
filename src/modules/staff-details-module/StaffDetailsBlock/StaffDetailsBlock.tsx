@@ -1,5 +1,4 @@
 import styles from './StaffDetailsBlock.module.scss';
-import { leadershipData } from '../data/staff-details-data';
 import { Typography } from '@shared/ui';
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
 import { FC, useMemo, useState } from 'react';
@@ -7,40 +6,53 @@ import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { Container } from '@shared/ui/container/view/Container';
 import { useParams } from 'react-router-dom';
 import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
+import { useAboutCenterStructure } from '@hooks/useAboutCenter';
+import type { StructureItem, Department, StaffCard } from '../../../types/api';
 
-interface StaffDetailsBlockProps {
-  department?: string;
-}
-
-export const StaffDetailsBlock: FC<StaffDetailsBlockProps> = () => {
+export const StaffDetailsBlock: FC = () => {
   const { departmentId } = useParams<{ departmentId: string }>();
-  // console.log(departmentId);
-
-  const getTitle = () => {
-    switch (departmentId) {
-      case 'leadership':
-        return 'Руководство и административный отдел';
-        break;
-      case 'exportDevelopment':
-        return ' Отдел по развитию экспорта';
-        break;
-      case 'financialEconomic':
-        return 'Финансово-экономический отдел';
-        break;
-      case 'marketingInternational':
-        return 'Отдел маркетинга и международных связей';
-        break;
-    }
-  };
+  const { data: structure, isLoading } = useAboutCenterStructure();
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 18;
+  const itemsPerPage = 8;
 
-  const totalPages = Math.ceil(leadershipData.length / itemsPerPage);
+  const currentSection = useMemo(() => {
+    if (!structure || !departmentId) return null;
+    
+    // Check if ID is numeric
+    const idNum = Number(departmentId);
+    if (!isNaN(idNum)) {
+      return structure.results.find((item: StructureItem) => item.id === idNum);
+    }
+    
+    // Map legacy string IDs to names (for compatibility)
+    const nameMap: Record<string, string> = {
+      leadership: 'Руководство и административный отдел',
+      exportDevelopment: 'Отдел по развитию экспорта',
+      financialEconomic: 'Финансово-экономический отдел',
+      marketingInternational: 'Отдел маркетинга и международных связей',
+    };
+    
+    const targetTitle = nameMap[departmentId];
+    return structure.results.find((item: StructureItem) => item.title === targetTitle);
+  }, [structure, departmentId]);
+
+  const allStaff = useMemo(() => {
+    if (!currentSection) return [];
+    // Concatenate all staff from all departments in this section
+    return currentSection.departments.reduce((acc: StaffCard[], dept: Department) => {
+      return [...acc, ...dept.cards];
+    }, []);
+  }, [currentSection]);
+
+  const totalPages = Math.ceil(allStaff.length / itemsPerPage);
 
   const paginatedStaff = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
-    return leadershipData.slice(start, start + itemsPerPage);
-  }, [currentPage, leadershipData]);
+    return allStaff.slice(start, start + itemsPerPage);
+  }, [currentPage, allStaff]);
+
+  if (isLoading) return <div className={styles.loading}>Loading...</div>;
+  if (!currentSection) return <div className={styles.error}>Section not found</div>;
 
   return (
     <section className={styles.staffDetailsBlock}>
@@ -48,16 +60,16 @@ export const StaffDetailsBlock: FC<StaffDetailsBlockProps> = () => {
         <BreadCrumbs color='black' />
         <div className={styles.departmentGroup}>
           <Typography variant='h2' className={styles.departmentTitle}>
-            {getTitle()}
+            {currentSection.title}
           </Typography>
 
           <div className={styles.cards}>
             {paginatedStaff.map((staff) => (
               <StructureCard
                 key={staff.id}
-                name={staff.name}
-                position={staff.position}
-                email={staff.email}
+                name={staff.title}
+                position={staff.description.replace(/<[^>]*>/g, '')}
+                email={staff.email || ''}
                 className={styles.staffCard}
               />
             ))}

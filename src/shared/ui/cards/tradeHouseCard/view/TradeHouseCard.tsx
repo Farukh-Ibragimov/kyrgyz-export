@@ -20,7 +20,7 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={imageUrl[0].image}
+        src={imageUrl}
         alt={imageAlt || title}
         className={styles.image}
         onError={handleImageError}

@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { HeaderFooter } from '@shared/api/mainApi';
+import { HeaderFooter } from '../../types/api';
 
 interface HeaderFooterContextType {
   data: HeaderFooter | undefined;

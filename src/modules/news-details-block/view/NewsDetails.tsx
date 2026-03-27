@@ -1,20 +1,32 @@
 import styles from './NewsDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { newsEvents } from '@shared/constants/consts';
 import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
 import { FC, useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { useNewsItem } from '@hooks/useNews';
 
 export const NewsDetails: FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { data: newsItem, isLoading, error } = useNewsItem(Number(id));
 
-  const newsItem = useMemo(() => newsEvents.find((item) => item.id === Number(id)), [id]);
+  if (isLoading) {
+    return (
+      <section>
+        <Container className={styles.container}>
+          <Typography variant='body'>Загрузка новости...</Typography>
+        </Container>
+      </section>
+    );
+  }
 
-  if (!newsItem) {
+  if (error || !newsItem) {
     return <Navigate to='/news' replace />;
   }
 
-  const { title, date, fullDesc, images } = newsItem;
+  const { title, date, description, images } = newsItem;
+
+  // Преобразуем изображения из API в формат для ImageSlider
+  const imageUrls = images?.map((img: any) => img.image) || [];
 
   const socialIconsNewsDetails = [
     { id: 'whatsapp', Icon: IconWhatsapp },
@@ -25,7 +37,7 @@ export const NewsDetails: FC = () => {
   return (
     <section>
       <Container className={styles.container}>
-        <BreadCrumbs color='black' />
+        <BreadCrumbs color='black' paths={['news', title || 'Новость']} />
 
         <div className={styles.upperBox}>
           <Typography variant='h2' weight='semiBold'>
@@ -36,12 +48,14 @@ export const NewsDetails: FC = () => {
             Опубликовано: {date}
           </Typography>
 
-          <Typography variant='body'>{fullDesc}</Typography>
+          <Typography variant='body'>
+            <div dangerouslySetInnerHTML={{ __html: description }} />
+          </Typography>
         </div>
 
         <div className={styles.foot}>
           <div className={styles.middleBox}>
-            <ImageSlider images={images} />
+            <ImageSlider images={imageUrls} />
           </div>
 
           <div className={styles.underBox}>

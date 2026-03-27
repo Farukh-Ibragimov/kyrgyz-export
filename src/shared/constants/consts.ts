@@ -4,7 +4,7 @@ import { INewsItem } from '@modules/news-block/types/types';
 import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
-export const BASE_URL = import.meta.env.VITE_API_URL;
+export const BASE_URL = '/api/v1/';
 // удалить при подключении к беку
 import AboutBackgroundImage from '@shared/assets/images/AboutPageHeroBackground.png';
 import AcademyHeroBackground from '@shared/assets/images/AcademyExport.jpg';
@@ -56,6 +56,10 @@ export const namesMap: Record<string, string> = {
   '': 'Главная',
   error: 'Страница не найдена',
   loading: 'Загрузка...',
+  staff: 'Структура центра',
+  '1': 'Руководство и административный отдел',
+  '2': 'Отдел по развитию экспорта',
+  '3': 'Финансово-экономический отдел',
   about: 'О центре',
   home: 'Домой',
   rex: 'REX',
@@ -69,7 +73,6 @@ export const namesMap: Record<string, string> = {
   financialTools: 'Финансовые инструменты',
   analytics: 'Аналитика',
   exportCaravan: 'Export Caravan',
-  staff: 'Структура центра',
   staffDetails: 'Руководство и административный отдел',
   certification: 'Сертификация',
   partners: 'Партнеры',

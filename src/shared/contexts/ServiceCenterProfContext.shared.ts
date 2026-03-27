@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { ServiceCenterProf } from '@shared/api/mainApi';
+// import { ServiceCenterProf } from '@shared/api/mainApi';
+type ServiceCenterProf = any;
 
 interface ServiceCenterProfContextType {
   data: ServiceCenterProf | undefined;

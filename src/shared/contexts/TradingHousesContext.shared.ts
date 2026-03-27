@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { TradingHouses } from '@shared/api/mainApi';
+// import { TradingHouses } from '@shared/api/mainApi';
+type TradingHouses = any;
 
 interface TradingHousesContextType {
   data: TradingHouses | undefined;

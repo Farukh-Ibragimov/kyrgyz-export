@@ -1,53 +1,72 @@
 import styles from './SearchBlock.module.scss';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
-import { searchData } from '@shared/constants/consts';
 import { BreadCrumbs, MultiContainer, Typography } from '@shared/ui';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { useSearch } from '@hooks/useSearch';
+import { FC, useEffect, useMemo } from 'react';
 
 export const SearchBlock: FC = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const query = params.get('q')?.toLowerCase() || '';
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const {
+    results,
+    totalCount,
+    isLoading,
+    error,
+    page,
+    setPage,
+  } = useSearch(query);
 
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [resetKey]);
+    setPage(1);
+  }, [query, resetKey]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [query]);
+  const transformedResults = useMemo(() => {
+    return results.map(item => ({
+      id: item.id,
+      title: item.title,
+      description: item.description || '',
+      date: new Date().toISOString(),
+      imageUrl: '/images/default-news.jpg',
+      sector: item.type,
+      path: `/${item.type}/${item.id}`,
+    }));
+  }, [results]);
 
-  const filteredData = useMemo(
-    () =>
-      searchData.filter(
-        (item) =>
-          item.title.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query) ||
-          item.keywords.some((k) => k.toLowerCase().includes(query)),
-      ),
-    [query],
-  );
+  if (isLoading) {
+    return (
+      <section>
+        <MultiContainer className={styles.container}>
+          <BreadCrumbs color='black' />
+          <div>Loading search results...</div>
+        </MultiContainer>
+      </section>
+    );
+  }
 
-  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-
-  const paginatedData = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredData.slice(start, start + itemsPerPage);
-  }, [filteredData, currentPage, itemsPerPage]);
+  if (error) {
+    return (
+      <section>
+        <MultiContainer className={styles.container}>
+          <BreadCrumbs color='black' />
+          <div>Error loading search results</div>
+        </MultiContainer>
+      </section>
+    );
+  }
 
   return (
     <section>
       <MultiContainer className={styles.container}>
         <BreadCrumbs color='black' />
 
-        {filteredData.length === 0 && <p>Ничего не найдено</p>}
+        {totalCount === 0 && <p>Ничего не найдено</p>}
 
         <Typography
           variant={'body'}
@@ -55,7 +74,7 @@ export const SearchBlock: FC = () => {
           weight='medium'
           className={styles.searchTextInfo}
         >
-          По запросу <b style={{ color: '#0066B3' }}>{query}</b> найдено {filteredData.length} материалов
+          По запросу <b style={{ color: '#0066B3' }}>{query}</b> найдено {totalCount} материалов
         </Typography>
         <Typography
           variant={'body'}
@@ -63,12 +82,14 @@ export const SearchBlock: FC = () => {
           weight='medium'
           className={styles.searchTextInfo}
         >
-          Попробуйте изменить запрос или уточнить ключевые слова, чтобы получить более точные результаты.        </Typography>
+          Попробуйте изменить запрос или уточнить ключевые слова, чтобы получить более точные результаты.        
+        </Typography>
 
         <div className={styles.cardsList}>
-          {paginatedData.map((item) => (
+          {transformedResults.map((item) => (
             <NewsEventCard
               key={item.id}
+              id={item.id}
               imageUrl={item.imageUrl}
               date={item.date}
               title={item.title}
@@ -79,11 +100,11 @@ export const SearchBlock: FC = () => {
           ))}
         </div>
 
-        {totalPages > 1 && (
+        {totalCount > itemsPerPage && (
           <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            currentPage={page}
+            totalPages={Math.ceil(totalCount / itemsPerPage)}
+            onPageChange={setPage}
           />
         )}
       </MultiContainer>

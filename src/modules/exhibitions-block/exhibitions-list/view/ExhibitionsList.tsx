@@ -1,6 +1,5 @@
 import styles from './ExhibitionsList.module.scss';
 import { IEventItem, IExhibitionsListProps } from '../types/types';
-import { ExhibitionsFilters } from '@shared/constants/consts';
 import { FilterBar, MultiContainer, Typography } from '@shared/ui';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { FC, useEffect, useMemo, useState } from 'react';
@@ -8,7 +7,13 @@ import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 import { useNavigate } from 'react-router-dom';
 
-export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
+interface ExhibitionsListWithFiltersProps extends IExhibitionsListProps {
+  categoriesData?: {
+    categories?: Array<{ id: number; name: string }>;
+  };
+}
+
+export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, categoriesData }) => {
   const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('trade-mission');
   const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
@@ -38,7 +43,7 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
 
   const handleDetailsClick = (event: IEventItem) => {
     if (event.category === 'trade-mission') {
-      navigate(`/mission/${event.id}`);
+      navigate(`/exhibitions/${event.id}`);
     } else {
       // Для выставок можно добавить другой роут в будущем
       navigate(`/exhibition/${event.id}`);
@@ -53,17 +58,17 @@ export const ExhibitionsList: FC<IExhibitionsListProps> = ({ events }) => {
             <FilterBar />
           </div>
           <div className={styles.filters}>
-            {ExhibitionsFilters.map(({ key, label }) => {
-              const isActive = filter === key;
+            {categoriesData?.categories?.map((category) => {
+              const isActive = filter === 'trade-mission'; // Все категории относятся к trade-mission
 
               return (
                 <button
-                  key={key}
+                  key={category.id}
                   className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
-                  onClick={() => handleFilterChange(key)}
+                  onClick={() => handleFilterChange('trade-mission')}
                 >
                   <Typography variant='btn' color={isActive ? 'white' : 'primary'}>
-                    {label}
+                    {category.name}
                   </Typography>
                 </button>
               );

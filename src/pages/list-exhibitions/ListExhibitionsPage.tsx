@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useMissionBanner, useMissionCards } from '@shared/hooks/useMainPageData';
+import { useMissionBanner, useMissionCards, useMissionFilters } from '@hooks/useMission';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExhibitionsList } from '@modules/exhibitions-block';
 import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
@@ -8,6 +8,7 @@ import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/ty
 export const ListExhibitionsPage: FC = () => {
   const { data: missionBanner, isLoading: bannerLoading, error: bannerError } = useMissionBanner();
   const { data: missionCards, isLoading: cardsLoading, error: cardsError } = useMissionCards();
+  const { data: missionFilters } = useMissionFilters();
 
   if (bannerLoading || cardsLoading) {
     return <div>Loading exhibitions...</div>;
@@ -18,13 +19,14 @@ export const ListExhibitionsPage: FC = () => {
   }
 
   const heroData = {
+    id: missionBanner.id,
     image: { src: missionBanner.image, alt: missionBanner.title },
     title: missionBanner.title,
     description: missionBanner.description.replace(/<[^>]*>/g, ''),
   };
 
   // Convert MissionCard to IEventItem format
-  const adaptedEvents: IEventItem[] = missionCards.map((card) => ({
+  const adaptedEvents: IEventItem[] = missionCards.results.map((card: any) => ({
     id: card.id,
     imageUrl: card.images[0]?.image || '/images/default-exhibition.jpg',
     imageAlt: card.title,
@@ -35,7 +37,7 @@ export const ListExhibitionsPage: FC = () => {
     organizer: card.participants || '',
     description: card.description.replace(/<[^>]*>/g, ''),
     sector: card.sector,
-    category: 'trade-mission' as const, // Устанавливаем правильную категорию
+    category: 'trade-mission' as const,
     period: card.period,
     participants: card.participants,
     card_category: card.card_category,
@@ -50,9 +52,9 @@ export const ListExhibitionsPage: FC = () => {
     <>
       <CustomHeroBlock data={heroData} />
       <div className='filt'>
-        <FilterBar />
+        <FilterBar filtersData={missionFilters} />
       </div>
-      <ExhibitionsList events={adaptedEvents} />
+      <ExhibitionsList events={adaptedEvents} categoriesData={missionFilters} />
     </>
   );
 };

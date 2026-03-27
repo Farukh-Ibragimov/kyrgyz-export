@@ -1,5 +1,4 @@
 import styles from './PdfSlider.module.scss';
-import { FileData } from './types';
 import { Container } from '@shared/ui/container/view/Container';
 import { FC, useRef, useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -9,50 +8,16 @@ import 'swiper/css/navigation';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { BriefCard } from '@shared/ui/cards/briefCard/BriefCard';
 import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons/Icons';
-
-const data: FileData[] = [
-  {
-    id: 1,
-    title: 'Заголовок',
-    date: '07.07.2025',
-    memory: '1.2 MB',
-    download: '/pdf',
-  },
-  {
-    id: 2,
-    title: 'Заголовок',
-    date: '07.07.2025',
-    memory: '1.2 MB',
-    download: '/pdf',
-  },
-  {
-    id: 3,
-    title: 'Заголовок',
-    date: '07.07.2025',
-    memory: '1.2 MB',
-    download: '/pdf',
-  },
-  {
-    id: 4,
-    title: 'Заголовок',
-    date: '07.07.2025',
-    memory: '1.2 MB',
-    download: '/pdf',
-  },
-  {
-    id: 5,
-    title: 'Заголовок',
-    date: '07.07.2025',
-    memory: '1.2 MB',
-    download: '/pdf',
-  },
-];
+import { useBriefs } from '@hooks/useStepsExporting';
+import type { Brief } from '../../../types/api';
 
 export const PdfSlider: FC = () => {
+  const { data: briefsData, isLoading } = useBriefs();
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
+
   useEffect(() => {
     const checkScreenSize = () => {
       const width = window.innerWidth;
@@ -63,6 +28,12 @@ export const PdfSlider: FC = () => {
     window.addEventListener('resize', checkScreenSize);
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
+
+  if (isLoading) {
+    return <div>Loading PDFs...</div>;
+  }
+
+  const data: Brief[] = briefsData || [];
 
   return (
     <section className={styles.sector}>
@@ -88,9 +59,9 @@ export const PdfSlider: FC = () => {
             slidesPerView='auto'
             spaceBetween={isMobile ? 12 : isTablet ? 14 : 10}
           >
-            {data.map((item) => (
+            {data.map((item: Brief) => (
               <SwiperSlide
-                key={item.download}
+                key={item.id}
                 className={styles.slide}
                 style={{
                   width: isMobile ? '330px' : isTablet ? '660px' : '570px',
@@ -99,8 +70,8 @@ export const PdfSlider: FC = () => {
                 <BriefCard
                   title={item.title}
                   date={item.date}
-                  downloadId={item.download}
-                  memory={item.memory}
+                  fileUrl={item.file}
+                  memory={item.file_size}
                 />
               </SwiperSlide>
             ))}

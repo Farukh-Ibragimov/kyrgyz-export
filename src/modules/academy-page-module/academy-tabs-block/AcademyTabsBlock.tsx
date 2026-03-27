@@ -4,14 +4,21 @@ import { Container } from '@shared/ui/container/view/Container';
 import React, { useRef, useState } from 'react';
 import { AcademyFilterBar } from '@shared/ui/academy-filter-bar/view/AcademyFilterBar';
 
-export const AcademyTabsBlock: React.FC = () => {
+interface AcademyTabsBlockProps {
+  categoriesData?: {
+    categories?: Array<{ id: number; name: string }>;
+  };
+}
+
+export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesData }) => {
   const [activeTab, setActiveTab] = useState<string>('instrument');
   const tabsRef = useRef<HTMLDivElement>(null);
 
   const tabs = [
-    { id: 'instrument', label: 'Инструменты торгового анализа' },
-    { id: 'exhibition', label: 'Участие в торговой выставке' },
-    { id: 'commerce', label: 'Электронная коммерция' },
+    ...(categoriesData?.categories?.map((category) => ({
+      id: category.name,
+      label: category.name,
+    })) || []),
   ];
   const handleTabClick = (tabId: string) => {
     setActiveTab(tabId);
@@ -22,7 +29,7 @@ export const AcademyTabsBlock: React.FC = () => {
       <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.mobileFilterIcon}>
-            <AcademyFilterBar />
+            <AcademyFilterBar /> 
           </div>
           <div className={styles.tabsWrapper}>
             <div className={styles.tabs} ref={tabsRef}>

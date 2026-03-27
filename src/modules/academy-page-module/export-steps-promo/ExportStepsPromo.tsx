@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { paths } from '@shared/constants/consts';
 import { Container } from '@shared/ui/container/view/Container';
 import { Typography } from '@shared/ui';
-import { useExportAcademySections } from '@shared/hooks/useMainPageData';
+import { useExportAcademySections } from '@hooks/useExportAcademy';
 
 export const ExportStepsPromo: FC = () => {
   const navigate = useNavigate();

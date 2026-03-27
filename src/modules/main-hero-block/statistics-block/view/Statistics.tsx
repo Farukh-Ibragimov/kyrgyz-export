@@ -4,7 +4,7 @@ import { paths } from '@shared/constants/consts';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React from 'react';
-import { useStatistics } from '@shared/hooks/useMainPageData';
+import { useStatistics } from '@hooks/useMainPage';
 
 export const Statistics: React.FC = () => {
   const { data: statistics, isLoading, error } = useStatistics();
@@ -18,7 +18,7 @@ export const Statistics: React.FC = () => {
   }
 
   // Sort by order field
-  const sortedStatistics = statistics.sort((a, b) => a.order - b.order);
+  const sortedStatistics = statistics.sort((a: any, b: any) => a.order - b.order);
 
   return (
     <section className={styles.statistics}>
@@ -27,7 +27,7 @@ export const Statistics: React.FC = () => {
       </Typography>
 
       <div className={styles.cards}>
-        {sortedStatistics.map((stat) => (
+        {sortedStatistics.map((stat: any) => (
           <StatisticsCard
             key={stat.id}
             number={stat.value}

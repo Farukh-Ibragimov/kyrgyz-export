@@ -1,22 +1,36 @@
 import styles from './ExportAccelerator.module.scss';
 import { Container, Typography } from '@shared/ui';
 import { FC } from 'react';
-import { exportAcceleratorTextData } from '@shared/constants/consts';
+import { useExportAccelerator } from '@hooks/useExportAccelerator';
 
 export const ExportAccelerator: FC = () => {
-  return (
-    <section className={styles.description}>
-      <Container>
-        <div className={styles.content}>
-          <Typography variant='h6' weight='semiBold' color='black'>
-            {exportAcceleratorTextData.exportAcceleratorTitle}
-          </Typography>
+  const { data: sections, isLoading } = useExportAccelerator();
 
-          <Typography variant='body' weight='regular' className={styles.text} color='black'>
-            {exportAcceleratorTextData.exportAcceleratorDesc}
-          </Typography>
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!sections) {
+    return null;
+  }
+
+  return (
+    <section className={styles.exportAccelerator}>
+      {sections.map((section: any) => (
+        <div key={section.id} className={styles.section}>
+          <Container>
+            <div className={styles.content}>
+              <Typography variant='h6' weight='semiBold' color='black'>
+                {section.title}
+              </Typography>
+
+              <Typography variant='body' weight='regular' className={styles.text} color='black'>
+                <div dangerouslySetInnerHTML={{ __html: section.description }} />
+              </Typography>
+            </div>
+          </Container>
         </div>
-      </Container>
+      ))}
     </section>
   );
 };

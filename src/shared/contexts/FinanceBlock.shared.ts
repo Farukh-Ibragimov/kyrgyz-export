@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { FinanceBlock } from '@shared/api/mainApi';
+// import { FinanceBlock } from '@shared/api/mainApi';
+type FinanceBlock = any;
 
 interface FinanceBlockContextType {
   data: FinanceBlock | undefined;

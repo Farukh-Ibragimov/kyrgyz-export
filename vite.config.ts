@@ -15,6 +15,7 @@ export default defineConfig({
       '@styles': '/src/app/styles',
       '@shared': '/src/shared',
       '@hooks': '/src/hooks',
+      '@services': '/src/services',
     },
   },
   css: {
@@ -49,7 +50,7 @@ export default defineConfig({
     host: true,
     proxy: {
       '/api': {
-        target: 'http://192.168.31.67:8000/',
+        target: 'http://172.19.0.1:8000/',
         changeOrigin: true,
         secure: false,
       },

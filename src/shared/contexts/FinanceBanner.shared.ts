@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import { FinanceBanner } from '@shared/api/mainApi';
+// import { FinanceBanner } from '@shared/api/mainApi';
+type FinanceBanner = any;
 
 interface FinanceBannerContextType {
   data: FinanceBanner | undefined;

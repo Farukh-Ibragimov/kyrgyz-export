@@ -4,10 +4,15 @@ import { Container, Pagination, Typography } from '@shared/ui';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
+import { useNavigate } from 'react-router-dom';
+import { paths } from '@shared/constants/consts';
 
-export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses }) => {
+
+export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses, downDescription }) => {
   const [currentPage, setCurrentPage] = useState(1);
+  const navigate = useNavigate();
 
+  
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
   useEffect(() => {
@@ -24,19 +29,17 @@ export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses }) => {
   return (
     <section>
       <Container className={styles.container}>
-        <Typography variant='microBody' weight='regular' color='black'>
-          Центр «Кыргыз Экспорт» предоставляет предпринимателям комплексную поддержку для выхода на
-          международные рынки. Мы сопровождаем компании на каждом этапе — от выбора направления и
-          подготовки всех необходимых документов до сертификации продукции, оформления лицензий и
-          поиска зарубежных партнёров. Наши специалисты помогают минимизировать риски, находить
-          новые возможности и обеспечивать соответствие международным требованиям. Благодаря
-          консультациям, аналитическим материалам и практическим рекомендациям процесс экспорта
-          становится понятным, безопасным и максимально эффективным.
+        <Typography className={styles.description} variant='microBody' weight='regular' color='black'>  
+          <div dangerouslySetInnerHTML={{ __html: downDescription }} />
         </Typography>
 
         <div className={styles.cardsList}>
           {paginatedTradeHouses.map((item) => (
-            <TradeHouseCard key={item.id} {...item} />
+            <TradeHouseCard 
+              key={item.id} 
+              {...item} 
+              onLearnMoreClick={() => navigate(`${paths.assistForHelpers}/${item.id}`)}
+            />
           ))}
         </div>
 

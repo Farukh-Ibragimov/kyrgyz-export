@@ -1,7 +1,7 @@
 import styles from './AnalyticsDetailPage.module.scss';
 import { FC, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { useAnalyticsProductDetail } from '@shared/hooks/useMainPageData';
+import { useAnalyticsProductDetail } from '@hooks/useAnalytics';
 import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 

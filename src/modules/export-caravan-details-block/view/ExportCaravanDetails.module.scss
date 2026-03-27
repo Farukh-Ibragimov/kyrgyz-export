@@ -1,0 +1,47 @@
+.container {
+  padding-top: 40px;
+  padding-bottom: 100px;
+
+  .upperBox {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .foot {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    .middleBox {
+      width: 100%;
+    }
+
+    .underBox {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .btn {
+        max-width: 200px;
+      }
+
+      .icons {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+
+        a {
+          color: $black;
+          transition: 0.2s ease;
+
+          &:hover {
+            color: $primary;
+          }
+        }
+      }
+    }
+  }
+}

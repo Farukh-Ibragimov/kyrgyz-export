@@ -1,5 +1,5 @@
 import { SalesRepresentativeContext } from './SalesRepresentativeContext.shared';
-import { useSalesRepresentative } from '@shared/hooks/useMainPageData';
+import { useSalesRepresentative } from '@hooks/useTradingHouses';
 import React, { ReactNode } from 'react';
 
 export const SalesRepresentativeContextProvider: React.FC<{ children: ReactNode }> = ({

@@ -1,5 +1,5 @@
 import { TradingHouseBannerContext } from './TradingHouseBannerContext.shared';
-import { useTradingHouseBanner } from '@shared/hooks/useMainPageData';
+import { useTradingHouseBanner } from '@hooks/useTradingHouses';
 import { ReactNode } from 'react';
 
 export const TradingHouseBannerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

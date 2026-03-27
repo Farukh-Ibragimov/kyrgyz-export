@@ -1,5 +1,5 @@
 import styles from './TextBlock.module.scss';
-import { useServiceCenterProf } from '@shared/hooks/useMainPageData';
+import { useServiceCenterProf } from '@hooks/useServicesCenter';
 import { Container, Typography } from '@shared/ui';
 
 export const TextBlock = () => {

@@ -4,7 +4,7 @@ import {
   AnalyticsTabsBlock,
 } from '@modules/analytics-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useAnalyticsBanner } from '@shared/hooks/useMainPageData';
+import { useAnalyticsBanner } from '@hooks/useAnalytics';
 import { FC } from 'react';
 
 export const AnalyticsPage: FC = () => {
@@ -19,6 +19,7 @@ export const AnalyticsPage: FC = () => {
   }
 
   const heroData = {
+    id: analyticsBanner.id,
     image: { src: analyticsBanner.image, alt: analyticsBanner.title },
     title: analyticsBanner.title,
     description: analyticsBanner.description.replace(/<[^>]*>/g, ''),

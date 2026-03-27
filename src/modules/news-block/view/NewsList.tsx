@@ -6,10 +6,12 @@ import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard
 import { NewsFilters, NewsFilterKey, paths } from '@shared/constants/consts';
 import { useNavigate } from 'react-router-dom';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
+import { useNewsFilters } from '@hooks/useNews';
 
 export const NewsList: FC<INewsListProps> = ({ news }) => {
   const [filter, setFilter] = useState<NewsFilterKey>('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const { data: filtersData } = useNewsFilters();
 
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
@@ -23,6 +25,22 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
   useEffect(() => {
     setCurrentPage(1);
   }, [resetKey]);
+
+  // Создаем фильтры из API данных
+  const apiFilters = useMemo(() => {
+    if (!filtersData?.categories) return NewsFilters;
+    
+    const apiFilterList = [
+      { key: 'all' as NewsFilterKey, label: 'Все новости', name: 'Все новости' },
+      ...filtersData.categories.map((cat: any) => ({
+        key: cat.category.toLowerCase() as NewsFilterKey,
+        label: cat.category,
+        name: cat.category
+      }))
+    ];
+    
+    return apiFilterList;
+  }, [filtersData]);
 
   const filteredNews = useMemo(() => {
     if (filter === 'all') return news;
@@ -40,7 +58,7 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
     <section>
       <MultiContainer className={styles.container}>
         <div className={styles.filters}>
-          {NewsFilters.map(({ key, label }) => {
+          {apiFilters.map(({ key, label }) => {
             const isActive = filter === key;
 
             return (
@@ -58,13 +76,14 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
         </div>
 
         <div className={styles.filterAdaptive}>
-          <ScrollBar items={NewsFilters} selectedKey={filter} onSelect={handleFilterChange} />
+          <ScrollBar items={apiFilters} selectedKey={filter} onSelect={handleFilterChange} />
         </div>
 
         <div className={styles.cardsList}>
           {paginatedNews.map((item) => (
             <NewsEventCard
               key={item.id}
+              id={item.id}
               imageUrl={item.images[0]}
               imageAlt={item.images[0]}
               date={item.date}

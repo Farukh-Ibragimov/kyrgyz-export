@@ -21,7 +21,7 @@ export const StructureCard: FC<StructureCardProps> = ({
 
       <div className={styles.emailContainer}>
         <IconEmail color='currentColor' className={styles.emailIcon} />
-        <a target='_blank' href='/email'>
+        <a target='_blank' href={`mailto:${email}`}>
           <Typography variant='body' className={styles.email}>
             {email}
           </Typography>

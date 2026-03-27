@@ -1,0 +1,59 @@
+section {
+  padding-top: 24px;
+  @include breakpoint(tablet) {
+    padding-top: 50px;
+  }
+  @include breakpoint(mobile) {
+    padding-top: 30px;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    @include breakpoint(tablet) {
+      gap: 30px;
+    }
+    @include breakpoint(mobile) {
+      gap: 10px;
+    }
+    .upperBox {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      white-space: wrap;
+      :nth-child(2) {
+        padding-top: 8px;
+      }
+    }
+    .foot {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      .middleBox {
+        margin-bottom: -70px;
+      }
+      .underBox {
+        display: flex;
+        gap: 24px;
+        @include breakpoint(mobile) {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 14.5px 43px;
+          @include breakpoint(mobile) {
+            width: 100%;
+          }
+        }
+        .icons {
+          display: flex;
+          gap: 8px;
+        }
+      }
+    }
+  }
+}

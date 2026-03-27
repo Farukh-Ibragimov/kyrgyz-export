@@ -53,9 +53,9 @@ export const EventCard: FC<EventCardProps> = ({
 
         <div className={styles.infoRow}>
           <img src={OrganizerIcon} alt='Organizer' className={styles.icon} />
-          <Typography variant='microBody2' color='text2' className={styles.organizerText}>
+          <div className={`${styles.organizerText} ${styles.microBody2} ${styles.text2}`}>
             <div dangerouslySetInnerHTML={{ __html: organizer }} />
-          </Typography>
+          </div>
         </div>
 
         <Typography

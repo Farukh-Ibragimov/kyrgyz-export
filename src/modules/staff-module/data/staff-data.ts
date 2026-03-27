@@ -113,3 +113,4 @@ export const marketingInternationalData: StaffMember[] = [
     department: 'Руководство',
   },
 ];
+

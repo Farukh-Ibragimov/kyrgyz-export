@@ -1,18 +1,30 @@
+import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ProfessionalServicesBlock, ServicesAccordionsBlock } from '@modules/services-page-module';
 import { TextBlock } from '@modules/services-page-module/TextBlock/TextBlock';
-import { useServiceCenterBanner } from '@shared/hooks/useMainPageData';
+import { useServiceCenterBanner } from '@hooks/useServicesCenter';
 
-export const ServicesPage = () => {
-  const { data: bannerData, isLoading } = useServiceCenterBanner();
+export const ServicesPage: FC = () => {
+  const { data: bannerData, isLoading, error } = useServiceCenterBanner();
 
   if (isLoading) {
-    return <div>loading banner</div>;
+    return <div>Loading...</div>;
   }
 
+  if (error || !bannerData) {
+    return <div>Error loading data</div>;
+  }
+
+  const heroData = {
+    id: bannerData.id,
+    image: { src: bannerData.image, alt: bannerData.title },
+    title: bannerData.title,
+    description: bannerData.description.replace(/<[^>]*>/g, ''),
+  };
+ 
   return (
     <div className='services-page'>
-      <CustomHeroBlock data={bannerData} />
+      <CustomHeroBlock data={heroData} />
       <ProfessionalServicesBlock />
       <TextBlock />
       <ServicesAccordionsBlock />

@@ -4,7 +4,7 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
-import { useExportGuide } from '@shared/hooks/useMainPageData';
+import { useExportGuide } from '@hooks/useMainPage';
 
 export const HowToStart: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);

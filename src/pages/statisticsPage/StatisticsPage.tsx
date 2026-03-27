@@ -1,32 +1,42 @@
+import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { LinksBlock, StatisticsDescription } from '@modules/statistics-hero-block';
-import { DataHeroBlock } from '@shared/constants/consts';
 import { ImageSlider } from '@shared/ui/image-slider/view/ImageSlider';
+import { useStatisticsBanner, useStatistics, useStatisticsLinks } from '@hooks/useStatistics';
 
-export const StatisticsPage = () => {
-  const sliderImg = [
-    'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
-    'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
-    'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
-    'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
-    'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
-    'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
-    'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
-    'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
-    'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
-    'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
-    'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
-    'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
-    'https://endowmentsinvestingchallenge.com/wp-content/uploads/2025/10/RFP-image-960x660-1.jpg',
-    'https://d3vdhmy3teu986.cloudfront.net/strapi/wesley_tingey_sn_NHKZ_m_Gf_E_unsplash_1_f9ea924b14.webp',
-    'https://news.store.rambler.ru/img/2e457dd8b8f3f02e9961a4c5aafa27c6?img-format=auto&img-1-resize=height:700,fit:max',
-  ];
+export const StatisticsPage: FC = () => {
+  const { data: banner, isLoading: isBannerLoading } = useStatisticsBanner();
+  const { data: statistics, isLoading: isStatsLoading } = useStatistics();
+  const { data: links, isLoading: isLinksLoading } = useStatisticsLinks();
+
+  if (isBannerLoading || isStatsLoading || isLinksLoading) {
+    return <div>Loading...</div>;
+  }
+
+  const heroData = banner ? {
+    id: banner.id,
+    image: { src: banner.image, alt: banner.title },
+    title: banner.title,
+    description: banner.description?.replace(/<[^>]*>/g, '') || '',
+  } : null;
+
+  // Extract all images from statistics sections
+  const sliderImages = statistics?.flatMap((section: any) => 
+    section.images?.map((img: any) => img.image) || []
+  ) || [];
+
+  // Get video from first statistics section (if exists)
+  const videoUrl = statistics?.[0]?.video;
+
   return (
     <div className='statistics-page'>
-      <CustomHeroBlock data={DataHeroBlock.statistics} />
-      <StatisticsDescription />
-      <ImageSlider images={sliderImg} />
-      <LinksBlock />
+      {heroData && <CustomHeroBlock data={heroData} />}
+      <StatisticsDescription 
+        sections={statistics || []} 
+        videoUrl={videoUrl}
+      />
+      {sliderImages.length > 0 && <ImageSlider images={sliderImages} />}
+      <LinksBlock links={links || []} />
     </div>
   );
 };

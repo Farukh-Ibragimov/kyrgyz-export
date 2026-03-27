@@ -1,7 +1,5 @@
 import styles from './BriefCard.module.scss';
 import { IconDownload, IconPdf } from '@shared/assets/icons/Icons';
-import { useDownloadMutation } from '@shared/api/useDownloadQuery';
-import { saveFile } from '@shared/lib/downloadFile';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC } from 'react';
 
@@ -9,14 +7,17 @@ type CardProps = {
   title: string;
   date: string;
   memory: string;
-  downloadId: string;
+  fileUrl: string;
 };
-export const BriefCard: FC<CardProps> = ({ title, date, memory, downloadId }) => {
-  const { mutateAsync } = useDownloadMutation();
-
-  const handleDownload = async () => {
-    const blob = await mutateAsync(downloadId);
-    saveFile(blob, 'report.pdf');
+export const BriefCard: FC<CardProps> = ({ title, date, memory, fileUrl }) => {
+  const handleDownload = () => {
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.target = '_blank';
+    link.download = '';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
   return (
     <div className={styles.card} onClick={handleDownload}>

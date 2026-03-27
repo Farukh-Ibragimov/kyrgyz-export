@@ -1,4 +1,4 @@
-import { $mainApi } from '@shared/lib/requester';
+import { apiClient } from '../../api/index';
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 
@@ -7,7 +7,7 @@ export const useDownloadMutation = () => {
     mutationKey: ['download'],
     mutationFn: async (downloadId: string) => {
       try {
-        const response = await $mainApi.get<Blob>(`download/${downloadId}`, {
+        const response = await apiClient.client.get<Blob>(`download/${downloadId}`, {
           responseType: 'blob',
         });
         return response.data;

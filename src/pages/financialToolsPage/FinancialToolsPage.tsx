@@ -1,18 +1,30 @@
+import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ToolsAndNewsBlock } from '@modules/financial-tools-module';
 import { FilesBlock } from '@modules/financial-tools-module/FilesBlock/FilesBlock';
-import { useFinanceBanner } from '@shared/hooks/useMainPageData';
+import { useFinanceBanner } from '@hooks/useFinance';
 
-export const FinancialToolsPage = () => {
-  const { data: bannerData, isLoading } = useFinanceBanner();
+export const FinancialToolsPage: FC = () => {
+  const { data: bannerData, isLoading, error } = useFinanceBanner();
 
   if (isLoading) {
-    return <div>loading banner...</div>;
+    return <div>Loading...</div>;
   }
+
+  if (error || !bannerData) {
+    return <div>Error loading data</div>;
+  }
+
+  const heroData = {
+    id: bannerData.id,
+    image: { src: bannerData.image?.src, alt: bannerData.title },
+    title: bannerData.title,
+    description: bannerData.description.replace(/<[^>]*>/g, ''),
+  };
 
   return (
     <div className='financial-tools-page'>
-      <CustomHeroBlock data={bannerData} />
+      <CustomHeroBlock data={heroData} />
       <ToolsAndNewsBlock />
       <FilesBlock />
     </div>

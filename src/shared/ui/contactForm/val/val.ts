@@ -2,7 +2,7 @@ import z from 'zod';
 
 export const phoneSchema = z.object({
   code: z.string(),
-  number: z.string().regex(/\(\d{3}\) \d{3}-\d{4}/, 'Неверный формат телефона'),
+  number: z.string().min(1, 'Введите номер телефона'),
 });
 
 export const schema = z.object({

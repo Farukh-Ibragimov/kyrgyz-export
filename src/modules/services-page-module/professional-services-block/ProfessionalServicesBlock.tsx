@@ -1,5 +1,5 @@
 import styles from './ProfessionalServicesBlock.module.scss';
-import { useServiceCenterProf } from '@shared/hooks/useMainPageData';
+import { useServiceCenterProf } from '@hooks/useServicesCenter';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
@@ -11,7 +11,13 @@ export const ProfessionalServicesBlock: React.FC = () => {
     return <div>loading professional services...</div>;
   }
 
-  const topDesc = profData?.[0]?.top_description || '';
+  const serviceData = profData?.[0];
+
+  if (!serviceData) {
+    return <div>No services data available</div>;
+  }
+
+  const topDesc = serviceData?.top_description || '';
 
   const afterFirstBr = topDesc
     .split(/<br\s*\/?>/i)
@@ -31,7 +37,7 @@ export const ProfessionalServicesBlock: React.FC = () => {
         <div className={styles.content}>
           <div className={styles.textBlock}>
             <div className={styles.textContent}>
-              <h2 className={styles.title}>{profData?.[0]?.title}</h2>
+              <h2 className={styles.title}>{serviceData?.title}</h2>
               <Typography variant='body' weight='regular' className={styles.description}>
                 <span dangerouslySetInnerHTML={{ __html: topDesc.slice(0, 280) }}></span>
               </Typography>
@@ -48,8 +54,8 @@ export const ProfessionalServicesBlock: React.FC = () => {
           </div>
           <img
             className={styles.imageBlock}
-            src={profData?.[0]?.image}
-            alt={profData?.[0]?.title}
+            src={serviceData?.image}
+            alt={serviceData?.title}
           />
         </div>
       </Container>

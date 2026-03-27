@@ -21,7 +21,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   const navigate = useNavigate();
 
   const handleCardClick = () => {
-    navigate(`${paths.news}/${id}`);
+    navigate(`/news/${id}`);
   };
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
@@ -49,7 +49,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
         <Typography variant='body'>{title}</Typography>
 
         <Typography variant='microBody2' color='text' truncate={200}>
-          {description}
+          {description.replace(/<[^>]*>/g, '')}
         </Typography>
 
         <div className={styles.footer}>
@@ -58,14 +58,9 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
           </CustomButton>
 
           <div className={styles.buttonContainer}>
-            <CustomButton
-              color='blue'
-              variant='text'
-              onClick={(e: React.MouseEvent) => {
-                e.stopPropagation();
-                onDetailsClick?.();
-              }}
-            >
+            <CustomButton color='blue' variant='text' onClick={() => {
+              navigate(`/news/${id}`);
+            }}>
               Подробнее
               <IconArrowStick color='currentColor' />
             </CustomButton>

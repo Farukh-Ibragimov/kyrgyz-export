@@ -1,6 +1,6 @@
 export type TScrollBarItem<T extends string> = {
   key: T;
-  label: string;
+  name: string;
 };
 
 export type TScrollBarProps<T extends string> = {

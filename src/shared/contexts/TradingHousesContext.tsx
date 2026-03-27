@@ -1,5 +1,5 @@
 import { TradingHousesContext } from './TradingHousesContext.shared';
-import { useTradingHouses } from '@shared/hooks/useMainPageData';
+import { useTradingHouses } from '@hooks/useTradingHouses';
 import React, { ReactNode } from 'react';
 
 export const TradingHousesContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
