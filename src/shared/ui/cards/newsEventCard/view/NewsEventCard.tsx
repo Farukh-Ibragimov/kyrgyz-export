@@ -21,7 +21,11 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   const navigate = useNavigate();
 
   const handleCardClick = () => {
-    navigate(`/news/${id}`);
+    if (onDetailsClick) {
+      onDetailsClick();
+    } else {
+      navigate(`/news/${id}`);
+    }
   };
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
@@ -59,7 +63,11 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
 
           <div className={styles.buttonContainer}>
             <CustomButton color='blue' variant='text' onClick={() => {
-              navigate(`/news/${id}`);
+              if (onDetailsClick) {
+                onDetailsClick();
+              } else {
+                navigate(`/news/${id}`);
+              }
             }}>
               Подробнее
               <IconArrowStick color='currentColor' />

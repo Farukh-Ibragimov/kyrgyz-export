@@ -1,9 +1,8 @@
 import styles from './MainHero.module.scss';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { ContactFormModal } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
 import { useMainBanner } from '@hooks/useMainPage';
 
@@ -75,11 +74,10 @@ export const MainHero: React.FC = () => {
           </div>
         </Container>
       </section>
-      {isContactModalOpen && (
-        <Modal onClose={handleCloseModal}>
-          <ContactForm />
-        </Modal>
-      )}
+      <ContactFormModal
+        isOpen={isContactModalOpen}
+        onClose={handleCloseModal}
+      />
     </>
   );
 };

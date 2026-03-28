@@ -1,0 +1,95 @@
+.container {
+  padding: 40px 0;
+}
+
+.upperBox {
+  margin-bottom: 40px;
+}
+
+.metaInfo {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.description {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.middleBox {
+  display: flex;
+  justify-content: center;
+}
+
+.detailImage {
+  max-width: 100%;
+  height: auto;
+  max-height: 500px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.underBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.btn {
+  min-width: 200px;
+}
+
+.backBtn {
+  margin-top: 20px;
+  max-width: 200px;
+}
+
+.icons {
+  display: flex;
+  gap: 15px;
+}
+
+.socialIcon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 0;
+  }
+  
+  .metaInfo {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .underBox {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .icons {
+    justify-content: center;
+  }
+}

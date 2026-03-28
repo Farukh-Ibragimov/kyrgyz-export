@@ -16,6 +16,7 @@ export { Field } from './field/view/Field';
 export { Dropdown } from './dropdown/view/Dropdown';
 export { Container } from './container/view/Container';
 export { ContactForm } from './contactForm/view/ContactForm';
+export { ContactFormModal } from './contactFormModal';
 export { CustomButton } from './button/view/CustomButton';
 export { BreadCrumbs } from './bread-crumbs/view/BreadCrumbs';
 export { AutoSlider } from './autoSlider/view/AutoSlider';

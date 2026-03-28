@@ -21,6 +21,7 @@ import { NewsPage } from '@pages/newsPage/NewsPage';
 import { PartnersPage } from '@pages/partnersPage/PartnersPage';
 import { PartnerDetailPage } from '@pages/partnerDetailPage/PartnerDetailPage';
 import { RexPage } from '@pages/REXPage/RexPage';
+import { SearchDetailsPage } from '@pages/searchDetailsPage/SearchDetailsPage';
 import { SearchPage } from '@pages/searchPage/SearchPage';
 import { ServicesPage } from '@pages/servicesPage/ServicesPage';
 import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
@@ -179,6 +180,10 @@ export const router = () =>
         {
           path: paths.search,
           element: <SearchPage />,
+        },
+        {
+          path: '/search/:type/:id',
+          element: <SearchDetailsPage />,
         },
         {
           path: paths.error,

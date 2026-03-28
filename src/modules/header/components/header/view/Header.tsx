@@ -9,6 +9,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { SuccessModal } from '@shared/ui';
 import { useTranslation } from 'react-i18next';
 import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
 
@@ -17,9 +18,19 @@ export const Header: FC = () => {
   const { isLoading } = useHeaderFooterContext();
   const secondFloorRef = useRef<HTMLDivElement>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
+  };
+
+  const handleContactFormSuccess = () => {
+    console.log('Header: Contact form success callback called');
+    setIsContactModalOpen(false);
+    setTimeout(() => {
+      console.log('Header: Opening success modal');
+      setIsSuccessModalOpen(true);
+    }, 300);
   };
 
   useEffect(() => {
@@ -114,9 +125,13 @@ export const Header: FC = () => {
       </div>
       {isContactModalOpen && (
         <Modal onClose={handleCloseModal}>
-          <ContactForm onSuccess={handleCloseModal} />
+          <ContactForm onSuccess={handleContactFormSuccess} />
         </Modal>
       )}
+      <SuccessModal
+        isOpen={isSuccessModalOpen}
+        onClose={() => setIsSuccessModalOpen(false)}
+      />
     </header>
   );
 };
