@@ -18,6 +18,8 @@ export const Modal: FC<IModal> = ({ onClose, children, closeBtn }) => {
 
   const handleClickOutside = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
+      e.preventDefault();
+      e.stopPropagation();
       handleClose();
     }
   };

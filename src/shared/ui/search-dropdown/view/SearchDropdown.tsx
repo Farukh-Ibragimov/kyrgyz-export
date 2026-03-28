@@ -5,12 +5,7 @@ import cn from 'classnames';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { useNavigate } from 'react-router-dom';
 import cancelIcon from '@shared/assets/icons/cancel.svg';
-
-interface SearchResult {
-  id: string;
-  title: string;
-  url: string;
-}
+import type { SearchResult } from '../../../../types/api';
 
 interface SearchDropdownProps {
   isOpen: boolean;
@@ -21,17 +16,25 @@ interface SearchDropdownProps {
   onHistorySelect?: (query: string) => void;
   onDeleteHistoryItem?: (item: string) => void;
   onClearAllHistory?: () => void;
+  searchResults?: SearchResult[];
 }
 
 const mockResults: SearchResult[] = [
-  { id: '1', title: 'Сертификация продукции', url: '/certification' },
-  { id: '2', title: 'Шаги к экспорту', url: '/stepsToExport' },
-  { id: '3', title: 'Финансовые инструменты', url: '/financialTools' },
-  { id: '4', title: 'Экспортный акселератор', url: '/exportAccelerator' },
-  { id: '5', title: 'Услуги для экспортеров', url: '/services' },
-  { id: '6', title: 'Аналитика и статистика', url: '/analytics' },
-  { id: '7', title: 'Академия экспорта', url: '/academy' },
-  { id: '8', title: 'Выставки и мероприятия', url: '/exhibitions' },
+  { id: 1, title: 'Сертификация продукции', type: 'page', url: '/certification' },
+  { id: 2, title: 'Шаги к экспорту', type: 'page', url: '/stepsToExport' },
+  { id: 3, title: 'Финансовые инструменты', type: 'page', url: '/financialTools' },
+  { id: 4, title: 'Экспортный акселератор', type: 'page', url: '/exportAccelerator' },
+  { id: 5, title: 'Услуги для экспортеров', type: 'page', url: '/services' },
+  { id: 6, title: 'Аналитика и статистика', type: 'page', url: '/analytics' },
+  { id: 7, title: 'Академия экспорта', type: 'page', url: '/academy' },
+  { id: 8, title: 'Выставки и мероприятия', type: 'page', url: '/exhibitions' },
+  { id: 9, title: 'Новости', type: 'news', url: '/news' },
+  { id: 10, title: 'Партнеры', type: 'partners', url: '/partners' },
+  { id: 11, title: 'О нас', type: 'about', url: '/about' },
+  { id: 12, title: 'Контакты', type: 'contact', url: '/contact' },
+  { id: 13, title: 'Статистика', type: 'statistics', url: '/statistics' },
+  { id: 14, title: 'Торговые дома', type: 'trade-houses', url: '/trade-houses' },
+  { id: 15, title: 'Мероприятия', type: 'events', url: '/events' },
 ];
 
 export const SearchDropdown: FC<SearchDropdownProps> = ({
@@ -43,10 +46,18 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
   onHistorySelect,
   onDeleteHistoryItem,
   onClearAllHistory,
+  searchResults = [],
 }) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const [filteredResults, setFilteredResults] = useState<SearchResult[]>([]);
   const navigate = useNavigate();
+
+  // Force re-render when searchResults changes
+  useEffect(() => {
+    console.log('SearchDropdown useEffect - searchResults changed:', searchResults);
+  }, [searchResults]);
+
+  console.log('SearchDropdown render - searchResults:', searchResults);
+  console.log('SearchDropdown render - searchValue:', searchValue);
 
   useOutsideClick(dropdownRef, () => {
     if (isOpen) {
@@ -54,20 +65,18 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
     }
   });
 
-  useEffect(() => {
-    if (searchValue.trim()) {
-      const filtered = mockResults.filter(result =>
-        result.title.toLowerCase().includes(searchValue.toLowerCase())
-      );
-      setFilteredResults(filtered);
-    } else {
-      setFilteredResults(mockResults);
-    }
-  }, [searchValue]);
-
   const handleResultClick = (result: SearchResult) => {
     onSelect?.(result);
-    navigate(result.url);
+    // Navigate to search details page for real search results
+    if (result.type && result.id && !result.url) {
+      navigate(`/search/${result.type}/${result.id}`);
+    } else if (result.url) {
+      // Navigate to URL for mock results or items with explicit URL
+      navigate(result.url);
+    } else {
+      // Fallback to search page with the query
+      navigate(`/search/?search=${encodeURIComponent(searchValue)}`);
+    }
     onClose();
   };
 
@@ -100,6 +109,7 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
           <div className={styles.searchInfo}>
             <IconSearchGlass />
             <span>{(!searchValue.trim() && searchHistory.length > 0) ? 'История поиска' : 'Поиск'}</span>
+            
           </div>
           <div className={styles.searchResults}>
             {!searchValue.trim() && searchHistory.length > 0 ? (
@@ -111,14 +121,15 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
                 Очистить все
               </button>
             ) : (
-              searchValue.trim() ? (filteredResults.length > 0
-                ? `Найдено: ${filteredResults.length}`
+              searchValue.trim() ? (searchResults.length > 0
+                ? `Найдено: ${searchResults.length}`
                 : 'Ничего не найдено') : ''
             )}
           </div>
         </div>
 
         <div className={styles.resultsList}>
+          {/* Show search history if no search value */}
           {!searchValue.trim() && searchHistory.length > 0 ? (
             searchHistory.map((query, index) => (
               <div
@@ -133,14 +144,27 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
                 <button
                   className={styles.deleteBtn}
                   onClick={(e) => handleDeleteHistoryItem(query, e)}
-                  title="Удалить из истории"
+                  title="Удалить"
                 >
                   <img src={cancelIcon} alt="Удалить" />
                 </button>
               </div>
             ))
-          ) : filteredResults.length > 0 ? (
-            filteredResults.map((result) => (
+          ) : searchResults && searchResults.length > 0 ? (
+            // Show real search results
+            searchResults.map((result) => (
+              <div
+                key={result.id}
+                className={styles.resultItem}
+                onClick={() => handleResultClick(result)}
+              >
+                <IconSearchGlass />
+                <span className={styles.resultTitle}>{result.title}</span>
+              </div>
+            ))
+          ) : searchValue.trim() ? (
+            // Show mock results when search has no results
+            mockResults.map((result) => (
               <div
                 key={result.id}
                 className={styles.resultItem}
@@ -151,9 +175,17 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
               </div>
             ))
           ) : (
-            <div className={styles.noResults}>
-              <span>Попробуйте изменить запрос</span>
-            </div>
+            // Show mock results when no search value (quick navigation)
+            mockResults.slice(0, 5).map((result) => (
+              <div
+                key={result.id}
+                className={styles.resultItem}
+                onClick={() => handleResultClick(result)}
+              >
+                <IconSearchGlass />
+                <span className={styles.resultTitle}>{result.title}</span>
+              </div>
+            ))
           )}
         </div>
       </div>

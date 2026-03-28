@@ -5,6 +5,7 @@ import { SearchProps } from '../types/types';
 import { SearchDropdown } from '@shared/ui';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { SearchResult } from '../../../../types/api';
 
 export const Search: React.FC<SearchProps> = ({
   variant = 'default',
@@ -12,6 +13,8 @@ export const Search: React.FC<SearchProps> = ({
   value = '',
   onChange,
   onSearch,
+  onRealSearch,
+  searchResults = [],
   className = '',
 }) => {
   const [inputValue, setInputValue] = useState(value);
@@ -96,9 +99,13 @@ export const Search: React.FC<SearchProps> = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
+    console.log('Search handleChange:', newValue);
     setInputValue(newValue);
     onChange?.(newValue);
     setIsDropdownOpen(true);
+    // Trigger real-time search without navigation
+    console.log('Calling onRealSearch with:', newValue);
+    onRealSearch?.(newValue);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -126,8 +133,14 @@ export const Search: React.FC<SearchProps> = ({
     setIsDropdownOpen(false);
   };
 
-  const handleResultSelect = (result: { url: string }) => {
-    navigate(result.url);
+  const handleResultSelect = (result: SearchResult) => {
+    // Use url field for navigation
+    if (result.url) {
+      navigate(result.url);
+    } else {
+      // If no URL, navigate to search page with the query
+      navigate(`/search/?search=${encodeURIComponent(inputValue)}`);
+    }
     setIsDropdownOpen(false);
   };
 
@@ -183,6 +196,7 @@ export const Search: React.FC<SearchProps> = ({
         onHistorySelect={handleHistorySelect}
         onDeleteHistoryItem={deleteHistoryItem}
         onClearAllHistory={clearAllHistory}
+        searchResults={searchResults}
       />
     </div>
   );

@@ -10,7 +10,7 @@ import { FC, useEffect, useMemo } from 'react';
 export const SearchBlock: FC = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const query = params.get('q')?.toLowerCase() || '';
+  const query = params.get('search')?.toLowerCase() || '';
 
   const {
     results,
@@ -32,10 +32,10 @@ export const SearchBlock: FC = () => {
       id: item.id,
       title: item.title,
       description: item.description || '',
-      date: new Date().toISOString(),
-      imageUrl: '/images/default-news.jpg',
-      sector: item.type,
-      path: `/${item.type}/${item.id}`,
+      date: item.date || new Date().toISOString(),
+      imageUrl: item.image || '/images/default-news.jpg',
+      sector: item.type || 'item',
+      path: `/search/${item.type || 'item'}/${item.id}`,
     }));
   }, [results]);
 

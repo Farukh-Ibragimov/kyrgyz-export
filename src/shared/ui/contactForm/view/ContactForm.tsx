@@ -9,23 +9,20 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 
 import { contactService } from '@services/api';
 import { ContactFormData } from '@shared/ui/contactForm/types/types';
-import { SuccessModal } from '@shared/ui';
 import { useApiMutation } from '@hooks/useApi';
-
 
 interface ContactFormProps {
   onSuccess?: () => void;
 }
 
 export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const { mutate: submitForm } = useApiMutation<any, ContactFormData>(
     contactService.submitForm,
     {
       onSuccess: () => {
-        reset();
+        console.log('ContactForm: Form submitted successfully');
         onSuccess?.();
-        setTimeout(() => setIsSuccessModalOpen(true), 100);
+        reset();
       },
       onError: (error) => {
         alert(error.message || 'Произошла ошибка при отправке сообщения');
@@ -146,10 +143,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
           </div>
         </form>
       </div>
-      <SuccessModal
-        isOpen={isSuccessModalOpen}
-        onClose={() => setIsSuccessModalOpen(false)}
-      />
     </>
   );
 };

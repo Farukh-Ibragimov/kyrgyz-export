@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useApi } from './useApi';
 import { useDebounce } from './useDebounce';
 import { searchService } from '../services/api';
-import type { SearchResult, SearchParams } from '../types/api';
+import type { SearchResult, SearchParams, PaginatedResponse } from '../types/api';
 
 export function useSearch(initialQuery = '', initialPageSize = 10) {
   const [query, setQuery] = useState(initialQuery);
@@ -14,7 +14,7 @@ export function useSearch(initialQuery = '', initialPageSize = 10) {
   const debouncedType = useDebounce(type, 300);
 
   const searchParams: SearchParams = {
-    q: debouncedQuery || undefined,
+    q: debouncedQuery,
     page,
     page_size: pageSize,
     type: debouncedType,
@@ -25,7 +25,7 @@ export function useSearch(initialQuery = '', initialPageSize = 10) {
     isLoading,
     error,
     refetch,
-  } = useApi<SearchResult[]>({
+  } = useApi<PaginatedResponse<SearchResult>>({
     queryKey: ['search', JSON.stringify(searchParams)],
     queryFn: () => searchService.search(searchParams),
     enabled: !!debouncedQuery && debouncedQuery.length >= 2,
@@ -58,8 +58,8 @@ export function useSearch(initialQuery = '', initialPageSize = 10) {
     setType: handleTypeFilter,
     page,
     setPage: handlePageChange,
-    results: searchResults || [],
-    totalCount: searchResults?.length || 0,
+    results: searchResults?.results || [],
+    totalCount: searchResults?.count || 0,
     isLoading,
     error,
     refetch,

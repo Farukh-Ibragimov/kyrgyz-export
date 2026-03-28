@@ -1,10 +1,9 @@
 import styles from './HowToStart.module.scss';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
-import { Modal } from '@shared/ui/modal/view/Modal';
-import React, { useState } from 'react';
+import { ContactFormModal } from '@shared/ui';
 import { useExportGuide } from '@hooks/useMainPage';
+import React, { useState } from 'react';
 
 export const HowToStart: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -50,11 +49,10 @@ export const HowToStart: React.FC = () => {
         </CustomButton>
       </section>
 
-      {isContactModalOpen && (
-        <Modal onClose={handleCloseModal}>
-          <ContactForm />
-        </Modal>
-      )}
+      <ContactFormModal
+        isOpen={isContactModalOpen}
+        onClose={handleCloseModal}
+      />
     </>
   );
 };

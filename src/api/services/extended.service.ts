@@ -8,7 +8,8 @@ import type {
   StepToExport,
   Review,
   Manual,
-  Brief
+  Brief,
+  SearchResult
 } from '../../types/api';
 
 // Finance
@@ -221,10 +222,21 @@ export const serviceProvidersService = {
 
 // Search
 export const searchService = {
-  search: async (params?: { q?: string; page?: number; page_size?: number; type?: string }) => {
-    // Backend only accepts 'q' parameter
-    const queryString = params?.q ? `?q=${encodeURIComponent(params.q)}` : '';
-    const response = await apiClient.get(`search/${queryString}`);
-    return response.data;
+  search: async (params?: { q?: string; page?: number; page_size?: number; type?: string }): Promise<PaginatedResponse<SearchResult>> => {
+    // Send search parameter if query exists
+    if (!params?.q) {
+      // Return empty result for empty queries
+      return {
+        count: 0,
+        total_pages: 0,
+        next: null,
+        previous: null,
+        results: []
+      };
+    }
+    
+    const searchParams = { search: params.q };
+    const response = await apiClient.get('search/', searchParams);
+    return response.data as PaginatedResponse<SearchResult>;
   },
 };
