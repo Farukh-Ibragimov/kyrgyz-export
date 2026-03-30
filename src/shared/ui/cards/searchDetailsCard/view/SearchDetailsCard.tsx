@@ -3,13 +3,30 @@ import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 import { Container, CustomButton, Typography, ImageSlider } from '@shared/ui';
 import { FC } from 'react';
 
+interface ImageItem {
+  id: number;
+  image: string;
+}
+
+interface DetailItem {
+  id: number;
+  title: string;
+  description: string;
+  pdf?: string;
+  image?: string;
+  whatsapp?: string;
+  telegram?: string;
+  facebook?: string;
+}
+
 interface SearchDetailsCardProps {
   title: string;
   description?: string;
   date?: string;
   type?: string;
   image?: string;
-  images?: string[];
+  images?: ImageItem[];
+  details?: DetailItem[];
   onBack?: () => void;
 }
 
@@ -20,6 +37,7 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
   type,
   image,
   images,
+  details,
   onBack,
 }) => {
   const socialIcons = [
@@ -28,49 +46,28 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
     { id: 'facebook', Icon: IconFacebook },
   ];
 
-  // Use images array if available, otherwise single image
-  const displayImages = images && images.length > 0 ? images : (image ? [image] : []);
+  const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api/v1/', '') || 'https://kyrgyz-expo.geekspro.kg';
+
+  const displayImages = images && images.length > 0 
+    ? images.map((img) => typeof img === 'string' ? img : (img.image?.startsWith('http') ? img.image : `${apiBaseUrl}${img.image}`)) 
+    : (image ? [image.startsWith('http') ? image : `${apiBaseUrl}${image}`] : []);
+
+  console.log('SearchDetailsCard - images prop:', images);
+  console.log('SearchDetailsCard - displayImages:', displayImages);
+  console.log('SearchDetailsCard - apiBaseUrl:', apiBaseUrl);
 
   return (
     <Container className={styles.container}>
-      <div className={styles.header}>
-        {onBack && (
-          <CustomButton 
-            variant='text' 
-            color='blue' 
-            className={styles.backButton}
-            onClick={onBack}
-          >
-            ← Назад к результатам
-          </CustomButton>
-        )}
-      </div>
 
-      <div className={styles.content}>
-        <div className={styles.titleSection}>
-          <Typography variant='h1' weight='semiBold' className={styles.title}>
-            {title}
-          </Typography>
-          
-          <div className={styles.metaInfo}>
-            {date && (
-              <Typography variant='body' color='description-grey' className={styles.date}>
-                {new Date(date).toLocaleDateString('ru-RU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric'
-                })}
-              </Typography>
-            )}
-            
-            {type && (
-              <CustomButton variant='text' color='grey' className={styles.typeButton}>
-                {type}
-              </CustomButton>
-            )}
+
+        {description && (
+          <div className={styles.descriptionSection}>
+            <Typography variant='h3' weight='medium' className={styles.descriptionTitle}>
+              {title}
+            </Typography>
+            <div className={styles.description} dangerouslySetInnerHTML={{ __html: description }} />
           </div>
-        </div>
-
+        )}
         {displayImages.length > 0 && (
           <div className={styles.imageSection}>
             {displayImages.length === 1 ? (
@@ -84,32 +81,14 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
             )}
           </div>
         )}
-
-        {description && (
-          <div className={styles.descriptionSection}>
-            <Typography variant='h3' weight='medium' className={styles.descriptionTitle}>
-              Описание
-            </Typography>
-            <Typography variant='body' className={styles.description}>
-              <div dangerouslySetInnerHTML={{ __html: description }} />
-            </Typography>
-          </div>
-        )}
-
         <div className={styles.footer}>
           <div className={styles.actions}>
-            <CustomButton variant='secondary' className={styles.actionButton}>
+            <button className={styles.actionButton}>
               Скачать PDF
-            </CustomButton>
-            <CustomButton variant='primary' className={styles.actionButton}>
-              Поделиться
-            </CustomButton>
+            </button>
           </div>
 
           <div className={styles.social}>
-            <Typography variant='body' color='description-grey' className={styles.shareText}>
-              Поделиться в социальных сетях:
-            </Typography>
             <div className={styles.socialIcons}>
               {socialIcons.map(({ id, Icon }) => (
                 <div key={id} className={styles.socialIcon}>
@@ -119,7 +98,6 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
             </div>
           </div>
         </div>
-      </div>
     </Container>
   );
 };

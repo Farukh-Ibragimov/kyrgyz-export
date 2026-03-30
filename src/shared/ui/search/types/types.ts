@@ -8,5 +8,6 @@ export interface SearchProps {
   onSearch?: (value: string) => void
   onRealSearch?: (value: string) => void
   searchResults?: any[]
+  isLoading?: boolean
   className?: string
 }

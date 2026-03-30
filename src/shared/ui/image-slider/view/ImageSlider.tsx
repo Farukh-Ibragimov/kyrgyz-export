@@ -44,11 +44,11 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
           watchOverflow
           breakpoints={{
             768: {
-              slidesPerView: 2,
+              slidesPerView: 1,
               spaceBetween: 14,
             },
             1200: {
-              slidesPerView: 3,
+              slidesPerView: 2,
               spaceBetween: 20,
             },
           }}

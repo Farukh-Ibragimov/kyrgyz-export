@@ -152,9 +152,9 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
             ))
           ) : searchResults && searchResults.length > 0 ? (
             // Show real search results
-            searchResults.map((result) => (
+            searchResults.map((result, index) => (
               <div
-                key={result.id}
+                key={`${result.type || 'result'}-${result.id}-${index}`}
                 className={styles.resultItem}
                 onClick={() => handleResultClick(result)}
               >

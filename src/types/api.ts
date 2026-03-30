@@ -182,7 +182,27 @@ export interface SearchResult {
   url?: string;
   relevance_score?: number;
   date?: string;
+  data_text?: string;
   image?: string;
+  images?: Array<{
+    id: number;
+    image: string;
+  }>;
+  details?: Array<{
+    id: number;
+    title: string;
+    description: string;
+    pdf?: string;
+    image?: string;
+    whatsapp?: string;
+    telegram?: string;
+    facebook?: string;
+  }>;
+  _meta?: {
+    app: string;
+    model: string;
+    id: number;
+  };
 }
 
 export interface ServicesCenterProfessionalService {

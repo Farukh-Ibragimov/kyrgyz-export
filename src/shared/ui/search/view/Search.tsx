@@ -15,6 +15,7 @@ export const Search: React.FC<SearchProps> = ({
   onSearch,
   onRealSearch,
   searchResults = [],
+  isLoading = false,
   className = '',
 }) => {
   const [inputValue, setInputValue] = useState(value);

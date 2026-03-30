@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
+import { apiClient } from '../api';
 import type { SearchResult } from '../types/api';
 
-export const useSearchItem = (id: number, type?: string) => {
+export const useSearchItem = (id: number, type?: string, model?: string) => {
   const [data, setData] = useState<SearchResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -12,19 +13,31 @@ export const useSearchItem = (id: number, type?: string) => {
         setIsLoading(true);
         setError(null);
 
-        // First try to get from main search API by searching for the specific ID
-        let searchUrl = `/api/v1/search/?search=${id}`;
+        // Search by app name (type) to get all items from that app
+        // Then filter by ID and model
+        const searchQuery = type || 'item';
         
-        const response = await fetch(searchUrl);
+        console.log('useSearchItem searching by app:', { id, type, model, searchQuery });
         
-        if (!response.ok) {
-          throw new Error('Failed to fetch search item');
-        }
-
-        const searchResponse = await response.json();
+        const response = await apiClient.get<{results: SearchResult[]; count?: number}>('search/', {
+          search: searchQuery
+        });
         
-        // Find the item with matching ID in the results
-        const foundItem = searchResponse.results?.find((item: SearchResult) => item.id === id);
+        console.log('useSearchItem API response:', { 
+          count: response.data.count, 
+          resultsLength: response.data.results?.length,
+          firstResult: response.data.results?.[0]
+        });
+        
+        // Find the item with matching ID and model in the results
+        const foundItem = response.data.results?.find((item: SearchResult) => {
+          const idMatch = item.id === id;
+          const modelMatch = model ? item._meta?.model === model : true;
+          console.log('Checking item:', { itemId: item.id, itemModel: item._meta?.model, idMatch, modelMatch });
+          return idMatch && modelMatch;
+        });
+        
+        console.log('useSearchItem found:', foundItem ? 'yes' : 'no');
         
         if (foundItem) {
           setData(foundItem);
@@ -44,7 +57,7 @@ export const useSearchItem = (id: number, type?: string) => {
       setIsLoading(false);
       setError('Invalid ID');
     }
-  }, [id, type]);
+  }, [id, type, model]);
 
   return { data, isLoading, error };
 };

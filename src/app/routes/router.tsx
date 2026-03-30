@@ -182,7 +182,7 @@ export const router = () =>
           element: <SearchPage />,
         },
         {
-          path: '/search/:type/:id',
+          path: '/search/:type/:model/:id',
           element: <SearchDetailsPage />,
         },
         {

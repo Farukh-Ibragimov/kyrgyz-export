@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 25px;
-  min-width: 0;
+  max-width: 100%;
   padding-bottom: 70px;
 
   @include breakpoint(tablet) {
@@ -18,10 +18,11 @@
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
+    overflow: hidden;
 
     .uiSliderItem {
       width: 100%;
-      max-width: min(100%, 370px);
+      max-width: 100%;
       height: clamp(160px, 18vw, 200px);
       margin: 0 auto;
       border-radius: 10px;
