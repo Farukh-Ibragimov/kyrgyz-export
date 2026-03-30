@@ -1,19 +1,43 @@
 .tradeHousesBlock {
   width: 100%;
-  margin-top: 60px;
+  // margin-top: 60px;
 }
-
 .title {
   margin: 0 0 40px 0;
 }
-
 .cards {
   margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-
 .tradeHouseCard {
   width: 100%;
+}
+@include breakpoint(tablet) {
+  .tradeHousesBlock {
+    margin-top: -50px;
+  }
+  .cards {
+    margin-top: 30px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .cards .tradeHouseCard:nth-child(n + 3) {
+    display: none;
+  }
+}
+@include breakpoint(mobile) {
+  .tradeHousesBlock {
+    margin-top: -40px;
+  }
+  .cards {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cards .tradeHouseCard:nth-child(n + 3) {
+    display: block;
+  }
 }

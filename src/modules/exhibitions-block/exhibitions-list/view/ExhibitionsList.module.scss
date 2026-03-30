@@ -1,13 +1,27 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+
+  .upperFilt {
+    display: none;
+
+    @include breakpoint(mobile) {
+      display: block;
+    }
+  }
+}
+
+.uppetFiltBox {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
 }
 
 .filters {
   display: flex;
   gap: 20px;
-  justify-content: flex-end;
+  margin-left: auto;
 }
 
 .filterBtn {
@@ -27,7 +41,18 @@
 .cardsList {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
   gap: 20px;
+  margin-top: 40px;
+
+  @include breakpoint(tablet) {
+    gap: 20px 16px;
+    margin-top: 30px;
+  }
+
+  @include breakpoint(mobile) {
+    gap: 16px;
+  }
 }
 
 .pagination {

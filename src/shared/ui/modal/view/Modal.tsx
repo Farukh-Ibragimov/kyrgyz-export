@@ -18,14 +18,19 @@ export const Modal: FC<IModal> = ({ onClose, children, closeBtn }) => {
 
   const handleClickOutside = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
+      e.preventDefault();
+      e.stopPropagation();
       handleClose();
     }
   };
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
+    document.body.style.pointerEvents = 'none';
+    
     return () => {
       document.body.style.overflow = '';
+      document.body.style.pointerEvents = '';
     };
   }, []);
 

@@ -15,6 +15,7 @@ export default defineConfig({
       '@styles': '/src/app/styles',
       '@shared': '/src/shared',
       '@hooks': '/src/hooks',
+      '@services': '/src/services',
     },
   },
   css: {
@@ -28,5 +29,40 @@ export default defineConfig({
         `,
       },
     },
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    minify: 'terser',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          router: ['react-router-dom'],
+          ui: ['@shared/ui'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+  },
+  server: {
+    port: 3000,
+    host: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000/',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/back_media': {
+        target: 'http://localhost:8000/',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
+  preview: {
+    port: 4173,
+    host: true,
   },
 });

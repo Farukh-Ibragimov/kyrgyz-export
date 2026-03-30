@@ -10,33 +10,81 @@
   display: flex;
   flex-direction: column;
 }
-
 .position {
   margin-top: 10px;
   flex: 1;
 }
-
 .emailContainer {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
   flex-shrink: 0;
-
   .emailIcon {
     color: $black;
     transition: color 0.2s ease;
   }
-
   &:hover .email {
     color: $primary;
   }
-
   &:hover .emailIcon {
     color: $primary;
   }
 }
-
 .email {
   transition: color 0.2s ease;
+}
+@include breakpoint(tablet) {
+  .card {
+    max-width: 344px;
+    min-height: 190px;
+    padding: 18px 14px;
+    gap: 20px;
+  }
+  .name {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 140%;
+    vertical-align: bottom;
+  }
+  .position {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 140%;
+  }
+  .emailContainer {
+    margin-top: 20px;
+  }
+  .email {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+  }
+}
+@include breakpoint(mobile) {
+  .card {
+    max-width: 339px;
+    min-height: 190px;
+    padding: 18px 14px;
+    gap: 20px;
+  }
+  .name {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 130%;
+    vertical-align: bottom;
+  }
+  .position {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 140%;
+  }
+  .emailContainer {
+    margin-top: 20px;
+  }
+  .email {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 120%;
+  }
 }

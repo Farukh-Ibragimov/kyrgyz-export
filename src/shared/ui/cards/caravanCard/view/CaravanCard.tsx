@@ -28,7 +28,7 @@ export const CaravanCard: React.FC<CaravanCardProps> = ({
 
       <div className={styles.content}>
         <h3 className={styles.title}>{title}</h3>
-        <div className={styles.description}>{description}</div>
+        <div className={styles.description} dangerouslySetInnerHTML={{ __html: description }}></div>
         <div className={styles.date}>{date}</div>
 
         <div className={styles.footer}>

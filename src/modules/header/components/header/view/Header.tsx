@@ -1,56 +1,137 @@
 import styles from './Header.module.scss';
-import { HeaderDropdown } from '../../header-dropdown/view/HeaderDropdown';
-import { LanguageSelect } from '@modules/header';
-import { IconEye } from '@shared/assets/icons/Icons';
+import { HeaderSearch } from '../../header-search/view/HeaderSearch';
+import { BurgerMenu, HeaderDropdown, LanguageSelect, SearchInput } from '@modules/header';
 import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/consts';
 import { MultiContainer, Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
-import { Search } from '@shared/ui/search/view/Search';
-import { FC } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Modal } from '@shared/ui/modal/view/Modal';
+import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { SuccessModal } from '@shared/ui';
+import { useTranslation } from 'react-i18next';
+import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
 
 export const Header: FC = () => {
+  const { t } = useTranslation();
+  const { isLoading } = useHeaderFooterContext();
+  const secondFloorRef = useRef<HTMLDivElement>(null);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+
+  const handleCloseModal = () => {
+    setIsContactModalOpen(false);
+  };
+
+  const handleContactFormSuccess = () => {
+    console.log('Header: Contact form success callback called');
+    setIsContactModalOpen(false);
+    setTimeout(() => {
+      console.log('Header: Opening success modal');
+      setIsSuccessModalOpen(true);
+    }, 300);
+  };
+
+  useEffect(() => {
+    const secondFloor = secondFloorRef.current;
+    if (!secondFloor) return;
+
+    const handleScroll = () => {
+      const scrollLeft = secondFloor.scrollLeft;
+      const scrollWidth = secondFloor.scrollWidth;
+      const clientWidth = secondFloor.clientWidth;
+
+      const canScrollLeft = scrollLeft > 0;
+      const canScrollRight = scrollLeft < scrollWidth - clientWidth;
+
+      secondFloor.classList.toggle('scrollable-left', canScrollLeft);
+      secondFloor.classList.toggle('scrollable-right', canScrollRight);
+    };
+
+    secondFloor.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => {
+      secondFloor.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  if (isLoading) {
+    return <div>Loading header...</div>;
+  }
+
   return (
     <header>
       <MultiContainer className={styles.header}>
         <Logo type='header' />
-        <Search className={styles.search} />
+        <div className={styles.search}>
+          <HeaderSearch />
+        </div>
         <div className={styles.rightSection}>
           <div className={styles.controlSection}>
-            <IconEye />
-            <LanguageSelect />
+            <div className={styles.rightDesktop}></div>
+            <div className={styles.languageSelect}>
+              <LanguageSelect />
+            </div>
+            <div className={styles.searchAdapt}>
+              <SearchInput />
+            </div>
+            <div className={styles.burger}>
+              <BurgerMenu />
+            </div>
           </div>
-          <CustomButton variant='primary' color='orange' className={styles.btn}>
+          <CustomButton variant='primary' color='orange' className={styles.btn} withArrows={false}>
             <Typography variant={'body'} color={'white'} weight='regular'>
               Made in KG
             </Typography>
           </CustomButton>
         </div>
       </MultiContainer>
-      <div className={styles.secondFloor}>
+      <div ref={secondFloorRef} className={styles.secondFloor}>
         <MultiContainer className={styles.foot}>
-          <nav>
-            {headerNav.map(({ label, path }, index) => (
-              <Link key={index} to={path} className={styles.menuItem}>
-                <Typography variant={'microBody'} color={'white'}>
-                  {label}
-                </Typography>
-              </Link>
-            ))}
-          </nav>
-          <HeaderDropdown label='Полезные материалы' items={headerMenu} />
-          <HeaderDropdown label='Ещё' items={secondHeaderMenu} />
+          <div className={styles.footUp}>
+            <nav>
+              {headerNav.map(({ label, path }, index) => (
+                <Link key={index} to={path} className={styles.menuItem}>
+                  <Typography variant={'microBody'} color={'white'}>
+                    {label}
+                  </Typography>
+                </Link>
+              ))}
+            </nav>
+            <HeaderDropdown label='Полезные материалы' items={headerMenu} />
+            <HeaderDropdown label={t('header.more')} items={secondHeaderMenu} />
+          </div>
           <div className={styles.btns}>
-            <CustomButton color='blue' className={styles.lastBtn}>
-              Получить консультацию
+            <CustomButton
+              color='blue'
+              onClick={() => setIsContactModalOpen(true)}
+              className={styles.lastBtn}
+              withArrows={false}
+            >
+              {t('header.getConsultation')}
             </CustomButton>
-            <CustomButton color='blue' className={styles.lastBtn}>
-              Импортерам
+            <CustomButton
+              color='blue'
+              onClick={() => setIsContactModalOpen(true)}
+              className={styles.lastBtn}
+              withArrows={false}
+            >
+              {t('header.importers')}
             </CustomButton>
           </div>
         </MultiContainer>
       </div>
+      {isContactModalOpen && (
+        <Modal onClose={handleCloseModal}>
+          <ContactForm onSuccess={handleContactFormSuccess} />
+        </Modal>
+      )}
+      <SuccessModal
+        isOpen={isSuccessModalOpen}
+        onClose={() => setIsSuccessModalOpen(false)}
+      />
     </header>
   );
 };

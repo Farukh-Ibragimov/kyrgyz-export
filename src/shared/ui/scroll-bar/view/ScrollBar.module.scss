@@ -1,0 +1,29 @@
+.filterButtons {
+  display: flex;
+  justify-content: start;
+  gap: 10px;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.btn {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 120%;
+  padding: 11px 16px;
+  background-color: white;
+  color: $primary;
+  border: 1px solid $white;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  &.active {
+    background-color: $primary;
+    color: white;
+  }
+  &.notActive {
+    border: 1px solid $primary;
+  }
+}

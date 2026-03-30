@@ -1,39 +1,33 @@
 import styles from './AnalyticsTabsBlock.module.scss';
-import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { Container } from '@shared/ui/container/view/Container';
-import React, { useState } from 'react';
+import { AnalyticsFilterKey, AnalyticsTabs } from '@shared/constants/consts';
+import { AcademyFilterBar, MultiContainer, ScrollBar } from '@shared/ui';
+import { FC, useState } from 'react';
+import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
-export const AnalyticsTabsBlock: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('analytics');
-
-  const tabs = [
-    { id: 'analytics', label: 'Аналитика' },
-    { id: 'profiles', label: 'Профили рынков' },
-    { id: 'roadmap', label: 'Страновой путеводитель' },
-  ];
+export const AnalyticsTabsBlock: FC = () => {
+  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); // Используем правильный тип
+  const { data: analyticsData } = useAnalyticsFilters();
 
   const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId);
+    setActiveTab(tabId as AnalyticsFilterKey);
   };
 
+  // Transform categories from API format to ScrollBar format
+  const categoryTabs = analyticsData?.categories?.map((category: any) => ({
+    key: category.name,
+    name: category.name,
+  })) || [];
+
   return (
-    <section className={styles.academyTabsBlock}>
-      <Container className={styles.container}>
-        <div className={styles.tabs}>
-          {tabs.map((tab) => (
-            <CustomButton
-              key={tab.id}
-              color='blue'
-              variant={activeTab === tab.id ? 'primary' : 'secondary'}
-              size='md'
-              onClick={() => handleTabClick(tab.id)}
-              className={styles.tabButton}
-            >
-              {tab.label}
-            </CustomButton>
-          ))}
+    <div className={styles.academyTabsBlock}>
+      <MultiContainer className={styles.container}>
+        <div className={styles.mobileFilterBar}>
+          <AcademyFilterBar />
         </div>
-      </Container>
-    </section>
+        <div className={styles.tabs}>
+          <ScrollBar items={categoryTabs} selectedKey={filter} onSelect={handleTabClick} />
+        </div>
+      </MultiContainer>
+    </div>
   );
 };

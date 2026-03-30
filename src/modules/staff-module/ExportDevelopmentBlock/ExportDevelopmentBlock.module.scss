@@ -1,22 +1,60 @@
 .departmentTitle {
   margin: 0 0 40px 0;
 }
-
 .cardsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-
 .staffCard {
   width: 100%;
 }
-
 .viewAllButton {
   display: flex;
   justify-content: center;
   margin-top: 42px;
   button {
     min-width: 250px;
+  }
+}
+@include breakpoint(tablet) {
+  .exportDevelopmentBlock {
+    margin-top: -90px;
+  }
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 20px;
+    gap: 16px;
+  }
+  .cardsGrid .staffCard:nth-child(3) {
+    display: none;
+  }
+  .viewAllButton {
+    margin-top: 20px;
+  }
+  .moreBtn {
+    width: 220px;
+    height: 40px;
+  }
+}
+@include breakpoint(mobile) {
+  .exportDevelopmentBlock {
+    margin-top: -60px;
+  }
+  .cardsGrid {
+    display: flex;
+    flex-direction: column;
+    margin-top: 26px;
+    gap: 12px;
+  }
+  .cardsGrid .staffCard:nth-child(3) {
+    display: block;
+  }
+  .viewAllButton {
+    margin-top: 26px;
+  }
+  .moreBtn {
+    width: 339px;
+    height: 40px;
   }
 }

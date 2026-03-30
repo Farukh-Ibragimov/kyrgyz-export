@@ -1,85 +1,98 @@
-.exportStepsBlock {
-  margin-top: 70px;
+.exportStepsBlock{
+  display: flex;
+  justify-content: space-between;
 }
 .headerBlock {
   margin-bottom: 40px;
 }
-
 .title {
   margin: 0 0 20px 0;
 }
-
 .description {
   max-width: 738px;
 }
-
 .contentBlocks {
   display: grid;
   grid-template-columns: 400px 1fr;
-  gap: 20px;
+  gap: 40px;
   align-items: start;
 }
-
 .stepsBlock {
   width: 400px;
-  min-height: 448px;
   opacity: 1;
   border-radius: 10px;
   box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
   background: $white;
+  padding: 24px;
 }
-
 .stepsList {
   display: flex;
   flex-direction: column;
+  gap: 12px;
 }
-
 .stepCard {
   width: 100%;
 }
-
-.infoBlock {
-  width: 820px;
-  min-height: 448px;
+.textBlock {
+  width: 100%;
   opacity: 1;
+  // height: auto;
   border-radius: 10px;
   box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.25);
   background: $white;
-  padding: 24px 0;
+  padding: 24px;
 }
-
-.infoContent {
-  padding-inline: 24px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.stepDescription {
+  margin-bottom: 20px;
+  line-height: 1.6;
 }
-
-.infoTitle {
-  margin: 0 0 24px 0;
-  max-width: 772px;
+.resources {
+  margin-top: 20px;
 }
-
-.infoText {
-  max-width: 772px;
-  margin: 0 0 18px 0;
-  flex: 1;
-  white-space: pre-line;
+.resourcesTitle {
+  font-weight: 600;
+  margin-bottom: 12px;
 }
-
-.links {
-  margin-top: 18px;
-  padding-inline: 24px;
-}
-
-.linksList {
+.resourcesList {
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  list-style: none;
 }
-
-.linkItem {
-  margin: 0;
+.resourceItem {
+  margin-bottom: 8px;
+}
+.resourceLink {
+  color: $primary;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+@include breakpoint(tablet) {
+  .contentBlocks {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .stepsBlock {
+    width: 100%;
+    padding: 20px;
+  }
+  .textBlock {
+    padding: 20px;
+  }
+}
+@include breakpoint(mobile) {
+  .contentBlocks {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .stepsBlock {
+    width: 100%;
+    padding: 16px;
+  }
+  .textBlock {
+    padding: 16px;
+  }
 }

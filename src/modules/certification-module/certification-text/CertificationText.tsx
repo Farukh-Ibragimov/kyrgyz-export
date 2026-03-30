@@ -1,47 +1,32 @@
 import styles from './CertificationText.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
+import { useCertificationList } from '@hooks/useCertification';
+import { FC } from 'react';
 
-export const CertificationText: React.FC = () => {
+export const CertificationText: FC = () => {
+  const { data: certifications, isLoading, error } = useCertificationList();
+
+  if (isLoading) {
+    return <div>Loading certification text...</div>;
+  }
+
+  if (error || !certifications || certifications.length === 0) {
+    return <div>Error loading certification text</div>;
+  }
+
+  const certification = certifications[0];
+
   return (
     <section className={styles.professionalServices}>
       <Container className={styles.container}>
         <div className={styles.content}>
           <Typography variant='h6' className={styles.title}>
-            Сертификация
+            {certification.title}
           </Typography>
           <div className={styles.description}>
             <Typography variant='body' weight='regular' className={styles.paragraph}>
-              Сертификация продукции для международных рынков — это процесс подтверждения того, что
-              товар соответствует требованиям качества, безопасности и стандартам страны, в которую
-              он экспортируется. Без прохождения сертификации большинство товаров не могут быть
-              официально допущены к продаже за рубежом, особенно в странах с жёсткими правилами,
-              таких как государства Европейского союза, США или Япония.
-              <br />
-              Главная цель сертификации — гарантировать потребителям безопасность и надёжность
-              продукции, а также повысить доверие к производителю. Для экспортёров это важный шаг,
-              так как наличие международных сертификатов значительно увеличивает шансы на успешное
-              продвижение товаров и заключение контрактов с иностранными партнёрами.
-              <br />
-              Каждая страна имеет свои стандарты. Например, в Европе действует система CE
-              (Conformité Européenne), которая подтверждает, что продукция отвечает требованиям
-              безопасности, экологии и здоровья. В США используется сертификация FDA и UL, а в
-              странах Азии могут применяться собственные системы проверки.
-              <br />
-              Для многих экспортёров этот процесс может показаться сложным и затратным, но в
-              долгосрочной перспективе сертификация открывает доступ к новым рынкам и повышает
-              репутацию бренда. Кроме того, сертифицированные товары легче проходят таможенный
-              контроль и вызывают больше доверия у покупателей.
-              <br />
-              Особенно актуальна сертификация в сферах, связанных с текстилем, пищевой продукцией,
-              косметикой, медицинскими изделиями и электроникой. В этих отраслях безопасность и
-              качество продукции напрямую влияют на здоровье и благополучие людей.
-              <br />
-              Таким образом, сертификация продукции для международных рынков является не просто
-              формальностью, а необходимым условием для успешной внешнеэкономической деятельности.
-              Она помогает компаниям стать конкурентоспособными, укрепить имидж и выстроить
-              долгосрочные партнёрские отношения с зарубежными клиентами.
+              <span dangerouslySetInnerHTML={{ __html: certification.description }} />
             </Typography>
           </div>
         </div>

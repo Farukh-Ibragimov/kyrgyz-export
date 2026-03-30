@@ -1,61 +1,73 @@
 import styles from './VendorsList.module.scss';
-import { TEST_VENDORS, VENTORS_DATA } from '../data/data';
 import { SearchFilterBar } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
+import { useServiceProviders, useServiceProviderCategories } from '@hooks/useServiceProviders';
+import type { ServiceProvider, ServiceProviderCategory } from '../../../types/api';
 
 export const VendorsList: FC = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
 
-  const filteredVentors = useMemo(() => {
-    if (selectedTypes.length === 0) return VENTORS_DATA;
-    return VENTORS_DATA.filter((item) => selectedTypes.includes(item.type));
-  }, [selectedTypes]);
+  const { data: categoriesData } = useServiceProviderCategories();
+  
+  const filterData = useMemo(() => {
+    return categoriesData?.map((cat: any) => ({
+      id: cat.id.toString(),
+      name: cat.category,
+      value: cat.id.toString(),
+    })) || [];
+  }, [categoriesData]);
 
-  const totalPages = Math.ceil(filteredVentors.length / itemsPerPage);
+  const { data: vendorsData, isLoading } = useServiceProviders({
+    page: currentPage,
+    category: selectedTypes.join(','),
+  });
 
-  const paginatedVentors = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredVentors.slice(start, start + itemsPerPage);
-  }, [currentPage, filteredVentors]);
+  const totalPages = vendorsData?.total_pages || 0;
 
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedTypes]);
+
+  if (isLoading && !vendorsData) {
+    return <div>Loading vendors...</div>;
+  }
+
   return (
     <section className={styles.vendorList}>
       <Container>
         <div className={styles.container}>
-          <div className='side'>
+          <div className={`side ${styles.mobileSide}`}>
             <SearchFilterBar
-              data={TEST_VENDORS}
+              data={filterData}
               selected={selectedTypes}
               onSearchChange={setSelectedTypes}
               className={styles.filterBar}
             />
           </div>
           <div className={styles.list}>
-            {paginatedVentors.map((item) => (
+            {vendorsData?.results?.map((item: any) => (
               <CustomCard
                 key={item.id}
-                avatarUrl={item.image}
+                avatarUrl={item.images?.[0]?.image || ''}
                 title={item.title}
-                description={item.description}
+                description={item.description?.replace(/<[^>]*>/g, '')}
                 className={styles.vendorCard}
-                link={item.endpoint}
+                link={`/vendors/${item.id}`}
               />
             ))}
           </div>
         </div>
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={(val) => setCurrentPage(val)}
-        />
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={(val) => setCurrentPage(val)}
+          />
+        )}
       </Container>
     </section>
   );

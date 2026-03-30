@@ -1,12 +1,28 @@
+.container {
+  @include breakpoint(mobile) {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mobileFilterBar {
+    display: none;
+    @include breakpoint(mobile) {
+      display: block;
+    }
+  }
+}
 .analyticsTabsBlock {
   margin-top: 40px;
 }
 
 .tabs {
   display: flex;
-  gap: 20px;
   justify-content: flex-end;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  padding-left: 5px;
+  @include breakpoint(mobile) {
+    width: 100%;
+    max-width: 290px;
+  }
 }
 
 .tabButton {

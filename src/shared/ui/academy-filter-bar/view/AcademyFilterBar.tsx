@@ -1,14 +1,18 @@
 import styles from './AcademyFilterBar.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconArrowDown, IconReset } from '@shared/assets/icons/Icons';
-import { ACADEMY_FILTERS } from '@shared/constants/consts';
+import { IconBurgerClose, IconFilter } from '@shared/assets/icons';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
+import { useExportAcademyFilters } from '@hooks/useExportAcademy';
 
 export const AcademyFilterBar: FC = () => {
+  const { data: filtersData, isLoading } = useExportAcademyFilters();
   const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
 
   useOutsideClick(containerRef, () => {
@@ -29,48 +33,63 @@ export const AcademyFilterBar: FC = () => {
   };
 
   const resetAll = () => setSelected({});
-  // const applyFilters = () => {
-  //   console.log('Применены фильтры:', selected);
-  // };
+
+  const renderFilters = () => {
+    if (isLoading || !filtersData) return <div>Loading filters...</div>;
+
+    const filters = [
+      { key: 'products', label: 'Продукты', options: filtersData.products },
+      { key: 'countries', label: 'Страны', options: filtersData.countries },
+      { key: 'years', label: 'Годы', options: filtersData.years },
+    ];
+
+    return filters.map((filter) => {
+      const isOpen = open === filter.key;
+
+      return (
+        <div key={filter.key} className={styles.elementBlock}>
+          <button onClick={() => toggleFilter(filter.key)} className={styles.element}>
+            <Typography variant='btn' color='text2'>
+              {filter.label}
+            </Typography>
+            <IconArrowDown color='#060606' />
+          </button>
+
+          {isOpen && (
+            <div className={styles.opened}>
+              {filter.options.map((opt: any) => (
+                <label key={opt.id} className={styles.optionItem}>
+                  <input
+                    type='checkbox'
+                    checked={selected[filter.key]?.includes(opt.name) || false}
+                    onChange={() => toggleOption(filter.key, opt.name)}
+                  />
+                  <Typography variant='microBody'>{opt.name}</Typography>
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    });
+  };
 
   return (
     <div className={styles.section}>
+      <button className={styles.mobileToggle} onClick={() => setIsMobileOpen(true)}>
+        <IconFilter />
+      </button>
+
       <div className={styles.box} ref={containerRef}>
-        {ACADEMY_FILTERS.map((filter) => {
-          const isOpen = open === filter.key;
-
-          return (
-            <div key={filter.key} className={styles.elementBlock}>
-              <button onClick={() => toggleFilter(filter.key)} className={styles.element}>
-                <Typography variant='btn' color='text2' className={styles.filterLabel}>
-                  {filter.label}
-                </Typography>
-                <IconArrowDown color='#060606' />
-              </button>
-
-              {isOpen && (
-                <div className={styles.opened}>
-                  {filter.options.map((opt) => (
-                    <label key={opt.value} className={styles.optionItem}>
-                      <input
-                        type='checkbox'
-                        checked={selected[filter.key]?.includes(opt.value) || false}
-                        onChange={() => toggleOption(filter.key, opt.value)}
-                      />
-
-                      <Typography variant='microBody' className={styles.optionLabel}>
-                        {opt.label}
-                      </Typography>
-                    </label>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {renderFilters()}
 
         <div className={styles.btns}>
-          <CustomButton variant='text' onClick={resetAll} className={styles.resetBtn}>
+          <CustomButton
+            variant='text'
+            onClick={resetAll}
+            className={styles.resetBtn}
+            withArrows={false}
+          >
             <IconReset color='currentColor' />
             <span className={styles.resetText}>Сбросить</span>
           </CustomButton>
@@ -79,13 +98,44 @@ export const AcademyFilterBar: FC = () => {
             color='blue'
             variant='primary'
             size='md'
-            // onClick={applyFilters}
             className={styles.acceptButton}
+            withArrows={false}
           >
             Применить
           </CustomButton>
         </div>
       </div>
+
+      {isMobileOpen && (
+        <div className={styles.mobileOverlay}>
+          <div className={styles.mobilePanel}>
+            <div className={styles.mobileHeader}>
+              <Typography variant={'textBlock'}>Фильтр</Typography>
+
+              <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
+                <IconBurgerClose />
+              </button>
+            </div>
+
+            <div className={styles.mobileFilters}>{renderFilters()}</div>
+
+            <div className={styles.mobileActions}>
+              <CustomButton variant='text' onClick={resetAll} withArrows={false}>
+                Сбросить
+              </CustomButton>
+
+              <CustomButton
+                color='blue'
+                variant='primary'
+                onClick={() => setIsMobileOpen(false)}
+                withArrows={false}
+              >
+                Применить
+              </CustomButton>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

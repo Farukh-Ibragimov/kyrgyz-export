@@ -1,15 +1,9 @@
-.structure {
-  margin-top: 62px;
-  margin-bottom: 100px;
-}
-
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 50px;
 }
-
 .title {
   font-family: 'Inter', sans-serif;
   font-weight: 600;
@@ -19,31 +13,26 @@
   color: $black;
   margin: 0;
 }
-
 .navigation {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .navButton {
   width: 46px;
   height: 46px;
   font-size: 25px;
   padding: 17px 15px;
-
   &:disabled {
     background: #a2cdef !important;
     cursor: not-allowed;
   }
 }
-
 .pageInfo {
   display: flex;
   align-items: baseline;
   gap: 2px;
 }
-
 .currentPage {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
@@ -52,7 +41,6 @@
   letter-spacing: 0%;
   color: $black;
 }
-
 .pageSeparator {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
@@ -61,7 +49,6 @@
   letter-spacing: 0%;
   color: rgba(114, 114, 114, 1);
 }
-
 .totalPages {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
@@ -70,13 +57,22 @@
   letter-spacing: 0%;
   color: rgba(114, 114, 114, 1);
 }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-
 .tradeHouseCard {
   width: 100%;
+}
+@include breakpoint(tablet) {
+  .structure {
+    margin-top: -102px;
+  }
+}
+@include breakpoint(mobile) {
+  .structure {
+    margin-top: -102px;
+    margin-top: 30px;
+  }
 }

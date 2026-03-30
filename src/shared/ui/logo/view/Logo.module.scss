@@ -1,11 +1,15 @@
-.a{
-  .header{
+.a {
+  .header {
     width: 105px;
     height: 44px;
   }
-  .footer{
+  .footer {
     background-color: #fff;
     width: 117px;
     height: 49px;
+    @include breakpoint(tablet) {
+      width: 72px;
+      height: 30px;
+    }
   }
 }

@@ -1,17 +1,42 @@
 .sector {
   padding: 0;
   margin-bottom: 97px;
-
+  margin-top: -69px;
   .swiperContainer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     margin-top: 8px;
-
     .swiper {
-      //   overflow: visible !important;
       padding: 10px;
+    }
+  }
+}
+@include breakpoint(tablet) {
+  .sector {
+    .swiperContainer {
+      justify-content: center;
+      button {
+        display: none !important;
+      }
+    }
+    .slide {
+      width: 660px !important;
+    }
+  }
+}
+@include breakpoint(mobile) {
+  .sector {
+    .swiperContainer {
+      justify-content: center;
+      gap: 12px;
+      button {
+        display: none !important;
+      }
+    }
+    .slide {
+      width: 330px !important;
     }
   }
 }

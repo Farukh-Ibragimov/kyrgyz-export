@@ -2,20 +2,36 @@
   display: flex;
   align-items: center;
   gap: 25px;
+  max-width: 100%;
   padding-bottom: 70px;
+
+  @include breakpoint(tablet) {
+    gap: 16px;
+    padding-bottom: 40px;
+  }
+
+  @include breakpoint(mobile) {
+    gap: 0;
+  }
+
   .uiSlider {
+    flex: 1 1 auto;
     width: 100%;
+    min-width: 0;
+    overflow: hidden;
 
     .uiSliderItem {
       width: 100%;
-      max-width: 370px;
-      height: 200px;
+      max-width: 100%;
+      height: clamp(160px, 18vw, 200px);
+      margin: 0 auto;
       border-radius: 10px;
       overflow: hidden;
       position: relative;
       cursor: pointer;
 
       img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -48,13 +64,20 @@
     }
   }
   .sliderArrow {
+    flex: 0 0 20px;
     width: 20px;
     height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
     cursor: pointer;
     font-size: 24px;
     display: flex;
     justify-content: center;
     align-items: center;
+    @include breakpoint(mobile) {
+      display: none;
+    }
   }
 }
 

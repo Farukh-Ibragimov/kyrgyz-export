@@ -1,14 +1,13 @@
 import styles from './HowToStart.module.scss';
-import BackgroundImage from '@shared/assets/images/MainBgStart.jpg';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
-import { Container } from '@shared/ui/container/view/Container';
-import { Modal } from '@shared/ui/modal/view/Modal';
+import { ContactFormModal } from '@shared/ui';
+import { useExportGuide } from '@hooks/useMainPage';
 import React, { useState } from 'react';
 
 export const HowToStart: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const { data: exportGuide, isLoading, error } = useExportGuide();
 
   const handleStartClick = () => {
     setIsContactModalOpen(true);
@@ -18,41 +17,42 @@ export const HowToStart: React.FC = () => {
     setIsContactModalOpen(false);
   };
 
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !exportGuide || exportGuide.length === 0) {
+    return <div>Error loading export guide</div>;
+  }
+
+  const guide = exportGuide[0];
+
   return (
     <>
-      <section className={styles.howToStart} style={{ backgroundImage: `url(${BackgroundImage})` }}>
-        <Container className={styles.container}>
-          <Typography variant='h5' color='white' className={styles.title}>
-            Как начать экспорт
-          </Typography>
+      <section className={styles.howToStart} style={{ backgroundImage: `url(${guide.image})` }}>
+        <Typography variant='h5' color='white' className={styles.title}>
+          {guide.title}
+        </Typography>
 
-          <Typography variant='body' weight='regular' color='white' className={styles.description}>
-            «Начать экспорт может любая компания, готовая развивать свой бизнес за пределами
-            Кыргызстана.
-            <br />
-            Первый шаг —это выбор продукции и анализ её конкурентоспособности на зарубежных рынках.
-            Затем важно подготовить документы, привести производство к международным стандартам и
-            изучить условия торговли с выбранной страной. На каждом этапе вы можете рассчитывать на
-            нашу поддержку: мы предоставляем консультации, помогаем с сертификацией, логистикой и
-            поиском надёжных партнёров.
-          </Typography>
+        <Typography variant='body' weight='regular' color='white' className={styles.description}>
+          {guide.description}
+        </Typography>
 
-          <CustomButton
-            onClick={handleStartClick}
-            className={styles.startButton}
-            variant='primary'
-            color='orange'
-          >
-            Начать
-          </CustomButton>
-        </Container>
+        <CustomButton
+          onClick={handleStartClick}
+          className={styles.startButton}
+          variant='primary'
+          color='orange'
+          withArrows={false}
+        >
+          Начать
+        </CustomButton>
       </section>
 
-      {isContactModalOpen && (
-        <Modal onClose={handleCloseModal}>
-          <ContactForm />
-        </Modal>
-      )}
+      <ContactFormModal
+        isOpen={isContactModalOpen}
+        onClose={handleCloseModal}
+      />
     </>
   );
 };

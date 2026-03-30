@@ -1,0 +1,314 @@
+.container {
+  padding: 40px 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.backButton {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.titleSection {
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.metaInfo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.date {
+  font-size: 14px;
+}
+
+.typeButton {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+}
+
+.imageSection {
+  margin: 40px 0;
+  position: relative;
+
+  @include breakpoint(mobile) {
+    margin: 20px 0;
+  }
+}
+
+.singleImage {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.descriptionSection {
+  margin: 30px 0;
+}
+
+.descriptionTitle {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.description {
+  line-height: 1.6;
+  color: #555;
+  
+  p {
+    margin-bottom: 15px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  ul, ol {
+    margin: 15px 0;
+    padding-left: 25px;
+    
+    li {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.detailsSection {
+  border-radius: 12px;
+}
+
+.detailsTitle {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 22px;
+}
+
+.detailItem {
+  border-radius: 8px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.detailItemTitle {
+  margin-bottom: 12px;
+  color: #060606;
+  font-size: 32px;
+
+  @include breakpoint(tablet) {
+    font-size: 28px;
+  }
+
+  @include breakpoint(mobile) {
+    font-size: 24px;
+  }
+}
+
+.detailItemDescription {
+  line-height: 1.6;
+  color: #060606;
+  margin-bottom: 15px;
+  font-size: 16px;
+
+  @include breakpoint(mobile) {
+    font-size: 14px;
+  }
+
+  p {
+    margin-bottom: 10px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.detailSocial {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background-color: #e8e8e8;
+  }
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actionButton {
+  min-width: 180px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  text-align: center;
+  padding: 14px 16px;
+  min-height: 54px;
+  background-color: transparent;
+  color: $primary;
+  border: 2px solid $primary;
+
+  &:hover {
+    color: #0076cb;
+    border-color: #0076cb;
+  }
+
+  &:active {
+    color: #055087;
+    border-color: #055087;
+    transform: translateY(1px);
+  }
+
+  @include breakpoint(mobile) {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+}
+
+.social {
+  flex: 1;
+  text-align: right;
+}
+
+.shareText {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.socialIcons {
+  display: flex;
+  margin-top: 10px;
+  gap: 12px;
+}
+
+.socialIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 0;
+  }
+  
+  .title {
+    font-size: 28px;
+  }
+  
+  .metaInfo {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .footer {
+    flex-direction: column;
+    gap: 30px;
+    align-items: stretch;
+  }
+  
+  .actions {
+    order: 2;
+  }
+  
+  .social {
+    order: 1;
+    text-align: center;
+  }
+  
+  .socialIcons {
+    justify-content: center;
+  }
+  
+  .actionButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 24px;
+  }
+  
+  .singleImage {
+    max-height: 300px;
+  }
+}

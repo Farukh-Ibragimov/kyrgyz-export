@@ -11,6 +11,7 @@ export const AnalyticsCard: React.FC<AnalyticsCardProps> = ({
   title,
   description,
   onDetailsClick,
+  onClick,
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
@@ -18,7 +19,11 @@ export const AnalyticsCard: React.FC<AnalyticsCardProps> = ({
   };
 
   return (
-    <div className={`${styles.card} ${className}`}>
+    <div
+      className={`${styles.card} ${className}`}
+      onClick={onClick}
+      style={{ cursor: onClick ? 'pointer' : 'default' }}
+    >
       <img
         src={imageUrl}
         alt={imageAlt || title}

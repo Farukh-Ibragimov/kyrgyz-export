@@ -1,19 +1,24 @@
-import { servicesData } from './data/services-data';
 import styles from './ServicesAccordionsBlock.module.scss';
+import { useServiceCenterSection } from '@hooks/useServicesCenter';
 import { Accordion } from '@shared/ui/accordion/view/Accordion';
 import React from 'react';
 
 export const ServicesAccordionsBlock: React.FC = () => {
+  const { data: sectionData, isLoading } = useServiceCenterSection();
+
+  if (isLoading) {
+    return <div>loading service section...</div>;
+  }
+
   return (
     <section className={styles.servicesAccordions}>
       <div className={styles.container}>
         <div className={styles.accordionsList}>
-          {servicesData.map((service) => (
+          {sectionData?.map((service: any) => (
             <Accordion
               key={service.id}
               title={service.title}
-              content={service.content}
-              //   defaultOpened={service.defaultOpened}
+              description={service.description?.replace(/<[^>]*>/g, '') || ''}
               className={styles.accordionItem}
             />
           ))}

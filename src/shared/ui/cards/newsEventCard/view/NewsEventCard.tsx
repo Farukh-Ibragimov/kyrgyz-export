@@ -4,8 +4,11 @@ import { IconArrowStick } from '@shared/assets/icons/Icons';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { paths } from '@shared/constants/consts';
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
+  id,
   imageUrl,
   imageAlt,
   date,
@@ -15,12 +18,26 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
+  const navigate = useNavigate();
+
+  const handleCardClick = () => {
+    if (onDetailsClick) {
+      onDetailsClick();
+    } else {
+      navigate(`/news/${id}`);
+    }
+  };
+
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     e.currentTarget.src = '/default-news-image.jpg';
   };
 
   return (
-    <div className={`${styles.card} ${className}`}>
+    <div
+      className={`${styles.card} ${className}`}
+      onClick={handleCardClick}
+      style={{ cursor: 'pointer' }}
+    >
       <img
         src={imageUrl}
         alt={imageAlt || title}
@@ -32,9 +49,11 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
         <Typography variant='microBody' color='text2'>
           {date}
         </Typography>
+
         <Typography variant='body'>{title}</Typography>
+
         <Typography variant='microBody2' color='text' truncate={200}>
-          {description}
+          {description.replace(/<[^>]*>/g, '')}
         </Typography>
 
         <div className={styles.footer}>
@@ -43,12 +62,13 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
           </CustomButton>
 
           <div className={styles.buttonContainer}>
-            <CustomButton
-              color='blue'
-              variant='text'
-              onClick={onDetailsClick}
-              className={styles.detailsButton}
-            >
+            <CustomButton color='blue' variant='text' onClick={() => {
+              if (onDetailsClick) {
+                onDetailsClick();
+              } else {
+                navigate(`/news/${id}`);
+              }
+            }}>
               Подробнее
               <IconArrowStick color='currentColor' />
             </CustomButton>

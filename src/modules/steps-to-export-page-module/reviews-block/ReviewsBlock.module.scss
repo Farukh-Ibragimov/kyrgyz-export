@@ -1,13 +1,32 @@
 .title {
-  margin: 0 0 18px 0;
+  margin-top: -100px;
 }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 610px);
   gap: 20px;
 }
-
 .reviewCard {
   width: 100%;
+}
+@include breakpoint(tablet) {
+  .title {
+    margin-top: -119px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(1, 704px);
+    gap: 14px;
+    margin-top: 18px;
+  }
+}
+@include breakpoint(mobile) {
+  .title {
+    margin-top: -100px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(1, 339px);
+    gap: 18px;
+  }
 }

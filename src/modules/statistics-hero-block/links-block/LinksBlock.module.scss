@@ -3,24 +3,20 @@
   flex-direction: column;
   gap: 24px;
   padding: 0 0 100px 0;
-
   ul {
     list-style: none;
     padding-left: 0;
-
     li {
       position: relative;
       padding-left: 15px;
       display: flex;
       align-items: center;
-
       &::before {
         content: '•';
         position: absolute;
         left: 0;
         color: #0066b3;
       }
-
       .link {
         text-decoration: none;
         font-size: 16px;
@@ -31,5 +27,17 @@
         gap: 10px;
       }
     }
+  }
+}
+@include breakpoint(tablet) {
+  .container {
+    gap: 24px;
+    padding-inline: 64px;
+  }
+}
+@include breakpoint(mobile) {
+  .container {
+    gap: 12px;
+    padding-inline: 36px;
   }
 }

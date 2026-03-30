@@ -4,7 +4,7 @@ import { INewsItem } from '@modules/news-block/types/types';
 import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
-export const BASE_URL = import.meta.env.VITE_API_URL;
+export const BASE_URL = '/api/v1/';
 // удалить при подключении к беку
 import AboutBackgroundImage from '@shared/assets/images/AboutPageHeroBackground.png';
 import AcademyHeroBackground from '@shared/assets/images/AcademyExport.jpg';
@@ -19,6 +19,7 @@ import StatisticsBackground from '@shared/assets/images/StatisticsHeroBlock.jpg'
 import StepsHeroBackground from '@shared/assets/images/StepsToExportHeroBG.jpg';
 import TradeHousesBackground from '@shared/assets/images/TradeHousesHeroBackground.jpg';
 import VendorsHeroBackground from '@shared/assets/images/VendorsPageHero.png';
+import { SearchItem } from '@modules/search-page-block/types/types';
 //
 
 export const paths = {
@@ -37,7 +38,7 @@ export const paths = {
   analytics: '/analytics',
   exportCaravan: '/exportCaravan',
   staff: '/staff',
-  staffDetails: '/staff/:id',
+  staffDetails: '/staff/:departmentId',
   certification: '/certification',
   partners: '/partners',
   rex: '/rex',
@@ -47,12 +48,18 @@ export const paths = {
   news: '/news',
   exportAccelerator: '/exportAccelerator',
   test: '/test',
+  newsDetails: '/news/:id',
+  search: '/search',
 };
 
 export const namesMap: Record<string, string> = {
   '': 'Главная',
   error: 'Страница не найдена',
   loading: 'Загрузка...',
+  staff: 'Структура центра',
+  '1': 'Руководство и административный отдел',
+  '2': 'Отдел по развитию экспорта',
+  '3': 'Финансово-экономический отдел',
   about: 'О центре',
   home: 'Домой',
   rex: 'REX',
@@ -66,7 +73,6 @@ export const namesMap: Record<string, string> = {
   financialTools: 'Финансовые инструменты',
   analytics: 'Аналитика',
   exportCaravan: 'Export Caravan',
-  staff: 'Структура центра',
   staffDetails: 'Руководство и административный отдел',
   certification: 'Сертификация',
   partners: 'Партнеры',
@@ -75,9 +81,174 @@ export const namesMap: Record<string, string> = {
   financialEconomic: 'Финансово-экономический отдел',
   marketingInternational: 'Отдел маркетинга и международных связей',
   assistForHelpers: 'Помощь экспортерам',
-  news: 'Новости',
+  news: 'Новости и события',
   exportAccelerator: 'Экспортный акселератор',
+  search: 'Поиск по сайту',
 };
+
+//Fix-me: Удалить когда бэк подтянется
+export const searchData: SearchItem[] = [
+  {
+    id: 'analytics-1',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'caravan-1',
+    title: 'Export Caravan в Узбекистан',
+    description: 'Международная торговая миссия',
+    date: '05.02.2024',
+    sector: 'Export Caravan',
+    imageUrl: '/images/caravan.jpg',
+    path: '/exportCaravan',
+    keywords: ['caravan', 'миссия', 'узбекистан'],
+  },
+  {
+    id: 'analytics-2',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-3',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-4',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-5',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-6',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-7',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-8',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-9',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-10',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-11',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-12',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-13',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-14',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+  {
+    id: 'analytics-15',
+    title: 'Экспортная аналитика 2024',
+    description: 'Обзор ключевых рынков и трендов экспорта',
+    date: '12.01.2024',
+    sector: 'Аналитика',
+    imageUrl: '/images/analytics.jpg',
+    path: '/analytics',
+    keywords: ['аналитика', 'экспорт', 'рынки'],
+  },
+];
 
 export const languages = [
   { id: 'ru', label: 'RUS' },
@@ -86,9 +257,16 @@ export const languages = [
 ];
 
 export const headerNav = [
-  { label: 'Аналитика', path: paths.analytics },
-  { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-  { label: 'Академия экспорта', path: paths.academy },
+  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
+  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
+];
+
+export const headerBurgerNav = [
+  { key: 'main', label: 'Главная', path: paths.main },
+  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
+  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
 ];
 
 export const footerNav = [
@@ -121,6 +299,29 @@ export const footerNav = [
   },
 ];
 
+export const footerNavAdaptive = [
+  {
+    links: [
+      { label: 'О центре', path: paths.about },
+      { label: 'Услуги', path: paths.services },
+      { label: 'Полезные материалы', path: paths.certification },
+      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
+      { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
+      { label: 'Новости и события', path: paths.news },
+    ],
+  },
+  {
+    links: [
+      { label: 'Шаги к экспорту', path: paths.stepsToExport },
+      { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
+      { label: 'Экспортный акселератор', path: paths.exportAccelerator },
+      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
+      { label: 'Академия экспорта', path: paths.academy },
+      { label: 'Партнеры', path: paths.partners },
+    ],
+  },
+];
+
 export const NewsFilters = [
   { key: 'all', label: 'Все новости' },
   { key: 'announcements', label: 'Анонсы' },
@@ -129,124 +330,704 @@ export const NewsFilters = [
 ] as const;
 export type NewsFilterKey = (typeof NewsFilters)[number]['key'];
 
+export const AnalyticsTabs = [
+  { key: 'analytics', label: 'Аналитика' },
+  { key: 'profiles', label: 'Профили рынков' },
+  { key: 'roadmap', label: 'Страновой путеводитель' },
+];
+export type AnalyticsFilterKey = (typeof AnalyticsTabs)[number]['key'];
+
+//Fix-me
 export const newsEvents: INewsItem[] = [
   {
     id: 1,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      // {
+      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      //   alt: 'Новость 1 — фото 1',
+      // },
+      // {
+      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      //   alt: 'Новость 1 — фото 2',
+      // },
+      // {
+      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      //   alt: 'Новость 1 — фото 3',
+      // },
+    ],
     date: '09.09.25',
     title: 'Заголовок новости 1 — короткий и ёмкий (до 120 символов)',
     description:
       'Краткое описание новости (до 200 символов). Пример текста, дающий пользователю понимание содержания карточки. Здесь можно добавить немного деталей, чтобы описание стало полным и ровно 200.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Сектор',
     category: 'announcements',
   },
   {
     id: 2,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '08.09.25',
     title: 'Заголовок новости 2 — аналитический обзор отрасли',
     description:
       'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Экономика',
     category: 'announcements',
   },
   {
     id: 3,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '07.09.25',
     title: 'Заголовок новости 3 — анонс важного события',
     description:
-      'Описание новости о предстоящем событии. Дата, формат, ключевые участники и причины, по которым стоит обратить внимание на это мероприятие.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Мероприятия',
     category: 'reports',
   },
   {
     id: 4,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '06.09.25',
     title: 'Заголовок новости 4 — итоги прошедшего мероприятия',
     description:
-      'Краткое резюме прошедшего события: ключевые моменты, результаты, достижения и планы на будущее, которые были озвучены в рамках мероприятия.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Бизнес',
     category: 'reports',
   },
   {
     id: 5,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '05.09.25',
     title: 'Заголовок новости 5 — обновления внутри компании',
     description:
-      'Новость о внутренних изменениях компании: запуск новых продуктов, расширение команды или стратегические решения руководства.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
   {
     id: 6,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '04.09.25',
     title: 'Заголовок новости 6 — корпоративные достижения',
     description:
-      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
   {
     id: 7,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '04.09.25',
     title: 'Заголовок новости 6 — корпоративные достижения',
     description:
-      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
   {
     id: 8,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '04.09.25',
     title: 'Заголовок новости 6 — корпоративные достижения',
     description:
-      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
   {
     id: 9,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '04.09.25',
     title: 'Заголовок новости 6 — корпоративные достижения',
     description:
-      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
   {
     id: 10,
-    imageUrl:
+    images: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-    imageAlt: 'Новость',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
     date: '04.09.25',
     title: 'Заголовок новости 6 — корпоративные достижения',
     description:
-      'Описание достижений компании за отчётный период. Рост показателей, новые партнёрства и важные вехи в развитии бизнеса.',
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 11,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 12,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 13,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 14,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 15,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 16,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 17,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 18,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 19,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 20,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 21,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 22,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 23,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 24,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 25,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 26,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 27,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 28,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 29,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 30,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 31,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 32,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 33,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 34,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 35,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 36,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 37,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 38,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 39,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
+    sector: 'Компания',
+    category: 'pressReleases',
+  },
+  {
+    id: 40,
+    images: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
+    ],
+    date: '04.09.25',
+    title: 'Заголовок новости 6 — корпоративные достижения',
+    description:
+      'Краткое описание аналитической новости. Основные выводы, цифры и тренды, которые будут полезны читателю и помогут быстро понять суть материала.',
+    fullDesc:
+      'Полное описание новости. Пример текста, дающий пользователю понимание содержания карточки. ТдотШТДОЛТЩДШАТМШЩЫАТЩМШЫАДШМТДАТМЛДАТВДЛМТАВДМТАОДТМАВ.',
     sector: 'Компания',
     category: 'pressReleases',
   },
@@ -774,7 +1555,7 @@ export const helpTradeHouses = [
     description:
       'Программа помощи экспортёрам, направленная на продвижение продукции на рынках стран Азии. Включает консультации, поиск партнёров и сопровождение сделок.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Азия')
+      window.location.href = '/news/1';
     },
   },
   {

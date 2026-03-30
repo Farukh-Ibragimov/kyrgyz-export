@@ -1,6 +1,14 @@
 .statistics {
   padding-top: 75px;
   background: $white;
+
+  @include breakpoint(tablet) {
+    padding-top: 50px;
+  }
+
+  @include breakpoint(mobile) {
+    padding-top: 30px;
+  }
 }
 
 .title {
@@ -12,9 +20,18 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  max-width: 1440px;
+
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 100px;
+  padding: 0 20px;
+
+  @include breakpoint(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include breakpoint(mobile) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .detailsButton {
@@ -22,22 +39,4 @@
   height: 54px;
   display: block;
   margin: 42px auto 0 auto;
-}
-
-.messageIcon {
-  position: absolute;
-  right: 100px;
-  bottom: _18px;
-  width: 50px;
-  height: 50px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: scale(1.1);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
 }

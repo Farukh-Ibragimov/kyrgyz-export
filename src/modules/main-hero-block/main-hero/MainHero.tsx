@@ -1,14 +1,14 @@
 import styles from './MainHero.module.scss';
-import MainVideoDemo from '@shared/assets/videos/demo-video.mp4';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
+import { ContactFormModal } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import { Modal } from '@shared/ui/modal/view/Modal';
 import React, { useState } from 'react';
+import { useMainBanner } from '@hooks/useMainPage';
 
 export const MainHero: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const { data: banner, isLoading, error } = useMainBanner();
 
   const handleConsultationClick = () => {
     setIsContactModalOpen(true);
@@ -18,58 +18,66 @@ export const MainHero: React.FC = () => {
     setIsContactModalOpen(false);
   };
 
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !banner) {
+    return <div>Error loading banner</div>;
+  }
+
   return (
     <>
       <section className={styles.hero}>
         <Container className={styles.container}>
           <div className={styles.content}>
             <Typography variant='h1' color='white' className={styles.title}>
-              Экспорт. Рост. Будущее
+              {banner.title}
             </Typography>
-            <Typography
-              color='white'
-              variant='body'
-              weight='regular'
+            <div
               className={styles.description}
-            >
-              {`«КыргызЭкспорт» помогает компаниям выходить
-на международные рынки и укреплять позиции отечественного бизнеса
-за рубежом. Мы поддерживаем экспортёров, вдохновляем на
-масштабное мышление и создаём новые возможности
-для развития`}
-            </Typography>
+              dangerouslySetInnerHTML={{ __html: banner.description }}
+            />
             <CustomButton
               color='orange'
               variant='primary'
               className={styles.get_consultation_btn}
               onClick={handleConsultationClick}
+              withArrows={false}
             >
               Получить консультацию
             </CustomButton>
           </div>
 
           <div className={styles.media}>
-            <video
-              className={styles.video}
-              controls
-              controlsList='nodownload'
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster='/images/video-poster.jpg'
-            >
-              <source src={MainVideoDemo} type='video/mp4' />
-              Ваш браузер не поддерживает видео
-            </video>
+            {banner.video ? (
+              <video
+                className={styles.video}
+                controls
+                controlsList='nodownload'
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster='/images/video-poster.jpg'
+              >
+                <source src={banner.video} type='video/mp4' />
+                Ваш браузер не поддерживает видео
+              </video>
+            ) : banner.image ? (
+              <img
+                className={styles.video}
+                src={banner.image}
+                alt="Banner"
+              />
+            ) : null}
           </div>
         </Container>
       </section>
-      {isContactModalOpen && (
-        <Modal onClose={handleCloseModal}>
-          <ContactForm />
-        </Modal>
-      )}
+      <ContactFormModal
+        isOpen={isContactModalOpen}
+        onClose={handleCloseModal}
+      />
     </>
   );
 };

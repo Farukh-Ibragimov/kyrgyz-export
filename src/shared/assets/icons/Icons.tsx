@@ -47,8 +47,8 @@ export const IconCall: FC<TIconProps> = ({ width = 15, height = 15, color = '#FF
       <path
         d='M1.78469 7.2298C1.15268 6.12777 0.847508 5.22788 0.663501 4.3157C0.391358 2.96661 1.01415 1.64877 2.04586 0.807878C2.48191 0.452484 2.98176 0.573908 3.23961 1.03649L3.82173 2.08083C4.28314 2.90861 4.51384 3.32249 4.46808 3.76129C4.42232 4.20009 4.11119 4.55747 3.48893 5.27223L1.78469 7.2298ZM1.78469 7.2298C3.06395 9.46041 5.0715 11.4691 7.3047 12.7498M7.3047 12.7498C8.40674 13.3818 9.30662 13.687 10.2188 13.871C11.5679 14.1431 12.8857 13.5204 13.7266 12.4886C14.082 12.0526 13.9606 11.5527 13.498 11.2949L12.4537 10.7128C11.6259 10.2514 11.212 10.0207 10.7732 10.0664C10.3344 10.1122 9.97703 10.4233 9.26227 11.0456L7.3047 12.7498Z'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -66,16 +66,16 @@ export const IconEye: FC<TIconProps> = ({ width = 22, height = 16, color = '#060
       <path
         d='M13.75 7.75C13.75 8.54565 13.4339 9.30871 12.8713 9.87132C12.3087 10.4339 11.5456 10.75 10.75 10.75C9.95435 10.75 9.19129 10.4339 8.62868 9.87132C8.06607 9.30871 7.75 8.54565 7.75 7.75C7.75 6.95435 8.06607 6.19129 8.62868 5.62868C9.19129 5.06607 9.95435 4.75 10.75 4.75C11.5456 4.75 12.3087 5.06607 12.8713 5.62868C13.4339 6.19129 13.75 6.95435 13.75 7.75Z'
         stroke={color}
-        stroke-width='1.5'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
       <path
         d='M0.75 7.75C2.35 3.653 6.086 0.75 10.75 0.75C15.414 0.75 19.15 3.653 20.75 7.75C19.15 11.847 15.414 14.75 10.75 14.75C6.086 14.75 2.35 11.847 0.75 7.75Z'
         stroke={color}
-        stroke-width='1.5'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -93,12 +93,12 @@ export const IconLocation: FC<TIconProps> = ({ width = 16, height = 16, color = 
       <path
         d='M9.0785 14.2433C8.78937 14.514 8.40293 14.6654 8.00075 14.6654C7.59856 14.6654 7.21212 14.514 6.92299 14.2433C4.27535 11.7494 0.727175 8.96331 2.45751 4.91847C3.39309 2.73147 5.6389 1.33203 8.00075 1.33203C10.3626 1.33203 12.6084 2.73147 13.544 4.91847C15.2721 8.95821 11.7327 11.7579 9.0785 14.2433Z'
         stroke={color}
-        stroke-width='1.2'
+        strokeWidth='1.2'
       />
       <path
         d='M10.3346 7.33333C10.3346 8.622 9.28997 9.66667 8.0013 9.66667C6.71264 9.66667 5.66797 8.622 5.66797 7.33333C5.66797 6.04467 6.71264 5 8.0013 5C9.28997 5 10.3346 6.04467 10.3346 7.33333Z'
         stroke={color}
-        stroke-width='1.2'
+        strokeWidth='1.2'
       />
     </svg>
   );
@@ -116,14 +116,14 @@ export const IconMail: FC<TIconProps> = ({ width = 16, height = 16, color = '#FF
       <path
         d='M1.33398 4L5.94267 6.61131C7.64172 7.57401 8.35959 7.57401 10.0586 6.61131L14.6673 4'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinejoin='round'
       />
       <path
         d='M1.34449 8.98245C1.38808 11.0261 1.40987 12.048 2.16396 12.8049C2.91804 13.5619 3.96754 13.5883 6.06654 13.641C7.36019 13.6735 8.64111 13.6735 9.93477 13.641C12.0338 13.5883 13.0833 13.5619 13.8374 12.8049C14.5914 12.048 14.6132 11.0261 14.6568 8.98245C14.6708 8.32532 14.6708 7.67208 14.6568 7.01496C14.6132 4.97127 14.5914 3.94943 13.8374 3.19247C13.0833 2.43552 12.0338 2.40915 9.93477 2.35641C8.64111 2.32391 7.36019 2.3239 6.06653 2.35641C3.96754 2.40914 2.91804 2.43551 2.16395 3.19246C1.40987 3.94942 1.38808 4.97126 1.34449 7.01495C1.33048 7.67207 1.33048 8.32532 1.34449 8.98245Z'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -183,16 +183,16 @@ export const IconReset: FC<TIconProps> = ({ width = 22, height = 22, color = '#0
       <path
         d='M18.3332 6.81138C16.8907 4.28243 14.1197 2.6209 10.9999 2.6209C9.34231 2.6209 7.72194 3.11244 6.3437 4.03335C4.96546 4.95426 3.89125 6.26319 3.25691 7.7946C2.62258 9.32602 2.45661 11.0112 2.77999 12.6369C3.10337 14.2626 3.90158 15.756 5.07368 16.9281C6.24577 18.1002 7.73912 18.8984 9.36486 19.2218C10.9906 19.5452 12.6757 19.3792 14.2072 18.7448C15.7386 18.1105 17.0475 17.0363 17.9684 15.6581C18.8893 14.2798 19.3809 12.6595 19.3809 11.0019'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
       <path
         d='M14.1416 6.8125H18.332V2.62202'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -228,7 +228,7 @@ export const IconArrowStick: FC<TIconProps> = ({ width = 24, height = 24, color 
         d='M4.00016 11H16.2502L11.0002 5.75L11.6602 5L18.1602 11.5L11.6602 18L11.0002 17.25L16.2502 12H4.00016V11Z'
         fill={color}
         stroke={color}
-        stroke-width='0.4'
+        strokeWidth='0.4'
       />
     </svg>
   );
@@ -250,9 +250,9 @@ export const IconArrowStickLeft: FC<TIconProps> = ({
       <path
         d='M16.0833 6.5H0.75M0.75 6.5L6.5 0.75M0.75 6.5L6.5 12.25'
         stroke={color}
-        stroke-width='1.5'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -271,14 +271,14 @@ export const IconEmail: FC<TIconProps> = ({ color = 'black', className }) => {
       <path
         d='M1.83594 5.5L8.17288 9.09056C10.5091 10.4143 11.4961 10.4143 13.8323 9.09056L20.1693 5.5'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinejoin='round'
       />
       <path
         d='M1.85039 12.3514C1.91032 15.1614 1.94028 16.5665 2.97715 17.6073C4.01402 18.6481 5.45708 18.6843 8.3432 18.7569C10.122 18.8015 11.8832 18.8015 13.662 18.7569C16.5481 18.6843 17.9912 18.6481 19.0281 17.6073C20.0649 16.5665 20.0949 15.1614 20.1548 12.3513C20.1741 11.4478 20.1741 10.5496 20.1548 9.64606C20.0949 6.83599 20.0649 5.43095 19.0281 4.39014C17.9912 3.34933 16.5481 3.31307 13.662 3.24055C11.8832 3.19586 10.122 3.19586 8.34319 3.24055C5.45707 3.31306 4.01401 3.34931 2.97714 4.39012C1.94028 5.43094 1.91031 6.83597 1.85039 9.64604C1.83112 10.5496 1.83112 11.4478 1.85039 12.3514Z'
         stroke={color}
-        stroke-width='1.2'
-        stroke-linejoin='round'
+        strokeWidth='1.2'
+        strokeLinejoin='round'
       />
     </svg>
   );
@@ -297,11 +297,11 @@ export const IconDocument: FC<TIconProps> = ({ color = 'black', className }) => 
       <path
         d='M2.5 8.33463C2.5 5.19194 2.5 3.62059 3.47631 2.64428C4.45262 1.66797 6.02397 1.66797 9.16667 1.66797H10.8333C13.976 1.66797 15.5474 1.66797 16.5237 2.64428C17.5 3.62059 17.5 5.19194 17.5 8.33464V11.668C17.5 14.8107 17.5 16.382 16.5237 17.3583C15.5474 18.3346 13.976 18.3346 10.8333 18.3346H9.16667C6.02397 18.3346 4.45262 18.3346 3.47631 17.3583C2.5 16.382 2.5 14.8107 2.5 11.668V8.33463Z'
         stroke={color}
-        stroke-width='1.2'
+        strokeWidth='1.2'
       />
-      <path d='M6.66797 10H13.3346' stroke={color} stroke-width='1.2' stroke-linecap='round' />
-      <path d='M6.66797 6.66797H13.3346' stroke={color} stroke-width='1.2' stroke-linecap='round' />
-      <path d='M6.66797 13.332H10.8346' stroke={color} stroke-width='1.2' stroke-linecap='round' />
+      <path d='M6.66797 10H13.3346' stroke={color} strokeWidth='1.2' strokeLinecap='round' />
+      <path d='M6.66797 6.66797H13.3346' stroke={color} strokeWidth='1.2' strokeLinecap='round' />
+      <path d='M6.66797 13.332H10.8346' stroke={color} strokeWidth='1.2' strokeLinecap='round' />
     </svg>
   );
 };
@@ -353,14 +353,14 @@ export const IconClose: FC<TIconProps> = ({ color = 'black', className }) => {
       xmlns='http://www.w3.org/2000/svg'
     >
       <path
-        fill-rule='evenodd'
-        clip-rule='evenodd'
+        fillRule='evenodd'
+        clipRule='evenodd'
         d='M5.46983 5.46934C5.61045 5.32889 5.80108 5.25 5.99983 5.25C6.19858 5.25 6.3892 5.32889 6.52983 5.46934L18.5298 17.4693C18.6035 17.538 18.6626 17.6208 18.7036 17.7128C18.7446 17.8048 18.7666 17.9041 18.7684 18.0048C18.7702 18.1055 18.7517 18.2055 18.714 18.2989C18.6762 18.3923 18.6201 18.4772 18.5489 18.5484C18.4776 18.6196 18.3928 18.6757 18.2994 18.7135C18.206 18.7512 18.106 18.7697 18.0053 18.7679C17.9046 18.7662 17.8053 18.7441 17.7133 18.7031C17.6213 18.6621 17.5385 18.603 17.4698 18.5293L5.46983 6.52934C5.32938 6.38871 5.25049 6.19809 5.25049 5.99934C5.25049 5.80059 5.32938 5.60997 5.46983 5.46934Z'
         fill={color}
       />
       <path
-        fill-rule='evenodd'
-        clip-rule='evenodd'
+        fillRule='evenodd'
+        clipRule='evenodd'
         d='M18.5298 5.46934C18.6703 5.60997 18.7492 5.80059 18.7492 5.99934C18.7492 6.19809 18.6703 6.38871 18.5298 6.52934L6.52985 18.5293C6.38767 18.6618 6.19963 18.7339 6.00532 18.7305C5.81102 18.7271 5.62564 18.6484 5.48822 18.511C5.35081 18.3735 5.2721 18.1882 5.26867 17.9939C5.26524 17.7996 5.33737 17.6115 5.46985 17.4693L17.4698 5.46934C17.6105 5.32889 17.8011 5.25 17.9998 5.25C18.1986 5.25 18.3892 5.32889 18.5298 5.46934Z'
         fill={color}
       />
@@ -381,9 +381,278 @@ export const IconError: FC<TIconProps> = ({ color = '#ED1515', className }) => {
       <path
         d='M7.99967 5.33203V7.9987M7.99967 10.6654H8.00634M14.6663 7.9987C14.6663 11.6806 11.6816 14.6654 7.99967 14.6654C4.31778 14.6654 1.33301 11.6806 1.33301 7.9987C1.33301 4.3168 4.31778 1.33203 7.99967 1.33203C11.6816 1.33203 14.6663 4.3168 14.6663 7.9987Z'
         stroke={color}
-        stroke-width='1.33333'
-        stroke-linecap='round'
-        stroke-linejoin='round'
+        strokeWidth='1.33333'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconGraph: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M3 3V18H21'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M7 16V10M11 16V6M15 16V12M19 16V8'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconMedal: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M12 15L8 21H16L12 15Z'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <circle cx='12' cy='9' r='6' stroke={color} strokeWidth='2' />
+      <path
+        d='M12 3V6M12 12V15M3 9H6M18 9H21'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+      />
+    </svg>
+  );
+};
+
+export const IconSteps: FC<TIconProps> = ({ width = 24, height = 24, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M3 11H9V21H3V11Z'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M9 7H15V21H9V7Z'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M15 3H21V21H15V3Z'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconVolumeUp: FC<TIconProps> = ({ width = 20, height = 20, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 20 20'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M5 7H7L10 4V16L7 13H5L2 15V5H5Z'
+        fill={color}
+      />
+      <path
+        d='M13 8C13.5 8.5 14 9 14 10C14 11 13.5 11.5 13 12'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M15 6C16 7 17 8.5 17 10C17 11.5 16 13 15 14'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconVolumeOff: FC<TIconProps> = ({ width = 20, height = 20, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 20 20'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M5 7H7L10 4V16L7 13H5L2 15V5H5Z'
+        fill={color}
+      />
+      <path
+        d='M17 7L13 11M13 9L17 13'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconSettings: FC<TIconProps> = ({ width = 20, height = 20, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 20 20'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M10 12C11.1046 12 12 11.1046 12 10C12 8.89543 11.1046 8 10 8C8.89543 8 8 8.89543 8 10C8 11.1046 8.89543 12 10 12Z'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M10 3V5M10 15V17M3.5 7.5L5 6M15 14L16.5 12.5M3.5 12.5L5 14M15 6L16.5 7.5'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M17 10C17 10.5523 16.5523 11 16 11C15.4477 11 15 10.5523 15 10C15 9.44772 15.4477 9 16 9C16.5523 9 17 9.44772 17 10Z'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M5 10C5 10.5523 4.55228 11 4 11C3.44772 11 3 10.5523 3 10C3 9.44772 3.44772 9 4 9C4.55228 9 5 9.44772 5 10Z'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M10 17C10.5523 17 11 16.5523 11 16C11 15.4477 10.5523 15 10 15C9.44772 15 9 15.4477 9 16C9 16.5523 9.44772 17 10 17Z'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M10 5C10.5523 5 11 4.55228 11 4C11 3.44772 10.5523 3 10 3C9.44772 3 9 3.44772 9 4C9 4.55228 9.44772 5 10 5Z'
+        stroke={color}
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconMinus: FC<TIconProps> = ({ width = 20, height = 20, color = '#000000' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 20 20'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M4 10H16'
+        stroke={color}
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+export const IconWhatsapp: FC<TIconProps> = ({ width = 24, height = 24, color = '#25D366' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M12 2C6.48 2 2 6.48 2 12C2 13.85 2.5 15.55 3.38 17.03L2.54 20.29C2.46 20.59 2.54 20.91 2.77 21.14C3 21.37 3.32 21.45 3.62 21.37L6.97 20.54C8.45 21.42 10.15 21.92 12 21.92C17.52 21.92 22 17.44 22 11.92C22 9.28 20.94 6.86 19.05 5.05C17.28 3.31 14.7 2.24 12 2.24V2ZM12 4C14.32 4 16.39 4.9 17.95 6.55C19.51 8.2 20.25 10.08 20.25 12C20.25 15.86 16.86 19.25 13 19.25C11.42 19.25 9.95 18.76 8.72 17.9L8.46 17.72L5.21 18.54L6.04 15.31L5.85 15.04C5 13.82 4.5 12.35 4.5 10.75C4.5 6.89 7.89 3.5 12 3.5V4ZM9.03 8.47C8.85 8.47 8.66 8.5 8.48 8.58C8.3 8.66 8.14 8.79 8.02 8.94C7.9 9.09 7.81 9.26 7.76 9.44C7.71 9.62 7.7 9.81 7.73 10C7.76 10.19 7.83 10.37 7.93 10.53C8.03 10.69 8.16 10.83 8.32 10.94L8.78 11.25C8.95 11.37 9.14 11.48 9.34 11.56C9.54 11.64 9.76 11.69 9.98 11.71C10.2 11.73 10.42 11.71 10.64 11.66C10.86 11.61 11.07 11.52 11.26 11.4C11.45 11.28 11.62 11.12 11.76 10.94C11.9 10.76 12.01 10.56 12.08 10.34C12.15 10.12 12.18 9.89 12.17 9.66C12.16 9.43 12.11 9.21 12.02 9C11.93 8.79 11.81 8.6 11.66 8.44C11.51 8.28 11.33 8.16 11.13 8.07C10.93 7.98 10.71 7.92 10.49 7.9C10.27 7.88 10.05 7.9 9.83 7.96C9.61 8.02 9.4 8.12 9.21 8.26L9.03 8.47Z'
+        fill={color}
+      />
+    </svg>
+  );
+};
+
+export const IconTelegram: FC<TIconProps> = ({ width = 24, height = 24, color = '#0088cc' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16.64 8.8C16.49 10.13 15.94 12.79 15.63 14.25C15.5 14.88 15.24 15.09 15 15.11C14.47 15.15 14.08 14.76 13.57 14.42C12.76 13.85 12.31 13.51 11.53 12.96C10.6 12.32 11.21 11.99 11.75 11.41C11.91 11.23 14.67 8.65 14.73 8.4C14.74 8.36 14.74 8.23 14.66 8.16C14.58 8.09 14.47 8.12 14.38 8.14C14.25 8.17 12.28 9.5 9.17 12.12C8.71 12.51 8.29 12.71 7.91 12.71C7.5 12.71 6.71 12.5 6.1 12.31C5.36 12.08 4.75 11.95 4.8 11.53C4.82 11.32 5.14 11.1 5.75 10.88C8.87 9.63 10.99 8.78 13.11 7.94C16.36 6.71 17.1 6.44 17.58 6.44C17.68 6.44 17.9 6.46 18.05 6.59C18.17 6.7 18.21 6.85 18.22 6.95C18.21 7.02 18.23 7.24 18.13 7.52C17.97 7.98 16.64 8.8 16.64 8.8Z'
+        fill={color}
+      />
+    </svg>
+  );
+};
+
+export const IconFacebook: FC<TIconProps> = ({ width = 24, height = 24, color = '#1877F2' }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox='0 0 24 24'
+      fill='none'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M24 12.073C24 5.403 18.627 0 12 0C5.373 0 0 5.403 0 12.073C0 18.1 4.388 23.095 10.125 24V15.563H7.078V12.073H10.125V9.413C10.125 6.387 11.917 4.716 14.658 4.716C15.974 4.716 17.344 4.951 17.344 4.951V7.923H15.83C14.34 7.923 13.875 8.853 13.875 9.808V12.073H17.203L16.67 15.563H13.875V24C19.612 23.095 24 18.1 24 12.073Z'
+        fill={color}
       />
     </svg>
   );

@@ -1,0 +1,180 @@
+.accessibilityToolbar {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  z-index: auto;
+  min-width: auto;
+  transition: none;
+  position: relative;
+
+  .header {
+    display: none;
+  }
+
+  .controls {
+    display: none;
+  }
+}
+
+.accessibilityToggle {
+  background: transparent;
+  color: #666;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  z-index: auto;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+  }
+
+  &:focus {
+    outline: 2px solid #0066b3;
+    outline-offset: 2px;
+  }
+
+  .eyeIcon {
+    font-size: 16px;
+  }
+}
+
+// Expanded toolbar styles (when shown as dropdown)
+.accessibilityToolbar.expanded {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid #0066b3;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  min-width: 280px;
+  transition: all 0.3s ease;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .toggleBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: rgba(0, 102, 179, 0.1);
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .controlGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .colorButtons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: #f0f0f0;
+      border-color: #0066b3;
+    }
+
+    &.active {
+      background: #0066b3;
+      color: #fff;
+      border-color: #0066b3;
+    }
+
+    &:focus {
+      outline: 2px solid #0066b3;
+      outline-offset: 2px;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .normalVersionBtn {
+    background: #f44336;
+    color: #fff;
+    border-color: #f44336;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+
+    &:hover {
+      background: #d32f2f;
+      border-color: #d32f2f;
+    }
+
+    &.active {
+      background: #d32f2f;
+      border-color: #d32f2f;
+    }
+  }
+}

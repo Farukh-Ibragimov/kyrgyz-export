@@ -2,12 +2,30 @@ import { CertificationText } from '@modules/certification-module';
 import { CertificationButtons } from '@modules/certification-module/certification-buttons/CertificationButtons';
 import { CertificationSlider } from '@modules/certification-module/certification-slider/CertificationSlider';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { DataHeroBlock } from '@shared/constants/consts';
+import { useCertificationBanner } from '@hooks/useCertification';
+import { FC } from 'react';
 
-export const CertificationPage = () => {
+export const CertificationPage: FC = () => {
+  const { data: certificationBanner, isLoading, error } = useCertificationBanner();
+
+  if (isLoading) {
+    return <div>Loading certification...</div>;
+  }
+
+  if (error || !certificationBanner) {
+    return <div>Error loading certification</div>;
+  }
+
+  const heroData = {
+    id: certificationBanner.id,
+    image: { src: certificationBanner.image, alt: certificationBanner.title },
+    title: certificationBanner.title,
+    description: certificationBanner.description.replace(/<[^>]*>/g, ''),
+  };
+
   return (
     <div className='certification-page'>
-      <CustomHeroBlock data={DataHeroBlock.certification} />
+      <CustomHeroBlock data={heroData} />
       <CertificationText />
       <CertificationSlider />
       <CertificationButtons />

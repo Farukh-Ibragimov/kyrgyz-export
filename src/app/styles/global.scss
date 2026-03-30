@@ -1,5 +1,7 @@
 @use './null.scss';
+@use './mixins.scss' as *;
 @use '@shared/assets/fonts/fonts.scss';
+@use './accessibility.scss';
 
 body {
   font-family: 'Inter 18pt', sans-serif;
@@ -7,6 +9,32 @@ body {
   margin: 0;
   padding: 0;
 }
+
+body.low-vision {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.example-responsive {
+  padding: 20px;
+
+  @include breakpoint(tablet) {
+    padding: 15px;
+  }
+
+  @include breakpoint(mobile) {
+    padding: 10px;
+  }
+}
+
 html::-webkit-scrollbar {
   display: none;
+}
+
+// Prevent body scroll when mobile filter modal is open
+body.mobile-filter-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
 }

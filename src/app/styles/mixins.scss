@@ -2,8 +2,9 @@
 @use 'sass:map';
 
 $breakpoints: (
-  mobile: 720px,
-  tablet: 1030px,
+  mobile: 768px,
+  tablet: 1200px,
+  desktop: 1440px,
 );
 
 @mixin breakpoint($breakpoint) {

@@ -1,16 +1,32 @@
 section {
   padding-bottom: 100px;
 }
+
 .container {
   display: flex;
   flex-direction: column;
-  gap: 40px;
 }
 
 .filters {
   display: flex;
   gap: 20px;
   justify-content: flex-end;
+
+  @include breakpoint(tablet) {
+    gap: 10px;
+  }
+
+  @include breakpoint(mobile) {
+    display: none;
+  }
+}
+
+.filterAdaptive {
+  display: none;
+
+  @include breakpoint(mobile) {
+    display: block;
+  }
 }
 
 .filterBtn {
@@ -28,15 +44,33 @@ section {
 }
 
 .cardsList {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 20px;
+  margin-top: 40px;
+
+  @include breakpoint(tablet) {
+    gap: 20px 16px;
+    margin-top: 30px;
+  }
+
+  @include breakpoint(mobile) {
+    gap: 16px;
+  }
 }
 
 .pagination {
   display: flex;
   gap: 14px;
   justify-content: center;
+
+  @include breakpoint(mobile) {
+    gap: 10px;
+  }
 }
 
 .pageBtn {

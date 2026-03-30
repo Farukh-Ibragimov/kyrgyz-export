@@ -1,62 +1,172 @@
+.searchWrapper {
+  position: relative;
+  width: 100%;
+}
+
 .search {
-    width: 610px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 32px;
-    border-radius: 4px;
-    transition: all 0.1s ease;
-    font-family: "Inter", sans-serif;
-
+  width: 610px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 32px;
+  border-radius: 4px;
+  transition: all 0.1s ease;
+  font-family: 'Inter', sans-serif;
+  justify-content: flex-start; /* Выравнивание по левому краю */
+  flex-wrap: nowrap; /* Запрет переноса на новую строку */
+  white-space: nowrap; /* Запрет переноса текста */
+  &.default {
+    background: $white;
+    .input {
+      color: $black;
+      &::placeholder {
+        color: $black;
+      }
+    }
+  }
+  &.variant2 {
+    background: $primary-blue;
+    .input {
+      color: $white;
+      &::placeholder {
+        color: $white;
+      }
+    }
+  }
+  @include breakpoint(tablet) {
+    width: 376px;
+    height: 40px;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 10px;
+    .searchIcon {
+      width: 14px;
+      height: 14px;
+    }
+    .input {
+      font-size: 14px;
+      line-height: 140%;
+      &::placeholder {
+        font-size: 14px;
+        line-height: 140%;
+        color: $date-grey;
+      }
+    }
     &.default {
-        background: $white;
-
-        .input {
-            color: $black;
-
-            &::placeholder {
-                color: $black;
-            }
+      .input {
+        &::placeholder {
+          color: $date-grey;
         }
+      }
     }
-
     &.variant2 {
-        background: $primary-blue;
-
-        .input {
-            color: $white;
-
-            &::placeholder {
-                color: $white;
-            }
+      .input {
+        &::placeholder {
+          color: $white;
         }
+      }
     }
+  }
+  @include breakpoint(mobile) {
+    width: 339px;
+    height: 40px;
+    padding: 10px;
+    gap: 12px;
+    border-radius: 8px;
+    .searchIcon {
+      width: 12px;
+      height: 12px;
+    }
+    .input {
+      font-size: 14px;
+      line-height: 130%;
+      &::placeholder {
+        font-size: 14px;
+        line-height: 130%;
+        color: $date-grey;
+      }
+    }
+    &.default {
+      .input {
+        &::placeholder {
+          color: $date-grey;
+        }
+      }
+    }
+    &.variant2 {
+      .input {
+        &::placeholder {
+          color: $white;
+        }
+      }
+    }
+  }
 }
-
 .searchIcon {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
 }
-
 .input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    outline: none;
-    font-family: "Inter", sans-serif;
+  flex: 1;
+  min-width: 0; /* Позволяет сжиматься */
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  overflow: hidden; /* Скрывает переполнение */
+  text-overflow: ellipsis; /* Добавляет ... при переполнении */
+  white-space: nowrap; /* Запрет переноса текста в input */
+  &::placeholder {
+    font-family: 'Inter', sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 120%;
     letter-spacing: 0%;
+  }
+}
 
-    &::placeholder {
-        font-family: "Inter", sans-serif;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 120%;
-        letter-spacing: 0%;
+.clearButton {
+  background: none;
+  border: none;
+  color: $date-grey;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  min-width: 32px; /* Минимальная ширина */
+  min-height: 32px; /* Минимальная высота */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* Не сжимается */
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: $black;
+  }
+
+  &:focus {
+    outline: 2px solid $primary-blue;
+    outline-offset: 2px;
+  }
+
+  .variant2 & {
+    color: rgba(255, 255, 255, 0.7);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: $white;
     }
+  }
 }

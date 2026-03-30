@@ -6,5 +6,8 @@ export interface SearchProps {
   value?: string
   onChange?: (value: string) => void
   onSearch?: (value: string) => void
+  onRealSearch?: (value: string) => void
+  searchResults?: any[]
+  isLoading?: boolean
   className?: string
 }

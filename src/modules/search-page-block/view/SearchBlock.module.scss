@@ -1,0 +1,19 @@
+.container {
+  .cardsList {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+    @include breakpoint(tablet) {
+      gap: 14px 16px;
+      margin-top: 30px;
+    }
+    @include breakpoint(mobile) {
+      gap: 12px;
+      margin-top: 40px;
+    }
+  }
+  .searchTextInfo {
+    margin-top: 44px;
+  }
+}

@@ -2,24 +2,26 @@ import styles from './History.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
+import { useAboutCenterSections } from '@hooks/useAboutCenter';
 
 export const History: React.FC = () => {
+  const { data: sections, isLoading } = useAboutCenterSections();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  const historySection = sections?.find(section => section.title === 'Наша история');
+
   return (
     <section className={styles.history}>
       <Container>
         <div className={styles.content}>
           <Typography variant='h4' className={styles.title}>
-            Наша история
+            {historySection?.title || 'Наша история'}
           </Typography>
           <Typography variant='largeBody' weight='regular' className={styles.description}>
-            {`Кыргызстан обладает богатой историей торговли и экспортного потенциала, корни которой 
-уходят в эпоху Великого шелкового пути. Со временем страна активно развивала экспортные
-направления, расширяя географию поставок и укрепляя позиции на мировых рынках. Центр 
-«Кыргыз Экспорт» был создан, чтобы поддерживать отечественных производителей, 
-помогать им выходить на зарубежные рынки и повышать конкурентоспособность кыргызской
-продукции. Мы гордимся вкладом в развитие внешнеэкономических связей и стремимся
-укреплять экспортный потенциал страны, открывая новые возможности для бизнеса
-и экономики Кыргызстана.`}
+            {historySection?.description?.replace(/<[^>]*>/g, '') || ''}
           </Typography>
         </div>
       </Container>

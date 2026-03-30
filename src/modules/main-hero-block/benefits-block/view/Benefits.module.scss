@@ -1,54 +1,77 @@
 .benefits {
-  padding: 120px 0 80px 0;
+  padding: 120px 20px 80px;
   background: $white;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+
+  @include breakpoint(tablet) {
+    padding: 60px 20px 40px;
+    gap: 60px;
+  }
+
+  @include breakpoint(mobile) {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
 }
 
 .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 82px;
-  align-items: start;
+  gap: 80px;
+  align-items: center;
+
+  @include breakpoint(tablet) {
+    gap: 60px;
+  }
+
+  @include breakpoint(mobile) {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
 }
 
 .images {
+  margin-bottom: 40px;
   position: relative;
-  height: 340px;
+  width: 100%;
+  max-width: 100%;
+  height: 400px;
+}
+
+.image1,
+.image2,
+.image3 {
+  position: absolute;
+  width: 80%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .image1 {
-  position: absolute;
-  top: 30px;
+  top: 40px;
   left: 0;
-  width: 480px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 10px;
   z-index: 1;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .image2 {
-  position: absolute;
-  top: -20px;
-  left: 40px;
-  width: 480px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 10px;
+  top: 0;
+  left: 10%;
   z-index: 2;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .image3 {
-  position: absolute;
-  top: 40px;
-  left: 80px;
-  width: 480px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 10px;
+  top: 60px;
+  left: 20%;
   z-index: 3;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .content {
@@ -57,4 +80,19 @@
 
 .title {
   margin-bottom: 24px;
+}
+
+.description {
+  line-height: 160%;
+}
+
+.scrollToTopButton {
+  display: none;
+
+  @include breakpoint(mobile) {
+    display: flex;
+    align-self: flex-end;
+    gap: 8px;
+    z-index: 999;
+  }
 }

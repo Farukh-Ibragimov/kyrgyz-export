@@ -54,7 +54,7 @@
   line-height: 140%;
 }
 .microBody {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 160%;
 }
@@ -62,6 +62,72 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 140%;
+}
+
+@include breakpoint(tablet) {
+  .h1 {
+    font-size: 36px;
+  }
+  .h2 {
+    font-size: 34px;
+  }
+  .h3 {
+    font-size: 32px;
+  }
+  .h4 {
+    font-size: 30px;
+  }
+  .h5 {
+    font-size: 28px;
+  }
+  .h6 {
+    font-size: 26px;
+  }
+  .section {
+    font-size: 24px;
+  }
+  .textBlock {
+    font-size: 18px;
+  }
+  .body {
+    font-size: 16px;
+  }
+  .microBody2 {
+    font-size: 14px;
+  }
+}
+
+@include breakpoint(mobile) {
+  .h1 {
+    font-size: 32px;
+  }
+  .h2 {
+    font-size: 30px;
+  }
+  .h3 {
+    font-size: 28px;
+  }
+  .h4 {
+    font-size: 26px;
+  }
+  .h5 {
+    font-size: 24px;
+  }
+  .h6 {
+    font-size: 22px;
+  }
+  .section {
+    font-size: 18px;
+  }
+  .textBlock {
+    font-size: 16px;
+  }
+  .body {
+    font-size: 16px;
+  }
+  .microBody2 {
+    font-size: 14px;
+  }
 }
 
 .TIsUpper {
@@ -104,6 +170,9 @@
 }
 .secondary {
   color: $secondary;
+}
+.description-grey {
+  color: $description-grey;
 }
 
 .error {

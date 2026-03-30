@@ -31,27 +31,41 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
   return (
     <>
       <MultiContainer className={styles.box}>
-        <button className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}>
+        <button
+          className={clsx(styles.sliderPrev, arrowBase, 'slide-prev')}
+          aria-label='Previous slide'
+        >
           <IconPaginationLeft width={11} height={21} />
         </button>
         <Swiper
           modules={[Navigation]}
-          slidesPerView={3}
-          spaceBetween={20}
+          slidesPerView={1}
+          spaceBetween={12}
+          watchOverflow
+          breakpoints={{
+            768: {
+              slidesPerView: 1,
+              spaceBetween: 14,
+            },
+            1200: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+          }}
           navigation={{
             nextEl: '.slide-next',
             prevEl: '.slide-prev',
           }}
           className={styles.uiSlider}
         >
-          {images.map((src, i) => (
-            <SwiperSlide key={i}>
+          {images.map((src, image) => (
+            <SwiperSlide key={image}>
               <div
                 className={styles.uiSliderItem}
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img src={src} alt={`slide-${i}`} className={styles.sliderImage} />
+                <img src={src} alt={`slide-${image}`} className={styles.sliderImage} />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>
@@ -59,7 +73,10 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
             </SwiperSlide>
           ))}
         </Swiper>
-        <button className={clsx(styles.sliderNext, arrowBase, 'slide-next')}>
+        <button
+          className={clsx(styles.sliderNext, arrowBase, 'slide-next')}
+          aria-label='Next slide'
+        >
           <IconPaginationRight width={11} height={21} />
         </button>
       </MultiContainer>
@@ -71,7 +88,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
               ✕
             </button>
             <div className={styles.fullscreenContent}>
-              <img src={selectedImage} className={styles.fullscreenImage} />
+              <img src={selectedImage} alt='Selected slide' className={styles.fullscreenImage} />
             </div>
           </div>,
           document.body,

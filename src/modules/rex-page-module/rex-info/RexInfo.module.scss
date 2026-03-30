@@ -1,11 +1,48 @@
 .infoBlock {
   margin-top: 70px;
   margin-bottom: 100px;
+  @include breakpoint(mobile) {
+    margin-bottom: 0;
+  }
 
   .container {
     display: flex;
     gap: 16px;
     justify-content: space-between;
+    @include breakpoint(mobile) {
+      flex-direction: column;
+    }
+
+    .videoAdaptiveMobileBlock {
+      display: none;
+      width: 100%;
+      @include breakpoint(mobile) {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .videoAdapt {
+        margin-top: 24px;
+        height: 212px;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        @include breakpoint(tablet) {
+          height: 154px;
+        }
+
+        .videoContainer {
+          width: 100%;
+          height: 100%;
+        }
+
+        .videoFrame {
+          width: 100%;
+          height: 100%;
+          border: none;
+        }
+      }
+    }
   }
 
   .shadow {
@@ -19,6 +56,9 @@
     max-width: 715px;
     min-width: 434px;
     width: 100%;
+    @include breakpoint(tablet) {
+      min-width: 0;
+    }
 
     .shortDesc {
       margin-top: 24px;
@@ -26,18 +66,33 @@
     }
   }
 
-  .video {
-    margin-top: 24px;
-    height: 212px;
-    width: 100%;
-    border-radius: 10px;
-    overflow: hidden;
-
-    video {
+  .vidBlock {
+    @include breakpoint(mobile) {
+      display: none;
+    }
+    .video {
+      margin-top: 24px;
+      height: 212px;
       width: 100%;
-      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      @include breakpoint(tablet) {
+        height: 154px;
+      }
+
+      .videoContainer {
+        width: 100%;
+        height: 100%;
+      }
+
+      .videoFrame {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
     }
   }
+
   .side {
     max-width: 420px;
     width: 100%;
@@ -45,6 +100,15 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+
+    .linkCategory {
+      margin-bottom: 16px;
+      
+      .categoryTitle {
+        margin-bottom: 16px;
+        color: $black;
+      }
+    }
 
     ul {
       margin-top: 24px;
@@ -70,6 +134,22 @@
           .label {
             color: $primary;
           }
+        }
+      }
+    }
+
+    .linkItem {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+
+      &:hover {
+        color: $primary;
+        .label {
+          color: $primary;
         }
       }
     }

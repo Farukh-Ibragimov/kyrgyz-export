@@ -25,13 +25,17 @@
   height: 100vh;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  z-index: 1000;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 99999;
   overflow-y: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  pointer-events: auto;
 }
 
 .inner {
-  top: 80px;
   overflow: visible;
   position: relative;
   transform: translateY(0);
@@ -39,15 +43,16 @@
   margin: 0 auto;
   margin-bottom: 150px;
   animation: slideIn 0.3s ease-out;
+  pointer-events: auto;
 }
 .innerClosing {
   transform: translateY(0);
   position: relative;
-  top: 80px;
   width: fit-content;
   margin: 0 auto;
   animation: slideOut 0.3s ease-out;
   animation-fill-mode: forwards;
+  pointer-events: auto;
 }
 
 .modalContent {
@@ -60,5 +65,5 @@
   right: -58px;
   cursor: pointer;
   z-index: 1;
-  background-color: #ffffff80 !important;
+  background-color: #ffffff !important;
 }

@@ -15,7 +15,15 @@ export type TVariants =
   | 'microBody'
   | 'microBody2'
   | 'error';
-export type TColors = 'black' | 'white' | 'text' | 'text2' | 'primary' | 'secondary' | 'dark';
+export type TColors =
+  | 'black'
+  | 'white'
+  | 'text'
+  | 'text2'
+  | 'primary'
+  | 'secondary'
+  | 'dark'
+  | 'description-grey';
 export type TWeights = 'regular' | 'medium' | 'semiBold' | 'bold';
 
 export type TTypography = {

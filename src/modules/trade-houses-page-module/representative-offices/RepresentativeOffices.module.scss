@@ -1,11 +1,5 @@
 .representativeOffices {
-  margin-top: 100px;
-  padding-inline: 230px;
   background: #ffffff;
-}
-.container {
-  max-width: 1440px;
-  margin: 0 auto;
 }
 .title {
   font-family: 'Inter', sans-serif;
@@ -30,7 +24,6 @@
   gap: 14px;
   justify-content: center;
   margin-top: 30px;
-  margin-bottom: 100px;
 }
 .pageBtn {
   width: 48px;
@@ -75,4 +68,45 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+@include breakpoint(tablet) {
+  .representativeOffices {
+    margin-top: -40px;
+    padding-inline: 0;
+  }
+  .title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 140%;
+  }
+  .cards {
+    margin-top: 30px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .pagination {
+    margin-top: 30px;
+  }
+}
+@include breakpoint(mobile) {
+  .representativeOffices {
+    margin-top: -40px;
+    padding-inline: 0;
+  }
+  .title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 140%;
+  }
+  .cards {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pagination {
+    margin-top: 20px;
+  }
 }

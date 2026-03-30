@@ -20,7 +20,7 @@ export const EventCard: FC<EventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
-  const handleImageError = (e: SyntheticEvent<HTMLImageElement, Event>) => {
+  const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
     e.currentTarget.src = '/default-event-image.jpg';
   };
 
@@ -53,9 +53,9 @@ export const EventCard: FC<EventCardProps> = ({
 
         <div className={styles.infoRow}>
           <img src={OrganizerIcon} alt='Organizer' className={styles.icon} />
-          <Typography variant='microBody2' color='text2' className={styles.organizerText}>
-            {organizer}
-          </Typography>
+          <div className={`${styles.organizerText} ${styles.microBody2} ${styles.text2}`}>
+            <div dangerouslySetInnerHTML={{ __html: organizer }} />
+          </div>
         </div>
 
         <Typography

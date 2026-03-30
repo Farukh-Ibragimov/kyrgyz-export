@@ -1,5 +1,8 @@
 .breadcrumbs {
   display: flex;
+  @include breakpoint(tablet) {
+    display: none;
+  }
 }
 
 .list {

@@ -1,25 +1,31 @@
 import styles from './Goals.module.scss';
-import GoalImage from '@shared/assets/images/GoalsBackground.jpg';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import React from 'react';
+import { useAboutCenterSections } from '@hooks/useAboutCenter';
 
 export const Goals: React.FC = () => {
-  const goalsList = [
-    'Поддержка отечественных производителей',
-    'Развитие экспортного потенциала Кыргызстана',
-    'Продвижение кыргызской продукции за рубежом',
-    `Содействие выходу бизнеса на международные
-рынки`,
-    'Поиск и установление партнерств за границей',
-  ];
+  const { data: sections, isLoading } = useAboutCenterSections();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  const goalsSection = sections?.find(section => section.title === 'Цели центра');
+  
+  // Extract goals from description (assuming they are in <p> tags)
+  const goalsList = goalsSection?.description
+    ?.replace(/<[^>]*>/g, '')
+    ?.split('\n')
+    ?.filter(line => line.trim())
+    ?.map(line => line.trim()) || [];
 
   return (
     <section className={styles.goals}>
       <Container className={styles.container}>
         <div className={styles.leftBlock}>
           <Typography variant='h4' className={styles.title}>
-            Цели центра
+            {goalsSection?.title || 'Цели центра'}
           </Typography>
           <ul className={styles.list}>
             {goalsList.map((goal, index) => (
@@ -33,7 +39,9 @@ export const Goals: React.FC = () => {
         </div>
 
         <div className={styles.rightBlock}>
-          <img src={GoalImage} alt='Цели центра' className={styles.image} />
+          {goalsSection?.image && (
+            <img src={goalsSection.image} alt={goalsSection.title} className={styles.image} />
+          )}
         </div>
       </Container>
     </section>
