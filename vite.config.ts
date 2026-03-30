@@ -50,7 +50,12 @@ export default defineConfig({
     host: true,
     proxy: {
       '/api': {
-        target: 'http://172.19.0.1:8000/',
+        target: 'http://localhost:8000/',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/back_media': {
+        target: 'http://localhost:8000/',
         changeOrigin: true,
         secure: false,
       },

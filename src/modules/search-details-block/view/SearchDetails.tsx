@@ -1,34 +1,28 @@
 import { SearchDetailsCard } from '@shared/ui/cards/searchDetailsCard';
 import { FC } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { useSearchItem } from '../../../hooks/useSearchItem';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import type { SearchResult } from '../../../types/api';
 
 export const SearchDetails: FC = () => {
-  const { id, type } = useParams<{ id: string; type: string }>();
+  const { id, type, model } = useParams<{ id: string; type: string; model: string }>();
   const navigate = useNavigate();
-  const { data: searchItem, isLoading, error } = useSearchItem(Number(id), type);
+  const location = useLocation();
+  const stateItem = (location.state as { item?: SearchResult })?.item;
+  
+  // If we have state from navigation, use it directly
+  const searchItem = stateItem;
 
   const handleBack = () => {
     navigate('/search');
   };
 
-  if (isLoading) {
-    return (
-      <section>
-        <div className="container" style={{ padding: '40px 0', textAlign: 'center' }}>
-          <h2>Загрузка...</h2>
-        </div>
-      </section>
-    );
-  }
-
-  if (error || !searchItem) {
+  if (!searchItem) {
     return (
       <section>
         <div className="container" style={{ padding: '40px 0', textAlign: 'center' }}>
           <h2>Материал не найден</h2>
           <p>К сожалению, запрошенный материал не найден или был удален.</p>
-          <button 
+          <button
             onClick={handleBack}
             style={{
               padding: '12px 24px',
@@ -47,14 +41,34 @@ export const SearchDetails: FC = () => {
     );
   }
 
+  // Get main detail item (first one) or fallback to search item
+  const mainDetail = searchItem.details?.[0];
+  
+  // Use detail data if available, otherwise use search item data
+  const displayTitle = mainDetail?.title || searchItem.title;
+  const displayDescription = mainDetail?.description || searchItem.description;
+  
+  const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api/v1/', '') || 'https://kyrgyz-expo.geekspro.kg';
+
+  // Fix details PDF and image URLs
+  const fixedDetails = searchItem.details?.map(detail => ({
+    ...detail,
+    pdf: detail.pdf?.startsWith('http') ? detail.pdf : `${apiBaseUrl}${detail.pdf}`,
+    image: detail.image?.startsWith('http') ? detail.image : `${apiBaseUrl}${detail.image}`,
+    whatsapp: detail.whatsapp,
+    telegram: detail.telegram,
+    facebook: detail.facebook,
+  }));
+
   return (
     <section>
       <SearchDetailsCard
-        title={searchItem.title || 'Без названия'}
-        description={searchItem.description}
-        date={searchItem.date}
+        title={displayTitle || 'Без названия'}
+        description={displayDescription}
+        date={searchItem.date || searchItem.data_text}
         type={searchItem.type}
-        image={searchItem.image}
+        images={searchItem.images}
+        details={fixedDetails}
         onBack={handleBack}
       />
     </section>
