@@ -23,7 +23,7 @@ build&push:
           VITE_API_URL="$VITE_API_URL_PRODUCTION"
           ;;
         *)
-          VITE_API_URL="https://kyrgyz-expo.geekspro.kg/api/v1/"
+          VITE_API_URL="https://kyrgyz-expo.geekspro.kg"
           ;;
       esac
       echo "VITE_API_URL=$VITE_API_URL" > .env
