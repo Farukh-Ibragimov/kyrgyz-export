@@ -10,8 +10,10 @@ import { useNavigate } from 'react-router-dom';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC } from 'react';
 import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
+import { useTranslation } from 'react-i18next';
 
 export const Footer: FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: headerFooterData } = useHeaderFooterContext();
 
@@ -148,10 +150,10 @@ export const Footer: FC = () => {
 
         <div className={styles.bottom}>
           <Typography variant='microBody' color='white'>
-            © 2024 Кыргыз Экспорт. Все права защищены.
+            © 2024 {t('footer.copyright', 'Кыргыз Экспорт. Все права защищены.')}
           </Typography>
           <Typography variant='microBody' color='white'>
-            Политика конфиденциальности/Пользовательское соглашение
+            {t('footer.privacyPolicy', 'Политика конфиденциальности/Пользовательское соглашение')}
           </Typography>
         </div>
       </MultiContainer>

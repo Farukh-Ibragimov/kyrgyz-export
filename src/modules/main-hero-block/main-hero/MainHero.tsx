@@ -1,7 +1,6 @@
 import styles from './MainHero.module.scss';
-import { Typography } from '@shared/ui';
+import { Typography , ContactFormModal } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactFormModal } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import React, { useState } from 'react';
 import { useMainBanner } from '@hooks/useMainPage';

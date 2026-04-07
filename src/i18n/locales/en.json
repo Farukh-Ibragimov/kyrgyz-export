@@ -4,7 +4,7 @@
     "services": "Services",
     "analytics": "Analytics",
     "academy": "Academy",
-    "exhibitions": "Exhibitions",
+    "exhibitions": "Upcoming exhibitions and events",
     "exportAccelerator": "Export Accelerator",
     "financialTools": "Financial Tools",
     "certification": "Certification",
@@ -14,6 +14,41 @@
     "getConsultation": "Get Consultation",
     "importers": "Importers",
     "accessibility": "Accessibility Mode",
-    "language": "Language"
+    "language": "Language",
+    "main": "Main",
+    "usefulMaterials": "Useful Materials",
+    "stepsToExport": "Steps to Export",
+    "financialToolsForExporters": "Financial Tools for Exporters",
+    "tradeHouses": "Trade Houses and Representative Offices",
+    "newsAndEvents": "News and Events",
+    "partners": "Partners",
+    "vendors": "Service Providers",
+    "contacts": "Contacts",
+    "rexBrand": "REX"
+  },
+  "footer": {
+    "about": "About",
+    "services": "Services",
+    "usefulMaterials": "Useful Materials",
+    "stepsToExport": "Steps to Export",
+    "financialToolsForExporters": "Financial Tools for Exporters",
+    "exportAccelerator": "Export Accelerator",
+    "tradeHouses": "Trade Houses and Representative Offices",
+    "exhibitionsAndEvents": "Upcoming Exhibitions and Events",
+    "newsAndEvents": "News and Events",
+    "academy": "Academy",
+    "partners": "Partners",
+    "copyright": "Kyrgyz Export. All rights reserved.",
+    "privacyPolicy": "Privacy Policy/User Agreement"
+  },
+  "news": {
+    "all": "All News",
+    "announcements": "Announcements",
+    "reports": "Reports",
+    "pressReleases": "Press Releases"
+  },
+  "exhibitions": {
+    "exhibition": "Exhibitions",
+    "tradeMission": "Trade Missions"
   }
 }

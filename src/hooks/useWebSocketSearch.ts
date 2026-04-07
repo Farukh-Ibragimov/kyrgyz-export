@@ -62,11 +62,9 @@ export const useWebSocketSearch = (): UseWebSocketSearchReturn => {
       setError(null);
       
       const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8080/ws/api/v1/search/';
-      console.log('Connecting to WebSocket:', wsUrl);
       ws.current = new WebSocket(wsUrl);
       
       ws.current.onopen = () => {
-        console.log('WebSocket search connected');
         setIsConnected(true);
         setError(null);
         flushPendingMessages();
@@ -75,7 +73,6 @@ export const useWebSocketSearch = (): UseWebSocketSearchReturn => {
       ws.current.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
-          console.log('WebSocket search response:', data);
           
           // Handle backend errors
           if (data.error) {
@@ -100,21 +97,18 @@ export const useWebSocketSearch = (): UseWebSocketSearchReturn => {
           
           setIsLoading(false);
         } catch (err) {
-          console.error('Error parsing WebSocket message:', err);
           setError('Error parsing search results');
           setIsLoading(false);
         }
       };
       
       ws.current.onerror = (event) => {
-        console.error('WebSocket error:', event);
         setError('Connection error');
         setIsConnected(false);
         setIsLoading(false);
       };
       
       ws.current.onclose = () => {
-        console.log('WebSocket search disconnected');
         setIsConnected(false);
         
         reconnectTimeout.current = setTimeout(() => {
@@ -122,7 +116,6 @@ export const useWebSocketSearch = (): UseWebSocketSearchReturn => {
         }, 3000);
       };
     } catch (err) {
-      console.error('Error creating WebSocket connection:', err);
       setError('Failed to connect to search service');
       setIsConnected(false);
       setIsLoading(false);

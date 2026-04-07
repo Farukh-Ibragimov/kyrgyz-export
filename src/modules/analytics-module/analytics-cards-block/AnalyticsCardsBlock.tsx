@@ -6,21 +6,38 @@ import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 import { useAnalytics } from '@hooks/useAnalytics';
 import { useNavigate } from 'react-router-dom';
 
-export const AnalyticsCardsBlock: FC = () => {
+interface AnalyticsCardsBlockProps {
+  selectedCategory?: string | null;
+}
+
+export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCategory }) => {
   const { data: analyticsData, isLoading, error } = useAnalytics();
   const [currentPage, setCurrentPage] = useState(1);
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
   const navigate = useNavigate();
 
-  const totalPages = useMemo(() => {
-    if (!analyticsData) return 0;
-    return Math.ceil(analyticsData.count / itemsPerPage);
-  }, [analyticsData, itemsPerPage]);
-
   const paginatedAnalytics = useMemo(() => {
     if (!analyticsData?.results) return [];
-    return analyticsData.results;
-  }, [analyticsData]);
+    
+    let filteredResults = analyticsData.results;
+    
+    // Filter by selected category if provided
+    if (selectedCategory) {
+      filteredResults = filteredResults.filter((item: any) => {
+        // Assuming item has a category property that matches the selected category
+        return item.category === selectedCategory || 
+               item.category_name === selectedCategory ||
+               item.categories?.some((cat: any) => cat.name === selectedCategory);
+      });
+    }
+    
+    return filteredResults;
+  }, [analyticsData, selectedCategory]);
+
+  const totalPages = useMemo(() => {
+    if (!paginatedAnalytics) return 0;
+    return Math.ceil(paginatedAnalytics.length / itemsPerPage);
+  }, [paginatedAnalytics, itemsPerPage]);
 
   const handleDetailsClick = (id: number) => {
     navigate(`/analytics/${id}`);
@@ -28,7 +45,7 @@ export const AnalyticsCardsBlock: FC = () => {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [resetKey]);
+  }, [resetKey, selectedCategory]);
 
   if (isLoading) {
     return <div>Loading analytics...</div>;

@@ -71,8 +71,6 @@ export const SearchBlock: FC = () => {
       const model = item._meta?.model || item.type || 'item';
       const path = `/search/${app}/${model}/${item.id}`;
       
-      console.log('SearchBlock item:', { id: item.id, app, model, path, _meta: item._meta });
-      
       return {
         uniqueId,
         id: item.id,

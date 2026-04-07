@@ -1,7 +1,6 @@
 import styles from './HowToStart.module.scss';
-import { Typography } from '@shared/ui';
+import { Typography , ContactFormModal } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { ContactFormModal } from '@shared/ui';
 import { useExportGuide } from '@hooks/useMainPage';
 import React, { useState } from 'react';
 
@@ -35,7 +34,7 @@ export const HowToStart: React.FC = () => {
         </Typography>
 
         <Typography variant='body' weight='regular' color='white' className={styles.description}>
-          {guide.description}
+          <div dangerouslySetInnerHTML={{ __html: guide.description }} />
         </Typography>
 
         <CustomButton

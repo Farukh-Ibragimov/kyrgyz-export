@@ -1,6 +1,6 @@
 import styles from './ContactForm.module.scss';
 import { FormFields, schema } from '../val/val';
-import React, { useState } from 'react';
+import React from 'react';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,11 +16,10 @@ interface ContactFormProps {
 }
 
 export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
-  const { mutate: submitForm } = useApiMutation<any, ContactFormData>(
+  const { mutate: submitForm } = useApiMutation<void, ContactFormData>(
     contactService.submitForm,
     {
       onSuccess: () => {
-        console.log('ContactForm: Form submitted successfully');
         onSuccess?.();
         reset();
       },
@@ -83,7 +82,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
   ];
 
   const onSubmit: SubmitHandler<FormFields> = (data) => {
-    console.log('Form submitted:', data);
     submitForm({
       name: data.name,
       email: data.email,
@@ -92,10 +90,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
     });
   };
 
-  const onError = (errors: any) => {
-    console.log('Form validation errors:', errors);
-  };
-
+  
   const handleReset = () => {
     reset({
       name: '',
@@ -112,7 +107,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ onSuccess }) => {
         <Typography variant='microBody' color='text2' className={styles.subtitle}>
           Заполните форму, чтобы связаться с нами.
         </Typography>
-        <form onSubmit={handleSubmit(onSubmit, onError)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           {fields.map((field) => (
             <div key={field.name} className={field.className}>
               <CustomInput

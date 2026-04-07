@@ -4,7 +4,7 @@
     "services": "Услуги",
     "analytics": "Аналитика",
     "academy": "Академия",
-    "exhibitions": "Выставки",
+    "exhibitions": "Ближайшие выставки и мероприятия",
     "exportAccelerator": "Экспортный акселератор",
     "financialTools": "Финансовые инструменты",
     "certification": "Сертификация",
@@ -14,6 +14,41 @@
     "getConsultation": "Получить консультацию",
     "importers": "Импортерам",
     "accessibility": "Режим для слабовидящих",
-    "language": "Язык"
+    "language": "Язык",
+    "main": "Главная",
+    "usefulMaterials": "Полезные материалы",
+    "stepsToExport": "Шаги к экспорту",
+    "financialToolsForExporters": "Финансовые инструменты экспортерам",
+    "tradeHouses": "Торговые дома и представительства",
+    "newsAndEvents": "Новости и события",
+    "partners": "Партнёры",
+    "vendors": "Поставщики услуг",
+    "contacts": "Контакты",
+    "rexBrand": "REX"
+  },
+  "footer": {
+    "about": "О центре",
+    "services": "Услуги",
+    "usefulMaterials": "Полезные материалы",
+    "stepsToExport": "Шаги к экспорту",
+    "financialToolsForExporters": "Финансовые инструменты экспортерам",
+    "exportAccelerator": "Экспортный акселератор",
+    "tradeHouses": "Торговые дома и представительства",
+    "exhibitionsAndEvents": "Ближайшие выставки и мероприятия",
+    "newsAndEvents": "Новости и события",
+    "academy": "Академия экспорта",
+    "partners": "Партнёры",
+    "copyright": "Кыргыз Экспорт. Все права защищены.",
+    "privacyPolicy": "Политика конфиденциальности/Пользовательское соглашение"
+  },
+  "news": {
+    "all": "Все новости",
+    "announcements": "Анонсы",
+    "reports": "Отчеты",
+    "pressReleases": "Пресс-релизы"
+  },
+  "exhibitions": {
+    "exhibition": "Выставки",
+    "tradeMission": "Торговые миссии"
   }
 }

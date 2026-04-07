@@ -1,6 +1,6 @@
 import styles from './PartnerDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
+import { BreadCrumbs, Container, ImageSlider, Typography } from '@shared/ui';
 import { FC } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { usePartner } from '@hooks/usePartners';
@@ -23,10 +23,9 @@ export const PartnerDetails: FC = () => {
     return <Navigate to='/partners' replace />;
   }
 
-  const { title, description, images, country_name, details } = partner;
+  const { title, description, images, details } = partner;
 
-  const imageUrls = images?.map((img: any) => img.image) || [];
-  const firstDetail = details?.[0];
+  const imageUrls = images?.map((img: { image: string }) => img.image) || [];
 
   return (
     <section>

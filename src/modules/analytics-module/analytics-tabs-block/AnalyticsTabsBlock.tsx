@@ -4,12 +4,19 @@ import { AcademyFilterBar, MultiContainer, ScrollBar } from '@shared/ui';
 import { FC, useState } from 'react';
 import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
-export const AnalyticsTabsBlock: FC = () => {
+interface AnalyticsTabsBlockProps {
+  onSelectCategory?: (categoryKey: string) => void;
+}
+
+export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCategory }) => {
   const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); // Используем правильный тип
   const { data: analyticsData } = useAnalyticsFilters();
 
   const handleTabClick = (tabId: string) => {
     setActiveTab(tabId as AnalyticsFilterKey);
+    if (onSelectCategory) {
+      onSelectCategory(tabId);
+    }
   };
 
   // Transform categories from API format to ScrollBar format
@@ -22,7 +29,7 @@ export const AnalyticsTabsBlock: FC = () => {
     <div className={styles.academyTabsBlock}>
       <MultiContainer className={styles.container}>
         <div className={styles.mobileFilterBar}>
-          <AcademyFilterBar />
+          <AcademyFilterBar useFilters={useAnalyticsFilters} />
         </div>
         <div className={styles.tabs}>
           <ScrollBar items={categoryTabs} selectedKey={filter} onSelect={handleTabClick} />

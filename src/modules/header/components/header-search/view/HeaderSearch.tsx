@@ -14,10 +14,7 @@ export const HeaderSearch = () => {
   }, [navigate]);
 
   const handleRealSearch = useCallback((value: string) => {
-    console.log('WebSocket search called with:', value);
-    
     if (!value.trim()) {
-      console.log('Query empty, not searching');
       return;
     }
 

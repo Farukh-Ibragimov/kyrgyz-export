@@ -1,4 +1,3 @@
-// eslint.config.js
 import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
 import importPlugin from 'eslint-plugin-import';
@@ -39,13 +38,6 @@ export default defineConfig([
       'prefer-const': 'error',
       semi: ['error', 'always'],
       indent: ['error', 2],
-      'no-restricted-syntax': [
-        'warn',
-        {
-          selector: "MemberExpression[property.name='log']",
-          message: 'Убери - console.log()',
-        },
-      ],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-mixed-operators': [
         'error',
@@ -132,9 +124,7 @@ export default defineConfig([
     },
   },
 
-  // Базовые рекомендованные настройки
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  // pluginReact.configs.flat.recommended,
-  prettierConfig, // отключаем правила, конфликтующие с Prettier
+  prettierConfig,
 ]);

@@ -4,7 +4,7 @@
     "services": "Кызматтар",
     "analytics": "Аналитика",
     "academy": "Академия",
-    "exhibitions": "Көргөзмөлөр",
+    "exhibitions": "Алдыдагы көргөзмөлөр жана иш-чаралар",
     "exportAccelerator": "Экспорт акселераторы",
     "financialTools": "Каржы аспаптары",
     "certification": "Сертификация",
@@ -14,6 +14,41 @@
     "getConsultation": "Кеңеш алуу",
     "importers": "Импортчуларга",
     "accessibility": "Начар көрүүчүлөр үчүн режим",
-    "language": "Тил"
+    "language": "Тил",
+    "main": "Башкы",
+    "usefulMaterials": "Пайдалуу материалдар",
+    "stepsToExport": "Экспортко кадамдар",
+    "financialToolsForExporters": "Экспортчуларга каржы аспаптары",
+    "tradeHouses": "Соода үйлөрү жана өкүлчүлүктөр",
+    "newsAndEvents": "Жаңылыктар жана окуялар",
+    "partners": "Партнерлер",
+    "vendors": "Кызмат көрсөтүүчүлөр",
+    "contacts": "Байланыштар",
+    "rexBrand": "REX"
+  },
+  "footer": {
+    "about": "Борбор жөнүндө",
+    "services": "Кызматтар",
+    "usefulMaterials": "Пайдалуу материалдар",
+    "stepsToExport": "Экспортко кадамдар",
+    "financialToolsForExporters": "Экспортчуларга каржы аспаптары",
+    "exportAccelerator": "Экспорт акселераторы",
+    "tradeHouses": "Соода үйлөрү жана өкүлчүлүктөр",
+    "exhibitionsAndEvents": "Келечектеги көргөзмөлөр жана чаралар",
+    "newsAndEvents": "Жаңылыктар жана окуялар",
+    "academy": "Экспорт академиясы",
+    "partners": "Партнерлер",
+    "copyright": "Кыргыз Экспорт. Бардык укуктар корголгон.",
+    "privacyPolicy": "Купуялык саясаты/Колдонуучу келишими"
+  },
+  "news": {
+    "all": "Бардык жаңылыктар",
+    "announcements": "Жариялоолор",
+    "reports": "Баяндамалар",
+    "pressReleases": "Пресс-релиздер"
+  },
+  "exhibitions": {
+    "exhibition": "Көргөзмөлөр",
+    "tradeMission": "Соода миссиялары"
   }
 }

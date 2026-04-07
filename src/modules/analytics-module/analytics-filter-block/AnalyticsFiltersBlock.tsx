@@ -6,16 +6,6 @@ import { FC } from 'react';
 import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 export const AnalyticsFiltersBlock: FC = () => {
-  const { data: analyticsFilters, isLoading, error } = useAnalyticsFilters();
-
-  if (isLoading) {
-    return <div>Loading filters...</div>;
-  }
-
-  if (error || !analyticsFilters) {
-    return <div>Error loading filters</div>;
-  }
-
   return (
     <section className={styles.analyticsFiltersBlock}>
       <Container className={styles.container}>
@@ -23,7 +13,7 @@ export const AnalyticsFiltersBlock: FC = () => {
           Фильтры
         </Typography>
         <div className={styles.filterBarContainer}>
-          <AcademyFilterBar />
+          <AcademyFilterBar useFilters={useAnalyticsFilters} />
         </div>
       </Container>
     </section>

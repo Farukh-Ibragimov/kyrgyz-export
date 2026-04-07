@@ -1,16 +1,17 @@
 import axios from 'axios';
+import { API_URL } from '../config/env';
 
-// Use relative URL to go through Vite proxy (avoids CORS)
-export const client = axios.create({
-  baseURL: '/api/v1/',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  timeout: 15000,
+export const api = axios.create({
+  baseURL: API_URL + '/api/v1',
 });
 
-// Request interceptor
-client.interceptors.response.use(
+api.interceptors.request.use((config) => {
+  const lang = localStorage.getItem('lang') || 'ru';
+  config.headers['Accept-Language'] = lang;
+  return config;
+});
+
+api.interceptors.response.use(
   (response) => response,
   (error) => {
     const apiError: ApiError = {
@@ -30,9 +31,10 @@ export interface ApiError {
 }
 
 export const apiClient = {
-  client,
-  get: <T>(url: string, params?: any) => client.get<T>(url, { params }),
-  post: <T>(url: string, data?: any) => client.post<T>(url, data),
+  client: api,
+  get: <T>(url: string, params?: any) => api.get<T>(url, { params }),
+  post: <T>(url: string, data?: any) => api.post<T>(url, data),
 };
 
 export default apiClient;
+

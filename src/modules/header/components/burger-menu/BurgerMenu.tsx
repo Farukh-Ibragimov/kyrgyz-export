@@ -9,8 +9,10 @@ import { Link } from 'react-router-dom';
 import { headerBurgerNav, headerMenu, secondHeaderMenu } from '@shared/constants/consts';
 import { IconEye } from '@shared/assets/icons/Icons';
 import { useOutsideClick } from '@hooks/useOutsideClick';
+import { useTranslation } from 'react-i18next';
 
 export const BurgerMenu: FC = () => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -52,7 +54,7 @@ export const BurgerMenu: FC = () => {
               className={styles.lastBtn}
               withArrows={false}
             >
-              Импортерам
+              {t('header.importers')}
             </CustomButton>
             <CustomButton
               variant='secondary'
@@ -60,7 +62,7 @@ export const BurgerMenu: FC = () => {
               className={styles.lastBtn}
               withArrows={false}
             >
-              Получить консультацию
+              {t('header.getConsultation')}
             </CustomButton>
             <CustomButton
               variant='primary'
@@ -81,7 +83,7 @@ export const BurgerMenu: FC = () => {
               <Link key={index} to={path} className={styles.menuItem}>
                 <div className={styles.item}>
                   <Typography variant='microBody' color='black'>
-                    {label}
+                    {t(label)}
                   </Typography>
                 </div>
               </Link>
@@ -89,13 +91,13 @@ export const BurgerMenu: FC = () => {
 
             <HeaderDropdown
               forceClose={!isOpen}
-              label='Полезные материалы'
+              label={t('header.usefulMaterials')}
               items={headerMenu}
               color='black'
             />
             <HeaderDropdown
               forceClose={!isOpen}
-              label='Ещё'
+              label={t('header.more')}
               items={secondHeaderMenu}
               color='black'
             />
@@ -108,7 +110,7 @@ export const BurgerMenu: FC = () => {
             <div className={styles.eye}>
               <IconEye />
               <Typography variant='body' weight='regular'>
-                Версия для слабо видящих
+                {t('header.accessibility')}
               </Typography>
             </div>
           </div>

@@ -24,13 +24,13 @@ export const NewsPage: FC = () => {
 
   const transformedNews = newsData.results.map((item: any, index: number) => {
     return {
-      id: item.id || item.pk || index + 1, // Fallback to index if no ID
+      id: item.id || item.pk || index + 1,
       title: item.title,
       description: item.description,
       fullDesc: item.description,
       date: item.date,
       images: item.images?.map((img: any) => img.image) || [],
-      category: 'announcements' as const, // Default for internal logic if needed
+      category: item.category?.toLowerCase() || 'announcements',
       sector: item.category,
     };
   });

@@ -257,44 +257,44 @@ export const languages = [
 ];
 
 export const headerNav = [
-  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
-  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
+  { key: 'analytics', label: 'header.analytics', path: paths.analytics },
+  { key: 'exhibitions', label: 'header.exhibitions', path: paths.listExhibitions },
+  { key: 'academy', label: 'header.academy', path: paths.academy },
 ];
 
 export const headerBurgerNav = [
-  { key: 'main', label: 'Главная', path: paths.main },
-  { key: 'analytics', label: 'Аналитика', path: paths.analytics },
-  { key: 'exhibitions', label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-  { key: 'academy', label: 'Академия экспорта', path: paths.academy },
+  { key: 'main', label: 'header.main', path: paths.main },
+  { key: 'analytics', label: 'header.analytics', path: paths.analytics },
+  { key: 'exhibitions', label: 'header.exhibitions', path: paths.listExhibitions },
+  { key: 'academy', label: 'header.academy', path: paths.academy },
 ];
 
 export const footerNav = [
   {
     links: [
-      { label: 'О центре', path: paths.about },
-      { label: 'Услуги', path: paths.services },
-      { label: 'Полезные материалы', path: paths.certification },
+      { label: 'footer.about', path: paths.about },
+      { label: 'footer.services', path: paths.services },
+      { label: 'footer.usefulMaterials', path: paths.certification },
     ],
   },
   {
     links: [
-      { label: 'Шаги к экспорту', path: paths.stepsToExport },
-      { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
-      { label: 'Экспортный акселератор', path: paths.exportAccelerator },
+      { label: 'footer.stepsToExport', path: paths.stepsToExport },
+      { label: 'footer.financialToolsForExporters', path: paths.financialTools },
+      { label: 'footer.exportAccelerator', path: paths.exportAccelerator },
     ],
   },
   {
     links: [
-      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
-      { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-      { label: 'Новости и события', path: paths.news },
+      { label: 'footer.tradeHouses', path: paths.tradeHouses },
+      { label: 'footer.exhibitionsAndEvents', path: paths.listExhibitions },
+      { label: 'footer.newsAndEvents', path: paths.news },
     ],
   },
   {
     links: [
-      { label: 'Академия экспорта', path: paths.academy },
-      { label: 'Партнеры', path: paths.partners },
+      { label: 'footer.academy', path: paths.academy },
+      { label: 'footer.partners', path: paths.partners },
     ],
   },
 ];
@@ -302,31 +302,31 @@ export const footerNav = [
 export const footerNavAdaptive = [
   {
     links: [
-      { label: 'О центре', path: paths.about },
-      { label: 'Услуги', path: paths.services },
-      { label: 'Полезные материалы', path: paths.certification },
-      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
-      { label: 'Ближайшие выставки и мероприятия', path: paths.listExhibitions },
-      { label: 'Новости и события', path: paths.news },
+      { label: 'footer.about', path: paths.about },
+      { label: 'footer.services', path: paths.services },
+      { label: 'footer.usefulMaterials', path: paths.certification },
+      { label: 'footer.tradeHouses', path: paths.tradeHouses },
+      { label: 'footer.exhibitionsAndEvents', path: paths.listExhibitions },
+      { label: 'footer.newsAndEvents', path: paths.news },
     ],
   },
   {
     links: [
-      { label: 'Шаги к экспорту', path: paths.stepsToExport },
-      { label: 'Финансовые инструменты экспортерам', path: paths.financialTools },
-      { label: 'Экспортный акселератор', path: paths.exportAccelerator },
-      { label: 'Торговые дома и представительства', path: paths.tradeHouses },
-      { label: 'Академия экспорта', path: paths.academy },
-      { label: 'Партнеры', path: paths.partners },
+      { label: 'footer.stepsToExport', path: paths.stepsToExport },
+      { label: 'footer.financialToolsForExporters', path: paths.financialTools },
+      { label: 'footer.exportAccelerator', path: paths.exportAccelerator },
+      { label: 'footer.tradeHouses', path: paths.tradeHouses },
+      { label: 'footer.academy', path: paths.academy },
+      { label: 'footer.partners', path: paths.partners },
     ],
   },
 ];
 
 export const NewsFilters = [
-  { key: 'all', label: 'Все новости' },
-  { key: 'announcements', label: 'Анонсы' },
-  { key: 'reports', label: 'Отчеты' },
-  { key: 'pressReleases', label: 'Пресс-релизи' },
+  { key: 'all', label: 'news.all' },
+  { key: 'announcements', label: 'news.announcements' },
+  { key: 'reports', label: 'news.reports' },
+  { key: 'pressReleases', label: 'news.pressReleases' },
 ] as const;
 export type NewsFilterKey = (typeof NewsFilters)[number]['key'];
 
@@ -1066,14 +1066,14 @@ export const socialLinks = [
 export const headerMenu = [
   {
     id: 1,
-    element: 'Сертификация',
+    element: 'header.certification',
     path: '/certification',
   },
 ];
 
 export const ExhibitionsFilters = [
-  { key: 'exhibition', label: 'Выставки' },
-  { key: 'trade-mission', label: 'Торговые миссии' },
+  { key: 'exhibition', label: 'exhibitions.exhibition' },
+  { key: 'trade-mission', label: 'exhibitions.tradeMission' },
 ] as const;
 
 //Fix me удалить когда бэк подтянется
@@ -1566,7 +1566,7 @@ export const helpTradeHouses = [
     description:
       'Информационная поддержка и практическая помощь компаниям, заинтересованным в развитии экспортных поставок через сеть российских торговых домов.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Торговые дома')
+      // Handle learn more click
     },
   },
   {
@@ -1862,42 +1862,42 @@ export const exportAcceleratorTextData = {
 export const secondHeaderMenu = [
   {
     id: 1,
-    element: 'О центре',
+    element: 'header.about',
     path: '/about',
   },
   {
     id: 2,
-    element: 'Новости и события',
+    element: 'header.newsAndEvents',
     path: '/news',
   },
   {
     id: 3,
-    element: 'REX',
+    element: 'header.rexBrand',
     path: '/rex',
   },
   {
     id: 4,
-    element: 'Export Caravan',
+    element: 'header.caravan',
     path: '/exportCaravan',
   },
   {
     id: 5,
-    element: 'Торговые дома и представительства',
+    element: 'header.tradeHouses',
     path: '/tradeHouses',
   },
   {
     id: 6,
-    element: 'Поставщики услуг',
+    element: 'header.vendors',
     path: '/vendors',
   },
   {
     id: 7,
-    element: 'Партнёры',
+    element: 'header.partners',
     path: '/partners',
   },
   {
     id: 8,
-    element: 'Контакты',
+    element: 'header.contacts',
     path: '/#footer',
   },
 ];

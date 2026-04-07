@@ -34,7 +34,7 @@ export const PartnersList = () => {
 
   const countries = useMemo(() => {
     if (!countriesData) return [];
-    return countriesData.map((country: any) => ({
+    return countriesData.map((country: { id: number; country: string }) => ({
       id: country.id.toString(),
       name: country.country,
       value: country.id.toString(),
@@ -44,7 +44,7 @@ export const PartnersList = () => {
   const filteredPartners = useMemo(() => {
     if (!partnersData?.results) return [];
     if (selectedCountries.length === 0) return partnersData.results;
-    return partnersData.results.filter((item: any) => 
+    return partnersData.results.filter((item: { country: number }) => 
       selectedCountries.includes(item.country.toString())
     );
   }, [selectedCountries, partnersData]);
@@ -81,7 +81,7 @@ export const PartnersList = () => {
           </div>
           <div className={styles.cardsColumn}>
             <div className={styles.cardsGrid}>
-              {paginatedPartners.map((partner: any) => (
+              {paginatedPartners.map((partner: { id: number; title: string; description: string; country: number; images?: { image: string }[] }) => (
                 <div
                   key={partner.id}
                   onClick={() => navigate(`${paths.partners}/${partner.id}`)}
