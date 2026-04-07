@@ -17,27 +17,16 @@ export const useSearchItem = (id: number, type?: string, model?: string) => {
         // Then filter by ID and model
         const searchQuery = type || 'item';
         
-        console.log('useSearchItem searching by app:', { id, type, model, searchQuery });
-        
         const response = await apiClient.get<{results: SearchResult[]; count?: number}>('search/', {
           search: searchQuery
-        });
-        
-        console.log('useSearchItem API response:', { 
-          count: response.data.count, 
-          resultsLength: response.data.results?.length,
-          firstResult: response.data.results?.[0]
         });
         
         // Find the item with matching ID and model in the results
         const foundItem = response.data.results?.find((item: SearchResult) => {
           const idMatch = item.id === id;
           const modelMatch = model ? item._meta?.model === model : true;
-          console.log('Checking item:', { itemId: item.id, itemModel: item._meta?.model, idMatch, modelMatch });
           return idMatch && modelMatch;
         });
-        
-        console.log('useSearchItem found:', foundItem ? 'yes' : 'no');
         
         if (foundItem) {
           setData(foundItem);

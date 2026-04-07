@@ -1,6 +1,6 @@
 import styles from './SearchDropdown.module.scss';
 import { IconSearchGlass } from '@shared/assets/icons';
-import { FC, useState, useRef, useEffect } from 'react';
+import { FC, useRef } from 'react';
 import cn from 'classnames';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { useNavigate } from 'react-router-dom';
@@ -51,14 +51,7 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Force re-render when searchResults changes
-  useEffect(() => {
-    console.log('SearchDropdown useEffect - searchResults changed:', searchResults);
-  }, [searchResults]);
-
-  console.log('SearchDropdown render - searchResults:', searchResults);
-  console.log('SearchDropdown render - searchValue:', searchValue);
-
+  
   useOutsideClick(dropdownRef, () => {
     if (isOpen) {
       onClose();
@@ -80,11 +73,7 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
     onClose();
   };
 
-  const handleConsultationClick = () => {
-    navigate('/contact');
-    onClose();
-  };
-
+  
   const handleDeleteHistoryItem = (item: string, e: React.MouseEvent) => {
     e.stopPropagation();
     onDeleteHistoryItem?.(item);

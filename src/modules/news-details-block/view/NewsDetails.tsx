@@ -1,7 +1,7 @@
 import styles from './NewsDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
-import { FC, useMemo } from 'react';
+import { FC } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useNewsItem } from '@hooks/useNews';
 
@@ -26,7 +26,7 @@ export const NewsDetails: FC = () => {
   const { title, date, description, images } = newsItem;
 
   // Преобразуем изображения из API в формат для ImageSlider
-  const imageUrls = images?.map((img: any) => img.image) || [];
+  const imageUrls = images?.map((img: { image: string }) => img.image) || [];
 
   const socialIconsNewsDetails = [
     { id: 'whatsapp', Icon: IconWhatsapp },

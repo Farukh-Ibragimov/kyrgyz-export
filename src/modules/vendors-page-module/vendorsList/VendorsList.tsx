@@ -5,7 +5,6 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useServiceProviders, useServiceProviderCategories } from '@hooks/useServiceProviders';
-import type { ServiceProvider, ServiceProviderCategory } from '../../../types/api';
 
 export const VendorsList: FC = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
@@ -14,7 +13,7 @@ export const VendorsList: FC = () => {
   const { data: categoriesData } = useServiceProviderCategories();
   
   const filterData = useMemo(() => {
-    return categoriesData?.map((cat: any) => ({
+    return categoriesData?.map((cat: { id: number; category: string }) => ({
       id: cat.id.toString(),
       name: cat.category,
       value: cat.id.toString(),
@@ -49,11 +48,11 @@ export const VendorsList: FC = () => {
             />
           </div>
           <div className={styles.list}>
-            {vendorsData?.results?.map((item: any) => (
+            {vendorsData?.results?.map((item: { id: number; images?: { image: string }[]; name: string; description: string }) => (
               <CustomCard
                 key={item.id}
                 avatarUrl={item.images?.[0]?.image || ''}
-                title={item.title}
+                title={item.name}
                 description={item.description?.replace(/<[^>]*>/g, '')}
                 className={styles.vendorCard}
                 link={`/vendors/${item.id}`}

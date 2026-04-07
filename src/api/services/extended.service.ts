@@ -66,8 +66,13 @@ export const exportAcademyService = {
     const response = await apiClient.get('export_academy/filters/');
     return response.data;
   },
+  getCategories: async () => {
+    const response = await apiClient.get('analytics/filters/');
+    return response.data;
+  },
 };
 
+  
 // Services Center (One-Stop-Shop)
 export const servicesCenterService = {
   getBanner: async () => {

@@ -1,6 +1,6 @@
 import styles from './SearchDetailsCard.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { Container, CustomButton, Typography, ImageSlider } from '@shared/ui';
+import { Container, Typography, ImageSlider } from '@shared/ui';
 import { FC } from 'react';
 
 interface ImageItem {
@@ -32,13 +32,8 @@ interface SearchDetailsCardProps {
 
 export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
   title,
-  description,
-  date,
-  type,
   image,
   images,
-  details,
-  onBack,
 }) => {
   const socialIcons = [
     { id: 'whatsapp', Icon: IconWhatsapp },
@@ -52,22 +47,13 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
     ? images.map((img) => typeof img === 'string' ? img : (img.image?.startsWith('http') ? img.image : `${apiBaseUrl}${img.image}`)) 
     : (image ? [image.startsWith('http') ? image : `${apiBaseUrl}${image}`] : []);
 
-  console.log('SearchDetailsCard - images prop:', images);
-  console.log('SearchDetailsCard - displayImages:', displayImages);
-  console.log('SearchDetailsCard - apiBaseUrl:', apiBaseUrl);
-
   return (
     <Container className={styles.container}>
-
-
-        {description && (
-          <div className={styles.descriptionSection}>
-            <Typography variant='h3' weight='medium' className={styles.descriptionTitle}>
-              {title}
-            </Typography>
-            <div className={styles.description} dangerouslySetInnerHTML={{ __html: description }} />
-          </div>
-        )}
+        <div className={styles.descriptionSection}>
+          <Typography variant='h3' weight='medium' className={styles.descriptionTitle}>
+            {title}
+          </Typography>
+        </div>
         {displayImages.length > 0 && (
           <div className={styles.imageSection}>
             {displayImages.length === 1 ? (

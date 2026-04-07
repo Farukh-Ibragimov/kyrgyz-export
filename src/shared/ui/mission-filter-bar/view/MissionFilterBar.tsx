@@ -2,7 +2,6 @@ import styles from '../filter-bar/view/FilterBar.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconBurgerClose, IconFilter } from '@shared/assets/icons';
 import { IconArrowDown, IconReset } from '@shared/assets/icons/Icons';
-import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
 

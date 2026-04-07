@@ -14,14 +14,14 @@ interface ExhibitionsListWithFiltersProps extends IExhibitionsListProps {
 }
 
 export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, categoriesData }) => {
-  const [filter, setFilter] = useState<'exhibition' | 'trade-mission'>('trade-mission');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
 
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
 
-  const handleFilterChange = (nextFilter: 'exhibition' | 'trade-mission') => {
-    setFilter(nextFilter);
+  const handleFilterChange = (categoryName: string) => {
+    setSelectedCategory(categoryName === selectedCategory ? null : categoryName);
     setCurrentPage(1);
   };
 
@@ -29,10 +29,25 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, c
     setCurrentPage(1);
   }, [resetKey]);
 
-  const filteredEvents = useMemo(
-    () => events.filter((event) => event.category === filter),
-    [events, filter],
-  );
+  const filteredEvents = useMemo(() => {
+    if (!selectedCategory) return events;
+    
+    const selectedCategoryObj = categoriesData?.categories?.find(c => c.name === selectedCategory);
+    
+    return events.filter((event) => {
+      let matches = event.card_category === selectedCategory ||
+                   event.sector === selectedCategory ||
+                   event.category === selectedCategory;
+      
+      if (!matches && selectedCategoryObj) {
+        const categoryIndex = selectedCategoryObj.id - 1;
+        const cardCategories = events.map(e => e.card_category);
+        matches = cardCategories[categoryIndex] === event.card_category;
+      }
+      
+      return matches;
+    });
+  }, [events, selectedCategory, categoriesData]);
 
   const totalPages = Math.ceil(filteredEvents.length / itemsPerPage);
 
@@ -45,7 +60,6 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, c
     if (event.category === 'trade-mission') {
       navigate(`/exhibitions/${event.id}`);
     } else {
-      // Для выставок можно добавить другой роут в будущем
       navigate(`/exhibition/${event.id}`);
     }
   };
@@ -59,13 +73,13 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, c
           </div>
           <div className={styles.filters}>
             {categoriesData?.categories?.map((category) => {
-              const isActive = filter === 'trade-mission'; // Все категории относятся к trade-mission
+              const isActive = selectedCategory === category.name;
 
               return (
                 <button
                   key={category.id}
                   className={`${styles.filterBtn} ${isActive ? styles.active : ''}`}
-                  onClick={() => handleFilterChange('trade-mission')}
+                  onClick={() => handleFilterChange(category.name)}
                 >
                   <Typography variant='btn' color={isActive ? 'white' : 'primary'}>
                     {category.name}

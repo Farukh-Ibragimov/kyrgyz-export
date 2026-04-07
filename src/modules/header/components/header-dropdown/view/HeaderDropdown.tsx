@@ -4,6 +4,7 @@ import { useOutsideClick } from '@hooks/useOutsideClick';
 import { Typography } from '@shared/ui';
 import { FC, useRef, useState, useEffect } from 'react';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
+import { useTranslation } from 'react-i18next';
 
 import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -14,6 +15,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({
   forceClose,
   color = 'white',
 }) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -81,10 +83,10 @@ export const HeaderDropdown: FC<DropdownProps> = ({
           >
             {items.map((item) => (
               <div key={item.id} className={styles.elementBox}>
-                {item.element === 'Контакты' ? (
+                {item.element === 'header.contacts' ? (
                   <Link to='#footer' onClick={handleContactClick} className={styles.link}>
                     <Typography variant={'microBody'} color={'black'}>
-                      {item.element}
+                      {t(item.element)}
                     </Typography>
                   </Link>
                 ) : (
@@ -94,7 +96,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({
                     className={styles.link}
                   >
                     <Typography variant={'microBody'} color={'black'}>
-                      {item.element}
+                      {t(item.element)}
                     </Typography>
                   </Link>
                 )}

@@ -6,9 +6,14 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
 import { useExportAcademyFilters } from '@hooks/useExportAcademy';
+import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
-export const AcademyFilterBar: FC = () => {
-  const { data: filtersData, isLoading } = useExportAcademyFilters();
+interface AcademyFilterBarProps {
+  useFilters?: () => { data: any; isLoading: boolean };
+}
+
+export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useExportAcademyFilters }) => {
+  const { data: filtersData, isLoading } = useFilters();
   const [open, setOpen] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);

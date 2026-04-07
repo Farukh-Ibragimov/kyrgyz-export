@@ -2,14 +2,13 @@ import styles from './Header.module.scss';
 import { HeaderSearch } from '../../header-search/view/HeaderSearch';
 import { BurgerMenu, HeaderDropdown, LanguageSelect, SearchInput } from '@modules/header';
 import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/consts';
-import { MultiContainer, Typography } from '@shared/ui';
+import { MultiContainer, Typography , SuccessModal } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
 import { FC, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
-import { SuccessModal } from '@shared/ui';
 import { useTranslation } from 'react-i18next';
 import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
 
@@ -25,10 +24,8 @@ export const Header: FC = () => {
   };
 
   const handleContactFormSuccess = () => {
-    console.log('Header: Contact form success callback called');
     setIsContactModalOpen(false);
     setTimeout(() => {
-      console.log('Header: Opening success modal');
       setIsSuccessModalOpen(true);
     }, 300);
   };
@@ -95,12 +92,12 @@ export const Header: FC = () => {
               {headerNav.map(({ label, path }, index) => (
                 <Link key={index} to={path} className={styles.menuItem}>
                   <Typography variant={'microBody'} color={'white'}>
-                    {label}
+                    {t(label)}
                   </Typography>
                 </Link>
               ))}
             </nav>
-            <HeaderDropdown label='Полезные материалы' items={headerMenu} />
+            <HeaderDropdown label={t('header.usefulMaterials')} items={headerMenu} />
             <HeaderDropdown label={t('header.more')} items={secondHeaderMenu} />
           </div>
           <div className={styles.btns}>

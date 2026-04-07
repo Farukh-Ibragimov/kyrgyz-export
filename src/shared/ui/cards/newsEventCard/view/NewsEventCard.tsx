@@ -5,7 +5,6 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { paths } from '@shared/constants/consts';
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   id,

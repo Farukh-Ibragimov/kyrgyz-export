@@ -12,10 +12,8 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({ isOpen, onCl
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
   const handleContactFormSuccess = () => {
-    console.log('ContactFormModal: Closing contact form');
     onClose();
     setTimeout(() => {
-      console.log('ContactFormModal: Opening success modal');
       setIsSuccessModalOpen(true);
     }, 300);
   };

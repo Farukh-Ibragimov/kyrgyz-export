@@ -15,8 +15,7 @@ export const Search: React.FC<SearchProps> = ({
   onSearch,
   onRealSearch,
   searchResults = [],
-  isLoading = false,
-  className = '',
+    className = '',
 }) => {
   const [inputValue, setInputValue] = useState(value);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -100,12 +99,9 @@ export const Search: React.FC<SearchProps> = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
-    console.log('Search handleChange:', newValue);
     setInputValue(newValue);
     onChange?.(newValue);
     setIsDropdownOpen(true);
-    // Trigger real-time search without navigation
-    console.log('Calling onRealSearch with:', newValue);
     onRealSearch?.(newValue);
   };
 
