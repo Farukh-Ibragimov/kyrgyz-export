@@ -23,6 +23,7 @@ export const Search: React.FC<SearchProps> = ({
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const debounceTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastUrlQueryRef = useRef<string | null>(null);
 
   useEffect(() => {
     try {
@@ -34,11 +35,27 @@ export const Search: React.FC<SearchProps> = ({
   }, []);
 
   useEffect(() => {
-    const queryFromUrl = searchParams.get('q');
-    if (queryFromUrl !== null && queryFromUrl !== inputValue) {
-      setInputValue(queryFromUrl);
+    const queryFromUrl = searchParams.get('q') ?? '';
+    if (lastUrlQueryRef.current === queryFromUrl) {
+      return;
     }
-  }, [searchParams, inputValue]);
+    lastUrlQueryRef.current = queryFromUrl;
+    setInputValue(queryFromUrl);
+  }, [searchParams]);
+
+  const setUrlQuery = useCallback(
+    (query: string) => {
+      lastUrlQueryRef.current = query;
+      if (query.trim()) {
+        setSearchParams({ q: query.trim() });
+      } else {
+        const newParams = new URLSearchParams(searchParams);
+        newParams.delete('q');
+        setSearchParams(newParams);
+      }
+    },
+    [setSearchParams, searchParams],
+  );
 
   const debouncedSearch = useCallback(
     (query: string) => {
@@ -47,17 +64,11 @@ export const Search: React.FC<SearchProps> = ({
       }
 
       debounceTimeoutRef.current = setTimeout(() => {
-        if (query.trim()) {
-          setSearchParams({ q: query.trim() });
-        } else {
-          const newParams = new URLSearchParams(searchParams);
-          newParams.delete('q');
-          setSearchParams(newParams);
-        }
+        setUrlQuery(query);
         onRealSearch?.(query);
       }, 300);
     },
-    [onRealSearch, setSearchParams, searchParams],
+    [onRealSearch, setUrlQuery],
   );
 
   useEffect(() => {
@@ -132,13 +143,7 @@ export const Search: React.FC<SearchProps> = ({
       }
 
       addSearchToHistory(inputValue);
-      if (inputValue.trim()) {
-        setSearchParams({ q: inputValue.trim() });
-      } else {
-        const newParams = new URLSearchParams(searchParams);
-        newParams.delete('q');
-        setSearchParams(newParams);
-      }
+      setUrlQuery(inputValue);
       onSearch?.(inputValue);
       setIsDropdownOpen(false);
     }
@@ -154,13 +159,7 @@ export const Search: React.FC<SearchProps> = ({
     }
 
     addSearchToHistory(inputValue);
-    if (inputValue.trim()) {
-      setSearchParams({ q: inputValue.trim() });
-    } else {
-      const newParams = new URLSearchParams(searchParams);
-      newParams.delete('q');
-      setSearchParams(newParams);
-    }
+    setUrlQuery(inputValue);
     onSearch?.(inputValue);
     setIsDropdownOpen(false);
   };
@@ -181,9 +180,7 @@ export const Search: React.FC<SearchProps> = ({
 
     setInputValue('');
     onChange?.('');
-    const newParams = new URLSearchParams(searchParams);
-    newParams.delete('q');
-    setSearchParams(newParams);
+    setUrlQuery('');
   };
 
   const handleHistorySelect = (query: string) => {
@@ -193,7 +190,7 @@ export const Search: React.FC<SearchProps> = ({
 
     setInputValue(query);
     addSearchToHistory(query);
-    setSearchParams({ q: query });
+    setUrlQuery(query);
     onSearch?.(query);
     setIsDropdownOpen(false);
   };
@@ -209,7 +206,7 @@ export const Search: React.FC<SearchProps> = ({
           placeholder={placeholder}
           value={inputValue}
           onChange={handleChange}
-          onKeyPress={handleKeyPress}
+          onKeyDown={handleKeyPress}
           onFocus={() => setIsDropdownOpen(true)}
         />
 
