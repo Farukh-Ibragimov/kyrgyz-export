@@ -9,7 +9,7 @@ interface AnalyticsTabsBlockProps {
 }
 
 export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCategory }) => {
-  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); // Используем правильный тип
+  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); 
   const { data: analyticsData } = useAnalyticsFilters();
 
   const handleTabClick = (tabId: string) => {
@@ -19,7 +19,6 @@ export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCatego
     }
   };
 
-  // Transform categories from API format to ScrollBar format
   const categoryTabs = analyticsData?.categories?.map((category: any) => ({
     key: category.name,
     name: category.name,

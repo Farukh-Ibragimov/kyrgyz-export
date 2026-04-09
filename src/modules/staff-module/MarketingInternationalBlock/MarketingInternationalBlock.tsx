@@ -18,7 +18,6 @@ export const MarketingInternationalBlock: React.FC = () => {
     return null;
   }
 
-  // Находим первую секцию с отделами
   const firstSection = structure.results.find(section => 
     section.departments && section.departments.length > 0
   );
@@ -27,12 +26,10 @@ export const MarketingInternationalBlock: React.FC = () => {
     return null;
   }
 
-  // Ищем отдел маркетинга (если есть)
   const marketingDept = firstSection.departments.find(dept => 
     dept.department.includes("маркетинг") || dept.department.includes("международ")
   );
 
-  // Не отображаем блок если отдел не найден
   if (!marketingDept) {
     return null;
   }

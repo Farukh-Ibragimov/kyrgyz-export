@@ -1,6 +1,6 @@
-// Responsive testing utilities
+
 .responsive-test {
-  // Test classes for debugging responsive behavior
+
   &::before {
     content: 'Desktop';
     position: fixed;
@@ -28,7 +28,6 @@
   }
 }
 
-// Modern container approach
 .responsive-container {
   width: 100%;
   max-width: 1200px;
@@ -46,7 +45,6 @@
   }
 }
 
-// Flexible grid system
 .responsive-grid {
   display: grid;
   gap: 20px;

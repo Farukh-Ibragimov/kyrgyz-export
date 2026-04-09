@@ -15,7 +15,6 @@ export const YearEventsBlock: React.FC = () => {
   const [currentYearPage, setCurrentYearPage] = useState(1);
   const itemsPerPage = 3;
   
-  // Handle both array and paginated response
   const dataArray = caravanData?.results || caravanData || [];
   const totalYearPages = Math.ceil(dataArray.length / itemsPerPage);
 

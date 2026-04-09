@@ -17,7 +17,6 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
-  // close on outside click
   useEffect(() => {
     if (!isOpen) return;
 
@@ -51,7 +50,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       ref={dropdownRef}
       className={classNames(styles.dropdown, { [styles.open]: isOpen }, className)}
     >
-      {/* Toggle */}
+      {}
       <button
         type='button'
         className={styles.dropdownTitle}
@@ -78,7 +77,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         </span>
       </button>
 
-      {/* Menu */}
+      {}
       {isOpen && (
         <ul className={styles.dropdownMenu} role='listbox'>
           {options

@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { API_URL } from '../config/env';
 
-// Prevent duplicate /api/v1 in URL
 const cleanApiUrl = API_URL?.replace(/\/api\/v1\/?$/, '') || API_URL;
 export const api = axios.create({
   baseURL: cleanApiUrl + '/api/v1',

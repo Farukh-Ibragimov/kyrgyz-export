@@ -28,7 +28,7 @@ export const AssistForHelpersPage: FC = () => {
     imageAlt: card.title,
     title: card.title,
     description: card.description?.replace(/<[^>]*>/g, '') || '',
-    onLearnMoreClick: () => {}, // Handled by cards if needed
+    onLearnMoreClick: () => {}, 
   })) || [];
 
   const downDescription = assistanceBanner.down_description?.replace(/<[^>]*>/g, '') || '';

@@ -25,10 +25,8 @@ export const AssistanceDetails: FC = () => {
 
   const { title, date, description, images, details } = cardItem;
 
-  // Преобразуем изображения из API в формат для ImageSlider
   const imageUrls = images?.map((img: any) => img.image) || [];
 
-  // Получаем детали первого элемента (если есть)
   const detail = details?.[0];
 
   const socialIcons = [

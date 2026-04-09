@@ -137,5 +137,4 @@ export const tradeHousesData: TradeHouseData[] = [
     title: 'Торговый дом в Европе',
     description: 'Продвижение продукции в странах ЕС',
   },
-  // Можно добавить больше страниц
 ];

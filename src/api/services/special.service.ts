@@ -1,6 +1,5 @@
 import { apiClient } from '../index';
 
-// REX
 export const rexService = {
   getBanner: async () => {
     const response = await apiClient.get('rex/banner/');
@@ -20,7 +19,6 @@ export const rexService = {
   },
 };
 
-// Export Caravan
 export const exportCaravanService = {
   getBanner: async () => {
     const response = await apiClient.get('export_caravan/banner/');

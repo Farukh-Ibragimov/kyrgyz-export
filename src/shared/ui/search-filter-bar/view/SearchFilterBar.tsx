@@ -16,7 +16,6 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Manage body scroll when mobile modal is open/closed
   useEffect(() => {
     if (isMobileOpen) {
       document.body.classList.add('mobile-filter-open');
@@ -24,7 +23,6 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
       document.body.classList.remove('mobile-filter-open');
     }
 
-    // Cleanup on unmount
     return () => {
       document.body.classList.remove('mobile-filter-open');
     };

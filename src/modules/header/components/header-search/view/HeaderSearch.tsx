@@ -1,31 +1,30 @@
 import styles from './HeaderSearch.module.scss';
 import { Search } from '@shared/ui';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useCallback } from 'react';
-import { useWebSocketSearch } from '@hooks/useWebSocketSearch';
+import { useSearchSuggestions } from '@hooks/useSearch';
 
 export const HeaderSearch = () => {
   const navigate = useNavigate();
-  const { results, search: wsSearch, isLoading } = useWebSocketSearch();
+  const [searchParams] = useSearchParams();
+  const q = searchParams.get('q') ?? '';
+
+  const { data, isLoading } = useSearchSuggestions(q);
+  const search = data?.results ?? [];
 
   const handleSearch = useCallback((value: string) => {
     if (!value.trim()) return;
-    navigate(`/search/?search=${encodeURIComponent(value)}`);
+    navigate(`/search/?q=${encodeURIComponent(value)}`);
   }, [navigate]);
 
-  const handleRealSearch = useCallback((value: string) => {
-    if (!value.trim()) {
-      return;
-    }
-
-    wsSearch(value);
-  }, [wsSearch]);
+  const handleRealSearch = useCallback(() => {
+  }, []);
 
   return (
     <Search 
       onSearch={handleSearch} 
       onRealSearch={handleRealSearch} 
-      searchResults={results}
+      searchResults={search || []}
       isLoading={isLoading}
       className={styles.search} 
     />

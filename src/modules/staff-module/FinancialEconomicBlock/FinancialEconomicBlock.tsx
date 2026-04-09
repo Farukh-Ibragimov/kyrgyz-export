@@ -18,7 +18,6 @@ export const FinancialEconomicBlock: React.FC = () => {
     return null;
   }
 
-  // Находим первую секцию с отделами
   const firstSection = structure.results.find(section => 
     section.departments && section.departments.length > 0
   );
@@ -27,12 +26,10 @@ export const FinancialEconomicBlock: React.FC = () => {
     return null;
   }
 
-  // Находим отдел "Финансово-экономический отдел"
   const financialDept = firstSection.departments.find(dept => 
     dept.department === "Финансово-экономический отдел"
   );
 
-  // Не отображаем блок если отдел не найден или нет карточек
   if (!financialDept || financialDept.cards.length === 0) {
     return null;
   }

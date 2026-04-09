@@ -20,12 +20,10 @@ export const StatisticsPage: FC = () => {
     description: banner.description?.replace(/<[^>]*>/g, '') || '',
   } : null;
 
-  // Extract all images from statistics sections
   const sliderImages = statistics?.flatMap((section: any) => 
     section.images?.map((img: any) => img.image) || []
   ) || [];
 
-  // Get video from first statistics section (if exists)
   const videoUrl = statistics?.[0]?.video;
 
   return (

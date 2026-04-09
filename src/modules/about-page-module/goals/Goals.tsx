@@ -13,7 +13,6 @@ export const Goals: React.FC = () => {
 
   const goalsSection = sections?.find(section => section.title === 'Цели центра');
   
-  // Extract goals from description (assuming they are in <p> tags)
   const goalsList = goalsSection?.description
     ?.replace(/<[^>]*>/g, '')
     ?.split('\n')

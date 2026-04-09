@@ -1,5 +1,4 @@
 import { createContext, useContext } from 'react';
-// import { TradingHouseBanner } from '@shared/api/mainApi';
 type TradingHouseBanner = any;
 
 interface TradingHouseBannerContextType {

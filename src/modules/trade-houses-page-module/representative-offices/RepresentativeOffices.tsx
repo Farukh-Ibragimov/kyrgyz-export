@@ -14,7 +14,6 @@ export const RepresentativeOffices: React.FC = () => {
   const navigate = useNavigate();
   const { data: salesDataRaw, isLoading } = useSalesRepresentative();
 
-  // Handle paginated response
   const salesData = salesDataRaw?.results || salesDataRaw || [];
 
   const itemsPerPage = useMemo(() => {
@@ -40,7 +39,6 @@ export const RepresentativeOffices: React.FC = () => {
 
   const totalPages = Math.ceil(salesData.length / itemsPerPage);
 
-  // Move useMemo before conditional return to maintain hooks order
   const paginatedSalesData = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return salesData.slice(start, start + itemsPerPage);

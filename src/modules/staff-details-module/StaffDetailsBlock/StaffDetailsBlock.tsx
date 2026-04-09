@@ -18,13 +18,11 @@ export const StaffDetailsBlock: FC = () => {
   const currentSection = useMemo(() => {
     if (!structure || !departmentId) return null;
     
-    // Check if ID is numeric
     const idNum = Number(departmentId);
     if (!isNaN(idNum)) {
       return structure.results.find((item: StructureItem) => item.id === idNum);
     }
     
-    // Map legacy string IDs to names (for compatibility)
     const nameMap: Record<string, string> = {
       leadership: 'Руководство и административный отдел',
       exportDevelopment: 'Отдел по развитию экспорта',
@@ -38,7 +36,6 @@ export const StaffDetailsBlock: FC = () => {
 
   const allStaff = useMemo(() => {
     if (!currentSection) return [];
-    // Concatenate all staff from all departments in this section
     return currentSection.departments.reduce((acc: StaffCard[], dept: Department) => {
       return [...acc, ...dept.cards];
     }, []);

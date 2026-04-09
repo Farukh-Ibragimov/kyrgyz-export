@@ -21,7 +21,6 @@ export const AccessibilityToolbar: React.FC = () => {
 
   useEffect(() => {
     if (isAccessibilityMode) {
-      // Speak "Accessibility mode enabled" when turned on
       speakText('Режим для слабовидящих включен');
     }
   }, [isAccessibilityMode]);
@@ -74,7 +73,6 @@ export const AccessibilityToolbar: React.FC = () => {
     setIsExpanded(false);
   };
 
-  // If accessibility mode is not enabled, show toggle button
   if (!isAccessibilityMode) {
     return (
       <button
@@ -88,7 +86,6 @@ export const AccessibilityToolbar: React.FC = () => {
     );
   }
 
-  // If accessibility mode is enabled but not expanded, show compact toggle
   if (!isExpanded) {
     return (
       <button
@@ -102,7 +99,6 @@ export const AccessibilityToolbar: React.FC = () => {
     );
   }
 
-  // If accessibility mode is enabled and expanded, show full toolbar
   return (
     <div className={`${styles.accessibilityToolbar} ${styles.expanded}`}>
       <div className={styles.header}>
@@ -117,7 +113,7 @@ export const AccessibilityToolbar: React.FC = () => {
       </div>
 
       <div className={styles.controls}>
-        {/* Font Size Controls */}
+        {}
         <div className={styles.controlGroup}>
           <label>Размер шрифта</label>
           <div className={styles.buttonGroup}>
@@ -138,7 +134,7 @@ export const AccessibilityToolbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Color Scheme Controls */}
+        {}
         <div className={styles.controlGroup}>
           <label>Цвета сайта</label>
           <div className={styles.colorButtons}>
@@ -180,7 +176,7 @@ export const AccessibilityToolbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Image Controls */}
+        {}
         <div className={styles.controlGroup}>
           <label>Изображения</label>
           <div className={styles.buttonGroup}>
@@ -194,7 +190,7 @@ export const AccessibilityToolbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Speech Synthesis */}
+        {}
         <div className={styles.controlGroup}>
           <label>Синтез речи</label>
           <div className={styles.buttonGroup}>
@@ -208,7 +204,7 @@ export const AccessibilityToolbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Normal Version */}
+        {}
         <div className={styles.controlGroup}>
           <button
             onClick={handleNormalVersion}

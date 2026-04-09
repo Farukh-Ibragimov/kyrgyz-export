@@ -15,7 +15,6 @@ export const CertificationSlider: FC = () => {
 
   const certification = Array.isArray(certificationData) ? certificationData[0] : (certificationData as any)?.results?.[0];
 
-  // Используем изображения из API или запасные изображения
   const sliderImg =
     certification?.images && certification.images.length > 0
       ? certification.images.map((img: any) => img.image)

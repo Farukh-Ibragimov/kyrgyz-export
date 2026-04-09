@@ -3,8 +3,8 @@ import SearchIconGray from '../../../assets/icons/search icon gray.svg';
 import SearchIconWhite from '../../../assets/icons/search icon white.svg';
 import { SearchProps } from '../types/types';
 import { SearchDropdown } from '@shared/ui';
-import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { SearchResult } from '../../../../types/api';
 
 export const Search: React.FC<SearchProps> = ({
@@ -15,13 +15,14 @@ export const Search: React.FC<SearchProps> = ({
   onSearch,
   onRealSearch,
   searchResults = [],
-    className = '',
+  className = '',
 }) => {
   const [inputValue, setInputValue] = useState(value);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const navigate = useNavigate();
-  const searchRef = useRef<HTMLDivElement>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const debounceTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     try {
@@ -29,10 +30,35 @@ export const Search: React.FC<SearchProps> = ({
       if (history) {
         setSearchHistory(JSON.parse(history));
       }
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, []);
+
+  useEffect(() => {
+    const queryFromUrl = searchParams.get('q');
+    if (queryFromUrl !== null && queryFromUrl !== inputValue) {
+      setInputValue(queryFromUrl);
+    }
+  }, [searchParams, inputValue]);
+
+  const debouncedSearch = useCallback(
+    (query: string) => {
+      if (debounceTimeoutRef.current) {
+        clearTimeout(debounceTimeoutRef.current);
+      }
+
+      debounceTimeoutRef.current = setTimeout(() => {
+        if (query.trim()) {
+          setSearchParams({ q: query.trim() });
+        } else {
+          const newParams = new URLSearchParams(searchParams);
+          newParams.delete('q');
+          setSearchParams(newParams);
+        }
+        onRealSearch?.(query);
+      }, 300);
+    },
+    [onRealSearch, setSearchParams, searchParams],
+  );
 
   useEffect(() => {
     if (!isDropdownOpen) {
@@ -58,16 +84,14 @@ export const Search: React.FC<SearchProps> = ({
 
   const addSearchToHistory = (query: string) => {
     if (!query.trim()) return;
-    const newHistory = [
-      query.trim(),
-      ...searchHistory.filter((item) => item !== query.trim()),
-    ].slice(0, 5);
+    const newHistory = [query.trim(), ...searchHistory.filter((item) => item !== query.trim())].slice(
+      0,
+      5,
+    );
     setSearchHistory(newHistory);
     try {
       localStorage.setItem('kyrgyz_export_search_history', JSON.stringify(newHistory));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   };
 
   const deleteHistoryItem = (itemToDelete: string) => {
@@ -75,18 +99,14 @@ export const Search: React.FC<SearchProps> = ({
     setSearchHistory(newHistory);
     try {
       localStorage.setItem('kyrgyz_export_search_history', JSON.stringify(newHistory));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   };
 
   const clearAllHistory = () => {
     setSearchHistory([]);
     try {
       localStorage.removeItem('kyrgyz_export_search_history');
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   };
 
   const searchClass = `
@@ -102,66 +122,86 @@ export const Search: React.FC<SearchProps> = ({
     setInputValue(newValue);
     onChange?.(newValue);
     setIsDropdownOpen(true);
-    onRealSearch?.(newValue);
+    debouncedSearch(newValue);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
+      if (debounceTimeoutRef.current) {
+        clearTimeout(debounceTimeoutRef.current);
+      }
+
       addSearchToHistory(inputValue);
+      if (inputValue.trim()) {
+        setSearchParams({ q: inputValue.trim() });
+      } else {
+        const newParams = new URLSearchParams(searchParams);
+        newParams.delete('q');
+        setSearchParams(newParams);
+      }
       onSearch?.(inputValue);
       setIsDropdownOpen(false);
     }
+
     if (e.key === 'Escape') {
       setIsDropdownOpen(false);
     }
   };
 
   const handleSearchClick = () => {
+    if (debounceTimeoutRef.current) {
+      clearTimeout(debounceTimeoutRef.current);
+    }
+
     addSearchToHistory(inputValue);
+    if (inputValue.trim()) {
+      setSearchParams({ q: inputValue.trim() });
+    } else {
+      const newParams = new URLSearchParams(searchParams);
+      newParams.delete('q');
+      setSearchParams(newParams);
+    }
     onSearch?.(inputValue);
     setIsDropdownOpen(false);
   };
 
-  const handleFocus = () => {
-    setIsDropdownOpen(true);
-  };
-
-  const handleDropdownClose = () => {
-    setIsDropdownOpen(false);
-  };
-
   const handleResultSelect = (result: SearchResult) => {
-    // Use url field for navigation
     if (result.url) {
       navigate(result.url);
     } else {
-      // If no URL, navigate to search page with the query
-      navigate(`/search/?search=${encodeURIComponent(inputValue)}`);
+      navigate(`/search/?q=${encodeURIComponent(inputValue)}`);
     }
     setIsDropdownOpen(false);
   };
 
   const handleClearInput = () => {
+    if (debounceTimeoutRef.current) {
+      clearTimeout(debounceTimeoutRef.current);
+    }
+
     setInputValue('');
     onChange?.('');
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete('q');
+    setSearchParams(newParams);
   };
 
   const handleHistorySelect = (query: string) => {
+    if (debounceTimeoutRef.current) {
+      clearTimeout(debounceTimeoutRef.current);
+    }
+
     setInputValue(query);
     addSearchToHistory(query);
+    setSearchParams({ q: query });
     onSearch?.(query);
     setIsDropdownOpen(false);
   };
 
   return (
-    <div ref={searchRef} className={styles.searchWrapper}>
+    <div className={styles.searchWrapper}>
       <div className={searchClass}>
-        <img
-          src={searchIcon}
-          alt='Search'
-          className={styles.searchIcon}
-          onClick={handleSearchClick}
-        />
+        <img src={searchIcon} alt='Search' className={styles.searchIcon} onClick={handleSearchClick} />
 
         <input
           type='text'
@@ -170,15 +210,11 @@ export const Search: React.FC<SearchProps> = ({
           value={inputValue}
           onChange={handleChange}
           onKeyPress={handleKeyPress}
-          onFocus={handleFocus}
+          onFocus={() => setIsDropdownOpen(true)}
         />
 
         {inputValue && (
-          <button
-            className={styles.clearButton}
-            onClick={handleClearInput}
-            aria-label='Clear search'
-          >
+          <button className={styles.clearButton} onClick={handleClearInput} aria-label='Clear search'>
             ×
           </button>
         )}
@@ -186,7 +222,7 @@ export const Search: React.FC<SearchProps> = ({
 
       <SearchDropdown
         isOpen={isDropdownOpen}
-        onClose={handleDropdownClose}
+        onClose={() => setIsDropdownOpen(false)}
         searchValue={inputValue}
         onSelect={handleResultSelect}
         searchHistory={searchHistory}

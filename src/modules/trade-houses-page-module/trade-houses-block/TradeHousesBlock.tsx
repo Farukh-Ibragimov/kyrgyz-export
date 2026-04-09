@@ -14,7 +14,6 @@ export const TradeHousesBlock: React.FC = () => {
   if (isLoading) return <div>loading...</div>;
   if (error) return <div>Error loading data</div>;
 
-  // API returns array directly, not paginated response
   const dataArray = sectionData || [];
 
   return (

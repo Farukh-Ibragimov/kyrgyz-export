@@ -18,7 +18,6 @@ export const ExportDevelopmentBlock: React.FC = () => {
     return null;
   }
 
-  // Находим первую секцию с отделами
   const firstSection = structure.results.find(section => 
     section.departments && section.departments.length > 0
   );
@@ -27,12 +26,10 @@ export const ExportDevelopmentBlock: React.FC = () => {
     return null;
   }
 
-  // Находим отдел "Отдел по развитию экспорта"
   const exportDevDept = firstSection.departments.find(dept => 
     dept.department === "Отдел по развитию экспорта"
   );
 
-  // Не отображаем блок если отдел не найден или нет карточек
   if (!exportDevDept || exportDevDept.cards.length === 0) {
     return null;
   }

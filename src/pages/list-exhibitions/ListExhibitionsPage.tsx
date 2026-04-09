@@ -25,7 +25,6 @@ export const ListExhibitionsPage: FC = () => {
     description: missionBanner.description.replace(/<[^>]*>/g, ''),
   };
 
-  // Convert MissionCard to IEventItem format
   const adaptedEvents: IEventItem[] = missionCards.results.map((card: any) => ({
     id: card.id,
     imageUrl: card.images[0]?.image || '/images/default-exhibition.jpg',

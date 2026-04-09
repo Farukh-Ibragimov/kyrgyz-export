@@ -9,7 +9,6 @@ export function useExportAcademy() {
   });
 }
 
-// Alias for plural naming convention
 export const useExportAcademyCards = useExportAcademy;
 
 export function useExportAcademyCourse(id: number) {
@@ -20,7 +19,6 @@ export function useExportAcademyCourse(id: number) {
   });
 }
 
-// Alias for backward compatibility
 export const useExportAcademyCardDetail = useExportAcademyCourse;
 
 export function useExportAcademySection() {
@@ -30,7 +28,6 @@ export function useExportAcademySection() {
   });
 }
 
-// Alias for plural naming convention
 export const useExportAcademySections = useExportAcademySection;
 
 export function useExportAcademyBanner() {
@@ -56,5 +53,4 @@ export function useExportAcademyFiltered(filters: any) {
   });
 }
 
-// Alias for backward compatibility
 export const useExportAcademyCardsFiltered = useExportAcademyFiltered;
