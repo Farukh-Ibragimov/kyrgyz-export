@@ -31,7 +31,6 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-// Prevent body scroll when mobile filter modal is open
 body.mobile-filter-open {
   overflow: hidden;
   position: fixed;

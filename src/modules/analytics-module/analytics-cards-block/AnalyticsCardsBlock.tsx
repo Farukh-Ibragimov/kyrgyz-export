@@ -21,10 +21,8 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
     
     let filteredResults = analyticsData.results;
     
-    // Filter by selected category if provided
     if (selectedCategory) {
       filteredResults = filteredResults.filter((item: any) => {
-        // Assuming item has a category property that matches the selected category
         return item.category === selectedCategory || 
                item.category_name === selectedCategory ||
                item.categories?.some((cat: any) => cat.name === selectedCategory);

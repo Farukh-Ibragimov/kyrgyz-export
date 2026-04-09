@@ -24,7 +24,6 @@ export function useMissionItem(id: number) {
   });
 }
 
-// Alias for backward compatibility
 export const useMissionDetail = useMissionItem;
 
 export function useMissionBanner() {

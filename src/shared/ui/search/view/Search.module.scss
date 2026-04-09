@@ -13,9 +13,9 @@
   border-radius: 4px;
   transition: all 0.1s ease;
   font-family: 'Inter', sans-serif;
-  justify-content: flex-start; /* Выравнивание по левому краю */
-  flex-wrap: nowrap; /* Запрет переноса на новую строку */
-  white-space: nowrap; /* Запрет переноса текста */
+  justify-content: flex-start; 
+  flex-wrap: nowrap; 
+  white-space: nowrap; 
   &.default {
     background: $white;
     .input {
@@ -111,7 +111,7 @@
 }
 .input {
   flex: 1;
-  min-width: 0; /* Позволяет сжиматься */
+  min-width: 0; 
   border: none;
   background: transparent;
   outline: none;
@@ -120,9 +120,9 @@
   font-size: 16px;
   line-height: 120%;
   letter-spacing: 0%;
-  overflow: hidden; /* Скрывает переполнение */
-  text-overflow: ellipsis; /* Добавляет ... при переполнении */
-  white-space: nowrap; /* Запрет переноса текста в input */
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  white-space: nowrap; 
   &::placeholder {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
@@ -142,14 +142,14 @@
   padding: 0;
   width: 32px;
   height: 32px;
-  min-width: 32px; /* Минимальная ширина */
-  min-height: 32px; /* Минимальная высота */
+  min-width: 32px; 
+  min-height: 32px; 
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   transition: all 0.2s ease;
-  flex-shrink: 0; /* Не сжимается */
+  flex-shrink: 0; 
 
   &:hover {
     background: rgba(0, 0, 0, 0.1);

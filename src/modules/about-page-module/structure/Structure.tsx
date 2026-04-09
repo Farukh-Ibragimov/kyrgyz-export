@@ -31,7 +31,6 @@ export const Structure: FC = () => {
     navigate('/staff');
   };
 
-  // Adapt data from API
   const adaptedData: CardT[] = structureData.results.map((item: StructureItem) => ({
     id: item.id,
     imageUrl: item.image || '/images/default-structure.jpg',

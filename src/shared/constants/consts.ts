@@ -5,7 +5,6 @@ import { IconCall, IconLocation, IconMail } from '@shared/assets/icons/Icons';
 import { IconInstagram, IconTelegram, IconYoutube } from '@shared/assets/icons/Logos';
 import { FilterConfig } from '@shared/ui/filter-bar/types/types';
 export const BASE_URL = '/api/v1/';
-// удалить при подключении к беку
 import AboutBackgroundImage from '@shared/assets/images/AboutPageHeroBackground.png';
 import AcademyHeroBackground from '@shared/assets/images/AcademyExport.jpg';
 import AnalyticsHeroBackground from '@shared/assets/images/AnalyticsHeroBackground.jpg';
@@ -20,7 +19,6 @@ import StepsHeroBackground from '@shared/assets/images/StepsToExportHeroBG.jpg';
 import TradeHousesBackground from '@shared/assets/images/TradeHousesHeroBackground.jpg';
 import VendorsHeroBackground from '@shared/assets/images/VendorsPageHero.png';
 import { SearchItem } from '@modules/search-page-block/types/types';
-//
 
 export const paths = {
   main: '/',
@@ -86,7 +84,6 @@ export const namesMap: Record<string, string> = {
   search: 'Поиск по сайту',
 };
 
-//Fix-me: Удалить когда бэк подтянется
 export const searchData: SearchItem[] = [
   {
     id: 'analytics-1',
@@ -337,7 +334,6 @@ export const AnalyticsTabs = [
 ];
 export type AnalyticsFilterKey = (typeof AnalyticsTabs)[number]['key'];
 
-//Fix-me
 export const newsEvents: INewsItem[] = [
   {
     id: 1,
@@ -346,18 +342,6 @@ export const newsEvents: INewsItem[] = [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-      // {
-      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-      //   alt: 'Новость 1 — фото 1',
-      // },
-      // {
-      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-      //   alt: 'Новость 1 — фото 2',
-      // },
-      // {
-      //   url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6mVgKSQN4Eu1MrRdvV1InPy9XPiD719LSXQ&s',
-      //   alt: 'Новость 1 — фото 3',
-      // },
     ],
     date: '09.09.25',
     title: 'Заголовок новости 1 — короткий и ёмкий (до 120 символов)',
@@ -1076,7 +1060,6 @@ export const ExhibitionsFilters = [
   { key: 'trade-mission', label: 'exhibitions.tradeMission' },
 ] as const;
 
-//Fix me удалить когда бэк подтянется
 export const events: IEventItem[] = [
   {
     id: 1,
@@ -1438,7 +1421,6 @@ export const events: IEventItem[] = [
   },
 ];
 
-//Fix me удалить когда бэк подтянется
 export const images = [
   'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
   'https://i.pinimg.com/736x/fc/c7/f3/fcc7f377a598810f1f38105a0cb077f5.jpg',
@@ -1501,7 +1483,6 @@ export const FILTERS: FilterConfig[] = [
   },
 ];
 
-// Фильтры для страницы Академия Экспорта
 export const ACADEMY_FILTERS: FilterConfig[] = [
   {
     label: 'Страна',
@@ -1545,7 +1526,6 @@ export const ACADEMY_FILTERS: FilterConfig[] = [
   },
 ];
 
-//Fix me удалить когда бэк подтянется
 export const helpTradeHouses = [
   {
     id: 1,
@@ -1566,7 +1546,6 @@ export const helpTradeHouses = [
     description:
       'Информационная поддержка и практическая помощь компаниям, заинтересованным в развитии экспортных поставок через сеть российских торговых домов.',
     onLearnMoreClick: () => {
-      // Handle learn more click
     },
   },
   {
@@ -1577,7 +1556,6 @@ export const helpTradeHouses = [
     description:
       'Комплекс мер для МСП, включая аналитические отчёты по рынкам, юридическое сопровождение и помощь в поиске зарубежных покупателей.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: МСП')
     },
   },
   {
@@ -1588,7 +1566,6 @@ export const helpTradeHouses = [
     description:
       'Поддержка производителей при выходе на международные рынки: маркетинговые исследования, участие в выставках и торговых миссиях.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Продвижение')
     },
   },
   {
@@ -1599,7 +1576,6 @@ export const helpTradeHouses = [
     description:
       'Экспертные консультации по вопросам внешнеэкономической деятельности, таможенного оформления и международных контрактов.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Консультации')
     },
   },
   {
@@ -1610,7 +1586,6 @@ export const helpTradeHouses = [
     description:
       'Помощь в установлении деловых контактов с иностранными партнёрами и дистрибьюторами для расширения экспортных поставок.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Партнёры')
     },
   },
   {
@@ -1621,7 +1596,6 @@ export const helpTradeHouses = [
     description:
       'Сопровождение компаний при выходе на рынки стран Ближнего Востока, включая анализ спроса и адаптацию продукции.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Ближний Восток')
     },
   },
   {
@@ -1632,7 +1606,6 @@ export const helpTradeHouses = [
     description:
       'Серия обучающих программ и вебинаров для компаний, планирующих начать или масштабировать экспортную деятельность.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Обучение')
     },
   },
   {
@@ -1643,7 +1616,6 @@ export const helpTradeHouses = [
     description:
       'Доступ к аналитическим материалам и исследованиям зарубежных рынков для принятия обоснованных экспортных решений.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Аналитика')
     },
   },
   {
@@ -1654,7 +1626,6 @@ export const helpTradeHouses = [
     description:
       'Персональное сопровождение экспортных проектов на всех этапах — от подготовки до выхода на зарубежные рынки.',
     onLearnMoreClick: () => {
-      // console.log('Подробнее: Сопровождение')
     },
   },
 ];

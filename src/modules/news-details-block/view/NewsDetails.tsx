@@ -25,7 +25,6 @@ export const NewsDetails: FC = () => {
 
   const { title, date, description, images } = newsItem;
 
-  // Преобразуем изображения из API в формат для ImageSlider
   const imageUrls = images?.map((img: { image: string }) => img.image) || [];
 
   const socialIconsNewsDetails = [

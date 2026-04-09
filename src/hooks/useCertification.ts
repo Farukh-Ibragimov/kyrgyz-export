@@ -15,5 +15,4 @@ export function useCertificationBanner() {
   });
 }
 
-// Alias for backward compatibility
 export const useCertificationList = useCertification;

@@ -25,10 +25,8 @@ export const TradeHouseDetails: FC = () => {
 
   const { title, description, images, date, details } = tradeHouse;
 
-  // Преобразуем изображения из API в формат для ImageSlider
   const imageUrls = images?.map((img: any) => img.image) || [];
 
-  // Берем первый detail для социальных ссылок и PDF
   const firstDetail = details?.[0];
 
   const socialIcons = [

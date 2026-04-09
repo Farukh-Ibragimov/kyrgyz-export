@@ -9,7 +9,6 @@ export function useAnalytics() {
   });
 }
 
-// Alias for plural naming convention
 export const useAnalyticsProducts = useAnalytics;
 
 export function useAnalyticsItem(id: number) {
@@ -20,7 +19,6 @@ export function useAnalyticsItem(id: number) {
   });
 }
 
-// Alias for backward compatibility
 export const useAnalyticsProductDetail = useAnalyticsItem;
 
 export function useAnalyticsBanner() {
@@ -45,5 +43,4 @@ export function useAnalyticsFiltered(filters: any) {
   });
 }
 
-// Alias for backward compatibility
 export const useAnalyticsProductsFiltered = useAnalyticsFiltered;

@@ -30,5 +30,4 @@ export function useRexBanner() {
   });
 }
 
-// Aliases for compatibility
 export const useRex = useRexGeneralInfo;

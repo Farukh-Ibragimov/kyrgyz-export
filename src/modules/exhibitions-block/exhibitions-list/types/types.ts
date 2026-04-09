@@ -12,7 +12,6 @@ export interface IEventItem {
   description: string;
   sector: string;
   category: 'exhibition' | 'trade-mission';
-  // Additional fields for MissionCard
   period?: string;
   participants?: string;
   card_category?: string;

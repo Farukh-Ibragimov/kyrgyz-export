@@ -1,7 +1,6 @@
 import { Layout } from '@app/layouts/Layout';
 import { AboutPage } from '@pages/aboutPage/AboutPage';
 import { AcademyPage } from '@pages/academyPage/AcademyPage';
-// import { AcademyDetailPage } from '@pages/academyDetailPage/AcademyDetailPage';
 import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage';
 import { AnalyticsDetailPage } from '@pages/analyticsDetailPage/AnalyticsDetailPage';
 import { AssistForHelpersPage } from '@pages/assistForHelpersPage/AssistForHelpersPage';

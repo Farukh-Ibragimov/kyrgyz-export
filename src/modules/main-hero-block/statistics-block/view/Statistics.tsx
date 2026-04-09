@@ -17,7 +17,6 @@ export const Statistics: React.FC = () => {
     return <div>Error loading statistics</div>;
   }
 
-  // Sort by order field
   const sortedStatistics = statistics.sort((a: any, b: any) => a.order - b.order);
 
   return (

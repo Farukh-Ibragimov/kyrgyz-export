@@ -26,7 +26,6 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
     setCurrentPage(1);
   }, [resetKey]);
 
-  // Создаем фильтры из API данных
   const apiFilters = useMemo(() => {
     if (!filtersData?.categories) return NewsFilters;
     

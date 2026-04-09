@@ -9,10 +9,10 @@ import type {
   Review,
   Manual,
   Brief,
-  SearchResult
+  SearchResult,
+  SearchParams
 } from '../../types/api';
 
-// Finance
 export const financeService = {
   getBanner: async () => {
     const response = await apiClient.get('finance/banner/');
@@ -28,7 +28,6 @@ export const financeService = {
   },
 };
 
-// Statistic page (separate from main/statistic)
 export const statisticPageService = {
   getBanner: async () => {
     const response = await apiClient.get('statistic/banner/');
@@ -44,7 +43,6 @@ export const statisticPageService = {
   },
 };
 
-// Export Academy
 export const exportAcademyService = {
   getBanner: async () => {
     const response = await apiClient.get('export_academy/banner/');
@@ -58,9 +56,9 @@ export const exportAcademyService = {
     const response = await apiClient.get(`export_academy/academy_card/${id}/`);
     return response.data as ExportAcademy;
   },
-  getAcademySections: async (): Promise<any[]> => {
+  getAcademySections: async (): Promise<unknown[]> => {
     const response = await apiClient.get('export_academy/academy_section/');
-    return response.data as any[];
+    return response.data as unknown[];
   },
   getFilters: async () => {
     const response = await apiClient.get('export_academy/filters/');
@@ -72,8 +70,6 @@ export const exportAcademyService = {
   },
 };
 
-  
-// Services Center (One-Stop-Shop)
 export const servicesCenterService = {
   getBanner: async () => {
     const response = await apiClient.get('services_center/banner/');
@@ -89,11 +85,10 @@ export const servicesCenterService = {
   },
 };
 
-// About Center
 export const aboutCenterService = {
-  getBanner: async (): Promise<any> => {
+  getBanner: async (): Promise<unknown> => {
     const response = await apiClient.get('about_center/banner/');
-    return response.data as any;
+    return response.data as unknown;
   },
   getSections: async (): Promise<AboutCenterSection[]> => {
     const response = await apiClient.get('about_center/sections/');
@@ -113,7 +108,6 @@ export const aboutCenterService = {
   },
 };
 
-// Steps Exporting
 export const stepsExportingService = {
   getBanner: async () => {
     const response = await apiClient.get('steps_exporting/banner/');
@@ -137,7 +131,6 @@ export const stepsExportingService = {
   },
 };
 
-// Trading Houses
 export const tradingHousesService = {
   getBanner: async () => {
     const response = await apiClient.get('trading_houses/banner/');
@@ -161,19 +154,17 @@ export const tradingHousesService = {
   },
 };
 
-// Certification
 export const certificationService = {
-  getBanner: async (): Promise<any> => {
+  getBanner: async (): Promise<unknown> => {
     const response = await apiClient.get('certification/banner/');
-    return response.data as any;
+    return response.data as unknown;
   },
-  getCertifications: async (): Promise<any[]> => {
+  getCertifications: async (): Promise<unknown[]> => {
     const response = await apiClient.get('certification/certification/');
-    return response.data as any[];
+    return response.data as unknown[];
   },
 };
 
-// Export Accelerator
 export const exportAcceleratorService = {
   getBanner: async () => {
     const response = await apiClient.get('export_accelerator/banner/');
@@ -189,7 +180,6 @@ export const exportAcceleratorService = {
   },
 };
 
-// Assistance Exporters
 export const assistanceExportersService = {
   getBanner: async () => {
     const response = await apiClient.get('assistance_exporters/banner/');
@@ -205,7 +195,6 @@ export const assistanceExportersService = {
   },
 };
 
-// Service Providers
 export const serviceProvidersService = {
   getBanner: async () => {
     const response = await apiClient.get('service_providers/banner/');
@@ -225,23 +214,57 @@ export const serviceProvidersService = {
   },
 };
 
-// Search
+const EMPTY_SEARCH_RESPONSE: PaginatedResponse<SearchResult> = {
+  count: 0,
+  total_pages: 0,
+  next: null,
+  previous: null,
+  results: [],
+};
+
+interface SearchItemLookupParams {
+  id: number;
+  type?: string;
+  model?: string;
+}
+
 export const searchService = {
-  search: async (params?: { q?: string; page?: number; page_size?: number; type?: string }): Promise<PaginatedResponse<SearchResult>> => {
-    // Send search parameter if query exists
-    if (!params?.q) {
-      // Return empty result for empty queries
-      return {
-        count: 0,
-        total_pages: 0,
-        next: null,
-        previous: null,
-        results: []
-      };
+  search: async (params?: SearchParams): Promise<PaginatedResponse<SearchResult>> => {
+    const query = params?.q?.trim();
+
+    if (!query) {
+      return EMPTY_SEARCH_RESPONSE;
     }
-    
-    const searchParams = { search: params.q };
-    const response = await apiClient.get('search/', searchParams);
-    return response.data as PaginatedResponse<SearchResult>;
+
+    const response = await apiClient.get<PaginatedResponse<SearchResult>>('search/', {
+      search: query,
+      ...(params?.page ? { page: params.page } : {}),
+      ...(params?.page_size ? { page_size: params.page_size } : {}),
+      ...(params?.type ? { type: params.type } : {}),
+    });
+
+    return response.data;
+  },
+  getItem: async ({ id, type, model }: SearchItemLookupParams): Promise<SearchResult> => {
+    if (!id || id < 1) {
+      throw new Error('Invalid ID');
+    }
+
+    const searchQuery = type?.trim() || 'item';
+    const response = await apiClient.get<PaginatedResponse<SearchResult>>('search/', {
+      search: searchQuery,
+    });
+
+    const foundItem = response.data.results?.find((item) => {
+      const idMatch = item.id === id;
+      const modelMatch = model ? item._meta?.model === model : true;
+      return idMatch && modelMatch;
+    });
+
+    if (!foundItem) {
+      throw new Error('Item not found');
+    }
+
+    return foundItem;
   },
 };

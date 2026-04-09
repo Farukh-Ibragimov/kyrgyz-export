@@ -1,6 +1,7 @@
 import styles from './SearchDetailsCard.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 import { Container, Typography, ImageSlider } from '@shared/ui';
+import { resolveAssetUrl } from '@shared/lib/resolveAssetUrl';
 import { FC } from 'react';
 
 interface ImageItem {
@@ -41,11 +42,15 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
     { id: 'facebook', Icon: IconFacebook },
   ];
 
-  const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api/v1/', '') || 'https://kyrgyz-expo.geekspro.kg';
-
-  const displayImages = images && images.length > 0 
-    ? images.map((img) => typeof img === 'string' ? img : (img.image?.startsWith('http') ? img.image : `${apiBaseUrl}${img.image}`)) 
-    : (image ? [image.startsWith('http') ? image : `${apiBaseUrl}${image}`] : []);
+  const displayImages =
+    images && images.length > 0
+      ? images
+          .map((img) => resolveAssetUrl(typeof img === 'string' ? img : img.image))
+          .filter((img): img is string => Boolean(img))
+      : (() => {
+          const fallback = resolveAssetUrl(image);
+          return fallback ? [fallback] : [];
+        })();
 
   return (
     <Container className={styles.container}>

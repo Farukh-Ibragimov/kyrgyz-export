@@ -19,7 +19,6 @@ export const StaffDetailsPage = () => {
     return null;
   }
 
-  // Находим отдел по ID во всех секциях
   let targetDepartment: Department | null = null;
   let targetSection: StructureItem | null = null;
 

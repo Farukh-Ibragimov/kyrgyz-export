@@ -33,7 +33,7 @@ export const Pagination: FC<PaginationProps> = ({
 
   return (
     <div className={classNames(styles.pagination, className)}>
-      {/* PREV */}
+      {}
       <button
         type='button'
         className={classNames(styles.pageBtn, {
@@ -67,7 +67,7 @@ export const Pagination: FC<PaginationProps> = ({
         ),
       )}
 
-      {/* NEXT */}
+      {}
       <button
         type='button'
         className={classNames(styles.pageBtn, {

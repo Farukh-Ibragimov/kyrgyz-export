@@ -19,24 +19,6 @@ interface SearchDropdownProps {
   searchResults?: SearchResult[];
 }
 
-const mockResults: SearchResult[] = [
-  { id: 1, title: 'Сертификация продукции', type: 'page', url: '/certification' },
-  { id: 2, title: 'Шаги к экспорту', type: 'page', url: '/stepsToExport' },
-  { id: 3, title: 'Финансовые инструменты', type: 'page', url: '/financialTools' },
-  { id: 4, title: 'Экспортный акселератор', type: 'page', url: '/exportAccelerator' },
-  { id: 5, title: 'Услуги для экспортеров', type: 'page', url: '/services' },
-  { id: 6, title: 'Аналитика и статистика', type: 'page', url: '/analytics' },
-  { id: 7, title: 'Академия экспорта', type: 'page', url: '/academy' },
-  { id: 8, title: 'Выставки и мероприятия', type: 'page', url: '/exhibitions' },
-  { id: 9, title: 'Новости', type: 'news', url: '/news' },
-  { id: 10, title: 'Партнеры', type: 'partners', url: '/partners' },
-  { id: 11, title: 'О нас', type: 'about', url: '/about' },
-  { id: 12, title: 'Контакты', type: 'contact', url: '/contact' },
-  { id: 13, title: 'Статистика', type: 'statistics', url: '/statistics' },
-  { id: 14, title: 'Торговые дома', type: 'trade-houses', url: '/trade-houses' },
-  { id: 15, title: 'Мероприятия', type: 'events', url: '/events' },
-];
-
 export const SearchDropdown: FC<SearchDropdownProps> = ({
   isOpen,
   onClose,
@@ -51,7 +33,6 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  
   useOutsideClick(dropdownRef, () => {
     if (isOpen) {
       onClose();
@@ -60,20 +41,18 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
 
   const handleResultClick = (result: SearchResult) => {
     onSelect?.(result);
-    // Navigate to search details page for real search results
+
     if (result.type && result.id && !result.url) {
       navigate(`/search/${result.type}/${result.id}`);
     } else if (result.url) {
-      // Navigate to URL for mock results or items with explicit URL
       navigate(result.url);
     } else {
-      // Fallback to search page with the query
-      navigate(`/search/?search=${encodeURIComponent(searchValue)}`);
+      navigate(`/search/?q=${encodeURIComponent(searchValue)}`);
     }
+
     onClose();
   };
 
-  
   const handleDeleteHistoryItem = (item: string, e: React.MouseEvent) => {
     e.stopPropagation();
     onDeleteHistoryItem?.(item);
@@ -86,6 +65,10 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
 
   if (!isOpen) return null;
 
+  const hasQuery = Boolean(searchValue.trim());
+  const hasHistory = !hasQuery && searchHistory.length > 0;
+  const hasResults = hasQuery && searchResults.length > 0;
+
   return (
     <div
       ref={dropdownRef}
@@ -97,29 +80,24 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
         <div className={styles.searchHeader}>
           <div className={styles.searchInfo}>
             <IconSearchGlass />
-            <span>{(!searchValue.trim() && searchHistory.length > 0) ? 'История поиска' : 'Поиск'}</span>
-            
+            <span>{hasHistory ? 'История поиска' : 'Поиск'}</span>
           </div>
+
           <div className={styles.searchResults}>
-            {!searchValue.trim() && searchHistory.length > 0 ? (
-              <button 
-                className={styles.clearAllBtn} 
-                onClick={handleClearAllHistory}
-                title="Очистить историю"
-              >
+            {hasHistory ? (
+              <button className={styles.clearAllBtn} onClick={handleClearAllHistory} title='Очистить историю'>
                 Очистить все
               </button>
+            ) : hasQuery ? (
+              hasResults ? `Найдено: ${searchResults.length}` : 'Ничего не найдено'
             ) : (
-              searchValue.trim() ? (searchResults.length > 0
-                ? `Найдено: ${searchResults.length}`
-                : 'Ничего не найдено') : ''
+              ''
             )}
           </div>
         </div>
 
         <div className={styles.resultsList}>
-          {/* Show search history if no search value */}
-          {!searchValue.trim() && searchHistory.length > 0 ? (
+          {hasHistory &&
             searchHistory.map((query, index) => (
               <div
                 key={`history-${index}`}
@@ -133,14 +111,14 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
                 <button
                   className={styles.deleteBtn}
                   onClick={(e) => handleDeleteHistoryItem(query, e)}
-                  title="Удалить"
+                  title='Удалить'
                 >
-                  <img src={cancelIcon} alt="Удалить" />
+                  <img src={cancelIcon} alt='Удалить' />
                 </button>
               </div>
-            ))
-          ) : searchResults && searchResults.length > 0 ? (
-            // Show real search results
+            ))}
+
+          {hasResults &&
             searchResults.map((result, index) => (
               <div
                 key={`${result.type || 'result'}-${result.id}-${index}`}
@@ -150,31 +128,13 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
                 <IconSearchGlass />
                 <span className={styles.resultTitle}>{result.title}</span>
               </div>
-            ))
-          ) : searchValue.trim() ? (
-            // Show mock results when search has no results
-            mockResults.map((result) => (
-              <div
-                key={result.id}
-                className={styles.resultItem}
-                onClick={() => handleResultClick(result)}
-              >
-                <IconSearchGlass />
-                <span className={styles.resultTitle}>{result.title}</span>
-              </div>
-            ))
-          ) : (
-            // Show mock results when no search value (quick navigation)
-            mockResults.slice(0, 5).map((result) => (
-              <div
-                key={result.id}
-                className={styles.resultItem}
-                onClick={() => handleResultClick(result)}
-              >
-                <IconSearchGlass />
-                <span className={styles.resultTitle}>{result.title}</span>
-              </div>
-            ))
+            ))}
+
+          {hasQuery && !hasResults && !hasHistory && (
+            <div className={styles.resultItem}>
+              <IconSearchGlass />
+              <span className={styles.resultTitle}>Совпадений не найдено</span>
+            </div>
           )}
         </div>
       </div>

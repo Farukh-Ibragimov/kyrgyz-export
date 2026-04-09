@@ -20,7 +20,6 @@ export const DepartmentsBlock: React.FC = () => {
     return null;
   }
 
-  // Находим только первую секцию с отделами
   const firstSection = structure.results.find(section => 
     section.departments && section.departments.length > 0
   );

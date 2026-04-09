@@ -16,7 +16,6 @@ export function useMainBanner() {
   });
 }
 
-// Alias for backward compatibility
 export const useBanner = useMainBanner;
 
 export function usePathPages() {

@@ -1,10 +1,10 @@
 .analyticsCards {
-  // padding: 0 100px;
+
   background: $white;
 }
 
 .container {
-  // padding-inline: 100px;
+
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -12,8 +12,8 @@
 .cards {
   display: flex;
   flex-wrap: wrap;
-  // display: grid;
-  // grid-template-columns: repeat(3, 1fr);
+
+
   gap: 24px 20px;
   justify-content: center;
   @include breakpoint(tablet) {

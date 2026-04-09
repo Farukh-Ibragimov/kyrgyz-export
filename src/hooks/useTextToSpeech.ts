@@ -16,15 +16,12 @@ export const useTextToSpeech = () => {
     };
 
     const getTextContent = (element: HTMLElement): string => {
-      // Check if element has meaningful text content
       const tagName = element.tagName.toLowerCase();
 
-      // Skip form inputs, buttons, and other interactive elements that have their own labels
       if (['input', 'textarea', 'select', 'button'].includes(tagName)) {
         return '';
       }
 
-      // Get text from various elements
       if (element.textContent) {
         return element.textContent.trim();
       }
@@ -41,7 +38,6 @@ export const useTextToSpeech = () => {
         return element.getAttribute('alt') || '';
       }
 
-      // For elements with placeholder
       if (element.getAttribute('placeholder')) {
         return element.getAttribute('placeholder') || '';
       }
@@ -49,7 +45,6 @@ export const useTextToSpeech = () => {
       return '';
     };
 
-    // Add event listeners to all elements with text
     const addListeners = () => {
       const allElements = document.querySelectorAll('*');
       allElements.forEach((element) => {
@@ -57,10 +52,8 @@ export const useTextToSpeech = () => {
       });
     };
 
-    // Initial setup
     addListeners();
 
-    // Watch for DOM changes
     const observer = new MutationObserver(() => {
       addListeners();
     });
@@ -79,7 +72,6 @@ export const useTextToSpeech = () => {
     };
   }, [isSpeechEnabled, speakText]);
 
-  // Return the setup function for manual initialization
   return () => {
     if (!isSpeechEnabled) return;
 
@@ -92,15 +84,12 @@ export const useTextToSpeech = () => {
     };
 
     const getTextContent = (element: HTMLElement): string => {
-      // Check if element has meaningful text content
       const tagName = element.tagName.toLowerCase();
 
-      // Skip form inputs, buttons, and other interactive elements that have their own labels
       if (['input', 'textarea', 'select', 'button'].includes(tagName)) {
         return '';
       }
 
-      // Get text from various elements
       if (element.textContent) {
         return element.textContent.trim();
       }
@@ -117,7 +106,6 @@ export const useTextToSpeech = () => {
         return element.getAttribute('alt') || '';
       }
 
-      // For elements with placeholder
       if (element.getAttribute('placeholder')) {
         return element.getAttribute('placeholder') || '';
       }
@@ -125,7 +113,6 @@ export const useTextToSpeech = () => {
       return '';
     };
 
-    // Add event listeners to all elements with text
     const addListeners = () => {
       const allElements = document.querySelectorAll('*');
       allElements.forEach((element) => {
@@ -133,10 +120,8 @@ export const useTextToSpeech = () => {
       });
     };
 
-    // Initial setup
     addListeners();
 
-    // Watch for DOM changes
     const observer = new MutationObserver(() => {
       addListeners();
     });

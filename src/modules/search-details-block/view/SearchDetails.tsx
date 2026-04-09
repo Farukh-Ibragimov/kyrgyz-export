@@ -1,15 +1,13 @@
 import { SearchDetailsCard } from '@shared/ui/cards/searchDetailsCard';
 import { FC } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { resolveAssetUrl } from '@shared/lib/resolveAssetUrl';
 import type { SearchResult } from '../../../types/api';
 
 export const SearchDetails: FC = () => {
-  const { id, type, model } = useParams<{ id: string; type: string; model: string }>();
   const navigate = useNavigate();
   const location = useLocation();
   const stateItem = (location.state as { item?: SearchResult })?.item;
-  
-  // If we have state from navigation, use it directly
   const searchItem = stateItem;
 
   const handleBack = () => {
@@ -41,20 +39,13 @@ export const SearchDetails: FC = () => {
     );
   }
 
-  // Get main detail item (first one) or fallback to search item
   const mainDetail = searchItem.details?.[0];
-  
-  // Use detail data if available, otherwise use search item data
   const displayTitle = mainDetail?.title || searchItem.title;
   const displayDescription = mainDetail?.description || searchItem.description;
-  
-  const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api/v1/', '') || 'https://kyrgyz-expo.geekspro.kg';
-
-  // Fix details PDF and image URLs
   const fixedDetails = searchItem.details?.map(detail => ({
     ...detail,
-    pdf: detail.pdf?.startsWith('http') ? detail.pdf : `${apiBaseUrl}${detail.pdf}`,
-    image: detail.image?.startsWith('http') ? detail.image : `${apiBaseUrl}${detail.image}`,
+    pdf: resolveAssetUrl(detail.pdf),
+    image: resolveAssetUrl(detail.image),
     whatsapp: detail.whatsapp,
     telegram: detail.telegram,
     facebook: detail.facebook,

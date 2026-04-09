@@ -23,7 +23,6 @@ export const ExportAcceleratorPage: FC = () => {
     description: acceleratorBanner.description.replace(/<[^>]*>/g, ''),
   };
 
-  // Extract images from sections
   const images = sections?.flatMap((section: any) => 
     section.images?.map((img: any) => img.image) || []
   ) || [];
