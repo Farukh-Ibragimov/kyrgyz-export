@@ -1,6 +1,5 @@
 import styles from './CustomButton.module.scss';
 import { ButtonProps } from '../types/types';
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const CustomButton: React.FC<ButtonProps> = ({

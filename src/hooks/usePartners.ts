@@ -6,6 +6,7 @@ export function usePartners() {
   return useApi<any>({
     queryKey: ['partners'],
     queryFn: partnersService.getPartners,
+    staleTime: 60 * 60 * 1000, // 60 minutes for partners
   });
 }
 
@@ -21,6 +22,7 @@ export function usePartnersBanner() {
   return useApi<any>({
     queryKey: ['partners-banner'],
     queryFn: partnersService.getBanner,
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner
   });
 }
 
@@ -28,5 +30,6 @@ export function usePartnersCountries() {
   return useApi<any>({
     queryKey: ['partners-countries'],
     queryFn: partnersService.getCountries,
+    staleTime: 60 * 60 * 1000, // 60 minutes for countries
   });
 }

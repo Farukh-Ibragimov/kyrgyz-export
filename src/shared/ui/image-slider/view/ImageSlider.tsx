@@ -18,6 +18,12 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
     setSelectedImage(src);
   };
 
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    if (e.currentTarget.src !== '/default-slider-image.jpg') {
+      e.currentTarget.src = '/default-slider-image.jpg';
+    }
+  };
+
   const handleCloseFullscreen = () => {
     setSelectedImage(null);
   };
@@ -65,7 +71,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img src={src} alt={`slide-${image}`} className={styles.sliderImage} />
+                <img src={src} alt={`slide-${image}`} className={styles.sliderImage} onError={handleImageError} />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>
@@ -88,7 +94,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
               ✕
             </button>
             <div className={styles.fullscreenContent}>
-              <img src={selectedImage} alt='Selected slide' className={styles.fullscreenImage} />
+              <img src={selectedImage} alt='Selected slide' className={styles.fullscreenImage} onError={handleImageError} />
             </div>
           </div>,
           document.body,

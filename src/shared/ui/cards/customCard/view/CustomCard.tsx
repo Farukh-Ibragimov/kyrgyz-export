@@ -1,7 +1,6 @@
 import styles from './CustomCard.module.scss';
 import { CustomCardProps } from '../types/types';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import React from 'react';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
 
@@ -14,7 +13,9 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   className = '',
 }) => {
   const handleAvatarError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-avatar.jpg';
+    if (e.currentTarget.src !== '/default-avatar.jpg') {
+      e.currentTarget.src = '/default-avatar.jpg';
+    }
   };
 
   return (

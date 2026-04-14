@@ -5,7 +5,6 @@ import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
 import { Link } from 'react-router-dom';
 import type { StructureItem, Department, StaffCard } from '../../../types/api';
 

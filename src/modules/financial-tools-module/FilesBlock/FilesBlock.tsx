@@ -2,7 +2,6 @@ import styles from './FilesBlock.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import { BriefCard } from '@shared/ui/cards/briefCard/BriefCard';
-import React from 'react';
 import { useFinance } from '@hooks/useFinance';
 
 export const FilesBlock: React.FC = () => {

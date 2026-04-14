@@ -3,39 +3,28 @@ import { paths } from '@shared/constants/consts';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
-import React from 'react';
+import React, { useMemo, memo } from 'react';
 import { useNews } from '@hooks/useNews';
 import { useNavigate } from 'react-router-dom';
 
-export const NewsEvents: React.FC = () => {
-  const { data: newsData, isLoading, error } = useNews();
-  const navigate = useNavigate();
-
-  if (isLoading) {
-    return <div>Loading news...</div>;
-  }
-
-  if (error || !newsData) {
-    return <div>Error loading news</div>;
-  }
-
-  const handleDetailsClick = () => {
-    navigate(paths.news);
-  };
-
-  const transformedNews = newsData.results.map((item: any) => ({
-    id: item.id,
-    title: item.title,
-    description: item.description,
-    fullDesc: item.description,
-    date: item.date,
-    images: [{ image: item.images[0]?.image || '/images/default-news.jpg' }],
-    category: 'announcements' as const,
-    sector: item.category,
-  }));
+const NewsEventsContent = memo(({ newsData }: { newsData: any }) => {
+  const transformedNews = useMemo(
+    () =>
+      newsData.results.map((item: any) => ({
+        id: item.id,
+        title: item.title,
+        description: item.description,
+        fullDesc: item.description,
+        date: item.date,
+        images: [{ image: item.images[0]?.image || '/images/default-news.jpg' }],
+        category: 'announcements' as const,
+        sector: item.category,
+      })),
+    [newsData.results]
+  );
 
   return (
-    <section className={styles.newsEvents}>
+    <>
       <Typography variant='h5' className={styles.title}>
         Новости и события
       </Typography>
@@ -54,7 +43,31 @@ export const NewsEvents: React.FC = () => {
           />
         ))}
       </div>
+    </>
+  );
+});
 
+NewsEventsContent.displayName = 'NewsEventsContent';
+
+export const NewsEvents: React.FC = () => {
+  const { data: newsData, isLoading, error } = useNews();
+  const navigate = useNavigate();
+
+  if (isLoading) {
+    return <div>Loading news...</div>;
+  }
+
+  if (error || !newsData) {
+    return <div>Error loading news</div>;
+  }
+
+  const handleDetailsClick = () => {
+    navigate(paths.news);
+  };
+
+  return (
+    <section className={styles.newsEvents}>
+      <NewsEventsContent newsData={newsData} />
       <CustomButton
         onClick={handleDetailsClick}
         className={styles.detailsButton}

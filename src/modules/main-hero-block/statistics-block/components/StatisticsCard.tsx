@@ -1,7 +1,6 @@
 import styles from './StatisticsCard.module.scss';
 import { StatisticsCardProps } from '../types/types';
 import { Typography } from '@shared/ui';
-import React from 'react';
 
 export const StatisticsCard: React.FC<StatisticsCardProps> = ({
   number,

@@ -2,7 +2,6 @@ import styles from './ProfessionalServicesBlock.module.scss';
 import { useServiceCenterProf } from '@hooks/useServicesCenter';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
 
 export const ProfessionalServicesBlock: React.FC = () => {
   const { data: profData, isLoading } = useServiceCenterProf();

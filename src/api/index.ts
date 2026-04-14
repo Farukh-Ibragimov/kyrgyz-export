@@ -20,7 +20,6 @@ api.interceptors.response.use(
       status: error.response?.status || 0,
       message: error.message || 'Unknown error',
     };
-    console.error('[API Error]:', apiError);
     return Promise.reject(apiError);
   }
 );

@@ -6,7 +6,6 @@ import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
 import type { NewsItem } from '../../../types/api';
 
 export const ToolsAndNewsBlock: React.FC = () => {

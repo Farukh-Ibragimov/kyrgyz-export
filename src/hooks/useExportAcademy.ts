@@ -25,6 +25,7 @@ export function useExportAcademySection() {
   return useApi<any[]>({
     queryKey: ['export-academy-section'],
     queryFn: exportAcademyService.getAcademySections,
+    staleTime: 60 * 60 * 1000, // 60 minutes for sections
   });
 }
 
@@ -34,6 +35,7 @@ export function useExportAcademyBanner() {
   return useApi<any>({
     queryKey: ['export-academy-banner'],
     queryFn: exportAcademyService.getBanner,
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner
   });
 }
 
@@ -41,6 +43,7 @@ export function useExportAcademyFilters() {
   return useApi<any>({
     queryKey: ['export-academy-filters'],
     queryFn: exportAcademyService.getFilters,
+    staleTime: 60 * 60 * 1000, // 60 minutes for filters
   });
 }
 

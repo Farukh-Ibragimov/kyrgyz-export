@@ -2,7 +2,6 @@ import styles from './Leadership.module.scss';
 import { PersonCard } from './components/PersonCard';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
 import { useAboutCenterManagement } from '@hooks/useAboutCenter';
 import type { ManagementMember } from '../../../types/api';
 

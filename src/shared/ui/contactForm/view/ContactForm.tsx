@@ -1,6 +1,5 @@
 import styles from './ContactForm.module.scss';
 import { FormFields, schema } from '../val/val';
-import React from 'react';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

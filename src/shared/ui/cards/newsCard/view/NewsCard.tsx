@@ -1,7 +1,6 @@
 import styles from './NewsCard.module.scss';
 import { NewsCardProps } from '../types/types';
 import { DEFAULT_NEWS_IMAGE_URL } from '@shared/lib/resolveAssetUrl';
-import React from 'react';
 
 export const NewsCard: React.FC<NewsCardProps> = ({
   imageUrl,
@@ -13,7 +12,9 @@ export const NewsCard: React.FC<NewsCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
+    if (e.currentTarget.src !== DEFAULT_NEWS_IMAGE_URL) {
+      e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
+    }
   };
 
   return (

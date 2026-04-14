@@ -7,10 +7,12 @@ export interface AccessibilityContextType {
   setFontSize: (size: 'normal' | 'large' | 'extra-large') => void;
   highContrast: boolean;
   toggleHighContrast: () => void;
+  setHighContrast: (value: boolean) => void;
   colorScheme: 'normal' | 'bw' | 'wb' | 'blue' | 'brown' | 'green';
   setColorScheme: (scheme: 'normal' | 'bw' | 'wb' | 'blue' | 'brown' | 'green') => void;
   showImages: boolean;
   toggleShowImages: () => void;
+  setShowImages: (value: boolean) => void;
   isSpeechEnabled: boolean;
   toggleSpeech: () => void;
   speakText: (text: string) => void;

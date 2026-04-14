@@ -1,7 +1,6 @@
 import styles from './Goals.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
 import { useAboutCenterSections } from '@hooks/useAboutCenter';
 
 export const Goals: React.FC = () => {

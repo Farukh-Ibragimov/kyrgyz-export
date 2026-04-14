@@ -25,6 +25,7 @@ export function useAnalyticsBanner() {
   return useApi<any>({
     queryKey: ['analytics-banner'],
     queryFn: analyticsService.getBanner,
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner
   });
 }
 
@@ -32,6 +33,7 @@ export function useAnalyticsFilters() {
   return useApi<any>({
     queryKey: ['analytics-filters'],
     queryFn: analyticsService.getFilters,
+    staleTime: 60 * 60 * 1000, // 60 minutes for filters
   });
 }
 

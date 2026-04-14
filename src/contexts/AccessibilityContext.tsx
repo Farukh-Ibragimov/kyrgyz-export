@@ -1,5 +1,5 @@
 import { AccessibilityContext } from './AccessibilityContext.shared';
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { ReactNode, useEffect, useState, createContext, useContext } from 'react';
 
 interface AccessibilityProviderProps {
   children: ReactNode;
@@ -111,15 +111,16 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ ch
   };
 
   const speakText = (text: string) => {
-    if (isSpeechEnabled && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ru-RU';
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
-      utterance.volume = 1;
-      window.speechSynthesis.speak(utterance);
-    }
+    if (!isSpeechEnabled) return;
+    if (!('speechSynthesis' in window)) return;
+    
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ru-RU';
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    window.speechSynthesis.speak(utterance);
   };
 
   return (
@@ -131,10 +132,12 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ ch
         setFontSize,
         highContrast,
         toggleHighContrast,
+        setHighContrast,
         colorScheme,
         setColorScheme,
         showImages,
         toggleShowImages,
+        setShowImages,
         isSpeechEnabled,
         toggleSpeech,
         speakText,

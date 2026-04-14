@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient, UseQueryOptions } from '@tanstac
 import { ApiError } from '../api';
 
 export interface UseApiOptions<T> extends Omit<UseQueryOptions<T, ApiError>, 'queryKey' | 'queryFn'> {
-  queryKey: string[];
+  queryKey: unknown[];
   queryFn: () => Promise<T>;
 }
 
@@ -10,14 +10,6 @@ export function useApi<T>({ queryKey, queryFn, ...options }: UseApiOptions<T>) {
   return useQuery<T, ApiError>({
     queryKey,
     queryFn,
-    retry: (failureCount, error) => {
-      if (error.status === 404) return false;
-      if (error.status === 401) return false;
-      if (error.status === 403) return false;
-      return failureCount < 3;
-    },
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
-    staleTime: 5 * 60 * 1000, 
     ...options,
   });
 }

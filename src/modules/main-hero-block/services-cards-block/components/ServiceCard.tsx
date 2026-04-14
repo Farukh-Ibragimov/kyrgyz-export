@@ -1,8 +1,7 @@
 import styles from './ServiceCard.module.scss';
 import { ServiceCardProps } from '../types/types';
 import { IconArrowRight } from '@shared/assets/icons/Icons';
-import { Typography } from '@shared/ui';
-import React from 'react'; 
+import { Typography } from '@shared/ui'; 
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   title,

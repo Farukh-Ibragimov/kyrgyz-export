@@ -1,7 +1,6 @@
 import styles from './ServicesAccordionsBlock.module.scss';
 import { useServiceCenterSection } from '@hooks/useServicesCenter';
 import { Accordion } from '@shared/ui/accordion/view/Accordion';
-import React from 'react';
 
 export const ServicesAccordionsBlock: React.FC = () => {
   const { data: sectionData, isLoading } = useServiceCenterSection();

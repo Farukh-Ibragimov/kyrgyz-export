@@ -1,6 +1,5 @@
 import styles from './GuideCard.module.scss';
 import { GuideCardProps } from '../types/types';
-import React from 'react';
 import { Typography } from '@shared/ui/typography/view/Typography';
 
 export const GuideCard: React.FC<GuideCardProps> = ({

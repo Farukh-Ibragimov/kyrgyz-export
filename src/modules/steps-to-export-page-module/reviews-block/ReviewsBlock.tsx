@@ -1,7 +1,6 @@
 import styles from './ReviewsBlock.module.scss';
 import { Typography } from '@shared/ui';
 import { ReviewsCard } from '@shared/ui/cards/reviewsCard/view/ReviewsCard';
-import React from 'react';
 import { Container } from '@shared/ui/container/view/Container';
 import { useReviews } from '@hooks/useStepsExporting';
 import type { Review } from '../../../types/api';
