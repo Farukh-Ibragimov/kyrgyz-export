@@ -4,7 +4,6 @@ import { IconArrowStick } from '@shared/assets/icons/Icons';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { DEFAULT_NEWS_IMAGE_URL } from '@shared/lib/resolveAssetUrl';
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
@@ -19,6 +18,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   className = '',
 }) => {
   const navigate = useNavigate();
+  const cleanedDescription = description.replace(/<[^>]*>/g, '');
 
   const handleCardClick = () => {
     if (onDetailsClick) {
@@ -29,7 +29,9 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   };
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
+    if (e.currentTarget.src !== DEFAULT_NEWS_IMAGE_URL) {
+      e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
+    }
   };
 
   return (
@@ -53,7 +55,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
         <Typography variant='body'>{title}</Typography>
 
         <Typography variant='microBody2' color='text' truncate={200}>
-          {description.replace(/<[^>]*>/g, '')}
+          {cleanedDescription}
         </Typography>
 
         <div className={styles.footer}>

@@ -3,26 +3,12 @@ import { paths } from '@shared/constants/consts';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import React from 'react';
+import React, { memo } from 'react';
 import { useExhibitions } from '@hooks/useMission';
 
-export const Exhibitions: React.FC = () => {
-  const { data: exhibitions, isLoading, error } = useExhibitions();
-
-  const handleDetailsClick = () => {
-    window.location.href = '/exhibitions';
-  };
-
-  if (isLoading) {
-    return <div>Loading exhibitions...</div>;
-  }
-
-  if (error || !exhibitions) {
-    return <div>Error loading exhibitions</div>;
-  }
-
+const ExhibitionsContent = memo(({ exhibitions }: { exhibitions: any[] }) => {
   return (
-    <section className={styles.exhibitions}>
+    <>
       <Typography variant='h5' className={styles.title}>
         Ближайшие выставки и мероприятия
       </Typography>
@@ -43,7 +29,30 @@ export const Exhibitions: React.FC = () => {
           />
         ))}
       </div>
+    </>
+  );
+});
 
+ExhibitionsContent.displayName = 'ExhibitionsContent';
+
+export const Exhibitions: React.FC = () => {
+  const { data: exhibitions, isLoading, error } = useExhibitions();
+
+  const handleDetailsClick = () => {
+    window.location.href = '/exhibitions';
+  };
+
+  if (isLoading) {
+    return <div>Loading exhibitions...</div>;
+  }
+
+  if (error || !exhibitions) {
+    return <div>Error loading exhibitions</div>;
+  }
+
+  return (
+    <section className={styles.exhibitions}>
+      <ExhibitionsContent exhibitions={exhibitions || []} />
       <CustomButton
         onClick={handleDetailsClick}
         className={styles.detailsButton}

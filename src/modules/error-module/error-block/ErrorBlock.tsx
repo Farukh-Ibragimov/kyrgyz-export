@@ -2,14 +2,14 @@ import styles from './ErrorBlock.module.scss';
 import { Typography } from '@shared/ui';
 import { ErrorImage, ErrorImageTablet, ErrorImageMobile } from '@shared/assets/images/ErrorImage';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container } from '@shared/ui/container/view/Container';
+import { useState, useEffect } from 'react';
 
 export const ErrorBlock: React.FC = () => {
   const navigate = useNavigate();
-  const [windowWidth, setWindowWidth] = React.useState(window.innerWidth);
-  React.useEffect(() => {
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };

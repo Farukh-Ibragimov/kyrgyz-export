@@ -1,7 +1,6 @@
 import { Footer } from '@modules/footer';
 import { Header } from '@modules/header';
 import { LoadingPage } from '@pages/loadingPage/LoadingPage';
-import '@shared/lib/i18n/18n';
 import { useAccessibilityStore } from '@shared/store/accessibilityStore';
 import { FloatingButton } from '@shared/ui/floatinButton/FloatingButton';
 import { Suspense, useEffect } from 'react';

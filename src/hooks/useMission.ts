@@ -30,6 +30,7 @@ export function useMissionBanner() {
   return useApi<any>({
     queryKey: ['mission-banner'],
     queryFn: missionService.getBanner,
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner
   });
 }
 
@@ -37,6 +38,7 @@ export function useMissionFilters() {
   return useApi<any>({
     queryKey: ['mission-filters'],
     queryFn: missionService.getFilters,
+    staleTime: 60 * 60 * 1000, // 60 minutes for filters
   });
 }
 

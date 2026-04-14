@@ -1,13 +1,11 @@
 import styles from './Benefits.module.scss';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import React from 'react';
+import React, { memo } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useExportBenefits } from '@hooks/useMainPage';
 
-export const Benefits: React.FC = () => {
-  const { data: exportBenefits, isLoading, error } = useExportBenefits();
-
+const BenefitsContent = memo(({ benefit }: { benefit: any }) => {
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -15,20 +13,10 @@ export const Benefits: React.FC = () => {
     });
   };
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error || !exportBenefits || exportBenefits.length === 0) {
-    return <div>Error loading benefits</div>;
-  }
-
-  const benefit = exportBenefits[0];
-
   return (
-    <section className={styles.benefits}>
+    <>
       <div className={styles.images}>
-        {benefit.images.map((img) => (
+        {benefit.images.map((img: any) => (
           <img
             key={img.id}
             src={img.image}
@@ -55,6 +43,28 @@ export const Benefits: React.FC = () => {
       >
         Наверх <ArrowUp />
       </CustomButton>
+    </>
+  );
+});
+
+BenefitsContent.displayName = 'BenefitsContent';
+
+export const Benefits: React.FC = () => {
+  const { data: exportBenefits, isLoading, error } = useExportBenefits();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !exportBenefits || exportBenefits.length === 0) {
+    return <div>Error loading benefits</div>;
+  }
+
+  const benefit = exportBenefits[0];
+
+  return (
+    <section className={styles.benefits}>
+      <BenefitsContent benefit={benefit} />
     </section>
   );
 };

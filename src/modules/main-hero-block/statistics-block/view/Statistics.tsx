@@ -3,24 +3,17 @@ import { StatisticsCard } from '@modules/main-hero-block/statistics-block/compon
 import { paths } from '@shared/constants/consts';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import React from 'react';
+import React, { useMemo, memo } from 'react';
 import { useStatistics } from '@hooks/useMainPage';
 
-export const Statistics: React.FC = () => {
-  const { data: statistics, isLoading, error } = useStatistics();
-
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error || !statistics) {
-    return <div>Error loading statistics</div>;
-  }
-
-  const sortedStatistics = statistics.sort((a: any, b: any) => a.order - b.order);
+const StatisticsContent = memo(({ statistics }: { statistics: any[] }) => {
+  const sortedStatistics = useMemo(
+    () => statistics.sort((a: any, b: any) => a.order - b.order),
+    [statistics]
+  );
 
   return (
-    <section className={styles.statistics}>
+    <>
       <Typography variant='h5' className={styles.title}>
         Статистика
       </Typography>
@@ -44,6 +37,26 @@ export const Statistics: React.FC = () => {
       >
         Подробнее
       </CustomButton>
+    </>
+  );
+});
+
+StatisticsContent.displayName = 'StatisticsContent';
+
+export const Statistics: React.FC = () => {
+  const { data: statistics, isLoading, error } = useStatistics();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error || !statistics) {
+    return <div>Error loading statistics</div>;
+  }
+
+  return (
+    <section className={styles.statistics}>
+      <StatisticsContent statistics={statistics} />
     </section>
   );
 };

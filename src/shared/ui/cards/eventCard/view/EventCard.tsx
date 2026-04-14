@@ -21,7 +21,10 @@ export const EventCard: FC<EventCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
-    e.currentTarget.src = '/default-event-image.jpg';
+    // Prevent infinite loop if default image also fails to load
+    if (e.currentTarget.src !== '/default-event-image.jpg') {
+      e.currentTarget.src = '/default-event-image.jpg';
+    }
   };
 
   return (

@@ -51,6 +51,7 @@ export const useSearchResults = (): UseSearchResultsReturn => {
         page_size: searchState.pageSize,
       }),
     enabled: searchState.query.trim().length >= 2,
+    staleTime: 2 * 60 * 1000, // 2 minutes for search results
   });
 
   const searchItemQuery = useApi<SearchResult>({

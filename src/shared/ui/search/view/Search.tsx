@@ -6,6 +6,7 @@ import { SearchDropdown } from '@shared/ui';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { SearchResult } from '../../../../types/api';
+import { Search as SearchIcon } from 'lucide-react';
 
 export const Search: React.FC<SearchProps> = ({
   variant = 'default',
@@ -198,7 +199,7 @@ export const Search: React.FC<SearchProps> = ({
   return (
     <div className={styles.searchWrapper}>
       <div className={searchClass}>
-        <img src={searchIcon} alt='Search' className={styles.searchIcon} onClick={handleSearchClick} />
+        <SearchIcon />
 
         <input
           type='text'

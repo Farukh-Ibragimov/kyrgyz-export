@@ -2,7 +2,6 @@ import styles from './CaravanCard.module.scss';
 import ArrowIcon from '../../../../assets/icons/arrow-right.svg';
 import { CaravanCardProps } from '../types/types';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import React from 'react';
 
 export const CaravanCard: React.FC<CaravanCardProps> = ({
   imageUrl,
@@ -14,7 +13,9 @@ export const CaravanCard: React.FC<CaravanCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-caravan-image.jpg';
+    if (e.currentTarget.src !== '/default-caravan-image.jpg') {
+      e.currentTarget.src = '/default-caravan-image.jpg';
+    }
   };
 
   return (

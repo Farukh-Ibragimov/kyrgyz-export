@@ -1,6 +1,5 @@
 import styles from './ReviewsCard.module.scss';
 import { ReviewsCardProps } from '../types/types';
-import React from 'react';
 import { Typography } from '@shared/ui/typography/view/Typography';
 
 export const ReviewsCard: React.FC<ReviewsCardProps> = ({
@@ -13,7 +12,9 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-review-image.jpg';
+    if (e.currentTarget.src !== '/default-review-image.jpg') {
+      e.currentTarget.src = '/default-review-image.jpg';
+    }
   };
 
   return (

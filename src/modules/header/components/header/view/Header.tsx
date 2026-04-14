@@ -5,7 +5,7 @@ import { headerMenu, headerNav, secondHeaderMenu } from '@shared/constants/const
 import { MultiContainer, Typography , SuccessModal } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Logo } from '@shared/ui/logo/view/Logo';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
@@ -30,21 +30,23 @@ export const Header: FC = () => {
     }, 300);
   };
 
+  const handleScroll = useCallback(() => {
+    const secondFloor = secondFloorRef.current;
+    if (!secondFloor) return;
+    const scrollLeft = secondFloor.scrollLeft;
+    const scrollWidth = secondFloor.scrollWidth;
+    const clientWidth = secondFloor.clientWidth;
+
+    const canScrollLeft = scrollLeft > 0;
+    const canScrollRight = scrollLeft < scrollWidth - clientWidth;
+
+    secondFloor.classList.toggle('scrollable-left', canScrollLeft);
+    secondFloor.classList.toggle('scrollable-right', canScrollRight);
+  }, []);
+
   useEffect(() => {
     const secondFloor = secondFloorRef.current;
     if (!secondFloor) return;
-
-    const handleScroll = () => {
-      const scrollLeft = secondFloor.scrollLeft;
-      const scrollWidth = secondFloor.scrollWidth;
-      const clientWidth = secondFloor.clientWidth;
-
-      const canScrollLeft = scrollLeft > 0;
-      const canScrollRight = scrollLeft < scrollWidth - clientWidth;
-
-      secondFloor.classList.toggle('scrollable-left', canScrollLeft);
-      secondFloor.classList.toggle('scrollable-right', canScrollRight);
-    };
 
     secondFloor.addEventListener('scroll', handleScroll);
     handleScroll();
@@ -52,7 +54,7 @@ export const Header: FC = () => {
     return () => {
       secondFloor.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [handleScroll]);
 
   if (isLoading) {
     return <div>Loading header...</div>;

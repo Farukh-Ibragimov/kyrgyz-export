@@ -1,7 +1,6 @@
 import styles from './TradeHousesBlock.module.scss';
 import { Container } from '@shared/ui/container/view/Container';
 import { TradeHouseCard } from '@shared/ui/cards/tradeHouseCard/view/TradeHouseCard';
-import React from 'react';
 import { Typography } from '@shared/ui';
 import { useNavigate } from 'react-router-dom';
 import { paths } from '@shared/constants/consts';

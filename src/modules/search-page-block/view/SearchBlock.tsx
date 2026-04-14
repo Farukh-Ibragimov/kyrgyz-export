@@ -6,7 +6,7 @@ import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 import { useSearchResults } from '@hooks/useSearchResults';
 import { DEFAULT_NEWS_IMAGE_URL, resolveAssetUrl } from '@shared/lib/resolveAssetUrl';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState, useCallback } from 'react';
 
 export const SearchBlock: FC = () => {
   const [params] = useSearchParams();
@@ -31,7 +31,7 @@ export const SearchBlock: FC = () => {
       return;
     }
     search('', 1, itemsPerPage);
-  }, [query, page, itemsPerPage, search]);
+  }, [query, page, itemsPerPage]);
 
   useEffect(() => {
     setPage(1);

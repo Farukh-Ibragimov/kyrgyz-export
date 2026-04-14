@@ -1,7 +1,6 @@
 import styles from './PersonCard.module.scss';
 import { PersonCardProps } from './types';
 import { Typography } from '@shared/ui';
-import React from 'react';
 
 export const PersonCard: React.FC<PersonCardProps> = ({
   imageUrl,
@@ -11,7 +10,9 @@ export const PersonCard: React.FC<PersonCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-person-image.jpg';
+    if (e.currentTarget.src !== '/default-person-image.jpg') {
+      e.currentTarget.src = '/default-person-image.jpg';
+    }
   };
 
   return (

@@ -2,11 +2,26 @@ import styles from './ServicesCards.module.scss';
 import { IconGraph, IconMedal, IconSteps } from '../assets/Icons';
 import { ServiceCard } from '../components/ServiceCard';
 import { Container } from '@shared/ui/container/view/Container';
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { usePathPages } from '@hooks/useMainPage';
 
-export const ServicesCards: React.FC = () => {
-  const { data: pathPages, isLoading, error } = usePathPages();
+const ServicesCardsContent = memo(({ pathPages }: { pathPages: any[] }) => {
+  const cleanedPathPages = useMemo(() => pathPages.map((page: any) => ({
+    ...page,
+    description: page.description.replace(/<[^>]*>/g, '')
+  })), [pathPages]);
+  const getIconForTitle = (title: string) => {
+    switch (title) {
+      case 'Помощь экспортерам':
+        return <IconSteps color='currentColor' />;
+      case 'Аналитика':
+        return <IconGraph color='currentColor' />;
+      case 'Сертификация':
+        return <IconMedal color='currentColor' />;
+      default:
+        return <IconSteps color='currentColor' />;
+    }
+  };
 
   const handleCardClick = (cardTitle: string) => {
     switch (cardTitle) {
@@ -24,6 +39,26 @@ export const ServicesCards: React.FC = () => {
     }
   };
 
+  return (
+    <>
+      {cleanedPathPages.map((page: any) => (
+        <ServiceCard
+          key={page.id}
+          title={page.title}
+          description={page.description}
+          icon={getIconForTitle(page.title)}
+          onButtonClick={() => handleCardClick(page.title)}
+        />
+      ))}
+    </>
+  );
+});
+
+ServicesCardsContent.displayName = 'ServicesCardsContent';
+
+export const ServicesCards: React.FC = () => {
+  const { data: pathPages, isLoading, error } = usePathPages();
+
   if (isLoading) {
     return <div>Loading...</div>;
   }
@@ -32,31 +67,10 @@ export const ServicesCards: React.FC = () => {
     return <div>Error loading services</div>;
   }
 
-  const getIconForTitle = (title: string) => {
-    switch (title) {
-      case 'Помощь экспортерам':
-        return <IconSteps color='currentColor' />;
-      case 'Аналитика':
-        return <IconGraph color='currentColor' />;
-      case 'Сертификация':
-        return <IconMedal color='currentColor' />;
-      default:
-        return <IconSteps color='currentColor' />;
-    }
-  };
-
   return (
     <section className={styles.services}>
       <Container className={styles.container}>
-        {pathPages.map((page: any) => (
-          <ServiceCard
-            key={page.id}
-            title={page.title}
-            description={page.description.replace(/<[^>]*>/g, '')}
-            icon={getIconForTitle(page.title)}
-            onButtonClick={() => handleCardClick(page.title)}
-          />
-        ))}
+        <ServicesCardsContent pathPages={pathPages} />
       </Container>
     </section>
   );

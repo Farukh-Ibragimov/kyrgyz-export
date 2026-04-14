@@ -27,7 +27,6 @@ import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
 import { StaffPage } from '@pages/staffPage/StaffPage';
 import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
 import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
-import { TestPage } from '@pages/testPage/TestPage';
 import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
 import { TradeHouseDetailPage } from '@pages/tradeHouseDetailPage/TradeHouseDetailPage';
 import { SalesRepresentativeDetailPage } from '@pages/salesRepresentativeDetailPage/SalesRepresentativeDetailPage';
@@ -167,14 +166,6 @@ export const router = () =>
         {
           path: paths.exportAccelerator,
           element: <ExportAcceleratorPage />,
-        },
-        {
-          path: paths.test,
-          element: <TestPage />,
-        },
-        {
-          path: paths.newsDetails,
-          element: <NewsDetailsPage />,
         },
         {
           path: paths.search,

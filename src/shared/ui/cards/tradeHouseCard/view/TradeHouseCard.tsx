@@ -3,7 +3,6 @@ import { TradeHouseCardProps } from '../types/types';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import React from 'react';
 
 export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   imageUrl,
@@ -14,7 +13,9 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   className = '',
 }) => {
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/default-trade-house-image.jpg';
+    if (e.currentTarget.src !== '/default-trade-house-image.jpg') {
+      e.currentTarget.src = '/default-trade-house-image.jpg';
+    }
   };
 
   return (

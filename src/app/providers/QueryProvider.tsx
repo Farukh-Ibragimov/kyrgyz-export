@@ -10,11 +10,26 @@ const queryClient = new QueryClient({
         if (apiError.status === 404) return false;
         if (apiError.status === 401) return false;
         if (apiError.status === 403) return false;
-        return failureCount < 3;
+        if (apiError.status === 400) return false;
+        return failureCount < 1;
       },
-      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
-      staleTime: 5 * 60 * 1000, 
+      retryDelay: 1000,
+      staleTime: 30 * 60 * 1000,
+      gcTime: 60 * 60 * 1000,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+      refetchOnMount: false,
+    },
+    mutations: {
+      retry: (failureCount, error) => {
+        const apiError = error as unknown as ApiError;
+        if (apiError.status === 404) return false;
+        if (apiError.status === 401) return false;
+        if (apiError.status === 403) return false;
+        if (apiError.status === 400) return false;
+        return failureCount < 1;
+      },
+      retryDelay: 1000,
     },
   },
 });

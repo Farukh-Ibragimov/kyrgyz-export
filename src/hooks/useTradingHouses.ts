@@ -6,6 +6,7 @@ export function useTradingHouses() {
   return useApi<any[]>({
     queryKey: ['trading-houses'],
     queryFn: tradingHousesService.getTradingHouses,
+    staleTime: 60 * 60 * 1000, // 60 minutes for trading houses
   });
 }
 
@@ -13,6 +14,7 @@ export function useTradingHouseBanner() {
   return useApi<any>({
     queryKey: ['trading-house-banner'],
     queryFn: tradingHousesService.getBanner,
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner
   });
 }
 
@@ -20,6 +22,7 @@ export function useSalesRepresentative() {
   return useApi<any[]>({
     queryKey: ['sales-representative'],
     queryFn: tradingHousesService.getSalesRepresentatives,
+    staleTime: 60 * 60 * 1000, // 60 minutes for sales representatives
   });
 }
 
