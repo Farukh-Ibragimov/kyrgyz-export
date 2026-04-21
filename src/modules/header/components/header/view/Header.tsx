@@ -11,6 +11,7 @@ import { Modal } from '@shared/ui/modal/view/Modal';
 import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { useTranslation } from 'react-i18next';
 import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
+import { AccessibilityToolbar } from '@shared/ui/accessibilityToolbar/view/AccessibilityToolbar';
 
 export const Header: FC = () => {
   const { t } = useTranslation();
@@ -71,7 +72,12 @@ export const Header: FC = () => {
           <div className={styles.controlSection}>
             <div className={styles.rightDesktop}></div>
             <div className={styles.languageSelect}>
-              <LanguageSelect />
+              <div className={styles.accessibilityToolbar}>
+                <AccessibilityToolbar  />
+              </div>
+              <div className={styles.languageSelectInner}>
+                <LanguageSelect />
+              </div>
             </div>
             <div className={styles.searchAdapt}>
               <SearchInput />

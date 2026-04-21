@@ -35,7 +35,7 @@
 
   a {
     color: #0000ff !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 }
 
@@ -51,7 +51,7 @@
 
   a {
     color: #ffff00 !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 }
 
@@ -67,7 +67,7 @@
 
   a {
     color: #0066cc !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 }
 
@@ -83,7 +83,7 @@
 
   a {
     color: #8d6e63 !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 }
 
@@ -99,7 +99,7 @@
 
   a {
     color: #4caf50 !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 }
 
@@ -115,7 +115,7 @@
 
   a {
     color: #ffff00 !important;
-    text-decoration: underline !important;
+    text-decoration: none !important;
   }
 
   button {
@@ -178,24 +178,34 @@
   }
 
   a {
-    text-decoration: underline !important;
+    text-decoration: none !important;
     min-height: 44px !important;
     display: inline-flex !important;
     align-items: center !important;
   }
 
-  input, textarea, select {
-    min-height: 44px !important;
-    font-size: inherit !important;
-    padding: 8px 12px !important;
-    border: 2px solid #666 !important;
-    border-radius: 4px !important;
+  /* Убираем черные рамки только у полей поиска */
+  .search input,
+  input[type="search"],
+  .searchWrapper input {
+    border: none !important;
+    background: transparent !important;
+  }
+
+  /* Стили для кнопок панели доступности */
+  .accessibilityToolbar button {
+    border: 1px solid #666 !important;
+    
+    &.active {
+      background: #333 !important;
+      color: #fff !important;
+    }
   }
 
   nav {
     a {
-      padding: 12px 16px !important;
-      margin: 4px !important;
+      padding: 8px 12px !important;
+      margin: 2px !important;
     }
   }
 
@@ -239,7 +249,7 @@
   }
 
   li {
-    margin: 8px 0 !important;
+    margin: 4px 0 !important;
   }
 
   h1, h2, h3, h4, h5, h6 {

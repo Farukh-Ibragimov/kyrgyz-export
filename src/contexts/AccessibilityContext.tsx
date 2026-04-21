@@ -111,16 +111,9 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ ch
   };
 
   const speakText = (text: string) => {
-    if (!isSpeechEnabled) return;
-    if (!('speechSynthesis' in window)) return;
-    
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ru-RU';
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.volume = 1;
-    window.speechSynthesis.speak(utterance);
+    // Полностью отключено чтобы исправить бесконечные запросы
+    console.log('Speech synthesis disabled:', text);
+    return;
   };
 
   return (

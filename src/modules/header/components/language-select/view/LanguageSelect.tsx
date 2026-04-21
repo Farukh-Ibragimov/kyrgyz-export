@@ -2,7 +2,7 @@ import styles from './LanguageSelect.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
 import { languages } from '@shared/constants/consts';
-import { Typography, AccessibilityToolbar } from '@shared/ui/index';
+import { Typography } from '@shared/ui/index';
 import { type FC, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,7 +21,6 @@ export const LanguageSelect: FC = () => {
 
   return (
     <div className={`${styles.languageDropdown} ${isOpen ? styles.open : ''}`} ref={dropdownRef}>
-      <AccessibilityToolbar />
       <div className={styles.dropdownTitle} onClick={() => setIsOpen(!isOpen)}>
         <Typography
           variant='microBody'
