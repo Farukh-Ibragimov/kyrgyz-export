@@ -8,7 +8,17 @@ export const missionService = {
   },
 
   getMissions: async (params?: { sector?: string; country?: string; status?: string; month?: string; category?: string; page?: number; limit?: number }): Promise<PaginatedResponse<MissionData>> => {
+    console.log('missionService.getMissions called with params:', params);
     const response = await apiClient.get('mission/mission_card/', params);
+    console.log('missionService.getMissions response:', response.data);
+    return response.data as PaginatedResponse<MissionData>;
+  },
+
+  // Тестовый метод для проверки фильтрации
+  getMissionsWithSector2: async (): Promise<PaginatedResponse<MissionData>> => {
+    console.log('Testing API with sector=Сектор 2');
+    const response = await apiClient.get('mission/mission_card/', { sector: 'Сектор 2' });
+    console.log('API response with sector filter:', response.data);
     return response.data as PaginatedResponse<MissionData>;
   },
 

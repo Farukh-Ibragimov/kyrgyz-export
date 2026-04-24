@@ -13,10 +13,19 @@ export const AnalyticsDetailPage: FC = () => {
     if (!productDetail) return null;
     return {
       ...productDetail,
-      fullDesc: productDetail.description,
+      fullDesc: productDetail.details?.[0]?.description || productDetail.description,
       date: productDetail.date,
       title: productDetail.title,
       images: productDetail.images.map((img) => img.image),
+      period: productDetail.period,
+      location: productDetail.location,
+      participants: productDetail.participants,
+      card_category: productDetail.card_category,
+      sector: productDetail.sector,
+      country: productDetail.country,
+      status: productDetail.status,
+      month: productDetail.month,
+      category: productDetail.category,
     };
   }, [productDetail]);
 
@@ -28,7 +37,7 @@ export const AnalyticsDetailPage: FC = () => {
     return <Navigate to='/analytics' replace />;
   }
 
-  const { title, date, fullDesc, images } = analyticsItem;
+  const { title, date, fullDesc, images, period, location, participants, card_category, sector, country, status, month, category } = analyticsItem;
 
   const socialIconsAnalyticsDetails = [
     { id: 'whatsapp', Icon: IconWhatsapp },
@@ -39,7 +48,7 @@ export const AnalyticsDetailPage: FC = () => {
   return (
     <section>
       <Container className={styles.container}>
-        <BreadCrumbs color='black' />
+        <BreadCrumbs color='black' paths={['analytics', title || 'Аналитика']} />
 
         <div className={styles.upperBox}>
           <Typography variant='h2' weight='semiBold'>
@@ -50,10 +59,7 @@ export const AnalyticsDetailPage: FC = () => {
             Дата: {date}
           </Typography>
 
-          <Typography variant='body' color='description-grey'>
-            Категория: {productDetail.category}
-          </Typography>
-
+          
           <Typography variant='body'>
             <div dangerouslySetInnerHTML={{ __html: fullDesc }} />
           </Typography>
@@ -65,14 +71,32 @@ export const AnalyticsDetailPage: FC = () => {
           </div>
 
           <div className={styles.underBox}>
-            <CustomButton variant='secondary' className={styles.btn} withArrows={false}>
+            {productDetail.details && productDetail.details.length > 0 && productDetail.details[0].pdf && (
+            <CustomButton 
+              variant='secondary' 
+              className={styles.btn} 
+              withArrows={false}
+              onClick={() => window.open(productDetail.details[0].pdf, '_blank')}
+            >
               Скачать PDF
             </CustomButton>
+          )}
 
             <div className={styles.icons}>
-              {socialIconsAnalyticsDetails.map(({ id, Icon }) => (
-                <Icon key={id} />
-              ))}
+              {socialIconsAnalyticsDetails.map(({ id, Icon }) => {
+                const detail = productDetail.details?.[0];
+                const socialLink = detail?.[`${id}`];
+                if (!socialLink) return null;
+                return (
+                  <span 
+                    key={id} 
+                    onClick={() => window.open(socialLink, '_blank')}
+                    style={{ cursor: 'pointer', display: 'inline-block' }}
+                  >
+                    <Icon />
+                  </span>
+                );
+              })}
             </div>
           </div>
         </div>

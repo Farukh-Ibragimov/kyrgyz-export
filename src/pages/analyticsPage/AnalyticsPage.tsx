@@ -4,12 +4,15 @@ import {
   AnalyticsTabsBlock,
 } from '@modules/analytics-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useAnalyticsBanner } from '@hooks/useAnalytics';
+import { useAnalyticsBanner, useAnalyticsFiltered } from '@hooks/useAnalytics';
 import { FC, useState } from 'react';
 
 export const AnalyticsPage: FC = () => {
   const { data: analyticsBanner, isLoading, error } = useAnalyticsBanner();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [activeFilters, setActiveFilters] = useState<Record<string, string> | null>(null);
+  
+  const { data: filteredAnalyticsData, isLoading: isFilteredLoading } = useAnalyticsFiltered(activeFilters);
 
   if (isLoading) {
     return <div>Loading analytics...</div>;
@@ -30,12 +33,20 @@ export const AnalyticsPage: FC = () => {
     setSelectedCategory(categoryKey);
   };
 
+  const handleFiltersApply = (filters: Record<string, string>) => {
+    setActiveFilters(Object.keys(filters).length > 0 ? filters : null);
+  };
+
   return (
     <div className='analytics-page'>
       <CustomHeroBlock data={heroData} />
-      <AnalyticsFiltersBlock />
+      <AnalyticsFiltersBlock onApply={handleFiltersApply} />
       <AnalyticsTabsBlock onSelectCategory={handleCategorySelect} />
-      <AnalyticsCardsBlock selectedCategory={selectedCategory} />
+      <AnalyticsCardsBlock 
+        selectedCategory={selectedCategory} 
+        filteredData={(activeFilters && filteredAnalyticsData) ? filteredAnalyticsData : null}
+        isLoading={isFilteredLoading}
+      />
     </div>
   );
 };

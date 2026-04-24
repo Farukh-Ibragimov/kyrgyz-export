@@ -9,7 +9,7 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
   const [bgImage, setBgImage] = useState(typeof image === 'string' ? image : image.src);
 
   const handleImageError = () => {
-    if (bgImage !== '/default-hero-image.jpg') {
+    if (bgImage !== '') {
       setBgImage('/default-hero-image.jpg');
     }
   };
@@ -25,12 +25,11 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
       }}
     >
       <img
-        src={bgImage}
+        src={typeof image === 'string' ? image : image.src}
         alt=""
         style={{ display: 'none' }}
         onError={handleImageError}
         onLoad={() => {
-          // Image loaded successfully, background will use the same URL
         }}
       />
       <Container className={styles.container}>

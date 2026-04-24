@@ -17,7 +17,7 @@ export const FinancialToolsPage: FC = () => {
 
   const heroData = {
     id: bannerData.id,
-    image: { src: bannerData.image?.src, alt: bannerData.title },
+    image: { src: bannerData.image, alt: bannerData.title },
     title: bannerData.title,
     description: bannerData.description.replace(/<[^>]*>/g, ''),
   };

@@ -43,15 +43,31 @@ export const PartnerDetails: FC = () => {
 
 
           <Typography variant='body' className={styles.description}>
-            <span dangerouslySetInnerHTML={{ __html: description }} />
+            <span dangerouslySetInnerHTML={{ __html: partner.details?.[0]?.description || description }} />
           </Typography>
 
 
 
           <div className={styles.socialIcons}>
-            <IconWhatsapp className={styles.icon} />
-            <IconTelegram className={styles.icon} />
-            <IconFacebook className={styles.icon} />
+            {partner.details && partner.details.length > 0 && (
+              <>
+                {partner.details[0].whatsapp && (
+                  <span onClick={() => window.open(partner.details[0].whatsapp, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconWhatsapp className={styles.icon} />
+                  </span>
+                )}
+                {partner.details[0].telegram && (
+                  <span onClick={() => window.open(partner.details[0].telegram, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconTelegram className={styles.icon} />
+                  </span>
+                )}
+                {partner.details[0].facebook && (
+                  <span onClick={() => window.open(partner.details[0].facebook, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconFacebook className={styles.icon} />
+                  </span>
+                )}
+              </>
+            )}
           </div>
         </div>
       </Container>

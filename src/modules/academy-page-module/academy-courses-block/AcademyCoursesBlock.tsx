@@ -7,7 +7,12 @@ import { Modal } from '@shared/ui/modal/view/Modal';
 import { Container } from '@shared/ui';
 import { useExportAcademy } from '@hooks/useExportAcademy';
 
-export const AcademyCoursesBlock: FC = () => {
+interface AcademyCoursesBlockProps {
+  filteredData?: any;
+  isLoading?: boolean;
+}
+
+export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData, isLoading: isFilteredLoading }) => {
   const { data: academyData, isLoading, error } = useExportAcademy();
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
@@ -16,7 +21,8 @@ export const AcademyCoursesBlock: FC = () => {
     typeof window !== 'undefined' ? window.innerWidth : 1200,
   );
 
-  const courses = academyData?.results || [];
+  const dataToUse = filteredData || academyData;
+  const courses = dataToUse?.results || [];
 
   const itemsPerPage = useMemo(() => {
     if (windowWidth <= 720) return 4;
@@ -25,9 +31,9 @@ export const AcademyCoursesBlock: FC = () => {
   }, [windowWidth]);
 
   const totalPages = useMemo(() => {
-    if (!academyData) return 0;
-    return Math.ceil(academyData.count / itemsPerPage);
-  }, [academyData, itemsPerPage]);
+    if (!dataToUse) return 0;
+    return Math.ceil(dataToUse.count / itemsPerPage);
+  }, [dataToUse, itemsPerPage]);
 
   const paginatedCourses = useMemo(() => {
     if (!courses) return [];
@@ -45,7 +51,7 @@ export const AcademyCoursesBlock: FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  if (isLoading) {
+  if (isLoading || isFilteredLoading) {
     return <div>Loading courses...</div>;
   }
 

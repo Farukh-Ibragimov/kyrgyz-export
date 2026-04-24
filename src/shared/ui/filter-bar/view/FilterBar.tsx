@@ -15,11 +15,12 @@ interface FilterBarProps {
     categories?: Array<{ id: number; name: string }>;
   };
   isLoading?: boolean;
+  onApply?: (filters: Record<string, string>) => void;
 }
 
-export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
+export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply }) => {
   const [open, setOpen] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [selected, setSelected] = useState<Record<string, string>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,14 +35,23 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
 
   const toggleOption = (filterKey: string, value: string) => {
     setSelected((prev) => {
-      const curr = prev[filterKey] || [];
-      const updated = curr.includes(value) ? curr.filter((v) => v !== value) : [...curr, value];
+      // Для одиночного выбора: если выбрано то же самое - снимаем выбор, иначе выбираем новое
+      const current = prev[filterKey];
+      const updated = current === value ? '' : value;
 
       return { ...prev, [filterKey]: updated };
     });
   };
 
   const resetAll = () => setSelected({});
+
+  const applyFilters = () => {
+    console.log('FilterBar - applyFilters called with selected:', selected);
+    if (onApply) {
+      onApply(selected);
+    }
+    setIsMobileOpen(false);
+  };
 
   const renderFilters = () => {
     if (isLoading || !filtersData) return <div>Loading filters...</div>;
@@ -71,7 +81,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
                 <label key={opt.id}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key]?.includes(opt.name) || false}
+                    checked={selected[filter.key] === opt.name}
                     onChange={() => toggleOption(filter.key, opt.name)}
                   />
                   <Typography variant='microBody' color='black'>
@@ -108,7 +118,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
               </Typography>
             </button>
 
-            <button className={styles.accept}>
+            <button className={styles.accept} onClick={applyFilters}>
               <Typography variant='body' color='white'>
                 Применить
               </Typography>
@@ -140,7 +150,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading }) => {
                 </Typography>
               </button>
 
-              <button className={styles.accept} onClick={() => setIsMobileOpen(false)}>
+              <button className={styles.accept} onClick={applyFilters}>
                 <Typography variant='body' color='white'>
                   Применить
                 </Typography>

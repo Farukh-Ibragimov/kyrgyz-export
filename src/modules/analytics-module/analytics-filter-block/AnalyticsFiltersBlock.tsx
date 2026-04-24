@@ -5,7 +5,11 @@ import { Container } from '@shared/ui/container/view/Container';
 import { FC } from 'react';
 import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
-export const AnalyticsFiltersBlock: FC = () => {
+interface AnalyticsFiltersBlockProps {
+  onApply?: (filters: Record<string, string>) => void;
+}
+
+export const AnalyticsFiltersBlock: FC<AnalyticsFiltersBlockProps> = ({ onApply }) => {
   return (
     <section className={styles.analyticsFiltersBlock}>
       <Container className={styles.container}>
@@ -13,7 +17,7 @@ export const AnalyticsFiltersBlock: FC = () => {
           Фильтры
         </Typography>
         <div className={styles.filterBarContainer}>
-          <AcademyFilterBar useFilters={useAnalyticsFilters} />
+          <AcademyFilterBar useFilters={useAnalyticsFilters} onApply={onApply} />
         </div>
       </Container>
     </section>

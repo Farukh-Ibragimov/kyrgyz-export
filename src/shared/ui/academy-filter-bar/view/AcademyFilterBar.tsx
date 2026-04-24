@@ -10,12 +10,13 @@ import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 interface AcademyFilterBarProps {
   useFilters?: () => { data: any; isLoading: boolean };
+  onApply?: (filters: Record<string, string>) => void;
 }
 
-export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useExportAcademyFilters }) => {
+export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useExportAcademyFilters, onApply }) => {
   const { data: filtersData, isLoading } = useFilters();
   const [open, setOpen] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [selected, setSelected] = useState<Record<string, string>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,14 +31,22 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
 
   const toggleOption = (filterKey: string, value: string) => {
     setSelected((prev) => {
-      const curr = prev[filterKey] || [];
-      const updated = curr.includes(value) ? curr.filter((v) => v !== value) : [...curr, value];
+      // Для одиночного выбора: если выбрано то же самое - снимаем выбор, иначе выбираем новое
+      const current = prev[filterKey];
+      const updated = current === value ? '' : value;
 
       return { ...prev, [filterKey]: updated };
     });
   };
 
   const resetAll = () => setSelected({});
+
+  const applyFilters = () => {
+    if (onApply) {
+      onApply(selected);
+    }
+    setIsMobileOpen(false);
+  };
 
   const renderFilters = () => {
     if (isLoading || !filtersData) return <div>Loading filters...</div>;
@@ -66,7 +75,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
                 <label key={opt.id} className={styles.optionItem}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key]?.includes(opt.name) || false}
+                    checked={selected[filter.key] === opt.name}
                     onChange={() => toggleOption(filter.key, opt.name)}
                   />
                   <Typography variant='microBody'>{opt.name}</Typography>
@@ -105,6 +114,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
             size='md'
             className={styles.acceptButton}
             withArrows={false}
+            onClick={applyFilters}
           >
             Применить
           </CustomButton>
@@ -132,7 +142,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
               <CustomButton
                 color='blue'
                 variant='primary'
-                onClick={() => setIsMobileOpen(false)}
+                onClick={applyFilters}
                 withArrows={false}
               >
                 Применить

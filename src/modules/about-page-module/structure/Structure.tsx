@@ -33,7 +33,7 @@ export const Structure: FC = () => {
 
   const adaptedData: CardT[] = structureData.results.map((item: StructureItem) => ({
     id: item.id,
-    imageUrl: item.image || '/images/default-structure.jpg',
+    imageUrl: item.image || '',
     title: item.title,
     description: item.description?.replace(/<[^>]*>/g, '') || '',
     className: styles.tradeHouseCard,
@@ -48,7 +48,7 @@ export const Structure: FC = () => {
           renderItem={(card: CardT) => (
             <TradeHouseCard
               key={card.id}
-              imageUrl={[{ id: card.id, image: card.imageUrl }]}
+              imageUrl={card.imageUrl}
               imageAlt={card.title}
               title={card.title}
               description={card.description}

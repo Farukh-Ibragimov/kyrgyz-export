@@ -92,9 +92,25 @@ export interface AnalyticsData {
   products: string;
   year: string;
   category: string;
+  period?: string;
+  location?: string;
+  participants?: string;
+  card_category?: string;
+  sector?: string;
+  status?: string;
+  month?: string;
   images: Array<{
     id: number;
     image: string;
+  }>;
+  details?: Array<{
+    id: number;
+    title: string;
+    description: string;
+    pdf?: string;
+    whatsapp?: string;
+    telegram?: string;
+    facebook?: string;
   }>;
 }
 

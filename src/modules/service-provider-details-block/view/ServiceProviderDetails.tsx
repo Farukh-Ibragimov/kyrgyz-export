@@ -45,13 +45,29 @@ export const ServiceProviderDetails: FC = () => {
 
 
           <Typography variant='body' className={styles.description}>
-            <span dangerouslySetInnerHTML={{ __html: description }} />
+            <span dangerouslySetInnerHTML={{ __html: firstDetail?.description || description }} />
           </Typography>
 
           <div className={styles.socialIcons}>
-            <IconWhatsapp className={styles.icon} />
-            <IconTelegram className={styles.icon} />
-            <IconFacebook className={styles.icon} />
+            {firstDetail && (
+              <>
+                {firstDetail.whatsapp && (
+                  <span onClick={() => window.open(firstDetail.whatsapp, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconWhatsapp className={styles.icon} />
+                  </span>
+                )}
+                {firstDetail.telegram && (
+                  <span onClick={() => window.open(firstDetail.telegram, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconTelegram className={styles.icon} />
+                  </span>
+                )}
+                {firstDetail.facebook && (
+                  <span onClick={() => window.open(firstDetail.facebook, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
+                    <IconFacebook className={styles.icon} />
+                  </span>
+                )}
+              </>
+            )}
           </div>
         </div>
       </Container>

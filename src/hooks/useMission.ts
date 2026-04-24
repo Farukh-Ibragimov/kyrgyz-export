@@ -51,3 +51,30 @@ export function useExhibitions() {
     },
   });
 }
+
+export function useMissionFiltered(filters: any) {
+  console.log('useMissionFiltered - received filters:', filters);
+  
+  const formattedFilters = filters ? {
+    sector: filters.sectors || undefined,
+    country: filters.countries || undefined,
+    status: filters.statuses || undefined,
+    month: filters.months || undefined,
+  } : undefined;
+  
+  // Remove undefined values
+  const cleanFilters = formattedFilters ? Object.fromEntries(
+    Object.entries(formattedFilters).filter(([_, value]) => value !== undefined && value !== '')
+  ) : undefined;
+  
+  console.log('useMissionFiltered - clean filters for API:', cleanFilters);
+  
+  return useApi<PaginatedResponse<MissionData>>({
+    queryKey: ['mission-filtered', JSON.stringify(cleanFilters)],
+    queryFn: () => {
+      console.log('useMissionFiltered - calling API with filters:', cleanFilters);
+      return missionService.getMissions(cleanFilters);
+    },
+    enabled: !!filters && Object.keys(filters).length > 0,
+  });
+}

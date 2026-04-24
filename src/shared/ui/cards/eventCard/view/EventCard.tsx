@@ -13,6 +13,7 @@ export const EventCard: FC<EventCardProps> = ({
   date,
   title,
   duration,
+  card_category,
   location,
   organizer,
   description,
@@ -73,7 +74,7 @@ export const EventCard: FC<EventCardProps> = ({
         <div className={styles.footer}>
           <div className={styles.sectorContainer}>
             <CustomButton variant='text' color='grey' className={styles.sector}>
-              {sector}
+              {card_category}
             </CustomButton>
           </div>
           <div className={styles.buttonContainer}>
