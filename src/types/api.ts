@@ -47,6 +47,7 @@ export interface HeaderFooter {
   email: string;
   address: string;
   address_url: string;
+  url:string;
   partners_text: string;
   instagram: string;
   telegram: string;
