@@ -8,18 +8,22 @@ import { useNavigate } from 'react-router-dom';
 
 interface AnalyticsCardsBlockProps {
   selectedCategory?: string | null;
+  filteredData?: any;
+  isLoading?: boolean;
 }
 
-export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCategory }) => {
+export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCategory, filteredData, isLoading: isFilteredLoading }) => {
   const { data: analyticsData, isLoading, error } = useAnalytics();
   const [currentPage, setCurrentPage] = useState(1);
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
   const navigate = useNavigate();
 
   const paginatedAnalytics = useMemo(() => {
-    if (!analyticsData?.results) return [];
+    let dataToUse = filteredData || analyticsData;
     
-    let filteredResults = analyticsData.results;
+    if (!dataToUse?.results) return [];
+    
+    let filteredResults = dataToUse.results;
     
     if (selectedCategory) {
       filteredResults = filteredResults.filter((item: any) => {
@@ -30,7 +34,7 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
     }
     
     return filteredResults;
-  }, [analyticsData, selectedCategory]);
+  }, [analyticsData, filteredData, selectedCategory]);
 
   const totalPages = useMemo(() => {
     if (!paginatedAnalytics) return 0;
@@ -45,7 +49,7 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
     setCurrentPage(1);
   }, [resetKey, selectedCategory]);
 
-  if (isLoading) {
+  if (isLoading || isFilteredLoading) {
     return <div>Loading analytics...</div>;
   }
 

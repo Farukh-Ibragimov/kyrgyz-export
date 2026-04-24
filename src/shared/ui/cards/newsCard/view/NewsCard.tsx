@@ -31,7 +31,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({
       <div className={styles.content}>
         <h3 className={styles.title}>{title}</h3>
         <div className={styles.text}>
-          {date} • {ministry} • {description}
+          {date} • {ministry} • {<span dangerouslySetInnerHTML={{ __html: description }} />}
         </div>
       </div>
     </div>

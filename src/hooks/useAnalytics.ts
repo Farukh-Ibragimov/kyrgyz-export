@@ -38,10 +38,21 @@ export function useAnalyticsFilters() {
 }
 
 export function useAnalyticsFiltered(filters: any) {
+  const formattedFilters = filters ? {
+    country: filters.countries || undefined,
+    product: filters.products || undefined,
+    year: filters.years || undefined,
+  } : undefined;
+  
+  // Remove undefined values
+  const cleanFilters = formattedFilters ? Object.fromEntries(
+    Object.entries(formattedFilters).filter(([_, value]) => value !== undefined && value !== '')
+  ) : undefined;
+  
   return useApi<PaginatedResponse<AnalyticsData>>({
-    queryKey: ['analytics-filtered', JSON.stringify(filters)],
-    queryFn: () => analyticsService.getAnalytics(filters),
-    enabled: !!filters,
+    queryKey: ['analytics-filtered', JSON.stringify(cleanFilters)],
+    queryFn: () => analyticsService.getAnalytics(cleanFilters),
+    enabled: !!filters && Object.keys(filters).length > 0,
   });
 }
 

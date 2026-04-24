@@ -23,9 +23,10 @@ export const NewsDetails: FC = () => {
     return <Navigate to='/news' replace />;
   }
 
-  const { title, date, description, images } = newsItem;
+  const { title, date, description, images, detailed } = newsItem;
 
   const imageUrls = images?.map((img: { image: string }) => img.image) || [];
+  const detailDescription = detailed?.[0]?.description || description;
 
   const socialIconsNewsDetails = [
     { id: 'whatsapp', Icon: IconWhatsapp },
@@ -47,8 +48,9 @@ export const NewsDetails: FC = () => {
             Опубликовано: {date}
           </Typography>
 
+          
           <Typography variant='body'>
-            <div dangerouslySetInnerHTML={{ __html: description }} />
+            <div dangerouslySetInnerHTML={{ __html: detailDescription }} />
           </Typography>
         </div>
 
@@ -58,14 +60,32 @@ export const NewsDetails: FC = () => {
           </div>
 
           <div className={styles.underBox}>
-            <CustomButton variant='secondary' className={styles.btn} withArrows={false}>
+            {newsItem.detailed && newsItem.detailed.length > 0 && newsItem.detailed[0].pdf && (
+            <CustomButton 
+              variant='secondary' 
+              className={styles.btn} 
+              withArrows={false}
+              onClick={() => window.open(newsItem.detailed[0].pdf, '_blank')}
+            >
               Скачать PDF
             </CustomButton>
+          )}
 
             <div className={styles.icons}>
-              {socialIconsNewsDetails.map(({ id, Icon }) => (
-                <Icon key={id} />
-              ))}
+              {socialIconsNewsDetails.map(({ id, Icon }) => {
+                const detail = newsItem.detailed?.[0];
+                const socialLink = detail?.[`${id}`];
+                if (!socialLink) return null;
+                return (
+                  <span 
+                    key={id} 
+                    onClick={() => window.open(socialLink, '_blank')}
+                    style={{ cursor: 'pointer', display: 'inline-block' }}
+                  >
+                    <Icon />
+                  </span>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -51,7 +51,7 @@ export const RepresentativeDetails: FC = () => {
           )}
 
           <Typography variant='body'>
-            <div dangerouslySetInnerHTML={{ __html: description }} />
+            <div dangerouslySetInnerHTML={{ __html: firstDetail?.description || description }} />
           </Typography>
         </div>
 

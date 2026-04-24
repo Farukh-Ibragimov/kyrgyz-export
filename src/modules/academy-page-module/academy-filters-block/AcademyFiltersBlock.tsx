@@ -4,7 +4,11 @@ import { AcademyFilterBar } from '@shared/ui/academy-filter-bar/view/AcademyFilt
 import { Container } from '@shared/ui/container/view/Container';
 import { FC } from 'react';
 
-export const AcademyFiltersBlock: FC = () => {
+interface AcademyFiltersBlockProps {
+  onApply?: (filters: Record<string, string>) => void;
+}
+
+export const AcademyFiltersBlock: FC<AcademyFiltersBlockProps> = ({ onApply }) => {
   return (
     <section className={styles.academyFiltersBlock}>
       <Container className={styles.container}>
@@ -13,11 +17,11 @@ export const AcademyFiltersBlock: FC = () => {
             Фильтры
           </Typography>
           <div className={styles.mobileFilterBar}>
-            <AcademyFilterBar />
+            <AcademyFilterBar onApply={onApply} />
           </div>
         </div>
         <div className={styles.desktopFilterBar}>
-          <AcademyFilterBar />
+          <AcademyFilterBar onApply={onApply} />
         </div>
       </Container>
     </section>

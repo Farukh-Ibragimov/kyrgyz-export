@@ -45,14 +45,9 @@ export const ExportCaravanDetails: FC = () => {
             {title}
           </Typography>
 
-          {data_text && (
-            <Typography variant='body' color='description-grey'>
-              {data_text}
-            </Typography>
-          )}
-
+          
           <Typography variant='body'>
-            <div dangerouslySetInnerHTML={{ __html: description }} />
+            <div dangerouslySetInnerHTML={{ __html: firstDetail?.description || description }} />
           </Typography>
         </div>
 

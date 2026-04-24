@@ -49,10 +49,21 @@ export function useExportAcademyFilters() {
 
 
 export function useExportAcademyFiltered(filters: any) {
+  const formattedFilters = filters ? {
+    country: filters.countries || undefined,
+    product: filters.products || undefined,
+    year: filters.years || undefined,
+  } : undefined;
+  
+  // Remove undefined values
+  const cleanFilters = formattedFilters ? Object.fromEntries(
+    Object.entries(formattedFilters).filter(([_, value]) => value !== undefined && value !== '')
+  ) : undefined;
+  
   return useApi<PaginatedResponse<ExportAcademy>>({
-    queryKey: ['export-academy-filtered', JSON.stringify(filters)],
-    queryFn: () => exportAcademyService.getAcademyCards(filters),
-    enabled: !!filters,
+    queryKey: ['export-academy-filtered', JSON.stringify(cleanFilters)],
+    queryFn: () => exportAcademyService.getAcademyCards(cleanFilters),
+    enabled: !!filters && Object.keys(filters).length > 0,
   });
 }
 

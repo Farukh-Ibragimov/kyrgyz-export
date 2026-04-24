@@ -5,6 +5,7 @@ export interface EventCardProps {
   title: string
   duration: string
   location: string
+  card_category: string
   organizer: string
   description: string
   sector: string

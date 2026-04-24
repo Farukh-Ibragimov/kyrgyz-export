@@ -5,12 +5,15 @@ import {
   ExportStepsPromo,
 } from '@modules/academy-page-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useExportAcademyBanner, useExportAcademyFilters } from '@hooks/useExportAcademy';
-import { FC } from 'react';
+import { useExportAcademyBanner, useExportAcademyFilters, useExportAcademyFiltered } from '@hooks/useExportAcademy';
+import { FC, useState } from 'react';
 
 export const AcademyPage: FC = () => {
   const { data: academyBanner, isLoading, error } = useExportAcademyBanner();
   const { data: academyFilters } = useExportAcademyFilters();
+  const [activeFilters, setActiveFilters] = useState<Record<string, string> | null>(null);
+  
+  const { data: filteredAcademyData, isLoading: isFilteredLoading } = useExportAcademyFiltered(activeFilters);
 
   if (isLoading) {
     return <div>Loading academy...</div>;
@@ -27,13 +30,20 @@ export const AcademyPage: FC = () => {
     description: academyBanner.description.replace(/<[^>]*>/g, ''),
   };
 
+  const handleFiltersApply = (filters: Record<string, string>) => {
+    setActiveFilters(Object.keys(filters).length > 0 ? filters : null);
+  };
+
   return (
     <div className='academy-page'>
       <CustomHeroBlock data={heroData} />
       <ExportStepsPromo />
-      <AcademyFiltersBlock />
+      <AcademyFiltersBlock onApply={handleFiltersApply} />
       <AcademyTabsBlock categoriesData={academyFilters} />
-      <AcademyCoursesBlock />
+      <AcademyCoursesBlock 
+        filteredData={(activeFilters && filteredAcademyData) ? filteredAcademyData : null}
+        isLoading={isFilteredLoading}
+      />
     </div>
   );
 };

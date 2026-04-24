@@ -13,7 +13,7 @@ export const MissionDetailPage: FC = () => {
     if (!missionDetail) return null;
     return {
       ...missionDetail,
-      fullDesc: missionDetail.description,
+      fullDesc: missionDetail.details?.[0]?.description || missionDetail.description,
       date: missionDetail.date,
       title: missionDetail.title,
       images: missionDetail.images.map((img) => img.image),
@@ -39,7 +39,7 @@ export const MissionDetailPage: FC = () => {
   return (
     <section>
       <Container className={styles.container}>
-        <BreadCrumbs color='black' paths={['listExhibitions', title || 'Миссия']} />
+        <BreadCrumbs color='black' paths={['exhibitions', title || 'Миссия']} />
 
         <div className={styles.upperBox}>
           <Typography variant='h2' weight='semiBold'>
@@ -49,11 +49,8 @@ export const MissionDetailPage: FC = () => {
           <Typography variant='body' color='description-grey'>
             Дата: {date}
           </Typography>
-          
-          <Typography variant='body' className={styles.participants}>
-            <div dangerouslySetInnerHTML={{ __html: missionDetail.participants }} />
-          </Typography>
 
+          
           <Typography variant='body'>
             <div dangerouslySetInnerHTML={{ __html: fullDesc }} />
           </Typography>
@@ -79,9 +76,20 @@ export const MissionDetailPage: FC = () => {
               )}
 
             <div className={styles.icons}>
-              {socialIconsMissionDetails.map(({ id, Icon }) => (
-                <Icon key={id} />
-              ))}
+              {socialIconsMissionDetails.map(({ id, Icon }) => {
+                const detail = missionDetail.details?.[0];
+                const socialLink = detail?.[`${id}`];
+                if (!socialLink) return null;
+                return (
+                  <span 
+                    key={id} 
+                    onClick={() => window.open(socialLink, '_blank')}
+                    style={{ cursor: 'pointer', display: 'inline-block' }}
+                  >
+                    <Icon />
+                  </span>
+                );
+              })}
             </div>
           </div>
         </div>
