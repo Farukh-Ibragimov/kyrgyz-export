@@ -12,14 +12,17 @@ import { ContactForm } from '@shared/ui/contactForm/view/ContactForm';
 import { useTranslation } from 'react-i18next';
 import { useHeaderFooterContext } from '@shared/contexts/HeaderFooterContext.shared';
 import { AccessibilityToolbar } from '@shared/ui/accessibilityToolbar/view/AccessibilityToolbar';
+import { useHeaderFooter } from '@hooks/useHeaderFooter';
 
 export const Header: FC = () => {
   const { t } = useTranslation();
   const { isLoading } = useHeaderFooterContext();
+  const { data: headerFooter } = useHeaderFooter();
   const secondFloorRef = useRef<HTMLDivElement>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
+  
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
   };
@@ -88,7 +91,9 @@ export const Header: FC = () => {
           </div>
           <CustomButton variant='primary' color='orange' className={styles.btn} withArrows={false}>
             <Typography variant={'body'} color={'white'} weight='regular'>
-              Made in KG
+              <Link target='_blank' to={headerFooter?.[0]?.url}>
+                Made in KG
+              </Link>
             </Typography>
           </CustomButton>
         </div>
@@ -140,3 +145,4 @@ export const Header: FC = () => {
     </header>
   );
 };
+
