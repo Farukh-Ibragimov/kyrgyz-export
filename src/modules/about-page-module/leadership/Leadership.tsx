@@ -1,5 +1,6 @@
 import styles from './Leadership.module.scss';
 import { PersonCard } from './components/PersonCard';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import { useAboutCenterManagement } from '@hooks/useAboutCenter';
@@ -27,7 +28,7 @@ export const Leadership: React.FC = () => {
           {management.map((person: ManagementMember) => (
             <PersonCard
               key={person.id}
-              imageUrl={person.image || '/images/default-person.jpg'}
+              imageUrl={resolveImageUrl(person.image)}
               imageAlt={person.full_name}
               name={person.full_name}
               position={person.job_title?.replace(/<[^>]*>/g, '') || ''}

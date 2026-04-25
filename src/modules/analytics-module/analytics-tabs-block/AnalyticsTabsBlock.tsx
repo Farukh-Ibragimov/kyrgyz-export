@@ -6,9 +6,10 @@ import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 interface AnalyticsTabsBlockProps {
   onSelectCategory?: (categoryKey: string) => void;
+  onApply?: (filters: Record<string, string>) => void;
 }
 
-export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCategory }) => {
+export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCategory, onApply }) => {
   const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics'); 
   const { data: analyticsData } = useAnalyticsFilters();
 
@@ -28,7 +29,7 @@ export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({ onSelectCatego
     <div className={styles.academyTabsBlock}>
       <MultiContainer className={styles.container}>
         <div className={styles.mobileFilterBar}>
-          <AcademyFilterBar useFilters={useAnalyticsFilters} />
+          <AcademyFilterBar useFilters={useAnalyticsFilters} onApply={onApply} />
         </div>
         <div className={styles.tabs}>
           <ScrollBar items={categoryTabs} selectedKey={filter} onSelect={handleTabClick} />

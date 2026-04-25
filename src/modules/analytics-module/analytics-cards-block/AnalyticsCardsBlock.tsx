@@ -1,4 +1,5 @@
 import styles from './AnalyticsCardsBlock.module.scss';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
@@ -64,7 +65,7 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
           {paginatedAnalytics.map((item: any) => (
             <AnalyticsCard
               key={item.id}
-              imageUrl={item.images[0]?.image || '/images/default-analytics.jpg'}
+              imageUrl={resolveImageUrl(item.images[0]?.image)}
               imageAlt={item.title}
               date={item.date}
               title={item.title}

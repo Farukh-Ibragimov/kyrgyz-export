@@ -1,5 +1,6 @@
 import styles from './Exhibitions.module.scss';
 import { paths } from '@shared/constants/consts';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { Typography } from '@shared/ui/typography/view/Typography';
@@ -17,7 +18,7 @@ const ExhibitionsContent = memo(({ exhibitions }: { exhibitions: any[] }) => {
         {exhibitions.map((item) => (
           <EventCard
             key={item.id}
-            imageUrl={item.images[0]?.image || '/images/default-exhibition.jpg'}
+            imageUrl={resolveImageUrl(item.images[0]?.image)}
             date={item.date}
             title={item.title}
             duration={item.period}

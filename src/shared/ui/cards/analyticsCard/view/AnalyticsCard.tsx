@@ -1,6 +1,7 @@
 import styles from './AnalyticsCard.module.scss';
 import ArrowIcon from '../../../../assets/icons/arrow-right.svg';
 import { AnalyticsCardProps } from '../types/types';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 
 export const AnalyticsCard: React.FC<AnalyticsCardProps> = ({
@@ -13,12 +14,6 @@ export const AnalyticsCard: React.FC<AnalyticsCardProps> = ({
   onClick,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== '/default-analytics-image.jpg') {
-      e.currentTarget.src = '/default-analytics-image.jpg';
-    }
-  };
-
   return (
     <div
       className={`${styles.card} ${className}`}
@@ -26,10 +21,10 @@ export const AnalyticsCard: React.FC<AnalyticsCardProps> = ({
       style={{ cursor: onClick ? 'pointer' : 'default' }}
     >
       <img
-        src={imageUrl}
+        src={resolveImageUrl(imageUrl)}
         alt={imageAlt || title}
         className={styles.image}
-        onError={handleImageError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

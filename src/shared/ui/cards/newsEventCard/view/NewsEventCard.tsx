@@ -1,9 +1,9 @@
 import styles from './NewsEventCard.module.scss';
 import { NewsEventCardProps } from '../types/types';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import { DEFAULT_NEWS_IMAGE_URL } from '@shared/lib/resolveAssetUrl';
 import { useNavigate } from 'react-router-dom';
 
 export const NewsEventCard: React.FC<NewsEventCardProps> = ({
@@ -28,12 +28,6 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
     }
   };
 
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== DEFAULT_NEWS_IMAGE_URL) {
-      e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
-    }
-  };
-
   return (
     <div
       className={`${styles.card} ${className}`}
@@ -41,10 +35,10 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
       style={{ cursor: 'pointer' }}
     >
       <img
-        src={imageUrl}
+        src={resolveImageUrl(imageUrl)}
         alt={imageAlt || title}
         className={styles.image}
-        onError={handleImageError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

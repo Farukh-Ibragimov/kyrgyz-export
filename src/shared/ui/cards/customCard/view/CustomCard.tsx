@@ -1,5 +1,6 @@
 import styles from './CustomCard.module.scss';
 import { CustomCardProps } from '../types/types';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
@@ -12,19 +13,13 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   link,
   className = '',
 }) => {
-  const handleAvatarError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== '/default-avatar.jpg') {
-      e.currentTarget.src = '/default-avatar.jpg';
-    }
-  };
-
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={avatarUrl}
+        src={resolveImageUrl(avatarUrl)}
         alt={avatarAlt || title}
         className={styles.avatar}
-        onError={handleAvatarError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

@@ -1,4 +1,5 @@
 import styles from './Benefits.module.scss';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React, { memo } from 'react';
@@ -19,9 +20,10 @@ const BenefitsContent = memo(({ benefit }: { benefit: any }) => {
         {benefit.images.map((img: any) => (
           <img
             key={img.id}
-            src={img.image}
+            src={resolveImageUrl(img.image)}
             alt='Экспорт преимущество'
             className={styles[`image${img.order}`]}
+            onError={applyImageFallback}
           />
         ))}
       </div>

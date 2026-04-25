@@ -2,8 +2,8 @@ import { FC, useState } from 'react';
 import { useMissionBanner, useMissionCards, useMissionFilters, useMissionFiltered } from '@hooks/useMission';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExhibitionsList } from '@modules/exhibitions-block';
-import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
 import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/types';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { missionService } from '../../api/services/missions_partners.service';
 
 export const ListExhibitionsPage: FC = () => {
@@ -32,7 +32,7 @@ export const ListExhibitionsPage: FC = () => {
   const dataToUse = (activeFilters && filteredMissionData) ? filteredMissionData : missionCards;
   const adaptedEvents: IEventItem[] = dataToUse.results.map((card: any) => ({
     id: card.id,
-    imageUrl: card.images[0]?.image || '/images/default-exhibition.jpg',
+    imageUrl: resolveImageUrl(card.images[0]?.image),
     imageAlt: card.title,
     date: card.date,
     title: card.title,
@@ -71,10 +71,11 @@ export const ListExhibitionsPage: FC = () => {
   return (
     <>
       <CustomHeroBlock data={heroData} />
-      <div className='filt'>
-        <FilterBar filtersData={missionFilters} onApply={handleFiltersApply} />
-      </div>
-      <ExhibitionsList events={adaptedEvents} categoriesData={missionFilters} />
+      <ExhibitionsList
+        events={adaptedEvents}
+        categoriesData={missionFilters}
+        onApplyFilters={handleFiltersApply}
+      />
     </>
   );
 };

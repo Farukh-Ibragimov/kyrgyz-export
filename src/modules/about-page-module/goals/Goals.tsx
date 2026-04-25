@@ -1,4 +1,5 @@
 import styles from './Goals.module.scss';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 import { useAboutCenterSections } from '@hooks/useAboutCenter';
@@ -38,7 +39,12 @@ export const Goals: React.FC = () => {
 
         <div className={styles.rightBlock}>
           {goalsSection?.image && (
-            <img src={goalsSection.image} alt={goalsSection.title} className={styles.image} />
+            <img
+              src={resolveImageUrl(goalsSection.image)}
+              alt={goalsSection.title}
+              className={styles.image}
+              onError={applyImageFallback}
+            />
           )}
         </div>
       </Container>

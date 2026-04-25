@@ -1,6 +1,7 @@
 import styles from './TradeHouseCard.module.scss';
 import { TradeHouseCardProps } from '../types/types';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 
@@ -12,19 +13,13 @@ export const TradeHouseCard: React.FC<TradeHouseCardProps> = ({
   onLearnMoreClick,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== '/default-trade-house-image.jpg') {
-      e.currentTarget.src = '/default-trade-house-image.jpg';
-    }
-  };
-
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={imageUrl}
+        src={resolveImageUrl(imageUrl)}
         alt={imageAlt || title}
         className={styles.image}
-        onError={handleImageError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

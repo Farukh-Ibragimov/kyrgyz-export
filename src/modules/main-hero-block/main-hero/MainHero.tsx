@@ -1,4 +1,5 @@
 import styles from './MainHero.module.scss';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography , ContactFormModal } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Container } from '@shared/ui/container/view/Container';
@@ -36,8 +37,9 @@ const MainHeroContent = memo(({ banner }: { banner: any }) => (
         ) : banner.image ? (
           <img
             className={styles.video}
-            src={banner.image}
+            src={resolveImageUrl(banner.image)}
             alt="Banner"
+            onError={applyImageFallback}
           />
         ) : null}
       </div>
