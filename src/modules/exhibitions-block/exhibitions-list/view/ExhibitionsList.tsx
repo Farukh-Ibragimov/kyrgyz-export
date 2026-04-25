@@ -1,6 +1,7 @@
 import styles from './ExhibitionsList.module.scss';
 import { IEventItem, IExhibitionsListProps } from '../types/types';
-import { FilterBar, MultiContainer, Typography } from '@shared/ui';
+import { MultiContainer, Typography } from '@shared/ui';
+import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
@@ -10,10 +11,19 @@ import { useNavigate } from 'react-router-dom';
 interface ExhibitionsListWithFiltersProps extends IExhibitionsListProps {
   categoriesData?: {
     categories?: Array<{ id: number; name: string }>;
+    sectors?: Array<{ id: number; name: string }>;
+    countries?: Array<{ id: number; name: string }>;
+    statuses?: Array<{ id: number; name: string }>;
+    months?: Array<{ id: number; name: string }>;
   };
+  onApplyFilters?: (filters: Record<string, string>) => void;
 }
 
-export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, categoriesData }) => {
+export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
+  events,
+  categoriesData,
+  onApplyFilters,
+}) => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
@@ -67,10 +77,15 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({ events, c
   return (
     <section>
       <MultiContainer className={styles.container}>
+        <div className={styles.desktopFilter}>
+          <FilterBar filtersData={categoriesData} onApply={onApplyFilters} />
+        </div>
+
         <div className={styles.uppetFiltBox}>
-          <div className={styles.upperFilt}>
-            <FilterBar />
+          <div className={styles.mobileFilter}>
+            <FilterBar filtersData={categoriesData} onApply={onApplyFilters} />
           </div>
+
           <div className={styles.filters}>
             {categoriesData?.categories?.map((category) => {
               const isActive = selectedCategory === category.name;

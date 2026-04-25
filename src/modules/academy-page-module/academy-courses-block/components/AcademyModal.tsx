@@ -1,4 +1,5 @@
 import styles from './AcademyModal.module.scss';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { FC } from 'react';
@@ -15,7 +16,7 @@ export const AcademyModal: FC<ModalProps> = ({ image, title, description, links 
   return (
     <div className={styles.modal}>
       <div className={styles.image}>
-        <img src={image} alt={title} />
+        <img src={resolveImageUrl(image)} alt={title} onError={applyImageFallback} />
       </div>
       <div className={styles.textBlock}>
         <Typography variant='h6'>{title}</Typography>

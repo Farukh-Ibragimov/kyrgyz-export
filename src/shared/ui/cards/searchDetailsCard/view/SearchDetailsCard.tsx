@@ -1,7 +1,7 @@
 import styles from './SearchDetailsCard.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 import { Container, Typography, ImageSlider } from '@shared/ui';
-import { resolveAssetUrl } from '@shared/lib/resolveAssetUrl';
+import { applyImageFallback, resolveAssetUrl, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { FC } from 'react';
 
 interface ImageItem {
@@ -63,9 +63,10 @@ export const SearchDetailsCard: FC<SearchDetailsCardProps> = ({
           <div className={styles.imageSection}>
             {displayImages.length === 1 ? (
               <img 
-                src={displayImages[0]} 
+                src={resolveImageUrl(displayImages[0])} 
                 alt={title} 
                 className={styles.singleImage}
+                onError={applyImageFallback}
               />
             ) : (
               <ImageSlider images={displayImages} />

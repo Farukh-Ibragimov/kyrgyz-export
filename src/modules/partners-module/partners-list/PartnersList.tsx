@@ -1,4 +1,5 @@
 import styles from './PartnersList.module.scss';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { useMemo, useState, useEffect } from 'react';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
@@ -88,7 +89,7 @@ export const PartnersList = () => {
                   style={{ cursor: 'pointer' }}
                 >
                   <CustomCard
-                    avatarUrl={partner.images?.[0]?.image || '/images/default-partner.jpg'}
+                    avatarUrl={resolveImageUrl(partner.images?.[0]?.image)}
                     avatarAlt={partner.title}
                     title={partner.title}
                     description={partner.description?.replace(/<[^>]*>/g, '')}

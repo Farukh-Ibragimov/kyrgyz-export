@@ -1,16 +1,18 @@
 import styles from './CustomHeroBlock.module.scss';
 import { IHeroBlockProps } from '../types/types';
+import { DEFAULT_IMAGE_URL, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Container, Typography } from '@shared/ui';
 import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
 import { FC, useState } from 'react';
 
 export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
   const { image, title, description } = data;
-  const [bgImage, setBgImage] = useState(typeof image === 'string' ? image : image.src);
+  const sourceImage = typeof image === 'string' ? image : image.src;
+  const [bgImage, setBgImage] = useState(resolveImageUrl(sourceImage));
 
   const handleImageError = () => {
-    if (bgImage !== '') {
-      setBgImage('/default-hero-image.jpg');
+    if (bgImage !== DEFAULT_IMAGE_URL) {
+      setBgImage(DEFAULT_IMAGE_URL);
     }
   };
 
@@ -25,7 +27,7 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
       }}
     >
       <img
-        src={typeof image === 'string' ? image : image.src}
+        src={resolveImageUrl(sourceImage)}
         alt=""
         style={{ display: 'none' }}
         onError={handleImageError}

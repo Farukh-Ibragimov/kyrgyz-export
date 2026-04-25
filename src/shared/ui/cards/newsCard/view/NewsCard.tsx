@@ -1,6 +1,6 @@
 import styles from './NewsCard.module.scss';
 import { NewsCardProps } from '../types/types';
-import { DEFAULT_NEWS_IMAGE_URL } from '@shared/lib/resolveAssetUrl';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 
 export const NewsCard: React.FC<NewsCardProps> = ({
   imageUrl,
@@ -11,20 +11,14 @@ export const NewsCard: React.FC<NewsCardProps> = ({
   description,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== DEFAULT_NEWS_IMAGE_URL) {
-      e.currentTarget.src = DEFAULT_NEWS_IMAGE_URL;
-    }
-  };
-
   return (
     <div className={`${styles.card} ${className}`}>
       <div className={styles.imageContainer}>
         <img
-          src={imageUrl}
+          src={resolveImageUrl(imageUrl)}
           alt={imageAlt || title}
           className={styles.image}
-          onError={handleImageError}
+          onError={applyImageFallback}
         />
       </div>
 

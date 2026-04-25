@@ -39,7 +39,7 @@ export const AcademyPage: FC = () => {
       <CustomHeroBlock data={heroData} />
       <ExportStepsPromo />
       <AcademyFiltersBlock onApply={handleFiltersApply} />
-      <AcademyTabsBlock categoriesData={academyFilters} />
+      <AcademyTabsBlock categoriesData={academyFilters} onApply={handleFiltersApply} />
       <AcademyCoursesBlock 
         filteredData={(activeFilters && filteredAcademyData) ? filteredAcademyData : null}
         isLoading={isFilteredLoading}

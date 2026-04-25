@@ -8,9 +8,10 @@ interface AcademyTabsBlockProps {
   categoriesData?: {
     categories?: Array<{ id: number; name: string }>;
   };
+  onApply?: (filters: Record<string, string>) => void;
 }
 
-export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesData }) => {
+export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesData, onApply }) => {
   const [activeTab, setActiveTab] = useState<string>('instrument');
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +30,7 @@ export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesDa
       <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.mobileFilterIcon}>
-            <AcademyFilterBar /> 
+            <AcademyFilterBar onApply={onApply} />
           </div>
           <div className={styles.tabsWrapper}>
             <div className={styles.tabs} ref={tabsRef}>

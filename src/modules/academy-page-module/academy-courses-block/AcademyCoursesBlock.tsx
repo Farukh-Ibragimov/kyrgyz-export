@@ -1,5 +1,6 @@
 import styles from './AcademyCoursesBlock.module.scss';
 import { AcademyModal } from './components/AcademyModal';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { AnalyticsCard } from '@shared/ui/cards/analyticsCard/view/AnalyticsCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { FC, useEffect, useMemo, useState } from 'react';
@@ -67,7 +68,7 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
             {paginatedCourses.map((course) => (
               <AnalyticsCard
                 key={course.id}
-                imageUrl={course.image || '/images/default-course.jpg'}
+                imageUrl={resolveImageUrl(course.image)}
                 imageAlt={course.title}
                 date={course.date}
                 title={course.title}
@@ -90,7 +91,7 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
         <Modal onClose={() => setOpenModal(false)}>
           <AcademyModal
             title={selectedCourse.title}
-            image={selectedCourse.image || '/images/default-course.jpg'}
+            image={resolveImageUrl(selectedCourse.image)}
             description={selectedCourse.description || ''}
             links={selectedCourse.links}
           />

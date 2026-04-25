@@ -3,9 +3,10 @@ import { EventCardProps } from '../types/types';
 import { IconArrowStick } from '@shared/assets/icons/Icons';
 import LocationIcon from '@shared/assets/icons/location-card.svg';
 import OrganizerIcon from '@shared/assets/icons/person-card.svg';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import { FC, SyntheticEvent } from 'react';
+import { FC } from 'react';
 
 export const EventCard: FC<EventCardProps> = ({
   imageUrl,
@@ -21,20 +22,13 @@ export const EventCard: FC<EventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
-  const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
-    // Prevent infinite loop if default image also fails to load
-    if (e.currentTarget.src !== '/default-event-image.jpg') {
-      e.currentTarget.src = '/default-event-image.jpg';
-    }
-  };
-
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={imageUrl}
+        src={resolveImageUrl(imageUrl)}
         alt={imageAlt || title}
         className={styles.image}
-        onError={handleImageError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

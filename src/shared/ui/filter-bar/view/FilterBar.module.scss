@@ -33,7 +33,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: 0;
   }
 }
 
@@ -66,6 +66,12 @@
 
 .elementBlock {
   position: relative;
+
+  @include breakpoint(mobile) {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
 }
 
 .element {
@@ -85,6 +91,15 @@
     width: 100%;
     justify-content: space-between;
   }
+
+  @include breakpoint(mobile) {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-right: none;
+    justify-content: space-between;
+  }
 }
 
 .opened {
@@ -100,16 +115,28 @@
   gap: 6px;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
 
+  @include breakpoint(mobile) {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+    z-index: 20;
+  }
+
   label {
     min-height: 52px;
     display: flex;
     align-items: center;
     gap: 12px;
     padding-left: 20px;
+    cursor: pointer;
 
     input {
       width: 24px;
       height: 24px;
+      cursor: pointer;
     }
   }
 }
@@ -154,14 +181,15 @@
   position: fixed;
   inset: 0;
   z-index: 999;
-
+  background: rgba(6, 6, 6, 0.32);
   display: flex;
   justify-content: flex-end;
 }
 
 .mobilePanel {
-  width: 100%;
-  max-width: 375px;
+  width: 50%;
+  min-width: 320px;
+  max-width: 420px;
   height: 100%;
   padding: 16px 16px 16px 18px;
   background: #fff;
@@ -173,8 +201,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 40px;
-  padding-left: 142px;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-left: 0;
 }
 
 .closeBtn {
@@ -187,11 +216,22 @@
 .mobileFilters {
   flex: 1;
   overflow-y: auto;
+  padding-right: 6px;
+
+  .elementBlock + .elementBlock {
+    margin-top: 4px;
+  }
 }
 
 .mobileActions {
   display: flex;
   gap: 14px;
   margin-top: 16px;
-  justify-content: space-evenly;
+  justify-content: space-between;
+
+  .resetBtn,
+  .accept {
+    flex: 1 1 0;
+    justify-content: center;
+  }
 }

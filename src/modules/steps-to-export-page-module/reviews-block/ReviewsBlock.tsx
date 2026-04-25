@@ -1,4 +1,5 @@
 import styles from './ReviewsBlock.module.scss';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { ReviewsCard } from '@shared/ui/cards/reviewsCard/view/ReviewsCard';
 import { Container } from '@shared/ui/container/view/Container';
@@ -27,7 +28,7 @@ export const ReviewsBlock: React.FC = () => {
           {reviewsData.map((review: Review) => (
             <ReviewsCard
               key={review.id}
-              imageUrl={review.image || '/images/default-review.jpg'}
+              imageUrl={resolveImageUrl(review.image)}
               imageAlt={review.title}
               title={review.title}
               date={review.date}

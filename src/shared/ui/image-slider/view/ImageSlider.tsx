@@ -1,6 +1,7 @@
 import styles from './ImageSlider.module.scss';
 import { TSliderProps } from '../types/types';
 import { IconPaginationLeft, IconPaginationRight } from '@shared/assets/icons/Icons';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { MultiContainer } from '@shared/ui/multi-container/view/MultiContainer';
 import clsx from 'clsx';
 import { FC, useState } from 'react';
@@ -15,13 +16,7 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
   const arrowBase = styles.sliderArrow;
 
   const handleImageClick = (src: string) => {
-    setSelectedImage(src);
-  };
-
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    if (e.currentTarget.src !== '/default-slider-image.jpg') {
-      e.currentTarget.src = '/default-slider-image.jpg';
-    }
+    setSelectedImage(resolveImageUrl(src));
   };
 
   const handleCloseFullscreen = () => {
@@ -71,7 +66,12 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
                 onClick={() => handleImageClick(src)}
                 style={{ cursor: 'pointer' }}
               >
-                <img src={src} alt={`slide-${image}`} className={styles.sliderImage} onError={handleImageError} />
+                <img
+                  src={resolveImageUrl(src)}
+                  alt={`slide-${image}`}
+                  className={styles.sliderImage}
+                  onError={applyImageFallback}
+                />
                 <div className={styles.imageOverlay}>
                   <span className={styles.fullscreenIcon}>🔍</span>
                 </div>
@@ -94,7 +94,12 @@ export const ImageSlider: FC<TSliderProps> = ({ images }) => {
               ✕
             </button>
             <div className={styles.fullscreenContent}>
-              <img src={selectedImage} alt='Selected slide' className={styles.fullscreenImage} onError={handleImageError} />
+              <img
+                src={resolveImageUrl(selectedImage)}
+                alt='Selected slide'
+                className={styles.fullscreenImage}
+                onError={applyImageFallback}
+              />
             </div>
           </div>,
           document.body,

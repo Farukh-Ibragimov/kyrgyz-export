@@ -1,5 +1,6 @@
 import styles from './PersonCard.module.scss';
 import { PersonCardProps } from './types';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 
 export const PersonCard: React.FC<PersonCardProps> = ({
@@ -9,19 +10,13 @@ export const PersonCard: React.FC<PersonCardProps> = ({
   position,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== '/default-person-image.jpg') {
-      e.currentTarget.src = '/default-person-image.jpg';
-    }
-  };
-
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={imageUrl}
+        src={resolveImageUrl(imageUrl)}
         alt={imageAlt || name}
         className={styles.image}
-        onError={handleImageError}
+        onError={applyImageFallback}
       />
 
       <div className={styles.content}>

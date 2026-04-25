@@ -1,5 +1,6 @@
 import styles from './ProfessionalServicesBlock.module.scss';
 import { useServiceCenterProf } from '@hooks/useServicesCenter';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
 
@@ -53,8 +54,9 @@ export const ProfessionalServicesBlock: React.FC = () => {
           </div>
           <img
             className={styles.imageBlock}
-            src={serviceData?.image}
+            src={resolveImageUrl(serviceData?.image)}
             alt={serviceData?.title}
+            onError={applyImageFallback}
           />
         </div>
       </Container>

@@ -1,5 +1,6 @@
 import styles from './NewsEvents.module.scss';
 import { paths } from '@shared/constants/consts';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
@@ -16,7 +17,7 @@ const NewsEventsContent = memo(({ newsData }: { newsData: any }) => {
         description: item.description,
         fullDesc: item.description,
         date: item.date,
-        images: [{ image: item.images[0]?.image || '/images/default-news.jpg' }],
+        images: [{ image: resolveImageUrl(item.images[0]?.image) }],
         category: 'announcements' as const,
         sector: item.category,
       })),
@@ -34,7 +35,7 @@ const NewsEventsContent = memo(({ newsData }: { newsData: any }) => {
           <NewsEventCard
             key={item.id}
             id={item.id}
-            imageUrl={item.images[0]?.image || '/images/default-news.jpg'}
+            imageUrl={item.images[0]?.image}
             imageAlt={item.title}
             date={item.date}
             title={item.title}

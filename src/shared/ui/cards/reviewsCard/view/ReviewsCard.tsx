@@ -1,5 +1,6 @@
 import styles from './ReviewsCard.module.scss';
 import { ReviewsCardProps } from '../types/types';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui/typography/view/Typography';
 
 export const ReviewsCard: React.FC<ReviewsCardProps> = ({
@@ -11,12 +12,6 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
   onClick,
   className = '',
 }) => {
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    if (e.currentTarget.src !== '/default-review-image.jpg') {
-      e.currentTarget.src = '/default-review-image.jpg';
-    }
-  };
-
   return (
     <div
       className={`${styles.card} ${className}`}
@@ -26,10 +21,10 @@ export const ReviewsCard: React.FC<ReviewsCardProps> = ({
     >
       <div className={styles.imageContainer}>
         <img
-          src={imageUrl}
+          src={resolveImageUrl(imageUrl)}
           alt={imageAlt || title}
           className={styles.image}
-          onError={handleImageError}
+          onError={applyImageFallback}
         />
       </div>
 

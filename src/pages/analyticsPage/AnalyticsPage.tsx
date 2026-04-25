@@ -41,7 +41,7 @@ export const AnalyticsPage: FC = () => {
     <div className='analytics-page'>
       <CustomHeroBlock data={heroData} />
       <AnalyticsFiltersBlock onApply={handleFiltersApply} />
-      <AnalyticsTabsBlock onSelectCategory={handleCategorySelect} />
+      <AnalyticsTabsBlock onSelectCategory={handleCategorySelect} onApply={handleFiltersApply} />
       <AnalyticsCardsBlock 
         selectedCategory={selectedCategory} 
         filteredData={(activeFilters && filteredAnalyticsData) ? filteredAnalyticsData : null}

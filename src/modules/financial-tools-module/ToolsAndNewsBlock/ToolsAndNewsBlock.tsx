@@ -2,6 +2,7 @@ import styles from './ToolsAndNewsBlock.module.scss';
 import { useFinance } from '@hooks/useFinance';
 import { useNews } from '@hooks/useNews';
 import { paths } from '@shared/constants/consts';
+import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { NewsCard } from '@shared/ui/cards/newsCard/view/NewsCard';
@@ -33,7 +34,12 @@ export const ToolsAndNewsBlock: React.FC = () => {
           <div className={styles.imagesRow}>
             {financeBlockData?.images?.map((image) => (
               <div key={image.id} className={styles.imageContainer}>
-                <img src={image.image} alt={financeBlockData.title} className={styles.image} />
+                <img
+                  src={resolveImageUrl(image.image)}
+                  alt={financeBlockData.title}
+                  className={styles.image}
+                  onError={applyImageFallback}
+                />
               </div>
             ))}
           </div>
@@ -52,7 +58,7 @@ export const ToolsAndNewsBlock: React.FC = () => {
             {newsItems.map((news: NewsItem) => (
               <NewsCard
                 key={news.id}
-                imageUrl={news.images?.[0]?.image || '/images/default-news.jpg'}
+                imageUrl={resolveImageUrl(news.images?.[0]?.image)}
                 title={news.title}
                 date={news.date}
                 ministry={news.category}
