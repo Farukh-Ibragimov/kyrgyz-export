@@ -34,20 +34,79 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     minify: 'terser',
+    target: 'es2015',
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          router: ['react-router-dom'],
-          ui: ['@shared/ui'],
+        manualChunks: (id) => {
+          // React ecosystem
+          if (id.includes('react') || id.includes('react-dom')) {
+            return 'react-vendor';
+          }
+          // Router
+          if (id.includes('react-router')) {
+            return 'router';
+          }
+          // React Query
+          if (id.includes('@tanstack/react-query')) {
+            return 'query';
+          }
+          // UI components and styling
+          if (id.includes('@shared/ui') || id.includes('lucide-react')) {
+            return 'ui';
+          }
+          // Form handling
+          if (id.includes('react-hook-form') || id.includes('@hookform')) {
+            return 'forms';
+          }
+          // Utilities
+          if (id.includes('axios') || id.includes('classnames') || id.includes('clsx')) {
+            return 'utils';
+          }
+          // i18n
+          if (id.includes('i18next')) {
+            return 'i18n';
+          }
+          // Swiper
+          if (id.includes('swiper')) {
+            return 'swiper';
+          }
+          // Other node_modules
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        },
+        chunkFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: 'assets/js/[name]-[hash].js',
+        assetFileNames: (assetInfo) => {
+          const info = assetInfo.name?.split('.') || [];
+          const extType = info[info.length - 1];
+          if (/\.(mp4|webm|ogg|mp3|wav|flac|aac)(\?.*)?$/i.test(assetInfo.name || '')) {
+            return 'assets/media/[name]-[hash].[ext]';
+          }
+          if (/(png|jpe?g|gif|svg|webp|avif)(\?.*)?$/i.test(assetInfo.name || '')) {
+            return 'assets/images/[name]-[hash].[ext]';
+          }
+          if (/.css$/i.test(assetInfo.name || '')) {
+            return 'assets/css/[name]-[hash].[ext]';
+          }
+          return 'assets/[name]-[hash].[ext]';
         },
       },
     },
     chunkSizeWarningLimit: 1000,
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
   },
   server: {
     port: 3000,
     host: true,
+    hmr: {
+      overlay: false,
+    },
     proxy: {
       '/api': {
         target: 'https://kyrgyz-expo.geekspro.kg',

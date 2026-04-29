@@ -111,8 +111,6 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ ch
   };
 
   const speakText = (text: string) => {
-    // Полностью отключено чтобы исправить бесконечные запросы
-    console.log('Speech synthesis disabled:', text);
     return;
   };
 

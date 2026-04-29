@@ -7,11 +7,12 @@ import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard
 import React, { useMemo, memo } from 'react';
 import { useNews } from '@hooks/useNews';
 import { useNavigate } from 'react-router-dom';
+import type { PaginatedResponse, NewsItem } from '../../../../types/api';
 
-const NewsEventsContent = memo(({ newsData }: { newsData: any }) => {
+const NewsEventsContent = memo(({ newsData }: { newsData: PaginatedResponse<NewsItem> }) => {
   const transformedNews = useMemo(
     () =>
-      newsData.results.map((item: any) => ({
+      newsData.results.map((item: NewsItem) => ({
         id: item.id,
         title: item.title,
         description: item.description,
@@ -55,11 +56,11 @@ export const NewsEvents: React.FC = () => {
   const navigate = useNavigate();
 
   if (isLoading) {
-    return <div>Loading news...</div>;
+    return null;
   }
 
   if (error || !newsData) {
-    return <div>Error loading news</div>;
+    return null;
   }
 
   const handleDetailsClick = () => {

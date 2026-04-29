@@ -5,10 +5,11 @@ import { Typography } from '@shared/ui';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React, { useMemo, memo } from 'react';
 import { useStatistics } from '@hooks/useMainPage';
+import type { CompanyStatistic } from '../../../../types/api';
 
-const StatisticsContent = memo(({ statistics }: { statistics: any[] }) => {
+const StatisticsContent = memo(({ statistics }: { statistics: CompanyStatistic[] }) => {
   const sortedStatistics = useMemo(
-    () => statistics.sort((a: any, b: any) => a.order - b.order),
+    () => statistics.sort((a: CompanyStatistic, b: CompanyStatistic) => a.order - b.order),
     [statistics]
   );
 
@@ -19,7 +20,7 @@ const StatisticsContent = memo(({ statistics }: { statistics: any[] }) => {
       </Typography>
 
       <div className={styles.cards}>
-        {sortedStatistics.map((stat: any) => (
+        {sortedStatistics.map((stat: CompanyStatistic) => (
           <StatisticsCard
             key={stat.id}
             number={stat.value}
@@ -47,11 +48,11 @@ export const Statistics: React.FC = () => {
   const { data: statistics, isLoading, error } = useStatistics();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return null;
   }
 
   if (error || !statistics) {
-    return <div>Error loading statistics</div>;
+    return null;
   }
 
   return (

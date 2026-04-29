@@ -1,7 +1,8 @@
 import styles from './SearchBlock.module.scss';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { NewsEventCard } from '@shared/ui/cards/newsEventCard/view/NewsEventCard';
-import { BreadCrumbs, MultiContainer, Typography } from '@shared/ui';
+import { BreadCrumbs, Typography } from '@shared/ui';
+import { MultiContainer } from '@shared/ui/components';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 import { useSearchResults } from '@hooks/useSearchResults';

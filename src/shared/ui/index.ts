@@ -1,26 +1,12 @@
-export { MultiContainer } from './multi-container/view/MultiContainer';
-export { SearchFilterBar } from './search-filter-bar/view/SearchFilterBar';
-export { SocialLinks } from './socialLinks/SocialLinks';
-export { Typography } from './typography/view/Typography';
+// Export basic components by default for better tree-shaking
+export * from './basic';
+
+// Heavy components should be imported separately
+// import { MultiContainer } from '@shared/ui/components';
+// import { ImageSlider } from '@shared/ui/components';
+
+// Re-export SuccessModal separately as it's commonly used but heavy
 export { SuccessModal } from './successModal/view/SuccessModal';
-export { Search } from './search/view/Search';
-export { SearchDropdown } from './search-dropdown/view/SearchDropdown';
-export { Pagination } from './pagination/view/Pagination';
-export { Modal } from './modal/view/Modal';
-export { Logo } from './logo/view/Logo';
-export { CustomInput } from './input/view/Input';
-export { ImageSlider } from './image-slider/view/ImageSlider';
-export { FloatingButton } from './floatinButton/FloatingButton';
-export { FilterBar } from './filter-bar/view/FilterBar';
-export { Field } from './field/view/Field';
-export { Dropdown } from './dropdown/view/Dropdown';
-export { Container } from './container/view/Container';
-export { ContactForm } from './contactForm/view/ContactForm';
-export { ContactFormModal } from './contactFormModal';
-export { CustomButton } from './button/view/CustomButton';
-export { BreadCrumbs } from './bread-crumbs/view/BreadCrumbs';
-export { AutoSlider } from './autoSlider/view/AutoSlider';
-export { Accordion } from './accordion/view/Accordion';
-export { AcademyFilterBar } from './academy-filter-bar/view/AcademyFilterBar';
-export { ScrollBar } from './scroll-bar/view/ScrollBar';
-export { AccessibilityToolbar } from './accessibilityToolbar/view/AccessibilityToolbar';
+
+// Export all lazy loading utilities
+export * from './lazy';

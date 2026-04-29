@@ -1,10 +1,11 @@
 import styles from './VendorsList.module.scss';
-import { SearchFilterBar } from '@shared/ui';
+import { SearchFilterBar } from '@shared/ui/search-filter-bar/view/SearchFilterBar';
 import { Container } from '@shared/ui/container/view/Container';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useServiceProviders, useServiceProviderCategories } from '@hooks/useServiceProviders';
+import type { ServiceProvider, ServiceProviderCategory } from '../../../types/api';
 
 export const VendorsList: FC = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
@@ -13,9 +14,9 @@ export const VendorsList: FC = () => {
   const { data: categoriesData } = useServiceProviderCategories();
   
   const filterData = useMemo(() => {
-    return categoriesData?.map((cat: { id: number; category: string }) => ({
+    return categoriesData?.map((cat: ServiceProviderCategory) => ({
       id: cat.id.toString(),
-      name: cat.category,
+      name: cat.title,
       value: cat.id.toString(),
     })) || [];
   }, [categoriesData]);
@@ -48,12 +49,14 @@ export const VendorsList: FC = () => {
             />
           </div>
           <div className={styles.list}>
-            {vendorsData?.results?.map((item: { id: number; images?: { image: string }[]; name: string; description: string }) => (
+            {vendorsData?.results?.map((item: ServiceProvider) => (
               <CustomCard
                 key={item.id}
-                avatarUrl={item.images?.[0]?.image || ''}
-                title={item.name}
-                description={item.description?.replace(/<[^>]*>/g, '')}
+                images={item.images}
+                title={item.title}
+                description={item.description}
+                category={item.category_name}
+                date={item.date}
                 className={styles.vendorCard}
                 link={`/vendors/${item.id}`}
               />

@@ -26,6 +26,7 @@ const ExhibitionsContent = memo(({ exhibitions }: { exhibitions: any[] }) => {
             organizer={item.participants}
             description={item.description.replace(/<[^>]*>/g, '')}
             sector={item.sector}
+            card_category={item.category || 'exhibition'}
             onDetailsClick={() => (window.location.href = `${paths.listExhibitions}/${item.id}`)}
           />
         ))}
@@ -44,11 +45,11 @@ export const Exhibitions: React.FC = () => {
   };
 
   if (isLoading) {
-    return <div>Loading exhibitions...</div>;
+    return null;
   }
 
   if (error || !exhibitions) {
-    return <div>Error loading exhibitions</div>;
+    return null;
   }
 
   return (

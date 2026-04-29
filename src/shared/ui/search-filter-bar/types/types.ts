@@ -1,6 +1,7 @@
 export interface SearchOption {
   id: string;
-  name: string;
+  name?: string;
+  title?: string;
   value: string;
 }
 

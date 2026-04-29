@@ -2,7 +2,8 @@ import styles from './MissionDetailPage.module.scss';
 import { FC, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { useMissionDetail } from '@hooks/useMission';
-import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
+import { BreadCrumbs, Container, CustomButton, Typography } from '@shared/ui';
+import { ImageSlider } from '@shared/ui/components';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
 
 export const MissionDetailPage: FC = () => {

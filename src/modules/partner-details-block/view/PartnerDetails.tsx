@@ -1,6 +1,7 @@
 import styles from './PartnerDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { BreadCrumbs, Container, ImageSlider, Typography } from '@shared/ui';
+import { BreadCrumbs, Container, Typography } from '@shared/ui';
+import { ImageSlider } from '@shared/ui/components';
 import { FC } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { usePartner } from '@hooks/usePartners';

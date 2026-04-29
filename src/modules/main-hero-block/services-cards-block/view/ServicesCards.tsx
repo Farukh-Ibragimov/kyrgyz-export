@@ -4,9 +4,10 @@ import { ServiceCard } from '../components/ServiceCard';
 import { Container } from '@shared/ui/container/view/Container';
 import React, { memo, useMemo } from 'react';
 import { usePathPages } from '@hooks/useMainPage';
+import type { PathPage } from '../../../../types/api';
 
-const ServicesCardsContent = memo(({ pathPages }: { pathPages: any[] }) => {
-  const cleanedPathPages = useMemo(() => pathPages.map((page: any) => ({
+const ServicesCardsContent = memo(({ pathPages }: { pathPages: PathPage[] }) => {
+  const cleanedPathPages = useMemo(() => pathPages.map((page: PathPage) => ({
     ...page,
     description: page.description.replace(/<[^>]*>/g, '')
   })), [pathPages]);
@@ -41,7 +42,7 @@ const ServicesCardsContent = memo(({ pathPages }: { pathPages: any[] }) => {
 
   return (
     <>
-      {cleanedPathPages.map((page: any) => (
+      {cleanedPathPages.map((page: PathPage) => (
         <ServiceCard
           key={page.id}
           title={page.title}
@@ -60,11 +61,11 @@ export const ServicesCards: React.FC = () => {
   const { data: pathPages, isLoading, error } = usePathPages();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return null;
   }
 
   if (error || !pathPages) {
-    return <div>Error loading services</div>;
+    return null;
   }
 
   return (

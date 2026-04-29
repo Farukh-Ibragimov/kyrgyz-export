@@ -1,6 +1,7 @@
 import styles from './ExhibitionsList.module.scss';
 import { IEventItem, IExhibitionsListProps } from '../types/types';
-import { MultiContainer, Typography } from '@shared/ui';
+import { Typography } from '@shared/ui';
+import { MultiContainer } from '@shared/ui/components';
 import { FilterBar } from '@shared/ui/filter-bar/view/FilterBar';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { FC, useEffect, useMemo, useState } from 'react';

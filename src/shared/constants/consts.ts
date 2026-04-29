@@ -320,10 +320,10 @@ export const footerNavAdaptive = [
 ];
 
 export const NewsFilters = [
-  { key: 'all', label: 'news.all' },
-  { key: 'announcements', label: 'news.announcements' },
-  { key: 'reports', label: 'news.reports' },
-  { key: 'pressReleases', label: 'news.pressReleases' },
+  { key: 'all', label: 'news.all', name: 'news.all' },
+  { key: 'announcements', label: 'news.announcements', name: 'news.announcements' },
+  { key: 'reports', label: 'news.reports', name: 'news.reports' },
+  { key: 'pressReleases', label: 'news.pressReleases', name: 'news.pressReleases' },
 ] as const;
 export type NewsFilterKey = (typeof NewsFilters)[number]['key'];
 

@@ -31,7 +31,6 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
 
   const toggleOption = (filterKey: string, value: string) => {
     setSelected((prev) => {
-      // Для одиночного выбора: если выбрано то же самое - снимаем выбор, иначе выбираем новое
       const current = prev[filterKey];
       const updated = current === value ? '' : value;
 

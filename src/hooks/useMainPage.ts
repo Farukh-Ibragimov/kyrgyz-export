@@ -13,7 +13,9 @@ export function useMainBanner() {
   return useApi<MainBanner>({
     queryKey: ['main-banner'],
     queryFn: mainService.getBanner,
-    staleTime: 30 * 60 * 1000, // 30 minutes for banner content
+    staleTime: 60 * 60 * 1000, // 60 minutes for banner content
+    gcTime: 2 * 60 * 60 * 1000, // 2 hours garbage collection
+    retry: 2, // More retries for critical banner
   });
 }
 
@@ -23,7 +25,8 @@ export function usePathPages() {
   return useApi<PathPage[]>({
     queryKey: ['path-pages'],
     queryFn: mainService.getPathPages,
-    staleTime: 60 * 60 * 1000, // 60 minutes for navigation paths
+    staleTime: 4 * 60 * 60 * 1000, // 4 hours for navigation paths
+    gcTime: 8 * 60 * 60 * 1000, // 8 hours garbage collection
   });
 }
 
@@ -31,7 +34,8 @@ export function useStatistics() {
   return useApi<CompanyStatistic[]>({
     queryKey: ['statistics'],
     queryFn: mainService.getStatistics,
-    staleTime: 30 * 60 * 1000, // 30 minutes for statistics
+    staleTime: 45 * 60 * 1000, // 45 minutes for statistics
+    gcTime: 90 * 60 * 1000, // 90 minutes garbage collection
   });
 }
 
@@ -39,7 +43,8 @@ export function useExportBenefits() {
   return useApi<ExportBenefit[]>({
     queryKey: ['export-benefits'],
     queryFn: mainService.getExportBenefits,
-    staleTime: 60 * 60 * 1000, // 60 minutes for benefits
+    staleTime: 2 * 60 * 60 * 1000, // 2 hours for benefits
+    gcTime: 4 * 60 * 60 * 1000, // 4 hours garbage collection
   });
 }
 
@@ -47,7 +52,8 @@ export function useExportGuide() {
   return useApi<ExportGuide[]>({
     queryKey: ['export-guide'],
     queryFn: mainService.getExportGuide,
-    staleTime: 60 * 60 * 1000, // 60 minutes for guides
+    staleTime: 3 * 60 * 60 * 1000, // 3 hours for guides
+    gcTime: 6 * 60 * 60 * 1000, // 6 hours garbage collection
   });
 }
 
@@ -55,6 +61,7 @@ export function useHeaderFooter() {
   return useApi<HeaderFooter[]>({
     queryKey: ['header-footer'],
     queryFn: mainService.getHeaderFooter,
-    staleTime: 60 * 60 * 1000, // 60 minutes for header/footer
+    staleTime: 4 * 60 * 60 * 1000, // 4 hours for header/footer
+    gcTime: 8 * 60 * 60 * 1000, // 8 hours garbage collection
   });
 }

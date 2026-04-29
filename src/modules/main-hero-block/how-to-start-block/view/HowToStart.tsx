@@ -1,10 +1,12 @@
 import styles from './HowToStart.module.scss';
-import { Typography , ContactFormModal } from '@shared/ui';
+import { Typography } from '@shared/ui';
+import { ContactFormModal } from '@shared/ui/contactFormModal';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { useExportGuide } from '@hooks/useMainPage';
+import type { ExportGuide } from '../../../../types/api';
 import React, { useState, memo } from 'react';
 
-const HowToStartContent = memo(({ guide, onStartClick }: { guide: any; onStartClick: () => void }) => (
+const HowToStartContent = memo(({ guide, onStartClick }: { guide: ExportGuide; onStartClick: () => void }) => (
   <section className={styles.howToStart} style={{ backgroundImage: `url(${guide.image})` }}>
     <Typography variant='h5' color='white' className={styles.title}>
       {guide.title}
@@ -41,11 +43,11 @@ export const HowToStart: React.FC = () => {
   };
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return null;
   }
 
   if (error || !exportGuide || exportGuide.length === 0) {
-    return <div>Error loading export guide</div>;
+    return null;
   }
 
   const guide = exportGuide[0];

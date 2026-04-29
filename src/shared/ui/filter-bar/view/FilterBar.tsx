@@ -35,7 +35,6 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
 
   const toggleOption = (filterKey: string, value: string) => {
     setSelected((prev) => {
-      // Для одиночного выбора: если выбрано то же самое - снимаем выбор, иначе выбираем новое
       const current = prev[filterKey];
       const updated = current === value ? '' : value;
 
@@ -46,7 +45,6 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
   const resetAll = () => setSelected({});
 
   const applyFilters = () => {
-    console.log('FilterBar - applyFilters called with selected:', selected);
     if (onApply) {
       onApply(selected);
     }
