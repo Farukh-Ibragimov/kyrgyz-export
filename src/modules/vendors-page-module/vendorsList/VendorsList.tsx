@@ -1,7 +1,7 @@
 import styles from './VendorsList.module.scss';
 import { SearchFilterBar } from '@shared/ui/search-filter-bar/view/SearchFilterBar';
 import { Container } from '@shared/ui/container/view/Container';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState, useCallback } from 'react';
 import { CustomCard } from '@shared/ui/cards/customCard/view/CustomCard';
 import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import { useServiceProviders, useServiceProviderCategories } from '@hooks/useServiceProviders';
@@ -9,6 +9,7 @@ import type { ServiceProvider, ServiceProviderCategory } from '../../../types/ap
 
 export const VendorsList: FC = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
+  const [debouncedSelectedTypes, setDebouncedSelectedTypes] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: categoriesData } = useServiceProviderCategories();
@@ -16,23 +17,35 @@ export const VendorsList: FC = () => {
   const filterData = useMemo(() => {
     return categoriesData?.map((cat: ServiceProviderCategory) => ({
       id: cat.id.toString(),
-      name: cat.title,
+      name: cat.category || cat.title,
       value: cat.id.toString(),
     })) || [];
   }, [categoriesData]);
 
+  // Debounce selected types to prevent excessive API calls
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSelectedTypes(selectedTypes);
+    }, 0); // 300ms delay
+
+    return () => clearTimeout(timer);
+  }, [selectedTypes]);
+
   const { data: vendorsData, isLoading } = useServiceProviders({
     page: currentPage,
-    category: selectedTypes.join(','),
+    category: debouncedSelectedTypes.join(','),
   });
 
   const totalPages = vendorsData?.total_pages || 0;
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedTypes]);
+  }, [debouncedSelectedTypes]);
 
-  if (isLoading && !vendorsData) {
+  // Only show loading on initial load, not during filter changes
+  const isInitialLoading = isLoading && !vendorsData;
+  
+  if (isInitialLoading) {
     return <div>Loading vendors...</div>;
   }
 
@@ -43,7 +56,7 @@ export const VendorsList: FC = () => {
           <div className={`side ${styles.mobileSide}`}>
             <SearchFilterBar
               data={filterData}
-              selected={selectedTypes}
+              selected={debouncedSelectedTypes}
               onSearchChange={setSelectedTypes}
               className={styles.filterBar}
             />

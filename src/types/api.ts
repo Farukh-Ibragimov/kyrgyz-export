@@ -296,6 +296,7 @@ export interface PaginatedServiceProviderResponse {
 export interface ServiceProviderCategory {
   id: number;
   title: string;
+  category?: string;
 }
 
 export interface ExportAcademy {
