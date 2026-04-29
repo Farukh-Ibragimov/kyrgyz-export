@@ -28,7 +28,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
     };
   }, [isMobileOpen]);
   const filteredData = data.filter((item) =>
-    item.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    (item.name || item.title || '').toLowerCase().includes(searchQuery.toLowerCase()),
   );
   const handleCountryToggle = (selectedId: string, isChecked: boolean) => {
     const updatedSelected = isChecked

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExportAccelerator, LinksBlockAccelerator } from '@modules/export-accelerator-block';
-import { ImageSlider } from '@shared/ui';
+import { ImageSlider } from '@shared/ui/components';
 import { useExportAcceleratorBanner, useExportAccelerator } from '@hooks/useExportAccelerator';
 
 export const ExportAcceleratorPage: FC = () => {

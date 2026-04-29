@@ -258,15 +258,39 @@ export interface ServiceCenter {
   }>;
 }
 
+export interface ServiceProviderImage {
+  id: number;
+  image: string;
+}
+
+export interface ServiceProviderDetail {
+  id: number;
+  title: string;
+  description: string;
+  pdf: string;
+  whatsapp: string | null;
+  telegram: string | null;
+  facebook: string | null;
+}
+
 export interface ServiceProvider {
   id: number;
   title: string;
   description: string;
-  image: string;
-  type: string;
-  endpoint: string;
+  date: string;
   category: number;
   category_name: string;
+  images: ServiceProviderImage[];
+  details: ServiceProviderDetail[];
+}
+
+export interface PaginatedServiceProviderResponse {
+  next: string | null;
+  previous: string | null;
+  limit: number;
+  count: number;
+  total_pages: number;
+  results: ServiceProvider[];
 }
 
 export interface ServiceProviderCategory {

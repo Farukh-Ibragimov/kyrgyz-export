@@ -1,6 +1,7 @@
 import styles from './LinksBlock.module.scss';
 import { FC } from 'react';
-import { MultiContainer, Typography } from '@shared/ui';
+import { Typography } from '@shared/ui';
+import { MultiContainer } from '@shared/ui/components';
 
 interface LinksBlockProps {
   links: Array<{ id: number; label: string; links: string }>;

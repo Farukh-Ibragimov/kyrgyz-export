@@ -1,6 +1,7 @@
 import styles from './ExportCaravanDetails.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { BreadCrumbs, Container, CustomButton, ImageSlider, Typography } from '@shared/ui';
+import { BreadCrumbs, Container, CustomButton, Typography } from '@shared/ui';
+import { ImageSlider } from '@shared/ui/components';
 import { FC, useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useExportCaravanItem } from '@hooks/useExportCaravan';

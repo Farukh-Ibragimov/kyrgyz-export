@@ -72,20 +72,16 @@ export const AccessibilityToolbar: React.FC = () => {
   const handleFontSizeIncrease = () => {
     if (fontSize === 'normal') {
       setFontSize('large');
-      // speakText('Увеличен размер шрифта');
     } else if (fontSize === 'large') {
       setFontSize('extra-large');
-      // speakText('Максимальный размер шрифта');
     }
   };
 
   const handleFontSizeDecrease = () => {
     if (fontSize === 'extra-large') {
       setFontSize('large');
-      // speakText('Уменьшен размер шрифта');
     } else if (fontSize === 'large') {
       setFontSize('normal');
-      // speakText('Обычный размер шрифта');
     }
   };
 
@@ -99,17 +95,14 @@ export const AccessibilityToolbar: React.FC = () => {
       brown: 'Коричневая схема',
       green: 'Зеленая схема',
     };
-    // speakText(schemeNames[scheme]);
   };
 
   const handleToggleImages = () => {
     toggleShowImages();
-    // speakText(showImages ? 'Изображения скрыты' : 'Изображения показаны');
   };
 
   const handleToggleSpeech = () => {
     toggleSpeech();
-    // speakText(isSpeechEnabled ? 'Синтез речи выключен' : 'Синтез речи включен');
   };
 
   const handleNormalVersion = () => {

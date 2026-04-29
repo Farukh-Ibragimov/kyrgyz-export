@@ -9,7 +9,9 @@
     "lint": "eslint . --fix --report-unused-disable-directives --max-warnings 99 && npx lint-staged",
     "preview": "vite preview",
     "prepare": "husky",
-    "format": "prettier . --write"
+    "format": "prettier . --write",
+    "test:performance": "node scripts/performance-test.mjs",
+    "build:analyze": "vite build --mode analyze"
   },
   "lint-staged": {
     "**/*": [

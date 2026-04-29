@@ -12,11 +12,17 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   description,
   link,
   className = '',
+  images,
+  category,
+  date,
 }) => {
+  const imageUrl = avatarUrl || (images && images.length > 0 ? images[0].image : '');
+  const cleanDescription = description.replace(/<[^>]*>/g, '');
+
   return (
     <div className={`${styles.card} ${className}`}>
       <img
-        src={resolveImageUrl(avatarUrl)}
+        src={resolveImageUrl(imageUrl)}
         alt={avatarAlt || title}
         className={styles.avatar}
         onError={applyImageFallback}
@@ -26,8 +32,9 @@ export const CustomCard: React.FC<CustomCardProps> = ({
         <Typography variant='body' className={styles.title} truncate={100}>
           {title}
         </Typography>
+        
         <Typography variant='microBody2' color='text' className={styles.description} truncate={250}>
-          {description}
+          {cleanDescription}
         </Typography>
 
         <div className={styles.buttonWrapper}>

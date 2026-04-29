@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-04-29T09:17:06.204Z",
+  "tests": [
+    {
+      "name": "Bundle Size Check",
+      "passed": false,
+      "message": "Bundle too large: 1.16 MB > 0.2384185791015625 MB",
+      "details": {
+        "totalSize": 1216386,
+        "bundles": [
+          {
+            "name": "ui-y18sKuSw.js",
+            "size": 547547,
+            "path": "C:\\Users\\Islam\\Desktop\\kyrgyz-export\\kyrgyz-export_frontend\\dist\\assets\\ui-y18sKuSw.js"
+          },
+          {
+            "name": "index-mblmPT5D.js",
+            "size": 371997,
+            "path": "C:\\Users\\Islam\\Desktop\\kyrgyz-export\\kyrgyz-export_frontend\\dist\\assets\\index-mblmPT5D.js"
+          },
+          {
+            "name": "index-DNXID5H_.css",
+            "size": 126416,
+            "path": "C:\\Users\\Islam\\Desktop\\kyrgyz-export\\kyrgyz-export_frontend\\dist\\assets\\index-DNXID5H_.css"
+          },
+          {
+            "name": "router-C9J2C7eC.js",
+            "size": 87291,
+            "path": "C:\\Users\\Islam\\Desktop\\kyrgyz-export\\kyrgyz-export_frontend\\dist\\assets\\router-C9J2C7eC.js"
+          },
+          {
+            "name": "ui-DYuPvSsP.css",
+            "size": 71924,
+            "path": "C:\\Users\\Islam\\Desktop\\kyrgyz-export\\kyrgyz-export_frontend\\dist\\assets\\ui-DYuPvSsP.css"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Package.json Optimizations",
+      "passed": true,
+      "message": "Good optimization setup: 3 optimizations found",
+      "details": {
+        "optimizations": [
+          "terser for minification",
+          "React Query for caching",
+          "modern React version"
+        ]
+      }
+    },
+    {
+      "name": "Vite Configuration",
+      "passed": true,
+      "message": "Good Vite setup: 3 optimizations found",
+      "details": {
+        "optimizations": [
+          "code splitting",
+          "production optimizations",
+          "build target configuration"
+        ]
+      }
+    },
+    {
+      "name": "Lazy Loading Implementation",
+      "passed": true,
+      "message": "Good lazy loading: lazy components, lazy images, custom lazy loading",
+      "details": {
+        "optimizations": [
+          "lazy components",
+          "lazy images",
+          "custom lazy loading"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "warnings": 0
+  }
+}

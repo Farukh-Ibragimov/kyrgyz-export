@@ -4,7 +4,6 @@ import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExhibitionsList } from '@modules/exhibitions-block';
 import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/types';
 import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
-import { missionService } from '../../api/services/missions_partners.service';
 
 export const ListExhibitionsPage: FC = () => {
   const { data: missionBanner, isLoading: bannerLoading, error: bannerError } = useMissionBanner();
@@ -53,19 +52,7 @@ export const ListExhibitionsPage: FC = () => {
   }));
 
   const handleFiltersApply = (filters: Record<string, string>) => {
-    console.log('ListExhibitionsPage - handleFiltersApply called with:', filters);
     setActiveFilters(Object.keys(filters).length > 0 ? filters : null);
-  };
-
-  // Тестовая функция для проверки API
-  const testApiWithFilters = async () => {
-    console.log('Testing API with sector=Сектор 2');
-    try {
-      const response = await missionService.getMissions({ sector: 'Сектор 2' });
-      console.log('API response with sector filter:', response);
-    } catch (error) {
-      console.error('API error:', error);
-    }
   };
 
   return (

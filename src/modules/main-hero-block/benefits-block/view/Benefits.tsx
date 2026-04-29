@@ -5,8 +5,9 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React, { memo } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useExportBenefits } from '@hooks/useMainPage';
+import type { ExportBenefit } from '../../../../types/api';
 
-const BenefitsContent = memo(({ benefit }: { benefit: any }) => {
+const BenefitsContent = memo(({ benefit }: { benefit: ExportBenefit }) => {
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -17,7 +18,7 @@ const BenefitsContent = memo(({ benefit }: { benefit: any }) => {
   return (
     <>
       <div className={styles.images}>
-        {benefit.images.map((img: any) => (
+        {benefit.images.map((img: { id: number; image: string; order?: number }) => (
           <img
             key={img.id}
             src={resolveImageUrl(img.image)}
@@ -55,11 +56,11 @@ export const Benefits: React.FC = () => {
   const { data: exportBenefits, isLoading, error } = useExportBenefits();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return null;
   }
 
   if (error || !exportBenefits || exportBenefits.length === 0) {
-    return <div>Error loading benefits</div>;
+    return null;
   }
 
   const benefit = exportBenefits[0];

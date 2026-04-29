@@ -1,6 +1,8 @@
 import styles from './AnalyticsTabsBlock.module.scss';
 import { AnalyticsFilterKey, AnalyticsTabs } from '@shared/constants/consts';
-import { AcademyFilterBar, MultiContainer, ScrollBar } from '@shared/ui';
+import { ScrollBar } from '@shared/ui';
+import { AcademyFilterBar } from '@shared/ui/components';
+import { MultiContainer } from '@shared/ui/components';
 import { FC, useState } from 'react';
 import { useAnalyticsFilters } from '@hooks/useAnalytics';
 

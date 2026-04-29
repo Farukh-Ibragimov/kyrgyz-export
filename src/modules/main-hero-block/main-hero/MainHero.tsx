@@ -1,12 +1,14 @@
 import styles from './MainHero.module.scss';
 import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
-import { Typography , ContactFormModal } from '@shared/ui';
+import { Typography } from '@shared/ui';
+import { ContactFormModal } from '@shared/ui/contactFormModal';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Container } from '@shared/ui/container/view/Container';
 import React, { useState, memo } from 'react';
 import { useMainBanner } from '@hooks/useMainPage';
+import type { MainBanner } from '../../../types/api';
 
-const MainHeroContent = memo(({ banner }: { banner: any }) => (
+const MainHeroContent = memo(({ banner }: { banner: MainBanner }) => (
   <section className={styles.hero}>
     <Container className={styles.container}>
       <div className={styles.content}>
@@ -62,11 +64,11 @@ export const MainHero: React.FC = () => {
   };
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return null;
   }
 
   if (error || !banner) {
-    return <div>Error loading banner</div>;
+    return null;
   }
 
   return (

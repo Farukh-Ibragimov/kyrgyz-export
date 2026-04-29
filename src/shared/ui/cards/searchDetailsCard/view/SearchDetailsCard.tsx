@@ -1,6 +1,7 @@
 import styles from './SearchDetailsCard.module.scss';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
-import { Container, Typography, ImageSlider } from '@shared/ui';
+import { Container, Typography } from '@shared/ui';
+import { ImageSlider } from '@shared/ui/components';
 import { applyImageFallback, resolveAssetUrl, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { FC } from 'react';
 
