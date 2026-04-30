@@ -5,7 +5,4 @@ export interface CustomCardProps {
   description: string;
   link?: string;
   className?: string;
-  images?: Array<{ id: number; image: string }>;
-  category?: string;
-  date?: string;
 }

@@ -1,21 +1,15 @@
 import styles from './LanguageSelect.module.scss';
 import { useOutsideClick } from '@hooks/useOutsideClick';
+import { useLanguageSwitch } from '@hooks/useLanguageSwitch';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
 import { languages } from '@shared/constants/consts';
 import { Typography } from '@shared/ui/index';
 import { type FC, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 export const LanguageSelect: FC = () => {
-  const { i18n } = useTranslation();
-  const [selectedLang, setSelectedLang] = useState(i18n.language);
+  const { currentLanguage, changeLanguage } = useLanguageSwitch();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null!);
-
-  const changeLanguage = async (language: string) => {
-    await i18n.changeLanguage(language);
-    setSelectedLang(language);
-  };
 
   useOutsideClick(dropdownRef, () => setIsOpen(false));
 
@@ -28,7 +22,7 @@ export const LanguageSelect: FC = () => {
           weight='regular'
           className={styles.dropdownButton}
         >
-          {languages.find((lang) => lang.id === selectedLang)?.label}
+          {languages.find((lang) => lang.id === currentLanguage)?.label}
         </Typography>
         <div className={`${styles.iconWrapper} ${isOpen ? styles.rotated : ''}`}>
           <IconArrowDown />
@@ -36,7 +30,7 @@ export const LanguageSelect: FC = () => {
       </div>
       <div className={styles.dropdownMenu}>
         {languages
-          .filter((lang) => lang.id !== selectedLang)
+          .filter((lang) => lang.id !== currentLanguage)
           .map((lang) => (
             <li
               key={lang.id}

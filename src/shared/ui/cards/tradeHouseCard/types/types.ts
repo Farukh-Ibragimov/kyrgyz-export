@@ -4,6 +4,7 @@ export interface TradeHouseCardProps {
   title: string;
   down_description?: string;
   description: string;
+  card_category?: string;
   onLearnMoreClick?: () => void;
   className?: string;
 }

@@ -11,11 +11,13 @@
     width: 295px;
     flex-shrink: 0;
   }
-  .list {
+  .cardsColumn {
+    flex: 1;
     max-width: 925px;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
+  }
+  .cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
 }
@@ -26,14 +28,13 @@
       width: 180px;
       flex-shrink: 0;
     }
-    .list {
+    .cardsColumn {
       max-width: calc(100% - 180px);
+    }
+    .cardsGrid {
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
-  }
-  .vendorCard {
-    width: calc(50% - 8px) !important;
-    flex: 0 0 calc(50% - 8px) !important;
   }
 }
 @include breakpoint(mobile) {
@@ -48,14 +49,13 @@
       width: 100%;
       flex-shrink: 0;
     }
-    .list {
+    .cardsColumn {
       max-width: 100%;
+    }
+    .cardsGrid {
+      grid-template-columns: 1fr;
       gap: 20px;
     }
-  }
-  .vendorCard {
-    width: 100% !important;
-    flex: 0 0 100% !important;
   }
   .mobileSide {
     width: 100%;

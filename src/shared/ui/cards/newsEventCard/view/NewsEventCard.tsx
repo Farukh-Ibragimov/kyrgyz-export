@@ -14,6 +14,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
   title,
   description,
   sector,
+  cardCategory,
   onDetailsClick,
   className = '',
 }) => {
@@ -54,7 +55,7 @@ export const NewsEventCard: React.FC<NewsEventCardProps> = ({
 
         <div className={styles.footer}>
           <CustomButton variant='text' color='grey' className={styles.sectorButton}>
-            {sector}
+            {cardCategory || sector} 
           </CustomButton>
 
           <div className={styles.buttonContainer}>

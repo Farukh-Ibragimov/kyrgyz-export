@@ -12,12 +12,9 @@ export const CustomCard: React.FC<CustomCardProps> = ({
   description,
   link,
   className = '',
-  images,
-  category,
-  date,
 }) => {
-  const imageUrl = avatarUrl || (images && images.length > 0 ? images[0].image : '');
-  const cleanDescription = description.replace(/<[^>]*>/g, '');
+  const imageUrl = avatarUrl;
+  const cleanDescription = description?.replace(/<[^>]*>/g, '') || '';
 
   return (
     <div className={`${styles.card} ${className}`}>

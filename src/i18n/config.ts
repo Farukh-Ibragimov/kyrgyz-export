@@ -20,4 +20,9 @@ i18n.use(initReactI18next).init({
   },
 });
 
+const currentLang = i18n.language;
+if (currentLang !== localStorage.getItem('lang')) {
+  localStorage.setItem('lang', currentLang);
+}
+
 export default i18n;

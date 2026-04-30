@@ -6,6 +6,7 @@ export interface NewsEventCardProps {
   title: string;
   description: string;
   sector: string;
+  cardCategory?: string;
   onDetailsClick?: (e?: React.MouseEvent) => void;
   className?: string;
 }
