@@ -76,7 +76,7 @@ export const SearchBlock: FC = () => {
         description: item.description || '',
         date: item.date || item.data_text || new Date().toISOString(),
         imageUrl: imageUrl,
-        sector: item.type || 'item',
+        sector: '',
         path,
         images,
         details: fixedDetails,
@@ -142,6 +142,7 @@ export const SearchBlock: FC = () => {
               title={item.title}
               description={item.description}
               sector={item.sector}
+              cardCategory={item.type}
               onDetailsClick={() => navigate(item.path, { state: { item } })}
             />
           ))}

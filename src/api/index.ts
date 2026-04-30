@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { API_URL } from '../config/env';
 
-// Extend axios config to include metadata
 declare module 'axios' {
   interface InternalAxiosRequestConfig {
     metadata?: {
@@ -12,12 +11,11 @@ declare module 'axios' {
 
 const cleanApiUrl = API_URL?.replace(/\/api\/v1\/?$/, '') || API_URL;
 
-// Request cache for deduplication
 const requestCache = new Map<string, Promise<any>>();
 
 export const api = axios.create({
   baseURL: cleanApiUrl + '/api/v1',
-  timeout: 10000, // 10 second timeout
+  timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -27,7 +25,6 @@ api.interceptors.request.use((config) => {
   const lang = localStorage.getItem('lang') || 'ru';
   config.headers['Accept-Language'] = lang;
   
-  // Add request timestamp for monitoring
   (config as any).metadata = { startTime: Date.now() };
   
   return config;
@@ -35,7 +32,6 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => {
-    // Log request duration for monitoring
     const duration = Date.now() - ((response.config as any).metadata?.startTime || 0);
     if (duration > 3000) {
       console.warn(`Slow API request: ${response.config.url} took ${duration}ms`);
@@ -60,14 +56,12 @@ export interface ApiError {
   duration?: number;
 }
 
-// Request deduplication helper
 const deduplicateRequest = <T>(key: string, requestFn: () => Promise<T>): Promise<T> => {
   if (requestCache.has(key)) {
     return requestCache.get(key) as Promise<T>;
   }
   
   const promise = requestFn().finally(() => {
-    // Clean up cache after request completes
     setTimeout(() => requestCache.delete(key), 100);
   });
   
