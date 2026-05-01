@@ -182,6 +182,10 @@ export const Search: React.FC<SearchProps> = ({
     setInputValue('');
     onChange?.('');
     setUrlQuery('');
+    
+    if (window.location.pathname === '/search/') {
+      navigate('/');
+    }
   };
 
   const handleHistorySelect = (query: string) => {
