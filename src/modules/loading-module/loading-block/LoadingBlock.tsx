@@ -6,7 +6,7 @@ import {
 } from '@shared/assets/images/LoadingImage';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export const LoadingBlock: React.FC = () => {
   const [windowWidth, setWindowWidth] = useState(() => {
@@ -16,39 +16,16 @@ export const LoadingBlock: React.FC = () => {
     return 1024;
   });
 
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const progressInterval = useRef<number | null>(null);
-
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };
 
-    if (typeof window !== 'undefined') {
-      window.addEventListener('resize', handleResize);
-
-      if (isInitialLoad) {
-        let progress = 0;
-        progressInterval.current = setInterval(() => {
-          progress += Math.random() * 30;
-          if (progress >= 100) {
-            progress = 100;
-            if (progressInterval.current) {
-              clearInterval(progressInterval.current);
-            }
-            setTimeout(() => setIsInitialLoad(false), 500);
-          }
-        }, 200);
-      }
-
-      return () => {
-        window.removeEventListener('resize', handleResize);
-        if (progressInterval.current) {
-          clearInterval(progressInterval.current);
-        }
-      };
-    }
-  }, [isInitialLoad]);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const getLoadingImage = () => {
     if (windowWidth <= 720) {

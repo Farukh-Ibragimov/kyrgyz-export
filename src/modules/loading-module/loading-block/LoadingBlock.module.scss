@@ -6,6 +6,7 @@
   padding-bottom: 160px;
   box-sizing: border-box;
 }
+
 .container {
   display: flex;
   flex-direction: column;
@@ -15,6 +16,7 @@
   max-width: 1440px;
   margin: 0 auto;
 }
+
 .description {
   font-family: "Inter", sans-serif;
   font-weight: 500;
@@ -23,6 +25,7 @@
   color: $description-grey;
   margin: 0 0 11px 0;
 }
+
 .title {
   font-family: "Inter", sans-serif;
   font-weight: 600;
@@ -32,6 +35,7 @@
   margin: 0 0 34px 0;
   margin-left: 39px;
 }
+
 .spinnerWrapper {
   width: 53px;
   height: 53px;
@@ -40,21 +44,6 @@
   justify-content: center;
 }
 
-.progressBar {
-  width: 200px;
-  height: 4px;
-  background-color: rgba($primary-blue, 0.1);
-  border-radius: 2px;
-  margin-top: 20px;
-  overflow: hidden;
-}
-
-.progressFill {
-  height: 100%;
-  background-color: $primary-blue;
-  border-radius: 2px;
-  transition: width 0.3s ease;
-}
 @include breakpoint(tablet) {
   .loading {
     padding-top: 70px;
@@ -78,12 +67,8 @@
     width: 44px;
     height: 44px;
   }
-  .progressBar {
-    width: 160px;
-    height: 3px;
-    margin-top: 16px;
-  }
 }
+
 @include breakpoint(mobile) {
   .loading {
     padding-top: 260px;
@@ -112,10 +97,5 @@
     width: 36px;
     height: 36px;
     margin-top: 18px;
-  }
-  .progressBar {
-    width: 120px;
-    height: 2px;
-    margin-top: 14px;
   }
 }

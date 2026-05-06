@@ -4,6 +4,7 @@ import { Typography } from '@shared/ui';
 import { ContactFormModal } from '@shared/ui/contactFormModal';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Container } from '@shared/ui/container/view/Container';
+import { OptimizedImage } from '@shared/ui/optimizedImage';
 import React, { useState, memo } from 'react';
 import { useMainBanner } from '@hooks/useMainPage';
 import type { MainBanner } from '../../../types/api';
@@ -37,11 +38,11 @@ const MainHeroContent = memo(({ banner }: { banner: MainBanner }) => (
             Ваш браузер не поддерживает видео
           </video>
         ) : banner.image ? (
-          <img
+          <OptimizedImage
             className={styles.video}
             src={resolveImageUrl(banner.image)}
             alt="Banner"
-            onError={applyImageFallback}
+            priority={true}
           />
         ) : null}
       </div>

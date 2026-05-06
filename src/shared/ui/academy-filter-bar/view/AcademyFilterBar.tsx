@@ -48,7 +48,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
   };
 
   const renderFilters = () => {
-    if (isLoading || !filtersData) return <div>Loading filters...</div>;
+    if (isLoading || !filtersData) return <div className={styles.skeletonFilter} />;
 
     const filters = [
       { key: 'products', label: 'Продукты', options: filtersData.products },

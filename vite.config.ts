@@ -6,7 +6,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@app': '/src/app',
-      '@assets': '/src/assets',
       '@modules': '/src/modules',
       '@pages': '/src/pages',
       '@types': '/src/types',
@@ -38,39 +37,33 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // React ecosystem
           if (id.includes('react') || id.includes('react-dom')) {
             return 'react-vendor';
           }
-          // Router
           if (id.includes('react-router')) {
             return 'router';
           }
-          // React Query
           if (id.includes('@tanstack/react-query')) {
             return 'query';
           }
-          // UI components and styling
-          if (id.includes('@shared/ui') || id.includes('lucide-react')) {
+          if (id.includes('lucide-react')) {
+            return 'icons';
+          }
+          if (id.includes('@shared/ui')) {
             return 'ui';
           }
-          // Form handling
           if (id.includes('react-hook-form') || id.includes('@hookform')) {
             return 'forms';
           }
-          // Utilities
           if (id.includes('axios') || id.includes('classnames') || id.includes('clsx')) {
             return 'utils';
           }
-          // i18n
           if (id.includes('i18next')) {
             return 'i18n';
           }
-          // Swiper
           if (id.includes('swiper')) {
             return 'swiper';
           }
-          // Other node_modules
           if (id.includes('node_modules')) {
             return 'vendor';
           }
@@ -93,7 +86,7 @@ export default defineConfig({
         },
       },
     },
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 500,
     terserOptions: {
       compress: {
         drop_console: true,
