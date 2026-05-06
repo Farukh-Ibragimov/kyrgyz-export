@@ -52,7 +52,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
   };
 
   const renderFilters = () => {
-    if (isLoading || !filtersData) return <div>Loading filters...</div>;
+    if (isLoading || !filtersData) return <div className={styles.skeletonFilter} />;
 
     const filters = [
       { key: 'sectors', label: 'Сектор', options: filtersData.sectors || [] },

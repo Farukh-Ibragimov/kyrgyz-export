@@ -10,6 +10,10 @@ export function useApi<T>({ queryKey, queryFn, ...options }: UseApiOptions<T>) {
   return useQuery<T, ApiError>({
     queryKey,
     queryFn,
+    staleTime: 5 * 60 * 1000, // 5 minutes default cache
+    gcTime: 10 * 60 * 1000, // 10 minutes garbage collection
+    retry: 1, // Only retry once by default
+    refetchOnWindowFocus: false, // Don't refetch on window focus
     ...options,
   });
 }

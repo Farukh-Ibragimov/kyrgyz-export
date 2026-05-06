@@ -10,7 +10,7 @@ export const TradeHousesBlock: React.FC = () => {
   const { data: sectionData, isLoading, error } = useTradingHouses();
   const navigate = useNavigate();
 
-  if (isLoading) return <div>loading...</div>;
+  if (isLoading) return <div className={styles.skeletonLoader} />;
   if (error) return <div>Error loading data</div>;
 
   const dataArray = sectionData || [];

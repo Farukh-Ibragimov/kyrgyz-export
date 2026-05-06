@@ -21,8 +21,6 @@ export const EventCard: FC<EventCardProps> = ({
   onDetailsClick,
   className = '',
 }) => {
-  console.log(title);
-
   return (
     <div className={`${styles.card} ${className}`}>
       <img
