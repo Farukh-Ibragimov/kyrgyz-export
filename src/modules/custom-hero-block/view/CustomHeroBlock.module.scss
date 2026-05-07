@@ -7,6 +7,15 @@
   background-position: center;
   background-repeat: no-repeat;
 
+  .preloadImage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
   @include breakpoint(tablet) {
     padding: 24px 0 0;
     min-height: 320px;

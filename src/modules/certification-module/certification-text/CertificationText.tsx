@@ -4,10 +4,16 @@ import { Container } from '@shared/ui/container/view/Container';
 import { useCertificationList } from '@hooks/useCertification';
 import { FC } from 'react';
 
-export const CertificationText: FC = () => {
-  const { data: certifications, isLoading, error } = useCertificationList();
+interface CertificationTextProps {
+  certifications?: any[];
+}
 
-  if (isLoading) {
+export const CertificationText: FC<CertificationTextProps> = ({ certifications: propCertifications }) => {
+  const { data: hookCertifications, isLoading, error } = useCertificationList();
+  
+  const certifications = propCertifications || hookCertifications;
+
+  if (isLoading && !propCertifications) {
     return <div>Loading certification text...</div>;
   }
 
