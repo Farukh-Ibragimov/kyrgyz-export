@@ -1,38 +1,16 @@
 import { Layout } from '@app/layouts/Layout';
-import { AboutPage } from '@pages/aboutPage/AboutPage';
-import { AcademyPage } from '@pages/academyPage/AcademyPage';
-import { AnalyticsPage } from '@pages/analyticsPage/AnalyticsPage';
-import { AnalyticsDetailPage } from '@pages/analyticsDetailPage/AnalyticsDetailPage';
-import { AssistForHelpersPage } from '@pages/assistForHelpersPage/AssistForHelpersPage';
-import { AssistanceDetailsPage } from '@pages/assistanceDetailsPage/AssistanceDetailsPage';
-import { CertificationPage } from '@pages/certificationPage/CertificationPage';
-import { ErrorPage } from '@pages/errorPage/ErrorPage';
-import { ExportAcceleratorPage } from '@pages/exportAcceleratorPage/ExportAccelerator';
-import { ExportCaravanPage } from '@pages/exportCaravanPage/ExportCaravanPage';
-import { ExportCaravanDetailPage } from '@pages/exportCaravanDetailPage/ExportCaravanDetailPage';
-import { FinancialToolsPage } from '@pages/financialToolsPage/FinancialToolsPage';
-import { ListExhibitionsPage } from '@pages/list-exhibitions/ListExhibitionsPage';
-import { LoadingPage } from '@pages/loadingPage/LoadingPage';
-import { MainPage } from '@pages/mainPage/MainPage';
-import { MissionDetailPage } from '@pages/missionDetailPage/MissionDetailPage';
-import { NewsDetailsPage } from '@pages/newsDetailsPage/NewsDetailsPage';
-import { NewsPage } from '@pages/newsPage/NewsPage';
-import { PartnersPage } from '@pages/partnersPage/PartnersPage';
-import { PartnerDetailPage } from '@pages/partnerDetailPage/PartnerDetailPage';
-import { RexPage } from '@pages/REXPage/RexPage';
-import { SearchDetailsPage } from '@pages/searchDetailsPage/SearchDetailsPage';
-import { SearchPage } from '@pages/searchPage/SearchPage';
-import { ServicesPage } from '@pages/servicesPage/ServicesPage';
-import { StaffDetailsPage } from '@pages/staffDetailsPage/StaffDetailsPage';
-import { StaffPage } from '@pages/staffPage/StaffPage';
-import { StatisticsPage } from '@pages/statisticsPage/StatisticsPage';
-import { StepsToExportPage } from '@pages/stepsToExportPage/StepsToExportPage';
-import { TradeHousesPage } from '@pages/tradeHousesPage/TradeHousesPage';
-import { TradeHouseDetailPage } from '@pages/tradeHouseDetailPage/TradeHouseDetailPage';
-import { SalesRepresentativeDetailPage } from '@pages/salesRepresentativeDetailPage/SalesRepresentativeDetailPage';
-import { VendorPage } from '@pages/vendorPage/VendorPage';
-import { VendorsPage } from '@pages/vendorsPage/VendorsPage';
-import { ServiceProviderDetailPage } from '@pages/serviceProviderDetailPage/ServiceProviderDetailPage';
+import { 
+  AboutPage, AcademyPage,AnalyticsPage,AnalyticsDetailPage,
+  AssistForHelpersPage,AssistanceDetailsPage,
+  CertificationPage,ErrorPage,ExportAcceleratorPage,
+  ExportCaravanPage,ExportCaravanDetailPage,FinancialToolsPage,
+  ListExhibitionsPage,LoadingPage,MainPage,MissionDetailPage,
+  NewsDetailsPage,NewsPage,PartnersPage,PartnerDetailPage,
+  RexPage,SearchDetailsPage,SearchPage,ServicesPage,
+  StaffDetailsPage,StaffPage,StatisticsPage,StepsToExportPage,
+  TradeHousesPage,TradeHouseDetailPage,SalesRepresentativeDetailPage,
+  VendorPage,VendorsPage,ServiceProviderDetailPage
+} from '@pages/index';
 import { paths } from '@shared/constants/consts';
 import { createBrowserRouter } from 'react-router-dom';
 

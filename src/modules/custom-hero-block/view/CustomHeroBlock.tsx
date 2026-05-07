@@ -1,9 +1,9 @@
 import styles from './CustomHeroBlock.module.scss';
 import { IHeroBlockProps } from '../types/types';
 import { DEFAULT_IMAGE_URL, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
-import { Container, Typography } from '@shared/ui';
+import { Container, Typography, OptimizedImage } from '@shared/ui';
 import { BreadCrumbs } from '@shared/ui/bread-crumbs/view/BreadCrumbs';
-import { FC, useState } from 'react';
+import { FC, useState, useMemo } from 'react';
 
 export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
   const { image, title, description } = data;
@@ -16,23 +16,20 @@ export const CustomHeroBlock: FC<IHeroBlockProps> = ({ data }) => {
     }
   };
 
+  const backgroundStyle = useMemo(() => ({
+    backgroundImage: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${bgImage})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }), [bgImage]);
+
   return (
-    <div
-      className={styles.section}
-      style={{
-        backgroundImage: `linear-gradient(85.76deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 99.72%), url(${bgImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
-    >
-      <img
+    <div className={styles.section} style={backgroundStyle}>
+      <OptimizedImage
         src={resolveImageUrl(sourceImage)}
         alt=""
-        style={{ display: 'none' }}
-        onError={handleImageError}
-        onLoad={() => {
-        }}
+        className={styles.preloadImage}
+        priority={true}
       />
       <Container className={styles.container}>
         <BreadCrumbs />

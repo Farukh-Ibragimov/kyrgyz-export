@@ -2,14 +2,20 @@ import { ImageSlider } from '@shared/ui/image-slider/view/ImageSlider';
 import { useCertification } from '@hooks/useCertification';
 import { FC, memo, useMemo } from 'react';
 
+interface CertificationSliderProps {
+  certifications?: any[];
+}
+
 const CertificationSliderContent = memo(({ sliderImg }: { sliderImg: string[] }) => (
   <ImageSlider images={sliderImg} />
 ));
 
 CertificationSliderContent.displayName = 'CertificationSliderContent';
 
-export const CertificationSlider: FC = () => {
-  const { data: certificationData, isLoading, error } = useCertification();
+export const CertificationSlider: FC<CertificationSliderProps> = ({ certifications: propCertifications }) => {
+  const { data: hookCertificationData, isLoading, error } = useCertification();
+  
+  const certificationData = propCertifications || hookCertificationData;
 
   const sliderImg = useMemo(() => {
     if (!certificationData) return [];
@@ -17,7 +23,7 @@ export const CertificationSlider: FC = () => {
     return certification?.images && certification.images.length > 0 ? certification.images.map((img: any) => img.image) : [];
   }, [certificationData]);
 
-  if (isLoading) {
+  if (isLoading && !propCertifications) {
     return <div>Loading slider...</div>;
   }
 
