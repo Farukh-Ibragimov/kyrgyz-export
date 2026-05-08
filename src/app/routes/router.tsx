@@ -60,7 +60,7 @@ export const router = () =>
         {
           path: paths.listExhibitions,
           element: <ListExhibitionsPage />,
-        },
+        }, 
         {
           path: 'exhibitions/:id',
           element: <MissionDetailPage />,
