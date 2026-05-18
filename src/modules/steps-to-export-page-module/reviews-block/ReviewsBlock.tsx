@@ -18,7 +18,7 @@ export const ReviewsBlock: React.FC = () => {
   }
 
   return (
-    <section className={styles.reviewsBlock}>
+    <section className={styles.reviews}>
       <Container className={styles.container}>
         <Typography variant='section' className={styles.title}>
           Обзоры
