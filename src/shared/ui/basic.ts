@@ -8,6 +8,7 @@ export { Modal } from './modal/view/Modal';
 export { Logo } from './logo/view/Logo';
 export { CustomInput } from './input/view/Input';
 export { FloatingButton } from './floatinButton/FloatingButton';
+export { ScrollToTopButton } from './scrollToTopButton/ScrollToTopButton';
 export { FilterBar } from './filter-bar/view/FilterBar';
 export { Field } from './field/view/Field';
 export { Dropdown } from './dropdown/view/Dropdown';

@@ -9,17 +9,9 @@
   --line-height-accessible: 1.8;
 }
 
-// Font size classes (work independently)
+// Font size classes are applied from AccessibilityContext by +5px steps.
 .font-normal {
-  font-size: var(--font-size-normal) !important;
-}
-
-.font-large {
-  font-size: var(--font-size-large) !important;
-}
-
-.font-extra-large {
-  font-size: var(--font-size-extra-large) !important;
+  font-size: var(--font-size-normal);
 }
 
 // Color scheme classes (work independently)

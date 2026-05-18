@@ -86,13 +86,3 @@
   line-height: 160%;
 }
 
-.scrollToTopButton {
-  display: none;
-
-  @include breakpoint(mobile) {
-    display: flex;
-    align-self: flex-end;
-    gap: 8px;
-    z-index: 999;
-  }
-}

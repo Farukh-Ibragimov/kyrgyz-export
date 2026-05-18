@@ -5,6 +5,37 @@ interface AccessibilityProviderProps {
   children: ReactNode;
 }
 
+const FONT_SIZE_STEP = 5;
+const TEXT_ELEMENT_SELECTOR = [
+  'a',
+  'button',
+  'em',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'input',
+  'label',
+  'li',
+  'p',
+  'select',
+  'small',
+  'span',
+  'strong',
+  'td',
+  'textarea',
+  'th',
+].join(',');
+
+const getFontSizeOffset = (size: 'normal' | 'large' | 'extra-large') => {
+  if (size === 'large') return FONT_SIZE_STEP;
+  if (size === 'extra-large') return FONT_SIZE_STEP * 2;
+
+  return 0;
+};
+
 export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ children }) => {
   const [isAccessibilityMode, setIsAccessibilityMode] = useState(false);
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'extra-large'>('normal');
@@ -93,6 +124,58 @@ export const AccessibilityProvider: React.FC<AccessibilityProviderProps> = ({ ch
       root.classList.add('hide-images');
     }
   }, [isAccessibilityMode, fontSize, highContrast, colorScheme, showImages, isSpeechEnabled]);
+
+  useEffect(() => {
+    const fontSizeOffset = getFontSizeOffset(fontSize);
+
+    const applyFontSize = (element: HTMLElement) => {
+      if (!element.dataset.accessibilityBaseFontSize) {
+        element.dataset.accessibilityBaseFontSize = window.getComputedStyle(element).fontSize;
+        element.dataset.accessibilityInlineFontSize = element.style.fontSize;
+      }
+
+      const baseFontSize = Number.parseFloat(element.dataset.accessibilityBaseFontSize);
+
+      if (!Number.isFinite(baseFontSize)) return;
+
+      if (fontSizeOffset === 0) {
+        if (element.dataset.accessibilityInlineFontSize) {
+          element.style.fontSize = element.dataset.accessibilityInlineFontSize;
+        } else {
+          element.style.removeProperty('font-size');
+        }
+
+        delete element.dataset.accessibilityBaseFontSize;
+        delete element.dataset.accessibilityInlineFontSize;
+        return;
+      }
+
+      element.style.setProperty('font-size', `${baseFontSize + fontSizeOffset}px`, 'important');
+    };
+
+    const applyFontSizeToDocument = () => {
+      const elements = Array.from(document.querySelectorAll<HTMLElement>(TEXT_ELEMENT_SELECTOR));
+
+      elements.forEach(applyFontSize);
+    };
+
+    applyFontSizeToDocument();
+
+    if (fontSizeOffset === 0) {
+      return;
+    }
+
+    const observer = new MutationObserver(() => {
+      applyFontSizeToDocument();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => observer.disconnect();
+  }, [fontSize]);
 
   const toggleAccessibilityMode = () => {
     setIsAccessibilityMode((prev) => !prev);
