@@ -1,4 +1,6 @@
 .servicesAccordions {
+  margin-top: 70px;
+  margin-bottom: 70px;
   padding-inline: 100px;
   background: #ffffff;
 }
@@ -19,6 +21,7 @@
 @include breakpoint(tablet) {
   .servicesAccordions {
     margin-top: -100px;
+    margin-bottom: 0;
   }
   .accordionsList {
     display: flex;

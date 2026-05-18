@@ -1,10 +1,9 @@
 .analyticsCards {
-
+  margin-bottom: 40px;
   background: $white;
 }
 
 .container {
-
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -12,8 +11,6 @@
 .cards {
   display: flex;
   flex-wrap: wrap;
-
-
   gap: 24px 20px;
   justify-content: center;
   @include breakpoint(tablet) {

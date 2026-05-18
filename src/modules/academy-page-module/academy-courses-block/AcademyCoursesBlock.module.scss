@@ -1,6 +1,9 @@
 .academyCourses {
-  margin-top: -60px;
+  margin-bottom: 50px;
   background: #ffffff;
+  @include breakpoint(tablet) {
+    margin-top: -60px;
+  }
 }
 .cards {
   display: grid;
