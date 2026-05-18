@@ -5,23 +5,52 @@ import {
   ExportStepsPromo,
 } from '@modules/academy-page-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
-import { useExportAcademyBanner, useExportAcademyFilters, useExportAcademyFiltered } from '@hooks/useExportAcademy';
-import { FC, useState } from 'react';
+import {
+  useExportAcademy,
+  useExportAcademyBanner,
+  useExportAcademyFilters,
+} from '@hooks/useExportAcademy';
+import { FC, useMemo, useState } from 'react';
+
+const FIELD_MAP: Record<string, string> = {
+  products: 'products',
+  countries: 'country',
+  years: 'year',
+};
 
 export const AcademyPage: FC = () => {
   const { data: academyBanner, isLoading, error } = useExportAcademyBanner();
   const { data: academyFilters } = useExportAcademyFilters();
-  const [activeFilters, setActiveFilters] = useState<Record<string, string> | null>(null);
-  
-  const { data: filteredAcademyData, isLoading: isFilteredLoading } = useExportAcademyFiltered(activeFilters);
+  const { data: academyData } = useExportAcademy();
 
-  if (isLoading) {
-    return <div>Loading academy...</div>;
-  }
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [appliedFilters, setAppliedFilters] = useState<Record<string, string[]>>({});
 
-  if (error || !academyBanner) {
-    return <div>Error loa ding academy</div>;
-  }
+  const filteredData = useMemo(() => {
+    if (!academyData?.results) return null;
+
+    const activeKeys = Object.keys(appliedFilters).filter(
+      (k) => (appliedFilters[k] || []).length > 0,
+    );
+    if (activeKeys.length === 0) return null;
+
+    const results = academyData.results.filter((item: any) => {
+      return activeKeys.every((key) => {
+        const values = appliedFilters[key];
+        const field = FIELD_MAP[key] || key;
+        const itemValue = item[field];
+        if (itemValue === undefined || itemValue === null) return false;
+        return values.some(
+          (v) => String(itemValue).toLowerCase() === String(v).toLowerCase(),
+        );
+      });
+    });
+
+    return { ...academyData, results, count: results.length };
+  }, [academyData, appliedFilters]);
+
+  if (isLoading) return <div>Loading academy...</div>;
+  if (error || !academyBanner) return <div>Error loading academy</div>;
 
   const heroData = {
     id: academyBanner.id,
@@ -30,19 +59,37 @@ export const AcademyPage: FC = () => {
     description: academyBanner.description.replace(/<[^>]*>/g, ''),
   };
 
-  const handleFiltersApply = (filters: Record<string, string>) => {
-    setActiveFilters(Object.keys(filters).length > 0 ? filters : null);
+  const handleApply = (next: Record<string, string[]>): void => {
+    setAppliedFilters(next);
   };
+
+  const handleReset = (): void => {
+    setSelected({});
+    setAppliedFilters({});
+  };
+
+  const hasApplied = Object.values(appliedFilters).some((v) => v && v.length > 0);
 
   return (
     <div className='academy-page'>
       <CustomHeroBlock data={heroData} />
       <ExportStepsPromo />
-      <AcademyFiltersBlock onApply={handleFiltersApply} />
-      <AcademyTabsBlock categoriesData={academyFilters} onApply={handleFiltersApply} />
-      <AcademyCoursesBlock 
-        filteredData={(activeFilters && filteredAcademyData) ? filteredAcademyData : null}
-        isLoading={isFilteredLoading}
+      <AcademyFiltersBlock
+        selected={selected}
+        onSelectedChange={setSelected}
+        onApply={handleApply}
+        onReset={handleReset}
+      />
+      <AcademyTabsBlock
+        categoriesData={academyFilters}
+        selected={selected}
+        onSelectedChange={setSelected}
+        onApply={handleApply}
+        onReset={handleReset}
+      />
+      <AcademyCoursesBlock
+        filteredData={hasApplied ? filteredData : null}
+        isLoading={false}
       />
     </div>
   );

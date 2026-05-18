@@ -17,13 +17,19 @@ interface ExhibitionsListWithFiltersProps extends IExhibitionsListProps {
     statuses?: Array<{ id: number; name: string }>;
     months?: Array<{ id: number; name: string }>;
   };
-  onApplyFilters?: (filters: Record<string, string>) => void;
+  selected?: Record<string, string[]>;
+  onSelectedChange?: (next: Record<string, string[]>) => void;
+  onApplyFilters?: (filters: Record<string, string[]>) => void;
+  onResetFilters?: () => void;
 }
 
 export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
   events,
   categoriesData,
+  selected,
+  onSelectedChange,
   onApplyFilters,
+  onResetFilters,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -42,20 +48,23 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
 
   const filteredEvents = useMemo(() => {
     if (!selectedCategory) return events;
-    
-    const selectedCategoryObj = categoriesData?.categories?.find(c => c.name === selectedCategory);
-    
+
+    const selectedCategoryObj = categoriesData?.categories?.find(
+      (c) => c.name === selectedCategory,
+    );
+
     return events.filter((event) => {
-      let matches = event.card_category === selectedCategory ||
-                   event.sector === selectedCategory ||
-                   event.category === selectedCategory;
-      
+      let matches =
+        event.card_category === selectedCategory ||
+        event.sector === selectedCategory ||
+        event.category === selectedCategory;
+
       if (!matches && selectedCategoryObj) {
         const categoryIndex = selectedCategoryObj.id - 1;
-        const cardCategories = events.map(e => e.card_category);
+        const cardCategories = events.map((e) => e.card_category);
         matches = cardCategories[categoryIndex] === event.card_category;
       }
-      
+
       return matches;
     });
   }, [events, selectedCategory, categoriesData]);
@@ -79,12 +88,24 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
     <section>
       <MultiContainer className={styles.container}>
         <div className={styles.desktopFilter}>
-          <FilterBar filtersData={categoriesData} onApply={onApplyFilters} />
+          <FilterBar
+            filtersData={categoriesData}
+            selected={selected}
+            onSelectedChange={onSelectedChange}
+            onApply={onApplyFilters}
+            onReset={onResetFilters}
+          />
         </div>
 
         <div className={styles.uppetFiltBox}>
           <div className={styles.mobileFilter}>
-            <FilterBar filtersData={categoriesData} onApply={onApplyFilters} />
+            <FilterBar
+              filtersData={categoriesData}
+              selected={selected}
+              onSelectedChange={onSelectedChange}
+              onApply={onApplyFilters}
+              onReset={onResetFilters}
+            />
           </div>
 
           <div className={styles.filters}>
@@ -108,7 +129,12 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
 
         <div className={styles.cardsList}>
           {paginatedEvents.map((event) => (
-            <EventCard key={event.id} {...event} onDetailsClick={() => handleDetailsClick(event)} />
+            <EventCard
+              key={event.id}
+              {...event}
+              card_category={event.card_category ?? ''}
+              onDetailsClick={() => handleDetailsClick(event)}
+            />
           ))}
         </div>
 

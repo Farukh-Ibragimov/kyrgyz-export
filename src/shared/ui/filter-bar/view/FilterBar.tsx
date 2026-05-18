@@ -15,13 +15,33 @@ interface FilterBarProps {
     categories?: Array<{ id: number; name: string }>;
   };
   isLoading?: boolean;
-  onApply?: (filters: Record<string, string>) => void;
+  selected?: Record<string, string[]>;
+  onSelectedChange?: (next: Record<string, string[]>) => void;
+  onApply?: (filters: Record<string, string[]>) => void;
+  onReset?: () => void;
 }
 
-export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply }) => {
+export const FilterBar: FC<FilterBarProps> = ({
+  filtersData,
+  isLoading,
+  selected: selectedProp,
+  onSelectedChange,
+  onApply,
+  onReset,
+}) => {
   const [open, setOpen] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Record<string, string>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  const [internalSelected, setInternalSelected] = useState<Record<string, string[]>>({});
+  const selected = selectedProp ?? internalSelected;
+
+  const updateSelected = (next: Record<string, string[]>) => {
+    if (onSelectedChange) {
+      onSelectedChange(next);
+    } else {
+      setInternalSelected(next);
+    }
+  };
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -34,20 +54,20 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
   };
 
   const toggleOption = (filterKey: string, value: string) => {
-    setSelected((prev) => {
-      const current = prev[filterKey];
-      const updated = current === value ? '' : value;
-
-      return { ...prev, [filterKey]: updated };
-    });
+    const current = selected[filterKey] || [];
+    const updated = current.includes(value)
+      ? current.filter((v) => v !== value)
+      : [...current, value];
+    updateSelected({ ...selected, [filterKey]: updated });
   };
 
-  const resetAll = () => setSelected({});
+  const resetAll = () => {
+    updateSelected({});
+    if (onReset) onReset();
+  };
 
   const applyFilters = () => {
-    if (onApply) {
-      onApply(selected);
-    }
+    if (onApply) onApply(selected);
     setIsMobileOpen(false);
   };
 
@@ -63,6 +83,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
 
     return filters.map((filter) => {
       const isOpen = open === filter.key;
+      const selectedValues = selected[filter.key] || [];
 
       return (
         <div key={filter.key} className={styles.elementBlock}>
@@ -79,7 +100,7 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
                 <label key={opt.id}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key] === opt.name}
+                    checked={selectedValues.includes(opt.name)}
                     onChange={() => toggleOption(filter.key, opt.name)}
                   />
                   <Typography variant='microBody' color='black'>
@@ -132,7 +153,6 @@ export const FilterBar: FC<FilterBarProps> = ({ filtersData, isLoading, onApply 
               <Typography variant='section' color='black'>
                 Фильтры
               </Typography>
-
               <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
                 <IconBurgerClose />
               </button>

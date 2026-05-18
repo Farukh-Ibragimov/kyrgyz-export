@@ -6,18 +6,35 @@ import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { Typography } from '@shared/ui/typography/view/Typography';
 import { FC, useRef, useState } from 'react';
 import { useExportAcademyFilters } from '@hooks/useExportAcademy';
-import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 interface AcademyFilterBarProps {
   useFilters?: () => { data: any; isLoading: boolean };
-  onApply?: (filters: Record<string, string>) => void;
+  selected?: Record<string, string[]>;
+  onSelectedChange?: (next: Record<string, string[]>) => void;
+  onApply?: (filters: Record<string, string[]>) => void;
+  onReset?: () => void;
 }
 
-export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useExportAcademyFilters, onApply }) => {
+export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({
+  useFilters = useExportAcademyFilters,
+  selected: selectedProp,
+  onSelectedChange,
+  onApply,
+  onReset,
+}) => {
   const { data: filtersData, isLoading } = useFilters();
   const [open, setOpen] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Record<string, string>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [internalSelected, setInternalSelected] = useState<Record<string, string[]>>({});
+  const selected = selectedProp ?? internalSelected;
+
+  const updateSelected = (next: Record<string, string[]>) => {
+    if (onSelectedChange) {
+      onSelectedChange(next);
+    } else {
+      setInternalSelected(next);
+    }
+  };
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -30,20 +47,20 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
   };
 
   const toggleOption = (filterKey: string, value: string) => {
-    setSelected((prev) => {
-      const current = prev[filterKey];
-      const updated = current === value ? '' : value;
-
-      return { ...prev, [filterKey]: updated };
-    });
+    const current = selected[filterKey] || [];
+    const updated = current.includes(value)
+      ? current.filter((v) => v !== value)
+      : [...current, value];
+    updateSelected({ ...selected, [filterKey]: updated });
   };
 
-  const resetAll = () => setSelected({});
+  const resetAll = () => {
+    updateSelected({});
+    if (onReset) onReset();
+  };
 
   const applyFilters = () => {
-    if (onApply) {
-      onApply(selected);
-    }
+    if (onApply) onApply(selected);
     setIsMobileOpen(false);
   };
 
@@ -58,6 +75,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
 
     return filters.map((filter) => {
       const isOpen = open === filter.key;
+      const selectedValues = selected[filter.key] || [];
 
       return (
         <div key={filter.key} className={styles.elementBlock}>
@@ -74,7 +92,7 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
                 <label key={opt.id} className={styles.optionItem}>
                   <input
                     type='checkbox'
-                    checked={selected[filter.key] === opt.name}
+                    checked={selectedValues.includes(opt.name)}
                     onChange={() => toggleOption(filter.key, opt.name)}
                   />
                   <Typography variant='microBody'>{opt.name}</Typography>
@@ -125,7 +143,6 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({ useFilters = useEx
           <div className={styles.mobilePanel}>
             <div className={styles.mobileHeader}>
               <Typography variant={'textBlock'}>Фильтр</Typography>
-
               <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
                 <IconBurgerClose />
               </button>
