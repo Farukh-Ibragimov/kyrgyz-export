@@ -14,6 +14,8 @@ export const CustomButton: React.FC<ButtonProps> = ({
   className = '',
   link,
   withArrows = true,
+  title,
+  'aria-label': ariaLabel,
 }) => {
   const nav = useNavigate();
 
@@ -43,6 +45,8 @@ export const CustomButton: React.FC<ButtonProps> = ({
       className={buttonClass}
       onClick={link ? handleLink : handleClick}
       disabled={disabled || loading}
+      title={title}
+      aria-label={ariaLabel}
     >
       <span className={styles.buttonText}>{loading ? 'Loading...' : children}</span>
     </button>

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { router } from './routes/router';
 import { QueryProvider } from './providers/QueryProvider';
 import { AccessibilityProvider } from '../contexts/AccessibilityContext';
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
     <AccessibilityProvider>
       <HeaderFooterProvider>
         <TextToSpeechInitializer />
-        <RouterProvider router={router()} />
+        <Suspense fallback={<div>Loading...</div>}>
+          <RouterProvider router={router()} />
+        </Suspense>
       </HeaderFooterProvider>
     </AccessibilityProvider>
   </QueryProvider>,

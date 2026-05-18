@@ -5,8 +5,7 @@ import { Typography } from '@shared/ui';
 import { FC, useRef, useState, useEffect } from 'react';
 import { IconArrowDown } from '@shared/assets/icons/Icons';
 import { useTranslation } from 'react-i18next';
-
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
 export const HeaderDropdown: FC<DropdownProps> = ({
@@ -16,6 +15,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({
   color = 'white',
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -46,14 +46,21 @@ export const HeaderDropdown: FC<DropdownProps> = ({
   const handleRegularLinkClick = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     setOpen(false);
+
     if (path.startsWith('#')) {
       const element = document.getElementById(path.substring(1));
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    } else {
-      window.location.href = path;
+      return;
     }
+
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      window.location.href = path;
+      return;
+    }
+
+    navigate(path);
   };
 
   return (

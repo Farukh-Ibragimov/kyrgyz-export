@@ -1,19 +1,12 @@
 import styles from './Benefits.module.scss';
 import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { Typography } from '@shared/ui';
-import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import React, { memo } from 'react';
-import { ArrowUp } from 'lucide-react';
 import { useExportBenefits } from '@hooks/useMainPage';
 import type { ExportBenefit } from '../../../../types/api';
 
 const BenefitsContent = memo(({ benefit }: { benefit: ExportBenefit }) => {
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
+
 
   return (
     <>
@@ -37,15 +30,7 @@ const BenefitsContent = memo(({ benefit }: { benefit: ExportBenefit }) => {
           <span dangerouslySetInnerHTML={{ __html: benefit.description }} />
         </Typography>
       </div>
-      <CustomButton
-        color='orange'
-        variant='primary'
-        className={styles.scrollToTopButton}
-        onClick={handleScrollToTop}
-        withArrows={false}
-      >
-        Наверх <ArrowUp />
-      </CustomButton>
+
     </>
   );
 });
