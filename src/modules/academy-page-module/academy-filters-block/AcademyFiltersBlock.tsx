@@ -5,23 +5,31 @@ import { Container } from '@shared/ui/container/view/Container';
 import { FC } from 'react';
 
 interface AcademyFiltersBlockProps {
-  onApply?: (filters: Record<string, string>) => void;
+  selected?: Record<string, string[]>;
+  onSelectedChange?: (next: Record<string, string[]>) => void;
+  onApply?: (filters: Record<string, string[]>) => void;
+  onReset?: () => void;
 }
 
-export const AcademyFiltersBlock: FC<AcademyFiltersBlockProps> = ({ onApply }) => {
+export const AcademyFiltersBlock: FC<AcademyFiltersBlockProps> = ({
+  selected,
+  onSelectedChange,
+  onApply,
+  onReset,
+}) => {
   return (
     <section className={styles.academyFiltersBlock}>
       <Container className={styles.container}>
-        <div className={styles.header}>
-          <Typography variant='section' className={styles.title}>
-            Фильтры
-          </Typography>
-          <div className={styles.mobileFilterBar}>
-            <AcademyFilterBar onApply={onApply} />
-          </div>
-        </div>
-        <div className={styles.desktopFilterBar}>
-          <AcademyFilterBar onApply={onApply} />
+        <Typography variant='section' className={styles.title}>
+          Фильтры
+        </Typography>
+        <div className={styles.filterBarContainer}>
+          <AcademyFilterBar
+            selected={selected}
+            onSelectedChange={onSelectedChange}
+            onApply={onApply}
+            onReset={onReset}
+          />
         </div>
       </Container>
     </section>

@@ -1,5 +1,5 @@
 .departmentTitle {
-  margin: 0 0 40px 0;
+  margin: 40px 0 40px 0;
 }
 .cardsGrid {
   display: grid;
@@ -13,6 +13,8 @@
   display: flex;
   justify-content: center;
   margin-top: 42px;
+  margin-bottom: 40px;
+
   button {
     min-width: 250px;
   }

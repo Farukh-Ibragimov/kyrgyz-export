@@ -1,5 +1,6 @@
 .section {
-    margin-top: -120px;
+    margin-top: 20px;
+    margin-bottom: 100px;
 }
 .filesBlock {
     border-radius: 10px;
@@ -22,12 +23,20 @@
     margin-top: 24px;
 }
 @include breakpoint(tablet) {
+    .section {
+        margin-top: -120px;
+        margin-bottom: 0;
+    }
     .filesBlock {
         max-width: 668px;
         box-shadow: none;
     }
 }
 @include breakpoint(mobile) {
+    .section {
+        margin-top: -120px;
+        margin-bottom: 0;
+    }
     .filesBlock {
         max-width: 339px;
         box-shadow: none;

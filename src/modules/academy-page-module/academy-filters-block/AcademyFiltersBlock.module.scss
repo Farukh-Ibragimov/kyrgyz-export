@@ -1,4 +1,5 @@
 .academyFiltersBlock {
+  margin-top: 60px;
   @include breakpoint(tablet) {
     margin-top: -50px;
   }

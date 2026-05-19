@@ -3,15 +3,18 @@
   align-items: center;
   gap: 25px;
   max-width: 100%;
+  margin-top: 50px;
   padding-bottom: 70px;
 
   @include breakpoint(tablet) {
     gap: 16px;
+    margin-top: 40px;
     padding-bottom: 40px;
   }
 
   @include breakpoint(mobile) {
     gap: 0;
+    margin-top: 30px;
   }
 
   .uiSlider {

@@ -8,10 +8,19 @@ interface AcademyTabsBlockProps {
   categoriesData?: {
     categories?: Array<{ id: number; name: string }>;
   };
-  onApply?: (filters: Record<string, string>) => void;
+  selected?: Record<string, string[]>;
+  onSelectedChange?: (next: Record<string, string[]>) => void;
+  onApply?: (next: Record<string, string[]>) => void;
+  onReset?: () => void;
 }
 
-export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesData, onApply }) => {
+export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({
+  categoriesData,
+  selected,
+  onSelectedChange,
+  onApply,
+  onReset,
+}) => {
   const [activeTab, setActiveTab] = useState<string>('instrument');
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -21,6 +30,7 @@ export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesDa
       label: category.name,
     })) || []),
   ];
+
   const handleTabClick = (tabId: string) => {
     setActiveTab(tabId);
   };
@@ -30,7 +40,12 @@ export const AcademyTabsBlock: React.FC<AcademyTabsBlockProps> = ({ categoriesDa
       <Container className={styles.container}>
         <div className={styles.content}>
           <div className={styles.mobileFilterIcon}>
-            <AcademyFilterBar onApply={onApply} />
+            <AcademyFilterBar
+              selected={selected}
+              onSelectedChange={onSelectedChange}
+              onApply={onApply}
+              onReset={onReset}
+            />
           </div>
           <div className={styles.tabsWrapper}>
             <div className={styles.tabs} ref={tabsRef}>

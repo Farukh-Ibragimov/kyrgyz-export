@@ -17,7 +17,7 @@ export const GuidesBlock: React.FC = () => {
   }
 
   return (
-    <section className={styles.guidesBlock}>
+    <section className={styles.guides}>
       <Container className={styles.container}>
         <Typography variant='section' className={styles.title}>
           Руководства

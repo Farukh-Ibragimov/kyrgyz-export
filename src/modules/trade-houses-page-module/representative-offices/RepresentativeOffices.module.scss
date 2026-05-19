@@ -1,4 +1,6 @@
 .representativeOffices {
+  margin-top: 100px;
+  margin-bottom: 30px;
   background: #ffffff;
 }
 .title {
@@ -72,6 +74,7 @@
 @include breakpoint(tablet) {
   .representativeOffices {
     margin-top: -40px;
+    margin-bottom: 0;
     padding-inline: 0;
   }
   .title {
@@ -92,6 +95,7 @@
 @include breakpoint(mobile) {
   .representativeOffices {
     margin-top: -40px;
+    margin-bottom: 0;
     padding-inline: 0;
   }
   .title {
