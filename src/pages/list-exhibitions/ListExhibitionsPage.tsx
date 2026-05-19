@@ -4,6 +4,7 @@ import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExhibitionsList } from '@modules/exhibitions-block';
 import { IEventItem } from '@modules/exhibitions-block/exhibitions-list/types/types';
 import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
+import { LoadingBlock } from '@modules/loading-module';
 
 const FIELD_MAP: Record<string, string> = {
   sectors: 'sector',
@@ -63,7 +64,7 @@ export const ListExhibitionsPage: FC = () => {
     });
   }, [allEvents, appliedFilters]);
 
-  if (bannerLoading || cardsLoading) return <div>Loading exhibitions...</div>;
+  if (bannerLoading || cardsLoading) return <LoadingBlock />;
   if (bannerError || cardsError || !missionBanner || !missionCards) {
     return <div>Error loading exhibitions</div>;
   }

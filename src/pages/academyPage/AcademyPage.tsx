@@ -5,6 +5,7 @@ import {
   ExportStepsPromo,
 } from '@modules/academy-page-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { LoadingBlock } from '@modules/loading-module';
 import {
   useExportAcademy,
   useExportAcademyBanner,
@@ -40,16 +41,14 @@ export const AcademyPage: FC = () => {
         const field = FIELD_MAP[key] || key;
         const itemValue = item[field];
         if (itemValue === undefined || itemValue === null) return false;
-        return values.some(
-          (v) => String(itemValue).toLowerCase() === String(v).toLowerCase(),
-        );
+        return values.some((v) => String(itemValue).toLowerCase() === String(v).toLowerCase());
       });
     });
 
     return { ...academyData, results, count: results.length };
   }, [academyData, appliedFilters]);
 
-  if (isLoading) return <div>Loading academy...</div>;
+  if (isLoading) return <LoadingBlock />;
   if (error || !academyBanner) return <div>Error loading academy</div>;
 
   const heroData = {
@@ -87,10 +86,7 @@ export const AcademyPage: FC = () => {
         onApply={handleApply}
         onReset={handleReset}
       />
-      <AcademyCoursesBlock
-        filteredData={hasApplied ? filteredData : null}
-        isLoading={false}
-      />
+      <AcademyCoursesBlock filteredData={hasApplied ? filteredData : null} isLoading={false} />
     </div>
   );
 };
