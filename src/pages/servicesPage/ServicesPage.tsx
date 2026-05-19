@@ -3,12 +3,13 @@ import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ProfessionalServicesBlock, ServicesAccordionsBlock } from '@modules/services-page-module';
 import { TextBlock } from '@modules/services-page-module/TextBlock/TextBlock';
 import { useServiceCenterBanner } from '@hooks/useServicesCenter';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const ServicesPage: FC = () => {
   const { data: bannerData, isLoading, error } = useServiceCenterBanner();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !bannerData) {

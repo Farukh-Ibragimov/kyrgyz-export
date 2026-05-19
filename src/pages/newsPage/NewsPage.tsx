@@ -2,13 +2,14 @@ import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { NewsList } from '@modules/news-block';
 import { useNews, useNewsBanner } from '@hooks/useNews';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const NewsPage: FC = () => {
   const { data: newsData, isLoading: isNewsLoading } = useNews();
   const { data: bannerData, isLoading: isBannerLoading } = useNewsBanner();
 
   if (isNewsLoading || isBannerLoading) {
-    return <div>Loading news...</div>;
+    return <LoadingBlock />;
   }
 
   if (!newsData || !bannerData) {

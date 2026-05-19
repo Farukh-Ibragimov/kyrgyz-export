@@ -5,6 +5,7 @@ import { useMissionDetail } from '@hooks/useMission';
 import { BreadCrumbs, Container, CustomButton, Typography } from '@shared/ui';
 import { ImageSlider } from '@shared/ui/components';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const MissionDetailPage: FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -22,7 +23,7 @@ export const MissionDetailPage: FC = () => {
   }, [missionDetail]);
 
   if (isLoading) {
-    return <div>Loading mission detail...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !missionDetail || !missionItem) {

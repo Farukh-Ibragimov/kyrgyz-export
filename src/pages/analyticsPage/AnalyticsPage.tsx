@@ -4,8 +4,10 @@ import {
   AnalyticsTabsBlock,
 } from '@modules/analytics-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { LoadingBlock } from '@modules/loading-module';
 import { useAnalytics, useAnalyticsBanner } from '@hooks/useAnalytics';
 import { FC, useMemo, useState } from 'react';
+
 const FIELD_MAP: Record<string, string> = {
   products: 'products',
   countries: 'country',
@@ -19,9 +21,9 @@ export const AnalyticsPage: FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [appliedFilters, setAppliedFilters] = useState<Record<string, string[]>>({});
+
   const filteredData = useMemo(() => {
     if (!analyticsData?.results) return null;
-
     const activeKeys = Object.keys(appliedFilters).filter(
       (k) => (appliedFilters[k] || []).length > 0,
     );
@@ -33,16 +35,14 @@ export const AnalyticsPage: FC = () => {
         const field = FIELD_MAP[key] || key;
         const itemValue = item[field];
         if (itemValue === undefined || itemValue === null) return false;
-        return values.some(
-          (v) => String(itemValue).toLowerCase() === String(v).toLowerCase(),
-        );
+        return values.some((v) => String(itemValue).toLowerCase() === String(v).toLowerCase());
       });
     });
 
     return { ...analyticsData, results, count: results.length };
   }, [analyticsData, appliedFilters]);
 
-  if (isLoading) return <div>Loading analytics...</div>;
+  if (isLoading) return <LoadingBlock />;
   if (error || !analyticsBanner) return <div>Error loading analytics</div>;
 
   const heroData = {
@@ -53,11 +53,7 @@ export const AnalyticsPage: FC = () => {
   };
 
   const handleCategorySelect = (categoryKey: string) => setSelectedCategory(categoryKey);
-
-  const handleApply = (next: Record<string, string[]>) => {
-    setAppliedFilters(next);
-  };
-
+  const handleApply = (next: Record<string, string[]>) => setAppliedFilters(next);
   const handleReset = () => {
     setSelected({});
     setAppliedFilters({});
