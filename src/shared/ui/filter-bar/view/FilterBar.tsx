@@ -43,9 +43,9 @@ export const FilterBar: FC<FilterBarProps> = ({
     }
   };
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  useOutsideClick(containerRef, () => {
+  useOutsideClick(rootRef, () => {
     setOpen(null);
   });
 
@@ -95,7 +95,10 @@ export const FilterBar: FC<FilterBarProps> = ({
           </button>
 
           {isOpen && (
-            <div className={styles.opened}>
+            <div
+              className={styles.opened}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
               {filter.options.map((opt) => (
                 <label key={opt.id}>
                   <input
@@ -116,51 +119,21 @@ export const FilterBar: FC<FilterBarProps> = ({
   };
 
   return (
-    <MultiContainer className={styles.section}>
-      <Typography variant='section' color='black' className={styles.title}>
-        Фильтры
-      </Typography>
+    <div ref={rootRef}>
+      <MultiContainer className={styles.section}>
+        <Typography variant='section' color='black' className={styles.title}>
+          Фильтры
+        </Typography>
 
-      <button className={styles.mobileToggle} onClick={() => setIsMobileOpen(true)}>
-        <IconFilter />
-      </button>
+        <button className={styles.mobileToggle} onClick={() => setIsMobileOpen(true)}>
+          <IconFilter />
+        </button>
 
-      <div ref={containerRef} className={styles.container}>
-        <div className={styles.box}>
-          <div className={styles.boxLeft}>{renderFilters()}</div>
+        <div className={styles.container}>
+          <div className={styles.box}>
+            <div className={styles.boxLeft}>{renderFilters()}</div>
 
-          <div className={styles.btns}>
-            <button onClick={resetAll} className={styles.resetBtn}>
-              <IconReset />
-              <Typography variant='body' color='primary'>
-                Сбросить
-              </Typography>
-            </button>
-
-            <button className={styles.accept} onClick={applyFilters}>
-              <Typography variant='body' color='white'>
-                Применить
-              </Typography>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {isMobileOpen && (
-        <div className={styles.mobileOverlay}>
-          <div className={styles.mobilePanel}>
-            <div className={styles.mobileHeader}>
-              <Typography variant='section' color='black'>
-                Фильтры
-              </Typography>
-              <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
-                <IconBurgerClose />
-              </button>
-            </div>
-
-            <div className={styles.mobileFilters}>{renderFilters()}</div>
-
-            <div className={styles.mobileActions}>
+            <div className={styles.btns}>
               <button onClick={resetAll} className={styles.resetBtn}>
                 <IconReset />
                 <Typography variant='body' color='primary'>
@@ -176,7 +149,39 @@ export const FilterBar: FC<FilterBarProps> = ({
             </div>
           </div>
         </div>
-      )}
-    </MultiContainer>
+
+        {isMobileOpen && (
+          <div className={styles.mobileOverlay}>
+            <div className={styles.mobilePanel}>
+              <div className={styles.mobileHeader}>
+                <Typography variant='section' color='black'>
+                  Фильтры
+                </Typography>
+                <button className={styles.closeBtn} onClick={() => setIsMobileOpen(false)}>
+                  <IconBurgerClose />
+                </button>
+              </div>
+
+              <div className={styles.mobileFilters}>{renderFilters()}</div>
+
+              <div className={styles.mobileActions}>
+                <button onClick={resetAll} className={styles.resetBtn}>
+                  <IconReset />
+                  <Typography variant='body' color='primary'>
+                    Сбросить
+                  </Typography>
+                </button>
+
+                <button className={styles.accept} onClick={applyFilters}>
+                  <Typography variant='body' color='white'>
+                    Применить
+                  </Typography>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </MultiContainer>
+    </div>
   );
 };

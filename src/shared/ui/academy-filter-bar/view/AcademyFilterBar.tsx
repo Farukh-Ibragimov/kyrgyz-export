@@ -36,9 +36,10 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({
     }
   };
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  // ref на корневой div, не на .box — чтобы охватывать всё
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  useOutsideClick(containerRef, () => {
+  useOutsideClick(rootRef, () => {
     setOpen(null);
   });
 
@@ -87,7 +88,10 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({
           </button>
 
           {isOpen && (
-            <div className={styles.opened}>
+            <div
+              className={styles.opened}
+              onMouseDown={(e) => e.stopPropagation()}
+            >
               {filter.options.map((opt: any) => (
                 <label key={opt.id} className={styles.optionItem}>
                   <input
@@ -106,12 +110,12 @@ export const AcademyFilterBar: FC<AcademyFilterBarProps> = ({
   };
 
   return (
-    <div className={styles.section}>
+    <div className={styles.section} ref={rootRef}>
       <button className={styles.mobileToggle} onClick={() => setIsMobileOpen(true)}>
         <IconFilter />
       </button>
 
-      <div className={styles.box} ref={containerRef}>
+      <div className={styles.box}>
         {renderFilters()}
 
         <div className={styles.btns}>
