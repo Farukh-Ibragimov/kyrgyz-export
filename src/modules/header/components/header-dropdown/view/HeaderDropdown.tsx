@@ -8,11 +8,16 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
-export const HeaderDropdown: FC<DropdownProps> = ({
+interface ExtendedDropdownProps extends DropdownProps {
+  onItemClick?: () => void;
+}
+
+export const HeaderDropdown: FC<ExtendedDropdownProps> = ({
   label,
   items,
   forceClose,
   color = 'white',
+  onItemClick,
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -37,6 +42,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({
   const handleContactClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
+    if (onItemClick) onItemClick();
     const footerElement = document.getElementById('footer');
     if (footerElement) {
       footerElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -46,6 +52,7 @@ export const HeaderDropdown: FC<DropdownProps> = ({
   const handleRegularLinkClick = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     setOpen(false);
+    if (onItemClick) onItemClick();
 
     if (path.startsWith('#')) {
       const element = document.getElementById(path.substring(1));
