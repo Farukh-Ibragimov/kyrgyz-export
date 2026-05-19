@@ -1,10 +1,7 @@
-section {
-  padding-bottom: 100px;
-}
-
 .container {
   display: flex;
   flex-direction: column;
+  padding-bottom: 40px;
 }
 
 .filters {
@@ -104,19 +101,4 @@ section {
 .dots {
   padding: 6px 12px;
   color: $primary;
-}
-
-.statistics-page {
-  padding: 20px;
-}
-
-.image-slider-section {
-  margin-bottom: 20px;
-}
-
-.stats-section {
-  background: #f9f9f9;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }

@@ -6,7 +6,7 @@ footer {
     padding-top: 20px;
   }
   @include breakpoint(mobile) {
-    padding-top: 16px; 
+    padding-top: 16px;
   }
   .footer {
     .upperBlock {
@@ -78,50 +78,42 @@ footer {
         }
 
         :nth-child(1) {
-          margin-bottom: 2px;
+          font-weight: 600;
+        }
+        .con {
+          padding-bottom: 8px;
         }
         .info {
           display: flex;
-          gap: 8px;
+          align-items: center;
+          gap: 6px;
         }
-
         .socialLinksAdaptive {
           display: none;
           gap: 6px;
-          margin-bottom: 24px;
+          margin-top: 16px;
           @include breakpoint(tablet) {
             display: flex;
           }
+          @include breakpoint(mobile) {
+            display: none;
+          }
         }
       }
-
       .contactsAdaptive {
         display: none;
-        flex-direction: column;
-        gap: 8px;
         @include breakpoint(mobile) {
           display: flex;
           flex-direction: column;
+          gap: 8px;
         }
-        .partnersContainerAdaptive {
-          width: 100%;
-          max-width: 227px;
-          display: none;
-          flex-direction: column;
-          gap: 3px;
-          margin-top: 24px;
-          margin-bottom: 20px;
-          :nth-child(1) {
-            margin-bottom: 7px;
-          }
-        }
-
         :nth-child(1) {
-          margin-bottom: 2px;
+          font-weight: 600;
         }
         .info {
           display: flex;
-          gap: 8px;
+          align-items: center;
+          gap: 6px;
           color: #ffffff;
         }
 
@@ -136,6 +128,8 @@ footer {
         display: flex;
         justify-content: space-between;
         gap: 50px;
+        position: relative;
+        z-index: 5;
         @include breakpoint(tablet) {
           gap: 30px;
         }
@@ -152,6 +146,8 @@ footer {
           display: flex;
           flex-direction: column;
           gap: 18px;
+          position: relative;
+          z-index: 5;
           a.navLink {
             text-decoration: none;
           }
@@ -190,6 +186,9 @@ footer {
     gap: 3px;
     margin-top: -20px;
     margin-bottom: 18px;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
     :nth-child(1) {
       margin-bottom: 7px;
     }
