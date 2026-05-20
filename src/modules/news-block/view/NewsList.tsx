@@ -15,7 +15,7 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
   const [filter, setFilter] = useState<NewsFilterKey>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const { data: filtersData } = useNewsFilters();
-  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
   const navigate = useNavigate();
   const handleFilterChange = (nextFilter: NewsFilterKey) => {
     setFilter((prev) => (prev === nextFilter && nextFilter !== 'all' ? 'all' : nextFilter));

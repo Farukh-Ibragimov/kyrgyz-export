@@ -7,6 +7,7 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { Container } from '@shared/ui';
 import { useExportAcademy } from '@hooks/useExportAcademy';
+import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 interface AcademyCoursesBlockProps {
   filteredData?: any;
@@ -23,11 +24,15 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 1200,
-  );
+
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({
+    desktop: 9,
+    tablet: 8,
+    mobile: 6,
+  });
 
   const dataToUse = filteredData || academyData;
+
   const courses = useMemo(() => {
     const baseList = dataToUse?.results || [];
     if (!selectedCategory) return baseList;
@@ -39,14 +44,8 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({
     );
   }, [dataToUse, selectedCategory]);
 
-  const itemsPerPage = useMemo(() => {
-    if (windowWidth <= 720) return 4;
-    if (windowWidth <= 1030) return 8;
-    return 9;
-  }, [windowWidth]);
-
   const totalPages = useMemo(() => {
-    if (!courses) return 0;
+    if (!courses.length) return 0;
     return Math.ceil(courses.length / itemsPerPage);
   }, [courses, itemsPerPage]);
 
@@ -59,15 +58,10 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({
     setSelectedCourse(course);
     setOpenModal(true);
   };
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedCategory, filteredData]);
 
   useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    setCurrentPage(1);
+  }, [selectedCategory, filteredData, resetKey]);
 
   if (isLoading || isFilteredLoading) {
     return <div>Loading courses...</div>;
