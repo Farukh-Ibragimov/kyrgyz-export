@@ -122,8 +122,21 @@ footer {
           gap: 6px;
           margin-bottom: 24px;
         }
+        .partnersContainerAdaptive {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+          margin-top: 8px;
+          margin-bottom: 12px;
+          p {
+            color: #ffffff;
+          }
+          :nth-child(1) {
+            margin-bottom: 7px;
+          }
+        }
       }
-
       nav {
         display: flex;
         justify-content: space-between;
@@ -179,6 +192,10 @@ footer {
         }
       }
     }
+  }
+  .partnersContainer p,
+  .partnersContainerAdaptive p {
+    color: #ffffff;
   }
   .partnersContainer {
     display: flex;
