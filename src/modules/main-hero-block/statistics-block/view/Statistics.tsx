@@ -8,10 +8,12 @@ import { useStatistics } from '@hooks/useMainPage';
 import type { CompanyStatistic } from '../../../../types/api';
 
 const StatisticsContent = memo(({ statistics }: { statistics: CompanyStatistic[] }) => {
-  const sortedStatistics = useMemo(
-    () => statistics.sort((a: CompanyStatistic, b: CompanyStatistic) => a.order - b.order),
-    [statistics]
-  );
+  const displayedStatistics = useMemo(() => {
+    const sorted = [...statistics].sort(
+      (a: CompanyStatistic, b: CompanyStatistic) => a.order - b.order,
+    );
+    return sorted.slice(-3);
+  }, [statistics]);
 
   return (
     <>
@@ -20,7 +22,7 @@ const StatisticsContent = memo(({ statistics }: { statistics: CompanyStatistic[]
       </Typography>
 
       <div className={styles.cards}>
-        {sortedStatistics.map((stat: CompanyStatistic) => (
+        {displayedStatistics.map((stat: CompanyStatistic) => (
           <StatisticsCard
             key={stat.id}
             number={stat.value}

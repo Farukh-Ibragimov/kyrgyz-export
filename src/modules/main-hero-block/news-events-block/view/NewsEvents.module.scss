@@ -29,8 +29,18 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  @media screen and (min-width: 769px) and (max-width: 1200px) {
+    & > *:nth-child(3) {
+      display: none;
+    }
+  }
+
   @include breakpoint(mobile) {
     grid-template-columns: 1fr;
+
+    & > *:nth-child(3) {
+      display: block;
+    }
   }
 }
 
