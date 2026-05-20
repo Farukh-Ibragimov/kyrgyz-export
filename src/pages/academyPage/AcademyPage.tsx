@@ -24,6 +24,7 @@ export const AcademyPage: FC = () => {
   const { data: academyFilters } = useExportAcademyFilters();
   const { data: academyData } = useExportAcademy();
 
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<string, string[]>>({});
   const [appliedFilters, setAppliedFilters] = useState<Record<string, string[]>>({});
 
@@ -58,10 +59,8 @@ export const AcademyPage: FC = () => {
     description: academyBanner.description.replace(/<[^>]*>/g, ''),
   };
 
-  const handleApply = (next: Record<string, string[]>): void => {
-    setAppliedFilters(next);
-  };
-
+  const handleCategorySelect = (categoryKey: string | null) => setSelectedCategory(categoryKey);
+  const handleApply = (next: Record<string, string[]>): void => setAppliedFilters(next);
   const handleReset = (): void => {
     setSelected({});
     setAppliedFilters({});
@@ -81,12 +80,18 @@ export const AcademyPage: FC = () => {
       />
       <AcademyTabsBlock
         categoriesData={academyFilters}
+        selectedCategory={selectedCategory}
+        onSelectCategory={handleCategorySelect}
         selected={selected}
         onSelectedChange={setSelected}
         onApply={handleApply}
         onReset={handleReset}
       />
-      <AcademyCoursesBlock filteredData={hasApplied ? filteredData : null} isLoading={false} />
+      <AcademyCoursesBlock
+        selectedCategory={selectedCategory}
+        filteredData={hasApplied ? filteredData : null}
+        isLoading={false}
+      />
     </div>
   );
 };
