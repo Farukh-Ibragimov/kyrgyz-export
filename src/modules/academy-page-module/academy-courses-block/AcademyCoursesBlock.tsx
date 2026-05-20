@@ -11,9 +11,14 @@ import { useExportAcademy } from '@hooks/useExportAcademy';
 interface AcademyCoursesBlockProps {
   filteredData?: any;
   isLoading?: boolean;
+  selectedCategory?: string | null;
 }
 
-export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData, isLoading: isFilteredLoading }) => {
+export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({
+  filteredData,
+  isLoading: isFilteredLoading,
+  selectedCategory,
+}) => {
   const { data: academyData, isLoading, error } = useExportAcademy();
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
@@ -23,7 +28,16 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
   );
 
   const dataToUse = filteredData || academyData;
-  const courses = dataToUse?.results || [];
+  const courses = useMemo(() => {
+    const baseList = dataToUse?.results || [];
+    if (!selectedCategory) return baseList;
+    return baseList.filter(
+      (item: any) =>
+        item.category === selectedCategory ||
+        item.category_name === selectedCategory ||
+        item.categories?.some((cat: any) => cat.name === selectedCategory),
+    );
+  }, [dataToUse, selectedCategory]);
 
   const itemsPerPage = useMemo(() => {
     if (windowWidth <= 720) return 4;
@@ -32,19 +46,22 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
   }, [windowWidth]);
 
   const totalPages = useMemo(() => {
-    if (!dataToUse) return 0;
-    return Math.ceil(dataToUse.count / itemsPerPage);
-  }, [dataToUse, itemsPerPage]);
+    if (!courses) return 0;
+    return Math.ceil(courses.length / itemsPerPage);
+  }, [courses, itemsPerPage]);
 
   const paginatedCourses = useMemo(() => {
-    if (!courses) return [];
-    return courses;
-  }, [courses]);
+    const start = (currentPage - 1) * itemsPerPage;
+    return courses.slice(start, start + itemsPerPage);
+  }, [courses, currentPage, itemsPerPage]);
 
   const handleDetailsClick = (course: any) => {
     setSelectedCourse(course);
     setOpenModal(true);
   };
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, filteredData]);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -65,7 +82,7 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
       <section className={styles.academyCourses}>
         <Container className={styles.container}>
           <div className={styles.cards}>
-            {paginatedCourses.map((course) => (
+            {paginatedCourses.map((course: any) => (
               <AnalyticsCard
                 key={course.id}
                 imageUrl={resolveImageUrl(course.image)}

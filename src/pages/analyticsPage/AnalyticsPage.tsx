@@ -52,7 +52,7 @@ export const AnalyticsPage: FC = () => {
     description: analyticsBanner.description.replace(/<[^>]*>/g, ''),
   };
 
-  const handleCategorySelect = (categoryKey: string) => setSelectedCategory(categoryKey);
+  const handleCategorySelect = (categoryKey: string | null) => setSelectedCategory(categoryKey);
   const handleApply = (next: Record<string, string[]>) => setAppliedFilters(next);
   const handleReset = () => {
     setSelected({});
@@ -71,6 +71,7 @@ export const AnalyticsPage: FC = () => {
         onReset={handleReset}
       />
       <AnalyticsTabsBlock
+        selectedCategory={selectedCategory}
         onSelectCategory={handleCategorySelect}
         selected={selected}
         onSelectedChange={setSelected}

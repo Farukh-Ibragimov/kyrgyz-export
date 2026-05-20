@@ -1,13 +1,13 @@
 import styles from './AnalyticsTabsBlock.module.scss';
-import { AnalyticsFilterKey } from '@shared/constants/consts';
 import { ScrollBar } from '@shared/ui';
 import { AcademyFilterBar } from '@shared/ui/components';
 import { MultiContainer } from '@shared/ui/components';
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { useAnalyticsFilters } from '@hooks/useAnalytics';
 
 interface AnalyticsTabsBlockProps {
-  onSelectCategory?: (categoryKey: string) => void;
+  selectedCategory?: string | null;
+  onSelectCategory?: (categoryKey: string | null) => void;
   selected?: Record<string, string[]>;
   onSelectedChange?: (next: Record<string, string[]>) => void;
   onApply?: (filters: Record<string, string[]>) => void;
@@ -15,20 +15,17 @@ interface AnalyticsTabsBlockProps {
 }
 
 export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({
+  selectedCategory,
   onSelectCategory,
   selected,
   onSelectedChange,
   onApply,
   onReset,
 }) => {
-  const [filter, setActiveTab] = useState<AnalyticsFilterKey>('analytics');
   const { data: analyticsData } = useAnalyticsFilters();
-
   const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId as AnalyticsFilterKey);
-    if (onSelectCategory) {
-      onSelectCategory(tabId);
-    }
+    if (!onSelectCategory) return;
+    onSelectCategory(tabId === selectedCategory ? null : tabId);
   };
 
   const categoryTabs =
@@ -50,7 +47,11 @@ export const AnalyticsTabsBlock: FC<AnalyticsTabsBlockProps> = ({
           />
         </div>
         <div className={styles.tabs}>
-          <ScrollBar items={categoryTabs} selectedKey={filter} onSelect={handleTabClick} />
+          <ScrollBar
+            items={categoryTabs}
+            selectedKey={selectedCategory ?? ''}
+            onSelect={handleTabClick}
+          />
         </div>
       </MultiContainer>
     </div>
