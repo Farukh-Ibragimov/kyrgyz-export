@@ -35,7 +35,7 @@ export const ExhibitionsList: FC<ExhibitionsListWithFiltersProps> = ({
   const [currentPage, setCurrentPage] = useState(1);
   const navigate = useNavigate();
 
-  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
 
   const handleFilterChange = (categoryName: string) => {
     setSelectedCategory(categoryName === selectedCategory ? null : categoryName);
