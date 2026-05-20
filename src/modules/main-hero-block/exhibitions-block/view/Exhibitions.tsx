@@ -4,10 +4,19 @@ import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
 import { CustomButton } from '@shared/ui/button/view/CustomButton';
 import { EventCard } from '@shared/ui/cards/eventCard/view/EventCard';
 import { Typography } from '@shared/ui/typography/view/Typography';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { useExhibitions } from '@hooks/useMission';
 
 const ExhibitionsContent = memo(({ exhibitions }: { exhibitions: any[] }) => {
+  const displayedExhibitions = useMemo(() => {
+    const sorted = [...exhibitions].sort((a: any, b: any) => {
+      const dateA = new Date(a.date).getTime();
+      const dateB = new Date(b.date).getTime();
+      return dateB - dateA;
+    });
+    return sorted.slice(0, 3);
+  }, [exhibitions]);
+
   return (
     <>
       <Typography variant='h5' className={styles.title}>
@@ -15,7 +24,7 @@ const ExhibitionsContent = memo(({ exhibitions }: { exhibitions: any[] }) => {
       </Typography>
 
       <div className={styles.exhibitionsCards}>
-        {exhibitions.map((item) => (
+        {displayedExhibitions.map((item) => (
           <EventCard
             key={item.id}
             imageUrl={resolveImageUrl(item.images[0]?.image)}
