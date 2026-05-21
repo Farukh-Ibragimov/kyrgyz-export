@@ -6,13 +6,15 @@ import { Typography } from '@shared/ui';
 import { StructureCard } from '@shared/ui/cards/structureCard/view/StructureCard';
 import { useParams, Link } from 'react-router-dom';
 import type { StructureItem, Department, StaffCard } from '../../types/api';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const StaffDetailsPage = () => {
   const { data: structure, isLoading } = useAboutCenterStructure();
   const { departmentId } = useParams<{ departmentId: string }>();
 
   if (isLoading) {
-    return <div className={styles.loading}>Loading...</div>;
+    // return <div className={styles.loading}>Loading...</div>;
+    return <LoadingBlock />
   }
 
   if (!structure) {

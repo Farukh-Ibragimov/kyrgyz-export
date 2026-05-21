@@ -24,10 +24,16 @@ export const ServiceProviderDetails: FC = () => {
     return <Navigate to='/vendors' replace />;
   }
 
-  const { title, description, images, date, category_name, details } = provider;
+  const { title, description, images, details } = provider;
 
   const imageUrls = images?.map((img: any) => img.image) || [];
   const firstDetail = details?.[0];
+
+  const socialIcons = [
+    { id: 'whatsapp', Icon: IconWhatsapp, link: firstDetail?.whatsapp },
+    { id: 'telegram', Icon: IconTelegram, link: firstDetail?.telegram },
+    { id: 'facebook', Icon: IconFacebook, link: firstDetail?.facebook },
+  ].filter((item) => item.link);
 
   return (
     <section>
@@ -38,38 +44,24 @@ export const ServiceProviderDetails: FC = () => {
           <div className={styles.slider}>
             <ImageSlider images={imageUrls} />
           </div>
-        
 
           <Typography variant='h2' weight='semiBold' className={styles.title}>
             {title}
           </Typography>
 
-
           <Typography variant='body' className={styles.description}>
             <span dangerouslySetInnerHTML={{ __html: firstDetail?.description || description }} />
           </Typography>
 
-          <div className={styles.socialIcons}>
-            {firstDetail && (
-              <>
-                {firstDetail.whatsapp && (
-                  <span onClick={() => window.open(firstDetail.whatsapp, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
-                    <IconWhatsapp className={styles.icon} />
-                  </span>
-                )}
-                {firstDetail.telegram && (
-                  <span onClick={() => window.open(firstDetail.telegram, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
-                    <IconTelegram className={styles.icon} />
-                  </span>
-                )}
-                {firstDetail.facebook && (
-                  <span onClick={() => window.open(firstDetail.facebook, '_blank')} style={{ cursor: 'pointer', display: 'inline-block' }}>
-                    <IconFacebook className={styles.icon} />
-                  </span>
-                )}
-              </>
-            )}
-          </div>
+          {socialIcons.length > 0 && (
+            <div className={styles.socialIcons}>
+              {socialIcons.map(({ id, Icon, link }) => (
+                <a key={id} href={link} target='_blank' rel='noreferrer'>
+                  <Icon className={styles.icon} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </section>

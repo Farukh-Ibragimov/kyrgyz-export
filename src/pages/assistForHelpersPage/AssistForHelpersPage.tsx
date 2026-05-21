@@ -2,13 +2,14 @@ import { FC } from 'react';
 import { Assistance } from '@modules/assistance-for-exporters/view/Assistance';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { useAssistanceExportersBanner, useAssistanceExporters } from '@hooks/useAssistanceExporters';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const AssistForHelpersPage: FC = () => {
   const { data: assistanceBanner, isLoading: isBannerLoading } = useAssistanceExportersBanner();
   const { data: assistanceCards, isLoading: isCardsLoading } = useAssistanceExporters();
 
   if (isBannerLoading || isCardsLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (!assistanceBanner) {

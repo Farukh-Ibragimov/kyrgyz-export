@@ -15,13 +15,10 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
   const [filter, setFilter] = useState<NewsFilterKey>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const { data: filtersData } = useNewsFilters();
-
-  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
-
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
   const navigate = useNavigate();
-
   const handleFilterChange = (nextFilter: NewsFilterKey) => {
-    setFilter(nextFilter);
+    setFilter((prev) => (prev === nextFilter && nextFilter !== 'all' ? 'all' : nextFilter));
     setCurrentPage(1);
   };
 
@@ -31,30 +28,30 @@ export const NewsList: FC<INewsListProps> = ({ news }) => {
 
   const filterButtons = useMemo(() => {
     if (!filtersData?.categories) return NewsFilters;
-    
+
     const apiFilterList = [
       { key: 'all' as NewsFilterKey, label: 'Todos las noticias', name: 'Todos las noticias' },
       ...filtersData.categories.map((cat: { category: string }) => ({
         key: cat.category.toLowerCase() as NewsFilterKey,
         label: cat.category,
-        name: cat.category
-      }))
+        name: cat.category,
+      })),
     ] as const;
-    
+
     return apiFilterList;
   }, [filtersData]);
 
   const scrollBarItems = useMemo(() => {
     if (!filtersData?.categories) return [...NewsFilters] as TScrollBarItem<NewsFilterKey>[];
-    
+
     const apiFilterList: TScrollBarItem<NewsFilterKey>[] = [
       { key: 'all' as NewsFilterKey, name: 'Todos las noticias' },
       ...filtersData.categories.map((cat: { category: string }) => ({
         key: cat.category.toLowerCase() as NewsFilterKey,
-        name: cat.category
-      }))
+        name: cat.category,
+      })),
     ];
-    
+
     return apiFilterList;
   }, [filtersData]);
 

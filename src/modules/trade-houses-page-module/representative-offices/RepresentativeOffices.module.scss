@@ -1,3 +1,5 @@
+@import "../../../app/styles/mixins.scss";
+
 .representativeOffices {
   margin-top: 100px;
   margin-bottom: 30px;
@@ -16,10 +18,29 @@
   margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
   gap: 20px;
+  align-items: stretch;
+}
+.cards > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .tradeHouseCard {
   width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+  p, [class*="description"] {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 .pagination {
   display: flex;
