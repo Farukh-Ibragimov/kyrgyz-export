@@ -28,6 +28,9 @@
   border-radius: 10px;
   object-fit: cover;
 }
+.video::-webkit-media-controls-timeline {
+  display: none;
+}
 @include breakpoint(tablet) {
   .description {
     margin-top: -40px;

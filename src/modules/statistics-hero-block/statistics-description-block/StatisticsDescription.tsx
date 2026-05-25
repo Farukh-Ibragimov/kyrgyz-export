@@ -1,6 +1,7 @@
 import styles from './StatisticsDescription.module.scss';
 import { Typography } from '@shared/ui';
 import { Container } from '@shared/ui/container/view/Container';
+import { NonSeekableVideo } from '@shared/ui/nonSeekableVideo/NonSeekableVideo';
 import { FC } from 'react';
 
 interface StatisticsDescriptionProps {
@@ -33,18 +34,13 @@ export const StatisticsDescription: FC<StatisticsDescriptionProps> = ({ sections
 
         {videoUrl && (
           <div className={styles.videoContainer}>
-            <video
+            <NonSeekableVideo
               className={styles.video}
-              controls
-              controlsList='nodownload'
+              src={videoUrl}
               autoPlay
               muted
-              loop
               playsInline
-            >
-              <source src={videoUrl} type='video/mp4' />
-              Ваш браузер не поддерживает видео
-            </video>
+            />
           </div>
         )}
       </Container>
