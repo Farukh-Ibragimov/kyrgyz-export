@@ -62,6 +62,10 @@
   object-fit: cover;
 }
 
+.video::-webkit-media-controls-timeline {
+  display: none;
+}
+
 @include breakpoint(tablet) {
   .hero {
     padding: 40px 0 300px;

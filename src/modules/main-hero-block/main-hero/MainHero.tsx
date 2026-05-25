@@ -1,12 +1,12 @@
 import styles from './MainHero.module.scss';
-import { applyImageFallback, resolveImageUrl } from '@shared/lib/resolveAssetUrl';
-import { Typography } from '@shared/ui';
-import { ContactFormModal } from '@shared/ui/contactFormModal';
-import { CustomButton } from '@shared/ui/button/view/CustomButton';
-import { Container } from '@shared/ui/container/view/Container';
-import { OptimizedImage } from '@shared/ui/optimizedImage';
-import React, { useState, memo } from 'react';
 import { useMainBanner } from '@hooks/useMainPage';
+import { resolveImageUrl } from '@shared/lib/resolveAssetUrl';
+import { Typography } from '@shared/ui';
+import { Container } from '@shared/ui/container/view/Container';
+import { ContactFormModal } from '@shared/ui/contactFormModal';
+import { NonSeekableVideo } from '@shared/ui/nonSeekableVideo/NonSeekableVideo';
+import { OptimizedImage } from '@shared/ui/optimizedImage';
+import React, { memo, useState } from 'react';
 import type { MainBanner } from '../../../types/api';
 
 const MainHeroContent = memo(({ banner }: { banner: MainBanner }) => (
@@ -24,24 +24,19 @@ const MainHeroContent = memo(({ banner }: { banner: MainBanner }) => (
 
       <div className={styles.media}>
         {banner.video ? (
-          <video
+          <NonSeekableVideo
             className={styles.video}
-            controls
-            controlsList='nodownload'
+            src={banner.video}
             autoPlay
             muted
-            loop
             playsInline
             poster='/images/video-poster.jpg'
-          >
-            <source src={banner.video} type='video/mp4' />
-            Ваш браузер не поддерживает видео
-          </video>
+          />
         ) : banner.image ? (
           <OptimizedImage
             className={styles.video}
             src={resolveImageUrl(banner.image)}
-            alt="Banner"
+            alt='Banner'
             priority={true}
           />
         ) : null}
@@ -55,10 +50,6 @@ MainHeroContent.displayName = 'MainHeroContent';
 export const MainHero: React.FC = () => {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const { data: banner, isLoading, error } = useMainBanner();
-
-  const handleConsultationClick = () => {
-    setIsContactModalOpen(true);
-  };
 
   const handleCloseModal = () => {
     setIsContactModalOpen(false);
