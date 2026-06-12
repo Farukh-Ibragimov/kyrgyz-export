@@ -27,7 +27,7 @@ export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses, downDescr
   }, [tradeHouses, currentPage, itemsPerPage]);
 
   return (
-    <section>
+    <section className={styles.assistance}>
       <Container className={styles.container}>
         <Typography className={styles.description} variant='microBody' weight='regular' color='black'>  
           <div dangerouslySetInnerHTML={{ __html: downDescription }} />

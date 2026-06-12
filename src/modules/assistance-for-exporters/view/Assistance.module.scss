@@ -2,13 +2,18 @@
   display: flex;
   flex-direction: column;
 }
+.assistance{
+  margin-bottom: 100px;
+}
 .description {
   margin-bottom: 40px;
 }
 .cardsList {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: wrap;
+
+
   gap: 20px;
   margin-top: 30px;
   @include breakpoint(tablet) {
