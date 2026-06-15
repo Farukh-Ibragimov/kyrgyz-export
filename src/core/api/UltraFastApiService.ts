@@ -17,7 +17,6 @@ class UltraFastApiService {
       'certification/banner/',
       'certification/certification/',
       'analytics/banner/',
-      'analytics/analytics/',
       'export_academy/banner/',
       'export_academy/academy_card/',
       'about_center/banner/',
@@ -32,7 +31,7 @@ class UltraFastApiService {
   prefetchPage(page: string) {
     const pageEndpoints: Record<string, string[]> = {
       certification: ['certification/banner/', 'certification/certification/'],
-      analytics: ['analytics/banner/', 'analytics/analytics/'],
+      analytics: ['analytics/banner/'],
       academy: ['export_academy/banner/', 'export_academy/academy_card/'],
       about: ['about_center/banner/', 'about_center/sections/'],
       services: ['services_center/banner/', 'services_center/professional_services/'],

@@ -31,7 +31,7 @@ export const CustomCard: React.FC<CustomCardProps> = ({
         </Typography>
         
         <Typography variant='microBody2' color='text' className={styles.description} truncate={250}>
-          {cleanDescription}
+          <div dangerouslySetInnerHTML={{__html: cleanDescription}}/>
         </Typography>
 
         <div className={styles.buttonWrapper}>
