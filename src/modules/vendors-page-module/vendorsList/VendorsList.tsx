@@ -41,6 +41,13 @@ export const VendorsList: FC = () => {
     setCurrentPage(1);
   }, [selectedTypes]);
 
+  // Сбрасываем страницу на 1, если текущая страница выходит за пределы доступных
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(1);
+    }
+  }, [totalPages, currentPage]);
+
   const filteredVendors = useMemo(() => {
     if (!allVendorsData?.results) return [];
     if (selectedTypes.length === 0) return allVendorsData.results;
@@ -50,9 +57,9 @@ export const VendorsList: FC = () => {
   }, [selectedTypes, allVendorsData]);
 
   const totalPages = useMemo(() => {
-    if (!allVendorsData) return 1;
-    return Math.ceil(allVendorsData.count / itemsPerPage);
-  }, [allVendorsData, itemsPerPage]);
+    if (filteredVendors.length === 0) return 1;
+    return Math.ceil(filteredVendors.length / itemsPerPage);
+  }, [filteredVendors, itemsPerPage]);
 
   const paginatedVendors = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
