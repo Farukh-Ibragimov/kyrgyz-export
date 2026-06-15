@@ -1,5 +1,6 @@
 import { Goals, History, Leadership, Structure } from '@modules/about-page-module';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
+import { LoadingBlock } from '@modules/loading-module';
 import { useAboutCenterBanner } from '@hooks/useAboutCenter';
 import { FC } from 'react';
 
@@ -7,7 +8,7 @@ export const AboutPage: FC = () => {
   const { data: aboutBanner, isLoading, error } = useAboutCenterBanner();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !aboutBanner) {

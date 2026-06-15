@@ -16,7 +16,7 @@ interface AnalyticsCardsBlockProps {
 export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCategory, filteredData, isLoading: isFilteredLoading }) => {
   const { data: analyticsData, isLoading, error } = useAnalytics();
   const [currentPage, setCurrentPage] = useState(1);
-  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
   const navigate = useNavigate();
 
   const paginatedAnalytics = useMemo(() => {

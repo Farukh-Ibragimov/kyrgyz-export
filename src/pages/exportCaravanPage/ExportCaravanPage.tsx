@@ -2,12 +2,13 @@ import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { YearEventsBlock } from '@modules/export-caravan-module';
 import { useExportCaravanBanner } from '@hooks/useExportCaravan';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const ExportCaravanPage: FC = () => {
   const { data: caravanBanner, isLoading, error } = useExportCaravanBanner();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !caravanBanner) {

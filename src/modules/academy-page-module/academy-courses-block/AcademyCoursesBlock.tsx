@@ -7,39 +7,52 @@ import { FC, useEffect, useMemo, useState } from 'react';
 import { Modal } from '@shared/ui/modal/view/Modal';
 import { Container } from '@shared/ui';
 import { useExportAcademy } from '@hooks/useExportAcademy';
+import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 interface AcademyCoursesBlockProps {
   filteredData?: any;
   isLoading?: boolean;
+  selectedCategory?: string | null;
 }
 
-export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData, isLoading: isFilteredLoading }) => {
+export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({
+  filteredData,
+  isLoading: isFilteredLoading,
+  selectedCategory,
+}) => {
   const { data: academyData, isLoading, error } = useExportAcademy();
   const [currentPage, setCurrentPage] = useState(1);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [selectedCourse, setSelectedCourse] = useState<any | null>(null);
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 1200,
-  );
+
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({
+    desktop: 9,
+    tablet: 8,
+    mobile: 6,
+  });
 
   const dataToUse = filteredData || academyData;
-  const courses = dataToUse?.results || [];
 
-  const itemsPerPage = useMemo(() => {
-    if (windowWidth <= 720) return 4;
-    if (windowWidth <= 1030) return 8;
-    return 9;
-  }, [windowWidth]);
+  const courses = useMemo(() => {
+    const baseList = dataToUse?.results || [];
+    if (!selectedCategory) return baseList;
+    return baseList.filter(
+      (item: any) =>
+        item.category === selectedCategory ||
+        item.category_name === selectedCategory ||
+        item.categories?.some((cat: any) => cat.name === selectedCategory),
+    );
+  }, [dataToUse, selectedCategory]);
 
   const totalPages = useMemo(() => {
-    if (!dataToUse) return 0;
-    return Math.ceil(dataToUse.count / itemsPerPage);
-  }, [dataToUse, itemsPerPage]);
+    if (!courses.length) return 0;
+    return Math.ceil(courses.length / itemsPerPage);
+  }, [courses, itemsPerPage]);
 
   const paginatedCourses = useMemo(() => {
-    if (!courses) return [];
-    return courses;
-  }, [courses]);
+    const start = (currentPage - 1) * itemsPerPage;
+    return courses.slice(start, start + itemsPerPage);
+  }, [courses, currentPage, itemsPerPage]);
 
   const handleDetailsClick = (course: any) => {
     setSelectedCourse(course);
@@ -47,10 +60,8 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
   };
 
   useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    setCurrentPage(1);
+  }, [selectedCategory, filteredData, resetKey]);
 
   if (isLoading || isFilteredLoading) {
     return <div>Loading courses...</div>;
@@ -65,7 +76,7 @@ export const AcademyCoursesBlock: FC<AcademyCoursesBlockProps> = ({ filteredData
       <section className={styles.academyCourses}>
         <Container className={styles.container}>
           <div className={styles.cards}>
-            {paginatedCourses.map((course) => (
+            {paginatedCourses.map((course: any) => (
               <AnalyticsCard
                 key={course.id}
                 imageUrl={resolveImageUrl(course.image)}

@@ -2,12 +2,13 @@ import { FC } from 'react';
 import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { PartnersList } from '@modules/partners-module/partners-list/PartnersList';
 import { usePartnersBanner } from '@hooks/usePartners';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const PartnersPage: FC = () => {
   const { data: partnersBanner, isLoading, error } = usePartnersBanner();
 
   if (isLoading) {
-    return <div>Loading partners...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !partnersBanner) {

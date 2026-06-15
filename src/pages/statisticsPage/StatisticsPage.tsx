@@ -3,6 +3,7 @@ import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { LinksBlock, StatisticsDescription } from '@modules/statistics-hero-block';
 import { ImageSlider } from '@shared/ui/image-slider/view/ImageSlider';
 import { useStatisticsBanner, useStatistics, useStatisticsLinks } from '@hooks/useStatistics';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const StatisticsPage: FC = () => {
   const { data: banner, isLoading: isBannerLoading } = useStatisticsBanner();
@@ -10,7 +11,7 @@ export const StatisticsPage: FC = () => {
   const { data: links, isLoading: isLinksLoading } = useStatisticsLinks();
 
   if (isBannerLoading || isStatsLoading || isLinksLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   const heroData = banner ? {

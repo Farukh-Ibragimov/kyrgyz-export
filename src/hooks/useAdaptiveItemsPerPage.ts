@@ -1,20 +1,28 @@
 import { useEffect, useState } from 'react';
 
-export const useAdaptiveItemsPerPage = () => {
-  const [itemsPerPage, setItemsPerPage] = useState(9);
+interface AdaptiveItemsConfig {
+  desktop?: number;
+  tablet?: number;
+  mobile?: number;
+}
+
+export const useAdaptiveItemsPerPage = (config: AdaptiveItemsConfig = {}) => {
+  const { desktop = 9, tablet = 8, mobile = 5 } = config;
+
+  const [itemsPerPage, setItemsPerPage] = useState(desktop);
   const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
-    const tabletQuery = window.matchMedia('(max-width: 1024px)');
+    const tabletQuery = window.matchMedia('(max-width: 1200px)');
     const mobileQuery = window.matchMedia('(max-width: 768px)');
 
     const handleResize = () => {
-      let nextValue = 9;
+      let nextValue = desktop;
 
       if (mobileQuery.matches) {
-        nextValue = 5;
+        nextValue = mobile;
       } else if (tabletQuery.matches) {
-        nextValue = 8;
+        nextValue = tablet;
       }
 
       setItemsPerPage((prev) => {
@@ -35,7 +43,7 @@ export const useAdaptiveItemsPerPage = () => {
       tabletQuery.removeEventListener('change', handleResize);
       mobileQuery.removeEventListener('change', handleResize);
     };
-  }, []);
+  }, [desktop, tablet, mobile]);
 
   return { itemsPerPage, resetKey };
 };

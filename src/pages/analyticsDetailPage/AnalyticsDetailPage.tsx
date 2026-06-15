@@ -5,6 +5,7 @@ import { useAnalyticsProductDetail } from '@hooks/useAnalytics';
 import { BreadCrumbs, Container, CustomButton, Typography } from '@shared/ui';
 import { ImageSlider } from '@shared/ui/components';
 import { IconTelegram, IconWhatsapp, IconFacebook } from '@shared/assets/icons';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const AnalyticsDetailPage: FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -31,7 +32,7 @@ export const AnalyticsDetailPage: FC = () => {
   }, [productDetail]);
 
   if (isLoading) {
-    return <div>Loading analytics detail...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !productDetail || !analyticsItem) {

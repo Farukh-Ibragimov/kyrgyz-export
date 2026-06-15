@@ -13,7 +13,7 @@ export const Assistance: FC<IHelpExportersListProps> = ({ tradeHouses, downDescr
   const navigate = useNavigate();
 
   
-  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage();
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
 
   useEffect(() => {
     setCurrentPage(1);

@@ -3,13 +3,14 @@ import { CustomHeroBlock } from '@modules/custom-hero-block';
 import { ExportAccelerator, LinksBlockAccelerator } from '@modules/export-accelerator-block';
 import { ImageSlider } from '@shared/ui/components';
 import { useExportAcceleratorBanner, useExportAccelerator } from '@hooks/useExportAccelerator';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const ExportAcceleratorPage: FC = () => {
   const { data: acceleratorBanner, isLoading: isBannerLoading, error: bannerError } = useExportAcceleratorBanner();
   const { data: sections, isLoading: isSectionsLoading, error: sectionsError } = useExportAccelerator();
 
   if (isBannerLoading || isSectionsLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (bannerError || sectionsError || !acceleratorBanner) {

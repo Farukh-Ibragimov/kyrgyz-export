@@ -6,36 +6,24 @@ import { Pagination } from '@shared/ui/pagination/view/Pagination';
 import React, { useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { paths } from '@shared/constants/consts';
+import { useAdaptiveItemsPerPage } from '@hooks/useAdaptiveItemsPerPage';
 
 export const RepresentativeOffices: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
   const navigate = useNavigate();
   const { data: salesDataRaw, isLoading } = useSalesRepresentative();
 
   const salesData = salesDataRaw?.results || salesDataRaw || [];
 
-  const itemsPerPage = useMemo(() => {
-    if (isMobile) return 9;
-    if (isTablet) return 6;
-    return 9;
-  }, [isMobile, isTablet]);
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      const width = window.innerWidth;
-      setIsMobile(width <= 720);
-      setIsTablet(width <= 1030 && width > 720);
-    };
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
+  const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({
+    desktop: 9,
+    tablet: 6,
+    mobile: 5,
+  });
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [itemsPerPage]);
+  }, [resetKey]);
 
   const totalPages = Math.ceil(salesData.length / itemsPerPage);
 
@@ -50,33 +38,32 @@ export const RepresentativeOffices: React.FC = () => {
 
   return (
     <section className={styles.representativeOffices}>
-      <Container>
+      <Container className={styles.container}>
         <Typography variant='h4' className={styles.title}>
           Торговые представительства
         </Typography>
         <div className={styles.cards}>
-          {paginatedSalesData.map((office: any) => (
+          {paginatedSalesData.map((sale: any) => (
             <div
-              key={office.id}
-              onClick={() => navigate(`${paths.tradeHouses}/representative/${office.id}`)}
+              key={sale.id}
+              onClick={() => navigate(`${paths.tradeHouses}/representative/${sale.id}`)}
               style={{ cursor: 'pointer' }}
             >
               <TradeHouseCard
-                imageUrl={office.images?.[0]?.image || ''}
-                imageAlt={office.title}
-                title={office.title}
-                description={office.description}
+                imageUrl={sale.images?.[0]?.image || ''}
+                imageAlt={sale.title}
+                title={sale.title}
+                description={sale.description}
                 className={styles.tradeHouseCard}
               />
             </div>
           ))}
         </div>
-
         {totalPages > 1 && (
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={(val) => setCurrentPage(val)}
+            onPageChange={setCurrentPage}
           />
         )}
       </Container>

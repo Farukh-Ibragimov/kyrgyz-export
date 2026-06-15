@@ -7,12 +7,13 @@ import {
 } from '@modules/steps-to-export-page-module';
 import { FC } from 'react';
 import { useStepsExportingBanner } from '@hooks/useStepsExporting';
+import { LoadingBlock } from '@modules/loading-module';
 
 export const StepsToExportPage: FC = () => {
   const { data: bannerData, isLoading, error } = useStepsExportingBanner();
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingBlock />;
   }
 
   if (error || !bannerData) {
