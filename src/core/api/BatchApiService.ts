@@ -18,7 +18,6 @@ class BatchApiService {
   async getAnalyticsBatchData() {
     return ultraFastApi.getMultiple([
       { endpoint: 'analytics/banner/' },
-      { endpoint: 'analytics/analytics/' },
     ]);
   }
 

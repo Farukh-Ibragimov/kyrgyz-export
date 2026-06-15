@@ -2,10 +2,17 @@ import { useApi } from './useApi';
 import { partnersService } from '../services/api';
 import type { Partner, PaginatedResponse } from '../types/api';
 
-export function usePartners() {
+interface UsePartnersReturn {
+  data: any;
+  isLoading: boolean;
+  error: any;
+  refetch: () => void;
+}
+
+export function usePartners(country?: string, page: number = 1, limit: number = 9): UsePartnersReturn {
   return useApi<any>({
-    queryKey: ['partners'],
-    queryFn: partnersService.getPartners,
+    queryKey: ['partners', country, page, limit],
+    queryFn: () => partnersService.getPartners({ country, page, limit }),
     staleTime: 60 * 60 * 1000, // 60 minutes for partners
   });
 }

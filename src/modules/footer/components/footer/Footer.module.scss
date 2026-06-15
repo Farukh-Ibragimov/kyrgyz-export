@@ -141,10 +141,11 @@ footer {
         display: flex;
         justify-content: space-between;
         gap: 50px;
-        position: relative;
-        z-index: 5;
+        flex-wrap: wrap;
+        gap: 30px;
         @include breakpoint(tablet) {
           gap: 30px;
+          gap: 20px;
         }
         @include breakpoint(mobile) {
           display: grid;
@@ -159,8 +160,9 @@ footer {
           display: flex;
           flex-direction: column;
           gap: 18px;
-          position: relative;
-          z-index: 5;
+          flex: 0 0 auto;
+          flex: 1 0 calc(25% - 30px);
+          min-width: 180px;
           a.navLink {
             text-decoration: none;
           }
@@ -173,6 +175,9 @@ footer {
           max-width: 220px;
           flex-direction: column;
           gap: 12px;
+          flex: 0 0 auto;
+          flex: 1 0 calc(25% - 30px);
+          min-width: 180px;
           @include breakpoint(tablet) {
             display: flex;
             margin-bottom: 24px;
@@ -188,6 +193,8 @@ footer {
             gap: 16px;
             margin-bottom: 0;
             max-width: none;
+            flex: 1 0 100%;
+            min-width: auto;
           }
         }
       }

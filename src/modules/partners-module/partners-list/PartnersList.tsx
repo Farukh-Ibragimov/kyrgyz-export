@@ -18,7 +18,13 @@ export const PartnersList = () => {
   const isTablet = windowWidth <= 1030 && windowWidth > 720;
   const itemsPerPage = isMobile ? 4 : isTablet ? 8 : 12;
 
-  const { data: partnersData, isLoading: partnersLoading, error: partnersError } = usePartners();
+  const countryFilter = selectedCountries.length > 0 ? selectedCountries[0] : undefined;
+  
+  const { data: partnersData, isLoading: partnersLoading, error: partnersError } = usePartners(
+    countryFilter,
+    currentPage,
+    itemsPerPage
+  );
   const { data: countriesData, isLoading: countriesLoading } = usePartnersCountries();
 
   useEffect(() => {
@@ -45,21 +51,13 @@ export const PartnersList = () => {
 
   const filteredPartners = useMemo(() => {
     if (!partnersData?.results) return [];
-    if (selectedCountries.length === 0) return partnersData.results;
-    return partnersData.results.filter((item: { country: number }) => 
-      selectedCountries.includes(item.country.toString())
-    );
-  }, [selectedCountries, partnersData]);
+    return partnersData.results;
+  }, [partnersData]);
 
   const totalPages = useMemo(() => {
-    if (!partnersData) return 1;
-    return Math.ceil(partnersData.count / itemsPerPage);
-  }, [partnersData, itemsPerPage]);
-
-  const paginatedPartners = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredPartners.slice(start, start + itemsPerPage);
-  }, [currentPage, filteredPartners, itemsPerPage]);
+    if (!partnersData?.total_pages) return 1;
+    return partnersData.total_pages;
+  }, [partnersData]);
 
   if (partnersLoading || countriesLoading) {
     return <div>Loading partners...</div>;
@@ -83,7 +81,7 @@ export const PartnersList = () => {
           </div>
           <div className={styles.cardsColumn}>
             <div className={styles.cardsGrid}>
-              {paginatedPartners.map((partner: { id: number; title: string; description: string; country: number; images?: { image: string }[] }) => (
+              {filteredPartners.map((partner: { id: number; title: string; description: string; country: number; images?: { image: string }[] }) => (
                 <div
                   key={partner.id}
                   onClick={() => navigate(`${paths.partners}/${partner.id}`)}
