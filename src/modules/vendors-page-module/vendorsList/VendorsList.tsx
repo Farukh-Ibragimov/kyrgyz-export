@@ -53,6 +53,11 @@ export const VendorsList: FC = () => {
     if (filteredVendors.length === 0) return 1;
     return Math.ceil(filteredVendors.length / itemsPerPage);
   }, [filteredVendors, itemsPerPage]);
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(1);
+    }
+  }, [totalPages, currentPage]);
 
   const paginatedVendors = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
