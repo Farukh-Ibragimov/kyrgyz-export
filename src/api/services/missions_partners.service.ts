@@ -8,17 +8,36 @@ export const missionService = {
   },
 
   getMissions: async (params?: { sector?: string; country?: string; status?: string; month?: string; category?: string; page?: number; limit?: number }): Promise<PaginatedResponse<MissionData>> => {
-    console.log('missionService.getMissions called with params:', params);
     const response = await apiClient.get('mission/mission_card/', params);
-    console.log('missionService.getMissions response:', response.data);
-    return response.data as PaginatedResponse<MissionData>;
+    let data = response.data as PaginatedResponse<MissionData>;
+    const allResults = [...(data.results || [])];
+
+    let nextUrl: string | null = (data as any).next;
+    while (nextUrl) {
+      const url = new URL(nextUrl);
+      const nextPageParam = url.searchParams.get('page');
+
+      const nextResponse = await apiClient.get('mission/mission_card/', {
+        ...params,
+        page: nextPageParam ? Number(nextPageParam) : undefined,
+      });
+
+      data = nextResponse.data as PaginatedResponse<MissionData>;
+      allResults.push(...(data.results || []));
+      nextUrl = (data as any).next;
+    }
+
+    return {
+      ...data,
+      results: allResults,
+      next: null,
+      previous: null,
+      count: allResults.length,
+    } as PaginatedResponse<MissionData>;
   },
 
-  // Тестовый метод для проверки фильтрации
   getMissionsWithSector2: async (): Promise<PaginatedResponse<MissionData>> => {
-    console.log('Testing API with sector=Сектор 2');
     const response = await apiClient.get('mission/mission_card/', { sector: 'Сектор 2' });
-    console.log('API response with sector filter:', response.data);
     return response.data as PaginatedResponse<MissionData>;
   },
 
@@ -41,7 +60,31 @@ export const partnersService = {
 
   getPartners: async (params?: { country?: string; page?: number; limit?: number }) => {
     const response = await apiClient.get('partners/partners/', params);
-    return response.data;
+    let data = response.data;
+    const allResults = [...(data.results || [])];
+
+    let nextUrl: string | null = data.next;
+    while (nextUrl) {
+      const url = new URL(nextUrl);
+      const nextPageParam = url.searchParams.get('page');
+
+      const nextResponse = await apiClient.get('partners/partners/', {
+        ...params,
+        page: nextPageParam ? Number(nextPageParam) : undefined,
+      });
+
+      data = nextResponse.data;
+      allResults.push(...(data.results || []));
+      nextUrl = data.next;
+    }
+
+    return {
+      ...data,
+      results: allResults,
+      next: null,
+      previous: null,
+      count: allResults.length,
+    };
   },
 
   getPartnerById: async (id: number) => {

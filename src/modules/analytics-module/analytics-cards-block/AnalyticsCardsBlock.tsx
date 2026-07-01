@@ -19,28 +19,32 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
   const { itemsPerPage, resetKey } = useAdaptiveItemsPerPage({ desktop: 9, tablet: 8, mobile: 6 });
   const navigate = useNavigate();
 
-  const paginatedAnalytics = useMemo(() => {
-    let dataToUse = filteredData || analyticsData;
-    
+  const filteredResults = useMemo(() => {
+    const dataToUse = filteredData || analyticsData;
+
     if (!dataToUse?.results) return [];
-    
-    let filteredResults = dataToUse.results;
-    
+
+    let results = dataToUse.results;
+
     if (selectedCategory) {
-      filteredResults = filteredResults.filter((item: any) => {
-        return item.category === selectedCategory || 
+      results = results.filter((item: any) => {
+        return item.category === selectedCategory ||
                item.category_name === selectedCategory ||
                item.categories?.some((cat: any) => cat.name === selectedCategory);
       });
     }
-    
-    return filteredResults;
+
+    return results;
   }, [analyticsData, filteredData, selectedCategory]);
 
   const totalPages = useMemo(() => {
-    if (!paginatedAnalytics) return 0;
-    return Math.ceil(paginatedAnalytics.length / itemsPerPage);
-  }, [paginatedAnalytics, itemsPerPage]);
+    return Math.ceil(filteredResults.length / itemsPerPage);
+  }, [filteredResults, itemsPerPage]);
+
+  const paginatedAnalytics = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return filteredResults.slice(start, start + itemsPerPage);
+  }, [filteredResults, currentPage, itemsPerPage]);
 
   const handleDetailsClick = (id: number) => {
     navigate(`/analytics/${id}`);
@@ -49,6 +53,10 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
   useEffect(() => {
     setCurrentPage(1);
   }, [resetKey, selectedCategory]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filteredData]);
 
   if (isLoading || isFilteredLoading) {
     return <div>Loading analytics...</div>;
@@ -75,7 +83,6 @@ export const AnalyticsCardsBlock: FC<AnalyticsCardsBlockProps> = ({ selectedCate
             />
           ))}
         </div>
-
         {totalPages > 1 && (
           <Pagination
             currentPage={currentPage}

@@ -13,6 +13,39 @@ import type {
   SearchParams
 } from '../../types/api';
 
+const fetchAllPages = async <T>(
+  path: string,
+  params: Record<string, any> | undefined,
+  getFn: (path: string, params?: Record<string, any>) => Promise<{ data: any }>,
+): Promise<PaginatedResponse<T>> => {
+  const response = await getFn(path, params);
+  let data = response.data as PaginatedResponse<T>;
+  const allResults = [...(data.results || [])];
+
+  let nextUrl: string | null = (data as any).next;
+  while (nextUrl) {
+    const url = new URL(nextUrl);
+    const nextPageParam = url.searchParams.get('page');
+
+    const nextResponse = await getFn(path, {
+      ...params,
+      page: nextPageParam ? Number(nextPageParam) : undefined,
+    });
+
+    data = nextResponse.data as PaginatedResponse<T>;
+    allResults.push(...(data.results || []));
+    nextUrl = (data as any).next;
+  }
+
+  return {
+    ...data,
+    results: allResults,
+    next: null,
+    previous: null,
+    count: allResults.length,
+  } as PaginatedResponse<T>;
+};
+
 export const financeService = {
   getBanner: async () => {
     const response = await apiClient.get('finance/banner/');
@@ -49,8 +82,7 @@ export const exportAcademyService = {
     return response.data;
   },
   getAcademyCards: async (params?: { country?: string; product?: string; year?: string; category?: string; page?: number; limit?: number }): Promise<PaginatedResponse<ExportAcademy>> => {
-    const response = await apiClient.get('export_academy/academy_card/', params);
-    return response.data as PaginatedResponse<ExportAcademy>;
+    return fetchAllPages<ExportAcademy>('export_academy/academy_card/', params, apiClient.get.bind(apiClient));
   },
   getAcademyCardById: async (id: number): Promise<ExportAcademy> => {
     const response = await apiClient.get(`export_academy/academy_card/${id}/`);
@@ -99,8 +131,7 @@ export const aboutCenterService = {
     return response.data as ManagementMember[];
   },
   getStructure: async (params?: { page?: number; limit?: number }): Promise<PaginatedResponse<StructureItem>> => {
-    const response = await apiClient.get('about_center/structure/', params);
-    return response.data as PaginatedResponse<StructureItem>;
+    return fetchAllPages<StructureItem>('about_center/structure/', params, apiClient.get.bind(apiClient));
   },
   getStructureById: async (id: number): Promise<StructureItem> => {
     const response = await apiClient.get(`about_center/structure/${id}/`);
@@ -145,8 +176,7 @@ export const tradingHousesService = {
     return response.data;
   },
   getSalesRepresentatives: async (params?: { page?: number; limit?: number }) => {
-    const response = await apiClient.get('trading_houses/sales_representative/', params);
-    return response.data;
+    return fetchAllPages('trading_houses/sales_representative/', params, apiClient.get.bind(apiClient));
   },
   getSalesRepresentativeById: async (id: number) => {
     const response = await apiClient.get(`trading_houses/sales_representative/${id}/`);
@@ -186,8 +216,7 @@ export const assistanceExportersService = {
     return response.data;
   },
   getAssistanceCards: async (params?: { page?: number; limit?: number }) => {
-    const response = await apiClient.get('assistance_exporters/assistance_card/', params);
-    return response.data;
+    return fetchAllPages('assistance_exporters/assistance_card/', params, apiClient.get.bind(apiClient));
   },
   getAssistanceCardById: async (id: number) => {
     const response = await apiClient.get(`assistance_exporters/assistance_card/${id}/`);
@@ -201,8 +230,7 @@ export const serviceProvidersService = {
     return response.data;
   },
   getProviders: async (params?: { category?: string; page?: number; limit?: number }) => {
-    const response = await apiClient.get('service_providers/service_providers/', params);
-    return response.data;
+    return fetchAllPages('service_providers/service_providers/', params, apiClient.get.bind(apiClient));
   },
   getProviderById: async (id: number) => {
     const response = await apiClient.get(`service_providers/service_providers/${id}/`);

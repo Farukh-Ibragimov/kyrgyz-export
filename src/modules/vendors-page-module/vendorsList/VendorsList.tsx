@@ -19,7 +19,7 @@ export const VendorsList: FC = () => {
 
   const { data: categoriesData } = useServiceProviderCategories();
   const { data: allVendorsData, isLoading } = useServiceProviders();
-  
+
   const filterData = useMemo(() => {
     return categoriesData?.map((cat: ServiceProviderCategory) => ({
       id: cat.id.toString(),
@@ -41,17 +41,10 @@ export const VendorsList: FC = () => {
     setCurrentPage(1);
   }, [selectedTypes]);
 
-  // Сбрасываем страницу на 1, если текущая страница выходит за пределы доступных
-  useEffect(() => {
-    if (currentPage > totalPages && totalPages > 0) {
-      setCurrentPage(1);
-    }
-  }, [totalPages, currentPage]);
-
   const filteredVendors = useMemo(() => {
     if (!allVendorsData?.results) return [];
     if (selectedTypes.length === 0) return allVendorsData.results;
-    return allVendorsData.results.filter((item: ServiceProvider) => 
+    return allVendorsData.results.filter((item: ServiceProvider) =>
       selectedTypes.includes(item.category.toString())
     );
   }, [selectedTypes, allVendorsData]);
@@ -65,6 +58,13 @@ export const VendorsList: FC = () => {
     const start = (currentPage - 1) * itemsPerPage;
     return filteredVendors.slice(start, start + itemsPerPage);
   }, [currentPage, filteredVendors, itemsPerPage]);
+
+  // Сбрасываем страницу на 1, если текущая страница выходит за пределы доступных
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(1);
+    }
+  }, [totalPages, currentPage]);
 
   if (isLoading) {
     return <div>Loading vendors...</div>;
